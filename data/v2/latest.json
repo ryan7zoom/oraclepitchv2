@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T12:52:35.876382+00:00",
+ "generated_at": "2026-11-29T13:07:34.559990+00:00",
  "model_version": "2.0.0",
  "model_source": "ClubElo",
  "xg_snapshot_date": "2026-11-28",
@@ -12,292 +12,6 @@
   "saudi": "2026-11-28"
  },
  "fixtures": [
-  {
-   "league": "la_liga",
-   "date": "2026-11-29",
-   "kickoff": "21:00",
-   "home": "Valencia",
-   "away": "Osasuna",
-   "home_name": "Valencia",
-   "away_name": "Osasuna",
-   "probabilities": {
-    "H": 0.5905,
-    "D": 0.2312,
-    "A": 0.1782
-   },
-   "expected_goals": [
-    1.89,
-    0.943
-   ],
-   "pick": "Valencia win 59% · Match total over 2.5 goals 54% · BTTS yes 52%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total over 2.5 goals",
-    "prob": 0.5385
-   },
-   "builder": {
-    "best": {
-     "joint": 0.4152,
-     "fair": 2.41,
-     "legs": [
-      {
-       "label": "Valencia under 3.5 goals",
-       "prob": 0.8763,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8424,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Match total corners under 11.5",
-       "prob": 0.8157,
-       "source": "form",
-       "hit": "11/15",
-       "group": "corners"
-      },
-      {
-       "label": "Valencia or draw",
-       "prob": 0.8218,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Match total cards over 2.5",
-       "prob": 0.7736,
-       "source": "form",
-       "hit": "15/15",
-       "group": "cards"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.6695,
-     "fair": 1.49,
-     "legs": [
-      {
-       "label": "Valencia under 3.5 goals",
-       "prob": 0.8763,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8424,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Match total corners under 11.5",
-       "prob": 0.8157,
-       "source": "form",
-       "hit": "11/15",
-       "group": "corners"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Valencia team shots over 10.5",
-     "hit": "6/10",
-     "prob": 0.6763,
-     "stat": "shots",
-     "direction": "over",
-     "line": 10.5,
-     "subject": "home"
-    },
-    {
-     "label": "Valencia team shots on target over 2.5",
-     "hit": "6/10",
-     "prob": 0.7264,
-     "stat": "sot",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "home"
-    },
-    {
-     "label": "Osasuna team corners over 2.5",
-     "hit": "5/10",
-     "prob": 0.624,
-     "stat": "corners",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
-     "label": "Osasuna team shots over 8.5",
-     "hit": "5/10",
-     "prob": 0.6641,
-     "stat": "shots",
-     "direction": "over",
-     "line": 8.5,
-     "subject": "away"
-    },
-    {
-     "label": "Osasuna team shots on target over 2.5",
-     "hit": "7/10",
-     "prob": 0.6613,
-     "stat": "sot",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
-     "label": "Osasuna team cards over 1.5",
-     "hit": "8/10",
-     "prob": 0.7123,
-     "stat": "cards",
-     "direction": "over",
-     "line": 1.5,
-     "subject": "away"
-    },
-    {
-     "label": "Match total corners under 11.5",
-     "hit": "11/15",
-     "prob": 0.8157,
-     "stat": "corners",
-     "direction": "under",
-     "line": 11.5,
-     "subject": "total"
-    },
-    {
-     "label": "Match total cards over 2.5",
-     "hit": "15/15",
-     "prob": 0.7736,
-     "stat": "cards",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Valencia team shots over 10.5",
-     "hit": "6/10",
-     "prob": 0.6763,
-     "stat": "shots",
-     "direction": "over",
-     "line": 10.5,
-     "subject": "home"
-    },
-    {
-     "label": "Valencia team shots on target over 2.5",
-     "hit": "6/10",
-     "prob": 0.7264,
-     "stat": "sot",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "home"
-    },
-    {
-     "label": "Osasuna team corners over 2.5",
-     "hit": "5/10",
-     "prob": 0.624,
-     "stat": "corners",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
-     "label": "Osasuna team shots over 8.5",
-     "hit": "5/10",
-     "prob": 0.6641,
-     "stat": "shots",
-     "direction": "over",
-     "line": 8.5,
-     "subject": "away"
-    },
-    {
-     "label": "Osasuna team shots on target over 2.5",
-     "hit": "7/10",
-     "prob": 0.6613,
-     "stat": "sot",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
-     "label": "Osasuna team cards over 1.5",
-     "hit": "8/10",
-     "prob": 0.7123,
-     "stat": "cards",
-     "direction": "over",
-     "line": 1.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners under 11.5",
-     "hit": "11/15",
-     "prob": 0.8157,
-     "stat": "corners",
-     "direction": "under",
-     "line": 11.5
-    },
-    {
-     "label": "Match total cards over 2.5",
-     "hit": "15/15",
-     "prob": 0.7736,
-     "stat": "cards",
-     "direction": "over",
-     "line": 2.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Valencia most corners",
-     "prob": 0.6016
-    },
-    {
-     "label": "Osasuna most corners",
-     "prob": 0.3048
-    },
-    {
-     "label": "Valencia most cards",
-     "prob": 0.2579
-    },
-    {
-     "label": "Osasuna most cards",
-     "prob": 0.549
-    }
-   ],
-   "form": {
-    "home": "WLWLD",
-    "away": "WDLLW"
-   },
-   "safe_builder": {
-    "joint": 0.7951,
-    "fair": 1.26,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Valencia double chance",
-      "prob": 0.8152,
-      "fair": 1.23,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Under 6.5 goals",
-      "prob": 0.9767,
-      "fair": 1.02,
-      "side": "favourite",
-      "source": "model"
-     }
-    ]
-   }
-  },
   {
    "league": "ligue_1",
    "date": "2026-11-29",
@@ -544,6 +258,122 @@
    "form": {
     "home": "DLLDW",
     "away": "LWWWW"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Monaco",
+      "away": "Auxerre",
+      "gh": 1,
+      "ga": 1,
+      "xh": 2.4,
+      "xa": 0.29,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Auxerre",
+      "away": "Paris FC",
+      "gh": 0,
+      "ga": 1,
+      "xh": 0.81,
+      "xa": 0.76,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Strasbourg",
+      "away": "Auxerre",
+      "gh": 5,
+      "ga": 1,
+      "xh": 2.82,
+      "xa": 0.47,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Auxerre",
+      "away": "Le Mans",
+      "gh": 1,
+      "ga": 1,
+      "xh": 1.28,
+      "xa": 1.33,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Le Havre",
+      "away": "Auxerre",
+      "gh": 1,
+      "ga": 3,
+      "xh": 1.4,
+      "xa": 2.7,
+      "own_home": false,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "22 Nov",
+      "home": "Marseille",
+      "away": "Le Mans",
+      "gh": 2,
+      "ga": 3,
+      "xh": 1.42,
+      "xa": 4.01,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Lens",
+      "away": "Marseille",
+      "gh": 1,
+      "ga": 2,
+      "xh": 2.05,
+      "xa": 2.19,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Marseille",
+      "away": "Toulouse",
+      "gh": 2,
+      "ga": 0,
+      "xh": 1.29,
+      "xa": 1.9,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Marseille",
+      "away": "Le Havre",
+      "gh": 4,
+      "ga": 3,
+      "xh": 1.54,
+      "xa": 3.1,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Angers",
+      "away": "Marseille",
+      "gh": 2,
+      "ga": 5,
+      "xh": 2.21,
+      "xa": 2.71,
+      "own_home": false,
+      "result": "W"
+     }
+    ]
    },
    "safe_builder": {
     "joint": 0.7958,
@@ -849,6 +679,122 @@
     "home": "LLLLL",
     "away": "WDLWD"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "22 Nov",
+      "home": "Sassuolo",
+      "away": "Genoa",
+      "gh": 0,
+      "ga": 2,
+      "xh": 1.66,
+      "xa": 2.11,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Roma",
+      "away": "Sassuolo",
+      "gh": 3,
+      "ga": 0,
+      "xh": 3.73,
+      "xa": 0.28,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "02 Nov",
+      "home": "Sassuolo",
+      "away": "Fiorentina",
+      "gh": 2,
+      "ga": 4,
+      "xh": 0.87,
+      "xa": 2.54,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "27 Oct",
+      "home": "Sassuolo",
+      "away": "Lazio",
+      "gh": 2,
+      "ga": 6,
+      "xh": 0.76,
+      "xa": 3.57,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Como",
+      "away": "Sassuolo",
+      "gh": 2,
+      "ga": 0,
+      "xh": 2.07,
+      "xa": 0.33,
+      "own_home": false,
+      "result": "L"
+     }
+    ],
+    "away": [
+     {
+      "date": "21 Nov",
+      "home": "Napoli",
+      "away": "Torino",
+      "gh": 1,
+      "ga": 0,
+      "xh": 1.74,
+      "xa": 0.53,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Napoli",
+      "away": "Lazio",
+      "gh": 1,
+      "ga": 1,
+      "xh": 2.32,
+      "xa": 0.86,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Juventus",
+      "away": "Napoli",
+      "gh": 2,
+      "ga": 0,
+      "xh": 0.79,
+      "xa": 0.52,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "28 Oct",
+      "home": "Monza",
+      "away": "Napoli",
+      "gh": 1,
+      "ga": 4,
+      "xh": 1.14,
+      "xa": 1.78,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Napoli",
+      "away": "Roma",
+      "gh": 3,
+      "ga": 3,
+      "xh": 2.44,
+      "xa": 1.9,
+      "own_home": true,
+      "result": "D"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.7953,
     "fair": 1.26,
@@ -1118,6 +1064,122 @@
     "home": "LWWLW",
     "away": "DDLWL"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "22 Nov",
+      "home": "Hull",
+      "away": "Brighton",
+      "gh": 2,
+      "ga": 0,
+      "xh": 1.83,
+      "xa": 2.23,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Brighton",
+      "away": "Brentford",
+      "gh": 2,
+      "ga": 0,
+      "xh": 2.11,
+      "xa": 0.59,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Man City",
+      "away": "Brighton",
+      "gh": 0,
+      "ga": 1,
+      "xh": 1.64,
+      "xa": 1.0,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Liverpool",
+      "away": "Brighton",
+      "gh": 2,
+      "ga": 0,
+      "xh": 1.2,
+      "xa": 1.32,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Brighton",
+      "away": "Crystal Palace",
+      "gh": 5,
+      "ga": 0,
+      "xh": 2.0,
+      "xa": 0.77,
+      "own_home": true,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "21 Nov",
+      "home": "Newcastle",
+      "away": "Arsenal",
+      "gh": 2,
+      "ga": 2,
+      "xh": 1.71,
+      "xa": 1.49,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Fulham",
+      "away": "Newcastle",
+      "gh": 1,
+      "ga": 1,
+      "xh": 0.7,
+      "xa": 1.14,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "02 Nov",
+      "home": "Newcastle",
+      "away": "Everton",
+      "gh": 0,
+      "ga": 1,
+      "xh": 1.47,
+      "xa": 2.15,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Crystal Palace",
+      "away": "Newcastle",
+      "gh": 0,
+      "ga": 2,
+      "xh": 1.59,
+      "xa": 0.95,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "17 Oct",
+      "home": "Newcastle",
+      "away": "Aston Villa",
+      "gh": 0,
+      "ga": 1,
+      "xh": 0.99,
+      "xa": 1.57,
+      "own_home": true,
+      "result": "L"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.7963,
     "fair": 1.26,
@@ -1367,6 +1429,122 @@
    "form": {
     "home": "LLLLL",
     "away": "WLDDL"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Coventry",
+      "away": "Crystal Palace",
+      "gh": 3,
+      "ga": 2,
+      "xh": 2.06,
+      "xa": 1.73,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Crystal Palace",
+      "away": "Liverpool",
+      "gh": 1,
+      "ga": 3,
+      "xh": 2.6,
+      "xa": 2.65,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Tottenham",
+      "away": "Crystal Palace",
+      "gh": 2,
+      "ga": 0,
+      "xh": 3.47,
+      "xa": 0.14,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Crystal Palace",
+      "away": "Newcastle",
+      "gh": 0,
+      "ga": 2,
+      "xh": 1.59,
+      "xa": 0.95,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Brighton",
+      "away": "Crystal Palace",
+      "gh": 5,
+      "ga": 0,
+      "xh": 2.0,
+      "xa": 0.77,
+      "own_home": false,
+      "result": "L"
+     }
+    ],
+    "away": [
+     {
+      "date": "22 Nov",
+      "home": "Hull",
+      "away": "Brighton",
+      "gh": 2,
+      "ga": 0,
+      "xh": 1.83,
+      "xa": 2.23,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Arsenal",
+      "away": "Hull",
+      "gh": 1,
+      "ga": 0,
+      "xh": 1.26,
+      "xa": 0.36,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Hull",
+      "away": "Ipswich",
+      "gh": 2,
+      "ga": 2,
+      "xh": 0.78,
+      "xa": 1.06,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Hull",
+      "away": "Brentford",
+      "gh": 1,
+      "ga": 1,
+      "xh": 1.57,
+      "xa": 1.74,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "17 Oct",
+      "home": "Fulham",
+      "away": "Hull",
+      "gh": 1,
+      "ga": 0,
+      "xh": 1.38,
+      "xa": 0.16,
+      "own_home": false,
+      "result": "L"
+     }
+    ]
    },
    "safe_builder": {
     "joint": 0.7919,
@@ -1671,6 +1849,122 @@
    "form": {
     "home": "DDDWW",
     "away": "WWWWW"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Man City",
+      "away": "Fulham",
+      "gh": 1,
+      "ga": 1,
+      "xh": 1.87,
+      "xa": 0.74,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Fulham",
+      "away": "Newcastle",
+      "gh": 1,
+      "ga": 1,
+      "xh": 0.7,
+      "xa": 1.14,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Aston Villa",
+      "away": "Fulham",
+      "gh": 1,
+      "ga": 1,
+      "xh": 1.83,
+      "xa": 2.24,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Coventry",
+      "away": "Fulham",
+      "gh": 0,
+      "ga": 1,
+      "xh": 0.51,
+      "xa": 0.55,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "17 Oct",
+      "home": "Fulham",
+      "away": "Hull",
+      "gh": 1,
+      "ga": 0,
+      "xh": 1.38,
+      "xa": 0.16,
+      "own_home": true,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "21 Nov",
+      "home": "Bournemouth",
+      "away": "Nott'm Forest",
+      "gh": 2,
+      "ga": 0,
+      "xh": 2.89,
+      "xa": 1.99,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Ipswich",
+      "away": "Bournemouth",
+      "gh": 1,
+      "ga": 2,
+      "xh": 1.26,
+      "xa": 2.23,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Bournemouth",
+      "away": "Leeds",
+      "gh": 2,
+      "ga": 0,
+      "xh": 1.29,
+      "xa": 0.71,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Man United",
+      "away": "Bournemouth",
+      "gh": 0,
+      "ga": 3,
+      "xh": 1.17,
+      "xa": 2.15,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Bournemouth",
+      "away": "Sunderland",
+      "gh": 2,
+      "ga": 0,
+      "xh": 4.23,
+      "xa": 0.07,
+      "own_home": true,
+      "result": "W"
+     }
+    ]
    },
    "safe_builder": {
     "joint": 0.7858,
@@ -2012,6 +2306,122 @@
     "home": "DWLDL",
     "away": "WLWWW"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Aston Villa",
+      "away": "Sunderland",
+      "gh": 0,
+      "ga": 0,
+      "xh": 1.03,
+      "xa": 0.25,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Sunderland",
+      "away": "Chelsea",
+      "gh": 1,
+      "ga": 0,
+      "xh": 2.38,
+      "xa": 0.66,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Coventry",
+      "away": "Sunderland",
+      "gh": 3,
+      "ga": 1,
+      "xh": 0.69,
+      "xa": 1.82,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Sunderland",
+      "away": "Leeds",
+      "gh": 0,
+      "ga": 0,
+      "xh": 0.83,
+      "xa": 0.76,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Bournemouth",
+      "away": "Sunderland",
+      "gh": 2,
+      "ga": 0,
+      "xh": 4.23,
+      "xa": 0.07,
+      "own_home": false,
+      "result": "L"
+     }
+    ],
+    "away": [
+     {
+      "date": "21 Nov",
+      "home": "Tottenham",
+      "away": "Ipswich",
+      "gh": 2,
+      "ga": 0,
+      "xh": 2.65,
+      "xa": 0.47,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Leeds",
+      "away": "Tottenham",
+      "gh": 1,
+      "ga": 0,
+      "xh": 1.96,
+      "xa": 0.72,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Tottenham",
+      "away": "Crystal Palace",
+      "gh": 2,
+      "ga": 0,
+      "xh": 3.47,
+      "xa": 0.14,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Chelsea",
+      "away": "Tottenham",
+      "gh": 0,
+      "ga": 2,
+      "xh": 0.47,
+      "xa": 0.74,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "19 Oct",
+      "home": "Tottenham",
+      "away": "Coventry",
+      "gh": 3,
+      "ga": 1,
+      "xh": 0.87,
+      "xa": 0.82,
+      "own_home": true,
+      "result": "W"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.7976,
     "fair": 1.25,
@@ -2323,6 +2733,122 @@
     "home": "WWWLL",
     "away": "WWWWL"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Elversberg",
+      "away": "Freiburg",
+      "gh": 0,
+      "ga": 1,
+      "xh": 1.15,
+      "xa": 0.87,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Freiburg",
+      "away": "Union Berlin",
+      "gh": 2,
+      "ga": 0,
+      "xh": 2.58,
+      "xa": 0.35,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Augsburg",
+      "away": "Freiburg",
+      "gh": 1,
+      "ga": 2,
+      "xh": 1.19,
+      "xa": 1.19,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Freiburg",
+      "away": "Bayern Munich",
+      "gh": 1,
+      "ga": 3,
+      "xh": 1.01,
+      "xa": 2.91,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Leverkusen",
+      "away": "Freiburg",
+      "gh": 2,
+      "ga": 1,
+      "xh": 1.64,
+      "xa": 1.21,
+      "own_home": false,
+      "result": "L"
+     }
+    ],
+    "away": [
+     {
+      "date": "21 Nov",
+      "home": "Union Berlin",
+      "away": "RB Leipzig",
+      "gh": 1,
+      "ga": 5,
+      "xh": 0.86,
+      "xa": 5.94,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "07 Nov",
+      "home": "RB Leipzig",
+      "away": "Augsburg",
+      "gh": 5,
+      "ga": 2,
+      "xh": 2.23,
+      "xa": 2.03,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Schalke 04",
+      "away": "RB Leipzig",
+      "gh": 0,
+      "ga": 2,
+      "xh": 0.49,
+      "xa": 3.66,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "24 Oct",
+      "home": "RB Leipzig",
+      "away": "Elversberg",
+      "gh": 4,
+      "ga": 0,
+      "xh": 2.87,
+      "xa": 0.8,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "17 Oct",
+      "home": "Bayern Munich",
+      "away": "RB Leipzig",
+      "gh": 6,
+      "ga": 1,
+      "xh": 3.4,
+      "xa": 0.84,
+      "own_home": false,
+      "result": "L"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.79,
     "fair": 1.27,
@@ -2554,6 +3080,122 @@
    "form": {
     "home": "LDWLD",
     "away": "WWWLW"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Alaves",
+      "away": "La Coruna",
+      "gh": 3,
+      "ga": 1,
+      "xh": 3.33,
+      "xa": 0.31,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Espanol",
+      "away": "La Coruna",
+      "gh": 0,
+      "ga": 0,
+      "xh": 0.7,
+      "xa": 0.23,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "02 Nov",
+      "home": "La Coruna",
+      "away": "Osasuna",
+      "gh": 2,
+      "ga": 1,
+      "xh": 2.35,
+      "xa": 1.1,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Ath Madrid",
+      "away": "La Coruna",
+      "gh": 1,
+      "ga": 0,
+      "xh": 1.41,
+      "xa": 1.67,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "16 Oct",
+      "home": "La Coruna",
+      "away": "Levante",
+      "gh": 1,
+      "ga": 1,
+      "xh": 1.08,
+      "xa": 0.83,
+      "own_home": true,
+      "result": "D"
+     }
+    ],
+    "away": [
+     {
+      "date": "22 Nov",
+      "home": "Barcelona",
+      "away": "Villarreal",
+      "gh": 3,
+      "ga": 2,
+      "xh": 3.22,
+      "xa": 0.21,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Ath Madrid",
+      "away": "Barcelona",
+      "gh": 1,
+      "ga": 2,
+      "xh": 1.67,
+      "xa": 1.61,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Barcelona",
+      "away": "Alaves",
+      "gh": 6,
+      "ga": 1,
+      "xh": 3.26,
+      "xa": 0.76,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Barcelona",
+      "away": "Real Madrid",
+      "gh": 1,
+      "ga": 2,
+      "xh": 1.19,
+      "xa": 1.94,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "17 Oct",
+      "home": "Betis",
+      "away": "Barcelona",
+      "gh": 2,
+      "ga": 5,
+      "xh": 1.24,
+      "xa": 3.1,
+      "own_home": false,
+      "result": "W"
+     }
+    ]
    },
    "safe_builder": {
     "joint": 0.793,
@@ -2877,6 +3519,122 @@
     "home": "DWLDW",
     "away": "DLLWL"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Lens",
+      "away": "Toulouse",
+      "gh": 1,
+      "ga": 1,
+      "xh": 2.36,
+      "xa": 0.81,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "06 Nov",
+      "home": "Toulouse",
+      "away": "Strasbourg",
+      "gh": 3,
+      "ga": 1,
+      "xh": 1.18,
+      "xa": 0.75,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Marseille",
+      "away": "Toulouse",
+      "gh": 2,
+      "ga": 0,
+      "xh": 1.29,
+      "xa": 1.9,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Toulouse",
+      "away": "Troyes",
+      "gh": 0,
+      "ga": 0,
+      "xh": 0.84,
+      "xa": 0.39,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "16 Oct",
+      "home": "Le Mans",
+      "away": "Toulouse",
+      "gh": 0,
+      "ga": 3,
+      "xh": 0.95,
+      "xa": 1.81,
+      "own_home": false,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "22 Nov",
+      "home": "Lorient",
+      "away": "Rennes",
+      "gh": 1,
+      "ga": 1,
+      "xh": 1.45,
+      "xa": 1.25,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Rennes",
+      "away": "Lille",
+      "gh": 1,
+      "ga": 2,
+      "xh": 1.53,
+      "xa": 0.36,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "30 Oct",
+      "home": "Nice",
+      "away": "Rennes",
+      "gh": 5,
+      "ga": 2,
+      "xh": 3.44,
+      "xa": 2.61,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Rennes",
+      "away": "Strasbourg",
+      "gh": 3,
+      "ga": 0,
+      "xh": 1.92,
+      "xa": 0.89,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Paris FC",
+      "away": "Rennes",
+      "gh": 4,
+      "ga": 3,
+      "xh": 3.62,
+      "xa": 3.35,
+      "own_home": false,
+      "result": "L"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.7965,
     "fair": 1.26,
@@ -3162,6 +3920,122 @@
    "form": {
     "home": "LWLWW",
     "away": "WLLDL"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Ein Frankfurt",
+      "away": "Hoffenheim",
+      "gh": 1,
+      "ga": 0,
+      "xh": 2.32,
+      "xa": 2.18,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Hoffenheim",
+      "away": "Schalke 04",
+      "gh": 2,
+      "ga": 1,
+      "xh": 1.9,
+      "xa": 2.6,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Werder Bremen",
+      "away": "Hoffenheim",
+      "gh": 2,
+      "ga": 0,
+      "xh": 1.29,
+      "xa": 1.06,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Hoffenheim",
+      "away": "Leverkusen",
+      "gh": 3,
+      "ga": 0,
+      "xh": 3.46,
+      "xa": 0.57,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "18 Oct",
+      "home": "M'gladbach",
+      "away": "Hoffenheim",
+      "gh": 1,
+      "ga": 2,
+      "xh": 0.47,
+      "xa": 1.8,
+      "own_home": false,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "22 Nov",
+      "home": "Augsburg",
+      "away": "Mainz",
+      "gh": 3,
+      "ga": 1,
+      "xh": 4.04,
+      "xa": 1.2,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "07 Nov",
+      "home": "RB Leipzig",
+      "away": "Augsburg",
+      "gh": 5,
+      "ga": 2,
+      "xh": 2.23,
+      "xa": 2.03,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Augsburg",
+      "away": "Freiburg",
+      "gh": 1,
+      "ga": 2,
+      "xh": 1.19,
+      "xa": 1.19,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Augsburg",
+      "away": "Union Berlin",
+      "gh": 1,
+      "ga": 1,
+      "xh": 1.92,
+      "xa": 1.25,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "17 Oct",
+      "home": "Elversberg",
+      "away": "Augsburg",
+      "gh": 4,
+      "ga": 3,
+      "xh": 3.78,
+      "xa": 3.92,
+      "own_home": false,
+      "result": "L"
+     }
+    ]
    },
    "safe_builder": {
     "joint": 0.7991,
@@ -3503,6 +4377,122 @@
     "home": "DWWWW",
     "away": "DLLLW"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Newcastle",
+      "away": "Arsenal",
+      "gh": 2,
+      "ga": 2,
+      "xh": 1.71,
+      "xa": 1.49,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Arsenal",
+      "away": "Hull",
+      "gh": 1,
+      "ga": 0,
+      "xh": 1.26,
+      "xa": 0.36,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Liverpool",
+      "away": "Arsenal",
+      "gh": 0,
+      "ga": 1,
+      "xh": 1.05,
+      "xa": 0.96,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Arsenal",
+      "away": "Everton",
+      "gh": 2,
+      "ga": 0,
+      "xh": 1.96,
+      "xa": 0.63,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Nott'm Forest",
+      "away": "Arsenal",
+      "gh": 0,
+      "ga": 1,
+      "xh": 0.9,
+      "xa": 1.14,
+      "own_home": false,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "21 Nov",
+      "home": "Man City",
+      "away": "Fulham",
+      "gh": 1,
+      "ga": 1,
+      "xh": 1.87,
+      "xa": 0.74,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Nott'm Forest",
+      "away": "Man City",
+      "gh": 3,
+      "ga": 1,
+      "xh": 1.06,
+      "xa": 1.76,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Man City",
+      "away": "Brighton",
+      "gh": 0,
+      "ga": 1,
+      "xh": 1.64,
+      "xa": 1.0,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Aston Villa",
+      "away": "Man City",
+      "gh": 2,
+      "ga": 1,
+      "xh": 0.61,
+      "xa": 1.56,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "17 Oct",
+      "home": "Man City",
+      "away": "Ipswich",
+      "gh": 3,
+      "ga": 2,
+      "xh": 3.53,
+      "xa": 1.66,
+      "own_home": true,
+      "result": "W"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.7957,
     "fair": 1.26,
@@ -3771,6 +4761,122 @@
     "home": "WWWWD",
     "away": "WLLLL"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Parma",
+      "away": "Roma",
+      "gh": 1,
+      "ga": 5,
+      "xh": 2.1,
+      "xa": 3.01,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Roma",
+      "away": "Sassuolo",
+      "gh": 3,
+      "ga": 0,
+      "xh": 3.73,
+      "xa": 0.28,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Udinese",
+      "away": "Roma",
+      "gh": 2,
+      "ga": 5,
+      "xh": 1.77,
+      "xa": 2.76,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "27 Oct",
+      "home": "Roma",
+      "away": "Cagliari",
+      "gh": 4,
+      "ga": 2,
+      "xh": 2.87,
+      "xa": 2.61,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Napoli",
+      "away": "Roma",
+      "gh": 3,
+      "ga": 3,
+      "xh": 2.44,
+      "xa": 1.9,
+      "own_home": false,
+      "result": "D"
+     }
+    ],
+    "away": [
+     {
+      "date": "23 Nov",
+      "home": "Monza",
+      "away": "Fiorentina",
+      "gh": 3,
+      "ga": 0,
+      "xh": 1.66,
+      "xa": 1.78,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Monza",
+      "away": "Atalanta",
+      "gh": 0,
+      "ga": 1,
+      "xh": 1.35,
+      "xa": 1.36,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Bologna",
+      "away": "Monza",
+      "gh": 2,
+      "ga": 1,
+      "xh": 2.03,
+      "xa": 1.79,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "28 Oct",
+      "home": "Monza",
+      "away": "Napoli",
+      "gh": 1,
+      "ga": 4,
+      "xh": 1.14,
+      "xa": 1.78,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "23 Oct",
+      "home": "Torino",
+      "away": "Monza",
+      "gh": 3,
+      "ga": 2,
+      "xh": 1.22,
+      "xa": 0.58,
+      "own_home": false,
+      "result": "L"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.7907,
     "fair": 1.26,
@@ -4038,6 +5144,122 @@
    "form": {
     "home": "LDLDW",
     "away": "LWLWD"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Real Madrid",
+      "away": "Celta",
+      "gh": 2,
+      "ga": 1,
+      "xh": 3.76,
+      "xa": 1.51,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Celta",
+      "away": "Levante",
+      "gh": 0,
+      "ga": 0,
+      "xh": 3.16,
+      "xa": 0.28,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Vallecano",
+      "away": "Celta",
+      "gh": 3,
+      "ga": 0,
+      "xh": 1.09,
+      "xa": 1.39,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Celta",
+      "away": "Betis",
+      "gh": 0,
+      "ga": 0,
+      "xh": 0.76,
+      "xa": 1.15,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Celta",
+      "away": "Alaves",
+      "gh": 2,
+      "ga": 1,
+      "xh": 0.97,
+      "xa": 1.06,
+      "own_home": true,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "22 Nov",
+      "home": "Barcelona",
+      "away": "Villarreal",
+      "gh": 3,
+      "ga": 2,
+      "xh": 3.22,
+      "xa": 0.21,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Villarreal",
+      "away": "Getafe",
+      "gh": 2,
+      "ga": 0,
+      "xh": 2.31,
+      "xa": 0.82,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "30 Oct",
+      "home": "Villarreal",
+      "away": "Espanol",
+      "gh": 0,
+      "ga": 1,
+      "xh": 0.88,
+      "xa": 0.22,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Valencia",
+      "away": "Villarreal",
+      "gh": 1,
+      "ga": 2,
+      "xh": 1.13,
+      "xa": 1.5,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "17 Oct",
+      "home": "Villarreal",
+      "away": "Elche",
+      "gh": 0,
+      "ga": 0,
+      "xh": 2.38,
+      "xa": 0.3,
+      "own_home": true,
+      "result": "D"
+     }
+    ]
    },
    "safe_builder": {
     "joint": 0.7977,
@@ -4343,6 +5565,122 @@
     "home": "WWDWD",
     "away": "WWLLW"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "M'gladbach",
+      "away": "Dortmund",
+      "gh": 0,
+      "ga": 1,
+      "xh": 0.47,
+      "xa": 1.61,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Dortmund",
+      "away": "Elversberg",
+      "gh": 2,
+      "ga": 1,
+      "xh": 1.57,
+      "xa": 1.22,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Bayern Munich",
+      "away": "Dortmund",
+      "gh": 2,
+      "ga": 2,
+      "xh": 4.48,
+      "xa": 0.74,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Dortmund",
+      "away": "Ein Frankfurt",
+      "gh": 1,
+      "ga": 0,
+      "xh": 1.48,
+      "xa": 0.85,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "17 Oct",
+      "home": "Union Berlin",
+      "away": "Dortmund",
+      "gh": 0,
+      "ga": 0,
+      "xh": 0.8,
+      "xa": 1.09,
+      "own_home": false,
+      "result": "D"
+     }
+    ],
+    "away": [
+     {
+      "date": "21 Nov",
+      "home": "Leverkusen",
+      "away": "Paderborn",
+      "gh": 4,
+      "ga": 0,
+      "xh": 4.37,
+      "xa": 0.51,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "08 Nov",
+      "home": "FC Koln",
+      "away": "Leverkusen",
+      "gh": 1,
+      "ga": 2,
+      "xh": 1.61,
+      "xa": 1.87,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Leverkusen",
+      "away": "Stuttgart",
+      "gh": 2,
+      "ga": 4,
+      "xh": 1.79,
+      "xa": 2.61,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Hoffenheim",
+      "away": "Leverkusen",
+      "gh": 3,
+      "ga": 0,
+      "xh": 3.46,
+      "xa": 0.57,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Leverkusen",
+      "away": "Freiburg",
+      "gh": 2,
+      "ga": 1,
+      "xh": 1.64,
+      "xa": 1.21,
+      "own_home": true,
+      "result": "W"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.7706,
     "fair": 1.3,
@@ -4630,6 +5968,122 @@
     "home": "WLWLW",
     "away": "DDLDL"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Lille",
+      "away": "Lyon",
+      "gh": 0,
+      "ga": 1,
+      "xh": 1.06,
+      "xa": 0.85,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Brest",
+      "away": "Lyon",
+      "gh": 2,
+      "ga": 0,
+      "xh": 1.84,
+      "xa": 0.64,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Lyon",
+      "away": "Angers",
+      "gh": 2,
+      "ga": 0,
+      "xh": 2.36,
+      "xa": 0.75,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "26 Oct",
+      "home": "Paris SG",
+      "away": "Lyon",
+      "gh": 2,
+      "ga": 0,
+      "xh": 0.87,
+      "xa": 0.62,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Lyon",
+      "away": "Nice",
+      "gh": 2,
+      "ga": 1,
+      "xh": 1.5,
+      "xa": 1.55,
+      "own_home": true,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "21 Nov",
+      "home": "Monaco",
+      "away": "Auxerre",
+      "gh": 1,
+      "ga": 1,
+      "xh": 2.4,
+      "xa": 0.29,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Le Mans",
+      "away": "Monaco",
+      "gh": 1,
+      "ga": 1,
+      "xh": 1.45,
+      "xa": 0.96,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Paris FC",
+      "away": "Monaco",
+      "gh": 3,
+      "ga": 1,
+      "xh": 2.15,
+      "xa": 0.67,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Monaco",
+      "away": "Lille",
+      "gh": 1,
+      "ga": 1,
+      "xh": 2.35,
+      "xa": 0.75,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Lorient",
+      "away": "Monaco",
+      "gh": 1,
+      "ga": 0,
+      "xh": 1.74,
+      "xa": 0.6,
+      "own_home": false,
+      "result": "L"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.7995,
     "fair": 1.25,
@@ -4915,6 +6369,122 @@
    "form": {
     "home": "WLWWW",
     "away": "WDWLW"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Como",
+      "away": "Cagliari",
+      "gh": 2,
+      "ga": 0,
+      "xh": 0.81,
+      "xa": 0.66,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Inter",
+      "away": "Como",
+      "gh": 2,
+      "ga": 0,
+      "xh": 1.81,
+      "xa": 0.21,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Como",
+      "away": "Venezia",
+      "gh": 1,
+      "ga": 0,
+      "xh": 1.63,
+      "xa": 0.19,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "27 Oct",
+      "home": "Torino",
+      "away": "Como",
+      "gh": 1,
+      "ga": 3,
+      "xh": 1.13,
+      "xa": 2.26,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Como",
+      "away": "Sassuolo",
+      "gh": 2,
+      "ga": 0,
+      "xh": 2.07,
+      "xa": 0.33,
+      "own_home": true,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "22 Nov",
+      "home": "Juventus",
+      "away": "Venezia",
+      "gh": 4,
+      "ga": 0,
+      "xh": 1.84,
+      "xa": 0.88,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Fiorentina",
+      "away": "Juventus",
+      "gh": 2,
+      "ga": 2,
+      "xh": 2.1,
+      "xa": 2.44,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Juventus",
+      "away": "Napoli",
+      "gh": 2,
+      "ga": 0,
+      "xh": 0.79,
+      "xa": 0.52,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "28 Oct",
+      "home": "Genoa",
+      "away": "Juventus",
+      "gh": 2,
+      "ga": 0,
+      "xh": 1.01,
+      "xa": 1.26,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Lecce",
+      "away": "Juventus",
+      "gh": 0,
+      "ga": 2,
+      "xh": 0.86,
+      "xa": 1.06,
+      "own_home": false,
+      "result": "W"
+     }
+    ]
    },
    "safe_builder": {
     "joint": 0.7877,
@@ -5202,6 +6772,122 @@
     "home": "LWLWW",
     "away": "DDLWL"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "22 Nov",
+      "home": "Santander",
+      "away": "Sociedad",
+      "gh": 3,
+      "ga": 2,
+      "xh": 3.05,
+      "xa": 3.69,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Sociedad",
+      "away": "Vallecano",
+      "gh": 1,
+      "ga": 0,
+      "xh": 1.62,
+      "xa": 1.34,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Ath Bilbao",
+      "away": "Sociedad",
+      "gh": 2,
+      "ga": 1,
+      "xh": 3.08,
+      "xa": 1.15,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Sociedad",
+      "away": "Levante",
+      "gh": 2,
+      "ga": 1,
+      "xh": 2.22,
+      "xa": 0.48,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Malaga",
+      "away": "Sociedad",
+      "gh": 2,
+      "ga": 5,
+      "xh": 1.24,
+      "xa": 2.44,
+      "own_home": false,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "21 Nov",
+      "home": "Sevilla",
+      "away": "Betis",
+      "gh": 1,
+      "ga": 1,
+      "xh": 2.32,
+      "xa": 0.62,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "06 Nov",
+      "home": "Sevilla",
+      "away": "Alaves",
+      "gh": 0,
+      "ga": 0,
+      "xh": 1.6,
+      "xa": 0.54,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Getafe",
+      "away": "Sevilla",
+      "gh": 3,
+      "ga": 1,
+      "xh": 1.58,
+      "xa": 0.77,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "26 Oct",
+      "home": "Sevilla",
+      "away": "Osasuna",
+      "gh": 2,
+      "ga": 0,
+      "xh": 1.14,
+      "xa": 0.77,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Real Madrid",
+      "away": "Sevilla",
+      "gh": 4,
+      "ga": 1,
+      "xh": 2.28,
+      "xa": 0.75,
+      "own_home": false,
+      "result": "L"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.7931,
     "fair": 1.26,
@@ -5469,6 +7155,122 @@
    "form": {
     "home": "LDLLL",
     "away": "DWLDD"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Lazio",
+      "away": "Lecce",
+      "gh": 3,
+      "ga": 0,
+      "xh": 1.14,
+      "xa": 0.78,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Torino",
+      "away": "Lecce",
+      "gh": 1,
+      "ga": 1,
+      "xh": 0.86,
+      "xa": 0.25,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Lecce",
+      "away": "Genoa",
+      "gh": 1,
+      "ga": 2,
+      "xh": 1.19,
+      "xa": 1.34,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "29 Oct",
+      "home": "Frosinone",
+      "away": "Lecce",
+      "gh": 5,
+      "ga": 1,
+      "xh": 3.08,
+      "xa": 1.45,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Lecce",
+      "away": "Juventus",
+      "gh": 0,
+      "ga": 2,
+      "xh": 0.86,
+      "xa": 1.06,
+      "own_home": true,
+      "result": "L"
+     }
+    ],
+    "away": [
+     {
+      "date": "22 Nov",
+      "home": "Atalanta",
+      "away": "Inter",
+      "gh": 4,
+      "ga": 4,
+      "xh": 2.92,
+      "xa": 3.33,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Monza",
+      "away": "Atalanta",
+      "gh": 0,
+      "ga": 1,
+      "xh": 1.35,
+      "xa": 1.36,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "02 Nov",
+      "home": "Atalanta",
+      "away": "Parma",
+      "gh": 0,
+      "ga": 3,
+      "xh": 2.8,
+      "xa": 0.36,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "29 Oct",
+      "home": "Fiorentina",
+      "away": "Atalanta",
+      "gh": 2,
+      "ga": 2,
+      "xh": 1.64,
+      "xa": 1.14,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Atalanta",
+      "away": "Frosinone",
+      "gh": 4,
+      "ga": 4,
+      "xh": 3.88,
+      "xa": 1.95,
+      "own_home": true,
+      "result": "D"
+     }
+    ]
    },
    "safe_builder": {
     "joint": 0.7956,
@@ -5792,6 +7594,122 @@
     "home": "LWLLL",
     "away": "WWWLW"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "21 Nov",
+      "home": "Como",
+      "away": "Cagliari",
+      "gh": 2,
+      "ga": 0,
+      "xh": 0.81,
+      "xa": 0.66,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Cagliari",
+      "away": "Frosinone",
+      "gh": 1,
+      "ga": 0,
+      "xh": 0.98,
+      "xa": 2.1,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Lazio",
+      "away": "Cagliari",
+      "gh": 2,
+      "ga": 1,
+      "xh": 1.02,
+      "xa": 0.99,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "27 Oct",
+      "home": "Roma",
+      "away": "Cagliari",
+      "gh": 4,
+      "ga": 2,
+      "xh": 2.87,
+      "xa": 2.61,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Cagliari",
+      "away": "Bologna",
+      "gh": 0,
+      "ga": 2,
+      "xh": 0.52,
+      "xa": 1.66,
+      "own_home": true,
+      "result": "L"
+     }
+    ],
+    "away": [
+     {
+      "date": "22 Nov",
+      "home": "Milan",
+      "away": "Frosinone",
+      "gh": 5,
+      "ga": 1,
+      "xh": 2.85,
+      "xa": 1.09,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Genoa",
+      "away": "Milan",
+      "gh": 1,
+      "ga": 2,
+      "xh": 1.15,
+      "xa": 0.63,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Milan",
+      "away": "Inter",
+      "gh": 3,
+      "ga": 1,
+      "xh": 0.62,
+      "xa": 1.68,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "28 Oct",
+      "home": "Milan",
+      "away": "Bologna",
+      "gh": 2,
+      "ga": 4,
+      "xh": 1.8,
+      "xa": 2.09,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Udinese",
+      "away": "Milan",
+      "gh": 0,
+      "ga": 2,
+      "xh": 0.55,
+      "xa": 3.59,
+      "own_home": false,
+      "result": "W"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.796,
     "fair": 1.26,
@@ -6096,6 +8014,122 @@
     "home": "WDWLL",
     "away": "LLWLD"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "20 Nov",
+      "home": "Ath Bilbao",
+      "away": "Espanol",
+      "gh": 0,
+      "ga": 1,
+      "xh": 1.45,
+      "xa": 0.53,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "07 Nov",
+      "home": "Espanol",
+      "away": "La Coruna",
+      "gh": 0,
+      "ga": 0,
+      "xh": 0.7,
+      "xa": 0.23,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "30 Oct",
+      "home": "Villarreal",
+      "away": "Espanol",
+      "gh": 0,
+      "ga": 1,
+      "xh": 0.88,
+      "xa": 0.22,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Santander",
+      "away": "Espanol",
+      "gh": 2,
+      "ga": 1,
+      "xh": 2.27,
+      "xa": 0.52,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "17 Oct",
+      "home": "Espanol",
+      "away": "Ath Madrid",
+      "gh": 0,
+      "ga": 1,
+      "xh": 0.51,
+      "xa": 1.47,
+      "own_home": true,
+      "result": "L"
+     }
+    ],
+    "away": [
+     {
+      "date": "22 Nov",
+      "home": "Getafe",
+      "away": "Ath Madrid",
+      "gh": 0,
+      "ga": 3,
+      "xh": 0.5,
+      "xa": 4.14,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Villarreal",
+      "away": "Getafe",
+      "gh": 2,
+      "ga": 0,
+      "xh": 2.31,
+      "xa": 0.82,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "01 Nov",
+      "home": "Getafe",
+      "away": "Sevilla",
+      "gh": 3,
+      "ga": 1,
+      "xh": 1.58,
+      "xa": 0.77,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "25 Oct",
+      "home": "Ath Bilbao",
+      "away": "Getafe",
+      "gh": 4,
+      "ga": 0,
+      "xh": 0.74,
+      "xa": 0.41,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "19 Oct",
+      "home": "Getafe",
+      "away": "Vallecano",
+      "gh": 1,
+      "ga": 1,
+      "xh": 0.63,
+      "xa": 2.14,
+      "own_home": true,
+      "result": "D"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.7938,
     "fair": 1.26,
@@ -6292,6 +8326,122 @@
     "home": "LWLWL",
     "away": "DLLDD"
    },
+   "last5": {
+    "home": [
+     {
+      "date": "28 Nov",
+      "home": "Leeds",
+      "away": "Coventry",
+      "gh": 3,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "21 Nov",
+      "home": "Coventry",
+      "away": "Crystal Palace",
+      "gh": 3,
+      "ga": 2,
+      "xh": 2.06,
+      "xa": 1.73,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "06 Nov",
+      "home": "Everton",
+      "away": "Coventry",
+      "gh": 3,
+      "ga": 1,
+      "xh": 1.43,
+      "xa": 1.21,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Coventry",
+      "away": "Sunderland",
+      "gh": 3,
+      "ga": 1,
+      "xh": 0.69,
+      "xa": 1.82,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Coventry",
+      "away": "Fulham",
+      "gh": 0,
+      "ga": 1,
+      "xh": 0.51,
+      "xa": 0.55,
+      "own_home": true,
+      "result": "L"
+     }
+    ],
+    "away": [
+     {
+      "date": "28 Nov",
+      "home": "Ipswich",
+      "away": "Aston Villa",
+      "gh": 2,
+      "ga": 2,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "21 Nov",
+      "home": "Tottenham",
+      "away": "Ipswich",
+      "gh": 2,
+      "ga": 0,
+      "xh": 2.65,
+      "xa": 0.47,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "08 Nov",
+      "home": "Ipswich",
+      "away": "Bournemouth",
+      "gh": 1,
+      "ga": 2,
+      "xh": 1.26,
+      "xa": 2.23,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Hull",
+      "away": "Ipswich",
+      "gh": 2,
+      "ga": 2,
+      "xh": 0.78,
+      "xa": 1.06,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "23 Oct",
+      "home": "Ipswich",
+      "away": "Nott'm Forest",
+      "gh": 1,
+      "ga": 1,
+      "xh": 0.46,
+      "xa": 2.31,
+      "own_home": true,
+      "result": "D"
+     }
+    ]
+   },
    "safe_builder": {
     "joint": 0.7856,
     "fair": 1.27,
@@ -6326,7 +8476,7 @@
   {
    "date": "2026-11-29",
    "date_label": "Sun 29 Nov",
-   "games": 9,
+   "games": 8,
    "parlays": [
     {
      "joint": 0.5712,
@@ -6599,83 +8749,6 @@
      "form_legs": 0
     },
     {
-     "joint": 0.5685,
-     "fair": 1.76,
-     "games": [
-      {
-       "label": "Valencia v Osasuna",
-       "league_name": "La Liga",
-       "kickoff": "21:00",
-       "joint": 0.8247,
-       "fair": 1.21,
-       "legs": [
-        {
-         "label": "Valencia to score",
-         "prob": 0.8481,
-         "fair": 1.18,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Under 6.5 goals",
-         "prob": 0.9767,
-         "fair": 1.02,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Freiburg v RB Leipzig",
-       "league_name": "Bundesliga",
-       "kickoff": "22:30",
-       "joint": 0.7859,
-       "fair": 1.27,
-       "legs": [
-        {
-         "label": "Freiburg to score",
-         "prob": 0.8371,
-         "fair": 1.19,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Under 6.5 goals",
-         "prob": 0.9487,
-         "fair": 1.05,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Deportivo v Barcelona",
-       "league_name": "La Liga",
-       "kickoff": "23:15",
-       "joint": 0.877,
-       "fair": 1.14,
-       "legs": [
-        {
-         "label": "Barcelona double chance",
-         "prob": 0.9077,
-         "fair": 1.1,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Under 6.5 goals",
-         "prob": 0.9683,
-         "fair": 1.03,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      }
-     ],
-     "n_legs": 6,
-     "form_legs": 0
-    },
-    {
      "joint": 0.5684,
      "fair": 1.76,
      "games": [
@@ -6730,27 +8803,50 @@
      "form_legs": 1
     },
     {
-     "joint": 0.5713,
+     "joint": 0.5712,
      "fair": 1.75,
      "games": [
       {
-       "label": "Valencia v Osasuna",
-       "league_name": "La Liga",
-       "kickoff": "21:00",
-       "joint": 0.6943,
-       "fair": 1.44,
+       "label": "Crystal Palace v Hull",
+       "league_name": "Premier League",
+       "kickoff": "22:05",
+       "joint": 0.729,
+       "fair": 1.37,
        "legs": [
         {
-         "label": "Under 4.5 goals",
-         "prob": 0.8501,
-         "fair": 1.18,
+         "label": "Crystal Palace double chance",
+         "prob": 0.7871,
+         "fair": 1.27,
          "side": "favourite",
          "source": "model"
         },
         {
-         "label": "Osasuna 7+ shots",
-         "prob": 0.8233,
-         "fair": 1.21,
+         "label": "Under 4.5 goals",
+         "prob": 0.9277,
+         "fair": 1.08,
+         "side": "favourite",
+         "source": "model"
+        }
+       ]
+      },
+      {
+       "label": "Sunderland v Tottenham",
+       "league_name": "Premier League",
+       "kickoff": "22:05",
+       "joint": 0.8934,
+       "fair": 1.12,
+       "legs": [
+        {
+         "label": "Under 6.5 goals",
+         "prob": 0.9959,
+         "fair": 1.0,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Tottenham 2+ corners",
+         "prob": 0.8973,
+         "fair": 1.11,
          "side": "underdog",
          "source": "form"
         }
@@ -6760,27 +8856,104 @@
        "label": "Deportivo v Barcelona",
        "league_name": "La Liga",
        "kickoff": "23:15",
-       "joint": 0.8227,
-       "fair": 1.22,
+       "joint": 0.877,
+       "fair": 1.14,
        "legs": [
         {
-         "label": "Barcelona to score",
-         "prob": 0.9049,
-         "fair": 1.11,
+         "label": "Barcelona double chance",
+         "prob": 0.9077,
+         "fair": 1.1,
          "side": "favourite",
          "source": "model"
         },
         {
-         "label": "Under 5.5 goals",
-         "prob": 0.9178,
-         "fair": 1.09,
+         "label": "Under 6.5 goals",
+         "prob": 0.9683,
+         "fair": 1.03,
          "side": "favourite",
          "source": "model"
         }
        ]
       }
      ],
-     "n_legs": 4,
+     "n_legs": 6,
+     "form_legs": 1
+    },
+    {
+     "joint": 0.5676,
+     "fair": 1.76,
+     "games": [
+      {
+       "label": "Brighton v Newcastle",
+       "league_name": "Premier League",
+       "kickoff": "22:05",
+       "joint": 0.8282,
+       "fair": 1.21,
+       "legs": [
+        {
+         "label": "Under 6.5 goals",
+         "prob": 0.9915,
+         "fair": 1.01,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Newcastle 2+ shots on target",
+         "prob": 0.8364,
+         "fair": 1.2,
+         "side": "underdog",
+         "source": "form"
+        }
+       ]
+      },
+      {
+       "label": "Crystal Palace v Hull",
+       "league_name": "Premier League",
+       "kickoff": "22:05",
+       "joint": 0.7815,
+       "fair": 1.28,
+       "legs": [
+        {
+         "label": "Crystal Palace double chance",
+         "prob": 0.7871,
+         "fair": 1.27,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Under 6.5 goals",
+         "prob": 0.9933,
+         "fair": 1.01,
+         "side": "favourite",
+         "source": "model"
+        }
+       ]
+      },
+      {
+       "label": "Deportivo v Barcelona",
+       "league_name": "La Liga",
+       "kickoff": "23:15",
+       "joint": 0.877,
+       "fair": 1.14,
+       "legs": [
+        {
+         "label": "Barcelona double chance",
+         "prob": 0.9077,
+         "fair": 1.1,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Under 6.5 goals",
+         "prob": 0.9683,
+         "fair": 1.03,
+         "side": "favourite",
+         "source": "model"
+        }
+       ]
+      }
+     ],
+     "n_legs": 6,
      "form_legs": 1
     }
    ]
@@ -7497,6 +9670,647 @@
      ],
      "n_legs": 6,
      "form_legs": 2
+    }
+   ]
+  }
+ ],
+ "best_trends": [
+  {
+   "date": "2026-11-29",
+   "date_label": "Sun 29 Nov",
+   "trends": [
+    {
+     "team": "Bournemouth",
+     "family": "sot",
+     "scope": "all",
+     "line": 2,
+     "hits": 30,
+     "window": 30,
+     "rate": 1.0,
+     "score": 0.9173,
+     "text": "Bournemouth had 2+ shots on target in all of their last 30 games",
+     "model": 0.8753333333333333,
+     "match": "Fulham v Bournemouth",
+     "league_name": "Premier League",
+     "kickoff": "22:05"
+    },
+    {
+     "team": "Barcelona",
+     "family": "scored",
+     "scope": "all",
+     "line": 1,
+     "hits": 39,
+     "window": 40,
+     "rate": 0.975,
+     "score": 0.8954,
+     "text": "Barcelona scored in 39 of their last 40 games",
+     "model": 0.9049166666666667,
+     "match": "Deportivo v Barcelona",
+     "league_name": "La Liga",
+     "kickoff": "23:15"
+    },
+    {
+     "team": "Newcastle",
+     "family": "sot",
+     "scope": "all",
+     "line": 2,
+     "hits": 35,
+     "window": 36,
+     "rate": 0.972,
+     "score": 0.8846,
+     "text": "Newcastle had 2+ shots on target in 35 of their last 36 games",
+     "model": 0.8364166666666667,
+     "match": "Brighton v Newcastle",
+     "league_name": "Premier League",
+     "kickoff": "22:05"
+    },
+    {
+     "team": "RB Leipzig",
+     "family": "sot",
+     "scope": "away",
+     "line": 2,
+     "hits": 38,
+     "window": 40,
+     "rate": 0.95,
+     "score": 0.8597,
+     "text": "RB Leipzig had 2+ shots on target in 38 of their last 40 away games",
+     "model": 0.91075,
+     "match": "Freiburg v RB Leipzig",
+     "league_name": "Bundesliga",
+     "kickoff": "22:30"
+    },
+    {
+     "team": "Sunderland",
+     "family": "sot",
+     "scope": "home",
+     "line": 2,
+     "hits": 16,
+     "window": 16,
+     "rate": 1.0,
+     "score": 0.8553,
+     "text": "Sunderland had 2+ shots on target in all of their last 16 home games",
+     "model": 0.837,
+     "match": "Sunderland v Tottenham",
+     "league_name": "Premier League",
+     "kickoff": "22:05"
+    },
+    {
+     "team": "Freiburg",
+     "family": "scored",
+     "scope": "home",
+     "line": 1,
+     "hits": 26,
+     "window": 27,
+     "rate": 0.963,
+     "score": 0.8499,
+     "text": "Freiburg scored in 26 of their last 27 home games",
+     "model": 0.8370833333333333,
+     "match": "Freiburg v RB Leipzig",
+     "league_name": "Bundesliga",
+     "kickoff": "22:30"
+    },
+    {
+     "team": "Freiburg",
+     "family": "sot",
+     "scope": "all",
+     "line": 2,
+     "hits": 26,
+     "window": 27,
+     "rate": 0.963,
+     "score": 0.8499,
+     "text": "Freiburg had 2+ shots on target in 26 of their last 27 games",
+     "model": 0.972,
+     "match": "Freiburg v RB Leipzig",
+     "league_name": "Bundesliga",
+     "kickoff": "22:30"
+    },
+    {
+     "team": "Auxerre",
+     "family": "sot",
+     "scope": "all",
+     "line": 2,
+     "hits": 15,
+     "window": 15,
+     "rate": 1.0,
+     "score": 0.8472,
+     "text": "Auxerre had 2+ shots on target in all of their last 15 games",
+     "model": 0.9349166666666666,
+     "match": "Auxerre v Marseille",
+     "league_name": "Ligue 1",
+     "kickoff": "22:00"
+    },
+    {
+     "team": "Marseille",
+     "family": "sot",
+     "scope": "away",
+     "line": 2,
+     "hits": 13,
+     "window": 13,
+     "rate": 1.0,
+     "score": 0.8277,
+     "text": "Marseille had 2+ shots on target in all of their last 13 away games",
+     "model": 0.93725,
+     "match": "Auxerre v Marseille",
+     "league_name": "Ligue 1",
+     "kickoff": "22:00"
+    },
+    {
+     "team": "Fulham",
+     "family": "corners",
+     "scope": "all",
+     "line": 3,
+     "hits": 30,
+     "window": 32,
+     "rate": 0.938,
+     "score": 0.8277,
+     "text": "Fulham had 3+ corners in 30 of their last 32 games",
+     "model": 0.8228333333333333,
+     "match": "Fulham v Bournemouth",
+     "league_name": "Premier League",
+     "kickoff": "22:05"
+    },
+    {
+     "team": "RB Leipzig",
+     "family": "scored",
+     "scope": "all",
+     "line": 1,
+     "hits": 30,
+     "window": 32,
+     "rate": 0.938,
+     "score": 0.8277,
+     "text": "RB Leipzig scored in 30 of their last 32 games",
+     "model": 0.7945833333333333,
+     "match": "Freiburg v RB Leipzig",
+     "league_name": "Bundesliga",
+     "kickoff": "22:30"
+    },
+    {
+     "team": "Brighton",
+     "family": "corners",
+     "scope": "home",
+     "line": 3,
+     "hits": 19,
+     "window": 20,
+     "rate": 0.95,
+     "score": 0.804,
+     "text": "Brighton had 3+ corners in 19 of their last 20 home games",
+     "model": 0.8519166666666667,
+     "match": "Brighton v Newcastle",
+     "league_name": "Premier League",
+     "kickoff": "22:05"
+    },
+    {
+     "team": "Crystal Palace",
+     "family": "sot",
+     "scope": "home",
+     "line": 2,
+     "hits": 36,
+     "window": 40,
+     "rate": 0.9,
+     "score": 0.795,
+     "text": "Crystal Palace had 2+ shots on target in 36 of their last 40 home games",
+     "model": 0.9483333333333334,
+     "match": "Crystal Palace v Hull",
+     "league_name": "Premier League",
+     "kickoff": "22:05"
+    },
+    {
+     "team": "Fulham",
+     "family": "sot",
+     "scope": "home",
+     "line": 2,
+     "hits": 36,
+     "window": 40,
+     "rate": 0.9,
+     "score": 0.795,
+     "text": "Fulham had 2+ shots on target in 36 of their last 40 home games",
+     "model": 0.89725,
+     "match": "Fulham v Bournemouth",
+     "league_name": "Premier League",
+     "kickoff": "22:05"
+    },
+    {
+     "team": "Bournemouth",
+     "family": "scored",
+     "scope": "all",
+     "line": 1,
+     "hits": 18,
+     "window": 19,
+     "rate": 0.947,
+     "score": 0.795,
+     "text": "Bournemouth scored in 18 of their last 19 games",
+     "model": 0.7613333333333333,
+     "match": "Fulham v Bournemouth",
+     "league_name": "Premier League",
+     "kickoff": "22:05"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-30",
+   "date_label": "Mon 30 Nov",
+   "trends": [
+    {
+     "team": "Monaco",
+     "family": "sot",
+     "scope": "all",
+     "line": 2,
+     "hits": 34,
+     "window": 34,
+     "rate": 1.0,
+     "score": 0.9263,
+     "text": "Monaco had 2+ shots on target in all of their last 34 games",
+     "model": 0.8854166666666666,
+     "match": "Lyon v Monaco",
+     "league_name": "Ligue 1",
+     "kickoff": "03:45"
+    },
+    {
+     "team": "Real Sociedad",
+     "family": "sot",
+     "scope": "home",
+     "line": 3,
+     "hits": 29,
+     "window": 29,
+     "rate": 1.0,
+     "score": 0.9147,
+     "text": "Real Sociedad had 3+ shots on target in all of their last 29 home games",
+     "model": 0.82175,
+     "match": "Real Sociedad v Sevilla",
+     "league_name": "La Liga",
+     "kickoff": "04:00"
+    },
+    {
+     "team": "Roma",
+     "family": "unbeaten",
+     "scope": "all",
+     "line": null,
+     "hits": 19,
+     "window": 19,
+     "rate": 1.0,
+     "score": 0.8753,
+     "text": "Roma did not lose in all of their last 19 games",
+     "model": 0.9555833333333333,
+     "match": "Roma v Monza",
+     "league_name": "Serie A",
+     "kickoff": "01:00"
+    },
+    {
+     "team": "Sevilla",
+     "family": "sot",
+     "scope": "all",
+     "line": 2,
+     "hits": 19,
+     "window": 19,
+     "rate": 1.0,
+     "score": 0.8753,
+     "text": "Sevilla had 2+ shots on target in all of their last 19 games",
+     "model": 0.8990833333333333,
+     "match": "Real Sociedad v Sevilla",
+     "league_name": "La Liga",
+     "kickoff": "04:00"
+    },
+    {
+     "team": "Roma",
+     "family": "scored",
+     "scope": "home",
+     "line": 1,
+     "hits": 18,
+     "window": 18,
+     "rate": 1.0,
+     "score": 0.8693,
+     "text": "Roma scored in all of their last 18 home games",
+     "model": 0.9333333333333333,
+     "match": "Roma v Monza",
+     "league_name": "Serie A",
+     "kickoff": "01:00"
+    },
+    {
+     "team": "Arsenal",
+     "family": "scored",
+     "scope": "home",
+     "line": 1,
+     "hits": 29,
+     "window": 30,
+     "rate": 0.967,
+     "score": 0.8636,
+     "text": "Arsenal scored in 29 of their last 30 home games",
+     "model": 0.7435833333333334,
+     "match": "Arsenal v Man City",
+     "league_name": "Premier League",
+     "kickoff": "00:30"
+    },
+    {
+     "team": "Arsenal",
+     "family": "sot",
+     "scope": "home",
+     "line": 3,
+     "hits": 29,
+     "window": 30,
+     "rate": 0.967,
+     "score": 0.8636,
+     "text": "Arsenal had 3+ shots on target in 29 of their last 30 home games",
+     "model": 0.8234166666666667,
+     "match": "Arsenal v Man City",
+     "league_name": "Premier League",
+     "kickoff": "00:30"
+    },
+    {
+     "team": "Lyon",
+     "family": "scored",
+     "scope": "home",
+     "line": 1,
+     "hits": 29,
+     "window": 30,
+     "rate": 0.967,
+     "score": 0.8636,
+     "text": "Lyon scored in 29 of their last 30 home games",
+     "model": 0.8288333333333333,
+     "match": "Lyon v Monaco",
+     "league_name": "Ligue 1",
+     "kickoff": "03:45"
+    },
+    {
+     "team": "Hoffenheim",
+     "family": "corners",
+     "scope": "all",
+     "line": 4,
+     "hits": 17,
+     "window": 17,
+     "rate": 1.0,
+     "score": 0.8627,
+     "text": "Hoffenheim had 4+ corners in all of their last 17 games",
+     "model": 0.7884166666666667,
+     "match": "Hoffenheim v Augsburg",
+     "league_name": "Bundesliga",
+     "kickoff": "00:30"
+    },
+    {
+     "team": "Man City",
+     "family": "sot",
+     "scope": "all",
+     "line": 3,
+     "hits": 38,
+     "window": 40,
+     "rate": 0.95,
+     "score": 0.8597,
+     "text": "Man City had 3+ shots on target in 38 of their last 40 games",
+     "model": 0.6015833333333334,
+     "match": "Arsenal v Man City",
+     "league_name": "Premier League",
+     "kickoff": "00:30"
+    },
+    {
+     "team": "Dortmund",
+     "family": "scored",
+     "scope": "home",
+     "line": 1,
+     "hits": 38,
+     "window": 40,
+     "rate": 0.95,
+     "score": 0.8597,
+     "text": "Dortmund scored in 38 of their last 40 home games",
+     "model": 0.8604166666666667,
+     "match": "Dortmund v Bayer Leverkusen",
+     "league_name": "Bundesliga",
+     "kickoff": "02:30"
+    },
+    {
+     "team": "Arsenal",
+     "family": "corners",
+     "scope": "all",
+     "line": 3,
+     "hits": 36,
+     "window": 38,
+     "rate": 0.947,
+     "score": 0.8528,
+     "text": "Arsenal had 3+ corners in 36 of their last 38 games",
+     "model": 0.7979166666666667,
+     "match": "Arsenal v Man City",
+     "league_name": "Premier League",
+     "kickoff": "00:30"
+    },
+    {
+     "team": "Man City",
+     "family": "scored",
+     "scope": "all",
+     "line": 1,
+     "hits": 26,
+     "window": 27,
+     "rate": 0.963,
+     "score": 0.8499,
+     "text": "Man City scored in 26 of their last 27 games",
+     "model": 0.6189166666666667,
+     "match": "Arsenal v Man City",
+     "league_name": "Premier League",
+     "kickoff": "00:30"
+    },
+    {
+     "team": "Monza",
+     "family": "sot",
+     "scope": "all",
+     "line": 2,
+     "hits": 25,
+     "window": 26,
+     "rate": 0.962,
+     "score": 0.8447,
+     "text": "Monza had 2+ shots on target in 25 of their last 26 games",
+     "model": 0.8486666666666667,
+     "match": "Roma v Monza",
+     "league_name": "Serie A",
+     "kickoff": "01:00"
+    },
+    {
+     "team": "Celta Vigo",
+     "family": "sot",
+     "scope": "home",
+     "line": 2,
+     "hits": 25,
+     "window": 26,
+     "rate": 0.962,
+     "score": 0.8447,
+     "text": "Celta Vigo had 2+ shots on target in 25 of their last 26 home games",
+     "model": 0.9254166666666667,
+     "match": "Celta Vigo v Villarreal",
+     "league_name": "La Liga",
+     "kickoff": "01:30"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-01",
+   "date_label": "Tue 01 Dec",
+   "trends": [
+    {
+     "team": "Espanyol",
+     "family": "sot",
+     "scope": "home",
+     "line": 2,
+     "hits": 26,
+     "window": 26,
+     "rate": 1.0,
+     "score": 0.9057,
+     "text": "Espanyol had 2+ shots on target in all of their last 26 home games",
+     "model": 0.9359166666666666,
+     "match": "Espanyol v Getafe",
+     "league_name": "La Liga",
+     "kickoff": "04:00"
+    },
+    {
+     "team": "Atalanta",
+     "family": "sot",
+     "scope": "away",
+     "line": 2,
+     "hits": 19,
+     "window": 19,
+     "rate": 1.0,
+     "score": 0.8753,
+     "text": "Atalanta had 2+ shots on target in all of their last 19 away games",
+     "model": 0.94725,
+     "match": "Lecce v Atalanta",
+     "league_name": "Serie A",
+     "kickoff": "01:30"
+    },
+    {
+     "team": "AC Milan",
+     "family": "scored",
+     "scope": "all",
+     "line": 1,
+     "hits": 15,
+     "window": 15,
+     "rate": 1.0,
+     "score": 0.8472,
+     "text": "AC Milan scored in all of their last 15 games",
+     "model": 0.8385,
+     "match": "Cagliari v AC Milan",
+     "league_name": "Serie A",
+     "kickoff": "03:45"
+    },
+    {
+     "team": "AC Milan",
+     "family": "sot",
+     "scope": "all",
+     "line": 2,
+     "hits": 36,
+     "window": 40,
+     "rate": 0.9,
+     "score": 0.795,
+     "text": "AC Milan had 2+ shots on target in 36 of their last 40 games",
+     "model": 0.93575,
+     "match": "Cagliari v AC Milan",
+     "league_name": "Serie A",
+     "kickoff": "03:45"
+    },
+    {
+     "team": "Lecce",
+     "family": "corners",
+     "scope": "all",
+     "line": 3,
+     "hits": 10,
+     "window": 10,
+     "rate": 1.0,
+     "score": 0.787,
+     "text": "Lecce had 3+ corners in all of their last 10 games",
+     "model": 0.7594166666666666,
+     "match": "Lecce v Atalanta",
+     "league_name": "Serie A",
+     "kickoff": "01:30"
+    },
+    {
+     "team": "Lecce",
+     "family": "sot",
+     "scope": "all",
+     "line": 2,
+     "hits": 17,
+     "window": 18,
+     "rate": 0.944,
+     "score": 0.7852,
+     "text": "Lecce had 2+ shots on target in 17 of their last 18 games",
+     "model": 0.9026666666666666,
+     "match": "Lecce v Atalanta",
+     "league_name": "Serie A",
+     "kickoff": "01:30"
+    },
+    {
+     "team": "Atalanta",
+     "family": "scored",
+     "scope": "away",
+     "line": 1,
+     "hits": 12,
+     "window": 13,
+     "rate": 0.923,
+     "score": 0.7177,
+     "text": "Atalanta scored in 12 of their last 13 away games",
+     "model": 0.85275,
+     "match": "Lecce v Atalanta",
+     "league_name": "Serie A",
+     "kickoff": "01:30"
+    },
+    {
+     "team": "AC Milan",
+     "family": "unbeaten",
+     "scope": "all",
+     "line": null,
+     "hits": 11,
+     "window": 12,
+     "rate": 0.917,
+     "score": 0.6988,
+     "text": "AC Milan did not lose in 11 of their last 12 games",
+     "model": 0.8421666666666666,
+     "match": "Cagliari v AC Milan",
+     "league_name": "Serie A",
+     "kickoff": "03:45"
+    },
+    {
+     "team": "Lecce",
+     "family": "sot",
+     "scope": "home",
+     "line": 3,
+     "hits": 9,
+     "window": 10,
+     "rate": 0.9,
+     "score": 0.6523,
+     "text": "Lecce had 3+ shots on target in 9 of their last 10 home games",
+     "model": 0.7671666666666667,
+     "match": "Lecce v Atalanta",
+     "league_name": "Serie A",
+     "kickoff": "01:30"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-02",
+   "date_label": "Wed 02 Dec",
+   "trends": [
+    {
+     "team": "Ipswich",
+     "family": "sot",
+     "scope": "all",
+     "line": 2,
+     "hits": 16,
+     "window": 16,
+     "rate": 1.0,
+     "score": 0.8553,
+     "text": "Ipswich had 2+ shots on target in all of their last 16 games",
+     "model": 0.8858333333333334,
+     "match": "Coventry v Ipswich",
+     "league_name": "Premier League",
+     "kickoff": "04:00"
+    },
+    {
+     "team": "Coventry",
+     "family": "sot",
+     "scope": "all",
+     "line": 2,
+     "hits": 10,
+     "window": 11,
+     "rate": 0.909,
+     "score": 0.6772,
+     "text": "Coventry had 2+ shots on target in 10 of their last 11 games",
+     "model": 0.9571666666666667,
+     "match": "Coventry v Ipswich",
+     "league_name": "Premier League",
+     "kickoff": "04:00"
     }
    ]
   }
