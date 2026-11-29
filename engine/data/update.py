@@ -25,7 +25,7 @@ from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 
 import config
-from engine.data import football_data, fotmob, odds
+from engine.data import football_data, odds
 from engine.data.espn import BudgetExhausted, EspnClient, SLUGS
 from engine.data.http import make_session
 from engine.data.model import STAT_FIELDS, Match, season_of
@@ -171,16 +171,7 @@ def build_report(store: Store, today, report: dict) -> None:
     report["offsides_missing_last_2_seasons"] = sum(m.needs_offsides for m in rows)
 
 
-def update_fotmob_xg(store: Store, league: str, today, report: dict, client=None) -> None:
-    if league not in config.FOTMOB_XG_LEAGUES:
-        return
-    client = client or fotmob.FotmobClient(budget=config.FOTMOB_MAX_REQUESTS)
-    resolver = TeamResolver(league, store.names())
-    fotmob.fill_xg(store, league, today, client, resolver, report)
-
-
-def run(today, leagues, budget: int, full: bool, use_espn: bool, espn=None, use_odds: bool = True,
-        use_fotmob: bool = False, fotmob_client=None) -> dict:
+def run(today, leagues, budget: int, full: bool, use_espn: bool, espn=None, use_odds: bool = True) -> dict:
     session = make_session()
     if use_espn and espn is None:
         espn = EspnClient(budget=budget, session=session)
@@ -202,12 +193,6 @@ def run(today, leagues, budget: int, full: bool, use_espn: bool, espn=None, use_
                 report["errors"].append(f"odds: {e}")
         if use_espn:
             update_espn(store, league, today, espn, report)
-        if use_fotmob and only:
-            try:
-                update_fotmob_xg(store, league, today, report, client=fotmob_client)
-            except Exception as e:      # xG is optional: never fatal
-                logger.warning(f"[{league}] FotMob xG failed: {e}")
-                report["errors"].append(f"fotmob: {e}")
         build_report(store, today, report)
         store.save()
         full_report[league] = report
@@ -228,8 +213,6 @@ def print_summary(full_report: dict) -> None:
         if r.get("backfill_days_left") is not None:
             print(f"    history backfill: {r['backfill_days_left']} days still to scan "
                   f"(run again if this is not 0); team names: {r.get('new_team_names')}")
-        if r.get("fotmob_status"):
-            print(f"    FotMob xG: filled={r.get('fotmob_xg_filled')} status={r['fotmob_status']}")
         if r.get("unmatched_espn_names"):
             print(f"    UNMATCHED ESPN NAMES: {r['unmatched_espn_names']}")
         for e in r["errors"]:
@@ -244,7 +227,6 @@ def main():
     p.add_argument("--full", action="store_true", help="refetch every football-data season")
     p.add_argument("--no-espn", action="store_true")
     p.add_argument("--no-odds", action="store_true")
-    p.add_argument("--no-fotmob", action="store_true", help="skip the optional FotMob xG step")
     p.add_argument("--today", default=None, help="YYYY-MM-DD (testing); default: today (UTC)")
     args = p.parse_args()
 
@@ -253,7 +235,7 @@ def main():
     leagues = args.leagues.split(",") if args.leagues else list(SLUGS)
 
     full_report = run(today, leagues, args.espn_budget, args.full, not args.no_espn,
-                      use_odds=not args.no_odds, use_fotmob=not args.no_fotmob)
+                      use_odds=not args.no_odds)
     os.makedirs(config.MATCH_DATA_DIR, exist_ok=True)
     with open(os.path.join(config.MATCH_DATA_DIR, "_report.json"), "w") as f:
         json.dump({"run_at": datetime.now(timezone.utc).isoformat(), **full_report}, f, indent=2)

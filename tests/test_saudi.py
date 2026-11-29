@@ -9,7 +9,7 @@ from datetime import date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import config
-from engine.data import fotmob, update
+from engine.data import update
 from engine.data.espn import EspnEvent
 from engine.data.model import Match
 from engine.data.store import Store
@@ -126,86 +126,6 @@ class TestEspnOnlyUpdate(unittest.TestCase):
         for d in e.calls:
             if d.day % 5 == 0 and d < TODAY - timedelta(days=config.ESPN_RECENT_DAYS):
                 self.assertNotIn(d.isoformat(), scanned)
-
-
-class TestFotmob(unittest.TestCase):
-    DAY = {"leagues": [
-        {"ccode": "KSA", "name": "Saudi Pro League", "id": 1, "matches": [
-            {"id": 11, "home": {"name": "Al Hilal"}, "away": {"name": "Al-Fayha"}, "status": {"finished": True}}]},
-        {"ccode": "ENG", "name": "Premier League", "id": 2, "matches": [
-            {"id": 12, "home": {"name": "Arsenal"}, "away": {"name": "Chelsea"}, "status": {"finished": True}}]}]}
-    DETAILS = {"content": {"stats": {"Periods": {"All": {"stats": [
-        {"title": "Top stats", "key": "top_stats", "stats": [
-            {"title": "Expected goals (xG)", "key": "expected_goals", "stats": ["2.31", "0.54"]},
-            {"title": "Shots", "key": "total_shots", "stats": [14, 6]}]}]}}}}}
-
-    def test_parsers(self):
-        ms = fotmob.parse_day(self.DAY, "KSA")
-        self.assertEqual([(m.id, m.home_name) for m in ms], [("11", "Al Hilal")])
-        self.assertEqual(fotmob.parse_xg(self.DETAILS), (2.31, 0.54))
-        self.assertIsNone(fotmob.parse_xg({"content": {}}))
-        bad = {"x": {"key": "expected_goals", "stats": ["99", "1"]}}
-        self.assertIsNone(fotmob.parse_xg(bad))      # implausible value ignored
-
-    def _store(self):
-        st = Store("saudi", os.path.join(tempfile.gettempdir(), "x_saudi_unused.csv"))
-        d = TODAY - timedelta(days=3)
-        st.upsert_fd(Match("saudi", 2026, d, "Al Hilal", "Al Fayha", ft_h=3, ft_a=0))
-        return st, d
-
-    def test_fill_xg_and_decimals_kept(self):
-        outer = self
-        class Client:
-            def matches_on(self, day, ccode):
-                return fotmob.parse_day(outer.DAY, ccode)
-            def xg(self, mid):
-                return fotmob.parse_xg(outer.DETAILS)
-        with tempfile.TemporaryDirectory() as tmp:
-            old, config.MATCH_DATA_DIR = config.MATCH_DATA_DIR, tmp
-            try:
-                st, d = self._store()
-                rep = {}
-                fotmob.fill_xg(st, "saudi", TODAY, Client(), TeamResolver("saudi", st.names()), rep)
-                m = st.rows[0]
-                self.assertEqual((m.xg_h, m.xg_a), (2.31, 0.54))
-                self.assertEqual(rep["fotmob_xg_filled"], 1)
-            finally:
-                config.MATCH_DATA_DIR = old
-
-    def test_blocked_is_not_fatal_and_changes_nothing(self):
-        class Blocked:
-            def matches_on(self, day, ccode):
-                raise fotmob.FotmobBlocked("HTTP 403")
-        with tempfile.TemporaryDirectory() as tmp:
-            old, config.MATCH_DATA_DIR = config.MATCH_DATA_DIR, tmp
-            try:
-                st, d = self._store()
-                rep = {}
-                fotmob.fill_xg(st, "saudi", TODAY, Blocked(), TeamResolver("saudi", st.names()), rep)
-                self.assertIsNone(st.rows[0].xg_h)
-                self.assertIn("blocked", rep["fotmob_status"])
-            finally:
-                config.MATCH_DATA_DIR = old
-
-    def test_gives_up_after_max_tries(self):
-        class Empty:
-            def matches_on(self, day, ccode):
-                return []
-        with tempfile.TemporaryDirectory() as tmp:
-            old, config.MATCH_DATA_DIR = config.MATCH_DATA_DIR, tmp
-            try:
-                st, d = self._store()
-                for _ in range(config.FOTMOB_MAX_TRIES + 1):
-                    fotmob.fill_xg(st, "saudi", TODAY, Empty(), TeamResolver("saudi", st.names()), {})
-                calls = []
-                class Counting(Empty):
-                    def matches_on(self, day, ccode):
-                        calls.append(day)
-                        return []
-                fotmob.fill_xg(st, "saudi", TODAY, Counting(), TeamResolver("saudi", st.names()), {})
-                self.assertEqual(calls, [])
-            finally:
-                config.MATCH_DATA_DIR = old
 
 
 class TestSaudiModel(unittest.TestCase):

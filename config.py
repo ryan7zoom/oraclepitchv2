@@ -104,9 +104,3 @@ ESPN_ONLY_LEAGUES = {"saudi"}
 
 # How far back the first backfill reaches (days). About two seasons.
 ESPN_BACKFILL_DAYS = 600
-
-# Optional xG from FotMob for those leagues (unofficial endpoint, best effort).
-# If FotMob refuses the request the run carries on without xG.
-FOTMOB_XG_LEAGUES = {"saudi": "KSA"}      # league key -> FotMob country code
-FOTMOB_MAX_REQUESTS = 60                  # per run (day lists + match pages)
-FOTMOB_MAX_TRIES = 2                      # per match, then left alone
