@@ -1,13 +1,55 @@
 {
-  "run_at": "2026-11-28T14:00:04.762211+00:00",
+  "run_at": "2026-11-29T03:46:24.592114+00:00",
   "epl": {
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 0,
+    "espn_created": 3,
     "unmatched_espn_names": [],
-    "rows_total": 2011,
-    "latest_match": "2026-11-27",
+    "rows_total": 2014,
+    "latest_match": "2026-11-28",
+    "coverage_last_2_seasons_pct": {
+      "ft_h": 100.0,
+      "ht_h": 100.0,
+      "sh_h": 100.0,
+      "sot_h": 100.0,
+      "co_h": 100.0,
+      "yc_h": 100.0,
+      "rc_h": 100.0,
+      "of_h": 100.0,
+      "xg_h": 22.3
+    },
+    "offsides_missing_last_2_seasons": 0
+  },
+  "la_liga": {
+    "errors": [],
+    "odds_rows": 0,
+    "espn_filled": 0,
+    "espn_created": 4,
+    "unmatched_espn_names": [],
+    "rows_total": 2034,
+    "latest_match": "2026-11-28",
+    "coverage_last_2_seasons_pct": {
+      "ft_h": 100.0,
+      "ht_h": 100.0,
+      "sh_h": 100.0,
+      "sot_h": 100.0,
+      "co_h": 100.0,
+      "yc_h": 100.0,
+      "rc_h": 100.0,
+      "of_h": 97.7,
+      "xg_h": 25.1
+    },
+    "offsides_missing_last_2_seasons": 12
+  },
+  "bundesliga": {
+    "errors": [],
+    "odds_rows": 0,
+    "espn_filled": 0,
+    "espn_created": 5,
+    "unmatched_espn_names": [],
+    "rows_total": 1626,
+    "latest_match": "2026-11-28",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -21,56 +63,14 @@
     },
     "offsides_missing_last_2_seasons": 0
   },
-  "la_liga": {
-    "errors": [],
-    "odds_rows": 0,
-    "espn_filled": 0,
-    "espn_created": 0,
-    "unmatched_espn_names": [],
-    "rows_total": 2030,
-    "latest_match": "2026-11-27",
-    "coverage_last_2_seasons_pct": {
-      "ft_h": 100.0,
-      "ht_h": 100.0,
-      "sh_h": 100.0,
-      "sot_h": 100.0,
-      "co_h": 100.0,
-      "yc_h": 100.0,
-      "rc_h": 100.0,
-      "of_h": 97.6,
-      "xg_h": 25.3
-    },
-    "offsides_missing_last_2_seasons": 12
-  },
-  "bundesliga": {
-    "errors": [],
-    "odds_rows": 0,
-    "espn_filled": 0,
-    "espn_created": 0,
-    "unmatched_espn_names": [],
-    "rows_total": 1621,
-    "latest_match": "2026-11-27",
-    "coverage_last_2_seasons_pct": {
-      "ft_h": 100.0,
-      "ht_h": 100.0,
-      "sh_h": 100.0,
-      "sot_h": 100.0,
-      "co_h": 100.0,
-      "yc_h": 100.0,
-      "rc_h": 100.0,
-      "of_h": 100.0,
-      "xg_h": 22.7
-    },
-    "offsides_missing_last_2_seasons": 0
-  },
   "serie_a": {
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 0,
+    "espn_created": 3,
     "unmatched_espn_names": [],
-    "rows_total": 2021,
-    "latest_match": "2026-11-27",
+    "rows_total": 2024,
+    "latest_match": "2026-11-28",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -80,7 +80,7 @@
       "yc_h": 100.0,
       "rc_h": 100.0,
       "of_h": 100.0,
-      "xg_h": 24.0
+      "xg_h": 23.8
     },
     "offsides_missing_last_2_seasons": 0
   },
@@ -88,10 +88,10 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 0,
+    "espn_created": 5,
     "unmatched_espn_names": [],
-    "rows_total": 1778,
-    "latest_match": "2026-11-27",
+    "rows_total": 1783,
+    "latest_match": "2026-11-28",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -101,21 +101,21 @@
       "yc_h": 100.0,
       "rc_h": 100.0,
       "of_h": 99.8,
-      "xg_h": 24.4
+      "xg_h": 24.1
     },
     "offsides_missing_last_2_seasons": 1
   },
   "saudi": {
     "errors": [],
     "espn_filled": 0,
-    "espn_created": 0,
+    "espn_created": 3,
     "unmatched_espn_names": [],
     "new_team_names": [],
     "backfill_days_left": 1,
     "fotmob_xg_filled": 0,
     "fotmob_status": "budget used up; will continue next run",
-    "rows_total": 489,
-    "latest_match": "2026-11-27",
+    "rows_total": 492,
+    "latest_match": "2026-11-28",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -129,5 +129,5 @@
     },
     "offsides_missing_last_2_seasons": 0
   },
-  "_espn_requests_used": 61
+  "_espn_requests_used": 85
 }
