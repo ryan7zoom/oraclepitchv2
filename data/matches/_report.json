@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-11-29T03:46:24.592114+00:00",
+  "run_at": "2026-11-29T03:50:04.529952+00:00",
   "epl": {
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 3,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "rows_total": 2014,
     "latest_match": "2026-11-28",
@@ -25,7 +25,7 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 4,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "rows_total": 2034,
     "latest_match": "2026-11-28",
@@ -46,7 +46,7 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 5,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "rows_total": 1626,
     "latest_match": "2026-11-28",
@@ -67,7 +67,7 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 3,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "rows_total": 2024,
     "latest_match": "2026-11-28",
@@ -88,7 +88,7 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 5,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "rows_total": 1783,
     "latest_match": "2026-11-28",
@@ -108,12 +108,10 @@
   "saudi": {
     "errors": [],
     "espn_filled": 0,
-    "espn_created": 3,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "new_team_names": [],
     "backfill_days_left": 1,
-    "fotmob_xg_filled": 0,
-    "fotmob_status": "budget used up; will continue next run",
     "rows_total": 492,
     "latest_match": "2026-11-28",
     "coverage_last_2_seasons_pct": {
@@ -129,5 +127,5 @@
     },
     "offsides_missing_last_2_seasons": 0
   },
-  "_espn_requests_used": 85
+  "_espn_requests_used": 61
 }
