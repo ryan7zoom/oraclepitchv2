@@ -93,8 +93,8 @@ def _card(fx: Fixture, book: TeamBook, power: Power, model: goals.GoalModel,
     r = pred.result()
     return {
         "parlay_options": parlays.game_options(sm, slots),
-        "trends": (trends.team_trends(book, fx.league, fx.home, display(fx.home), fx.date, True, sm)
-                   + trends.team_trends(book, fx.league, fx.away, display(fx.away), fx.date, False, sm)),
+        "trends": trends.match_trends(book, fx.league, fx.home, fx.away, display(fx.home),
+                                      display(fx.away), fx.date, sm),
         "last5": {"home": trends.last_games(book, fx.league, fx.home, fx.date),
                   "away": trends.last_games(book, fx.league, fx.away, fx.date)},
         "kickoff_dt": fx.kickoff,
@@ -173,21 +173,21 @@ def _parlays(cards: List[dict], now: datetime) -> List[dict]:
 
 
 def _best_trends(cards: List[dict], now: datetime) -> List[dict]:
-    by_day: Dict[str, List[dict]] = {}
-    for c in cards:
+    """Per day, per league, per match: the trends that qualified."""
+    days: Dict[str, Dict[str, List[dict]]] = {}
+    for c in sorted(cards, key=lambda c: (c["date"], c["kickoff"])):
         ko = c.get("kickoff_dt")
-        if ko is not None and ko <= now:
+        if (ko is not None and ko <= now) or not c["trends"]:
             continue
-        for t in c["trends"]:
-            by_day.setdefault(c["date"], []).append(
-                dict(t, match=f"{display(c['home'])} v {display(c['away'])}",
-                     league_name=c["league_name"], kickoff=c["kickoff"]))
+        days.setdefault(c["date"], {}).setdefault(c["league"], []).append(
+            {"match": f"{display(c['home'])} v {display(c['away'])}",
+             "kickoff": c["kickoff"], "trends": c["trends"]})
     out = []
-    for d in sorted(by_day):
-        best = trends.pick_best(by_day[d])
-        if best:
-            label = next(c["date_label"] for c in cards if c["date"] == d)
-            out.append({"date": d, "date_label": label, "trends": best})
+    for d in sorted(days):
+        label = next(c["date_label"] for c in cards if c["date"] == d)
+        leagues = [{"league": lg, "league_name": league_name(lg), "matches": ms}
+                   for lg, ms in days[d].items()]
+        out.append({"date": d, "date_label": label, "leagues": leagues})
     return out
 
 

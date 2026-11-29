@@ -61,7 +61,16 @@ h1{margin:0;font-size:40px;line-height:1.05;letter-spacing:-.035em;font-weight:7
 .chips button{flex:none;border-radius:999px;color:var(--ink);padding:8px 15px;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
 .chips button.glass{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--glass2)}
 .chips button.on{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(10,124,255,.35)}
-.day{font-size:15px;font-weight:600;color:var(--mute);margin:30px 6px 10px}
+.day{font-size:15px;font-weight:600;color:var(--mute);margin:30px 6px 10px;cursor:pointer;list-style:none}
+.day::-webkit-details-marker{display:none}
+.day::before{content:'\\25B8';display:inline-block;margin-right:6px;transition:transform .15s}
+.daygrp[open]>.day::before{transform:rotate(90deg)}
+.tl,.tm{margin:10px 0 0}
+.tl>summary,.tm>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:8px 2px}
+.tl>summary::-webkit-details-marker,.tm>summary::-webkit-details-marker{display:none}
+.tl>summary b{font-size:1.05rem}.tm>summary b{font-size:.98rem}
+.tl>summary span,.tm>summary span{color:var(--mute);font-size:.8rem}
+.tm{margin-left:10px;border-left:2px solid var(--line);padding-left:10px}
 details.m{border-radius:24px;margin:0 0 14px;overflow:hidden}
 details.m>summary{list-style:none;cursor:pointer;padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;position:relative}
 details.m>summary::-webkit-details-marker{display:none}
@@ -176,9 +185,7 @@ try{localStorage.setItem('op-theme',n)}catch(e){}lab()};lab();
 var lg='all';var btns=document.querySelectorAll('.chips button');
 btns.forEach(function(x){x.onclick=function(){btns.forEach(function(y){y.classList.remove('on')});x.classList.add('on');
 lg=x.dataset.l;document.querySelectorAll('details.m').forEach(function(m){m.style.display=(lg==='all'||m.dataset.league===lg)?'':'none'});
-document.querySelectorAll('.day').forEach(function(d){var n=d.nextElementSibling,s=false;
-while(n&&!n.classList.contains('day')){if(n.tagName==='DETAILS'&&n.style.display!=='none')s=true;n=n.nextElementSibling}
-d.style.display=s?'':'none'})}});
+document.querySelectorAll('details.daygrp').forEach(function(g){var s=false;g.querySelectorAll('details.m').forEach(function(m){if(m.style.display!=='none')s=true});g.style.display=s?'':'none'})}});
 })();
 """
 
@@ -297,11 +304,11 @@ def _trend_row(t: dict) -> str:
     m = t.get("model")
     chip = ""
     if m is not None:
-        cls = "ok" if m >= 0.70 else "warn"
-        chip = f'<span class="mp {cls}" title="Opponent-adjusted chance for this match">today {m*100:.0f}%</span>'
+        cls = "ok" if m >= 0.65 else "warn"
+        chip = (f'<span class="mp {cls}" title="Opponent-adjusted chance for this match">'
+                f'today {m*100:.0f}%</span>')
     return (f'<div class="tr"><span class="h">{t["hits"]}/{t["window"]}</span>'
-            f'<span class="tx">{escape(t["text"])}<small>{escape(t["match"])} &middot; '
-            f'{escape(t["league_name"])} &middot; {escape(str(t["kickoff"]))}</small></span>{chip}</div>')
+            f'<span class="tx">{escape(t["text"])}<small>{escape(t["label"])}</small></span>{chip}</div>')
 
 
 def _trends_html(best) -> str:
@@ -310,14 +317,24 @@ def _trends_html(best) -> str:
     out = []
     for i, day in enumerate(best):
         title = "Best trends today" if i == 0 else f"Best trends {day['date_label']}"
-        rows = "".join(_trend_row(t) for t in day["trends"])
+        n_tr = sum(len(m["trends"]) for lg in day["leagues"] for m in lg["matches"])
+        leagues = []
+        for lg in day["leagues"]:
+            matches = "".join(
+                f'<details class="tm"><summary><b>{escape(m["match"])}</b>'
+                f'<span>{escape(str(m["kickoff"]))} &middot; {len(m["trends"])} trend{"s" if len(m["trends"]) != 1 else ""}</span></summary>'
+                f'{"".join(_trend_row(t) for t in m["trends"])}</details>'
+                for m in lg["matches"])
+            leagues.append(
+                f'<details class="tl" open><summary><b>{escape(lg["league_name"])}</b>'
+                f'<span>{len(lg["matches"])} match{"es" if len(lg["matches"]) != 1 else ""}</span></summary>{matches}</details>')
         out.append(
             f'<details class="bps-sec glass"{" open" if i == 0 else ""}><summary><h2>{escape(title)}</h2>'
-            f'<small>{escape(day["date_label"])} &middot; history only</small></summary>'
-            f'<p class="fine">Streaks that keep happening, ranked by how reliable the record is '
-            f'(19/20 ranks above 9/10). Lines are never far below the team&rsquo;s own average. '
-            f'&ldquo;today&rdquo; is the opponent-adjusted chance for this match; amber means '
-            f'this opponent makes the streak harder.</p>{rows}</details>')
+            f'<small>{escape(day["date_label"])} &middot; {n_tr} trends &middot; history only</small></summary>'
+            f'<p class="fine">Streaks a team keeps hitting, on lines near its own average (never chalk), '
+            f'at least 2 per match. Ranked by how reliable the record is. &ldquo;today&rdquo; is the '
+            f'opponent-adjusted chance for this match; amber means this opponent makes it harder.</p>'
+            f'{"".join(leagues)}</details>')
     return "".join(out)
 
 
@@ -414,21 +431,26 @@ def render(cards: List[dict], generated_at: datetime, data_through: str,
     leagues = [lg for lg in LEAGUE_NAMES if any(c["league"] == lg for c in cards)]
     chips = '<button class="glass on" data-l="all">All</button>' + "".join(
         f'<button class="glass" data-l="{lg}">{escape(LEAGUE_NAMES[lg])}</button>' for lg in leagues)
-    parts, day = [], None
+    parts, day, open_day = [], None, False
     for c in sorted(cards, key=lambda c: (c["date"], c["kickoff"], c["league"], c["home"])):
         label = c.get("date_label", c["date"])
         if label != day:
-            day = label
-            parts.append(f'<div class="day">{escape(day)}</div>')
+            if open_day:
+                parts.append("</details>")
+            day, open_day = label, True
+            parts.append(f'<details class="daygrp" open><summary class="day">{escape(day)}</summary>')
         parts.append(_match_html(c))
+    if open_day:
+        parts.append("</details>")
     if not parts:
         parts.append('<div class="empty glass">No fixtures in the next few days.</div>')
-    warn = f'<p class="caption">{escape(" | ".join(warnings))}</p>' if warnings else ""
+    warn = (f'<details class="about glass"><summary>Notices ({len(warnings)})</summary>'
+            + "".join(f'<p class="caption">{escape(w)}</p>' for w in warnings) + '</details>') if warnings else ""
     rec = ""
     if record and record.get("n"):
-        rec = (f'<p class="caption">Live record since {escape(record["from"])}: '
-               f'{record["n"]} graded matches, result {record["result_acc"]*100:.0f}%, '
-               f'over 2.5 {record["over_acc"]*100:.0f}%, BTTS {record["btts_acc"]*100:.0f}%.</p>')
+        rec = (f'<details class="about glass"><summary>Live record since {escape(record["from"])}</summary>'
+               f'<p>{record["n"]} graded matches, result {record["result_acc"]*100:.0f}%, '
+               f'over 2.5 {record["over_acc"]*100:.0f}%, BTTS {record["btts_acc"]*100:.0f}%.</p></details>')
     bt = ""
     if backtest and backtest.get("summary", {}).get("ALL"):
         a = backtest["summary"]["ALL"]
@@ -458,8 +480,8 @@ def render(cards: List[dict], generated_at: datetime, data_through: str,
 <p class="sub">{len(LEAGUE_NAMES)} leagues, model v2, {escape(model_source)}, data through {escape(data_through)}</p></div>
 <button id="theme" class="glass">Dark mode</button></div>
 {rec}
-{_parlays_html(best_parlays)}
 {_trends_html(best_trends)}
+{_parlays_html(best_parlays)}
 <div class="chips">{chips}</div>
 {warn}
 {''.join(parts)}
