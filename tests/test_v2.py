@@ -193,3 +193,28 @@ class TestV2(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_average_matchup_reproduces_the_league_means():
+    """Two exactly average teams must get the league's home and away means.
+    The old formula divided the opponent term by the wrong baseline and
+    returned home mean * (home mean / away mean)."""
+    ms = []
+    d0 = date(2026, 1, 1)
+    teams = ["A", "B", "C", "D"]
+    k = 0
+    for rnd in range(6):
+        for h in teams:
+            for a in teams:
+                if h == a:
+                    continue
+                k += 1
+                ms.append(Match("epl", 2026, d0 + timedelta(days=k), h, a,
+                                ft_h=2, ft_a=1,
+                                ht_h=0, ht_a=0))
+    book = TeamBook({"epl": ms})
+    asof = d0 + timedelta(days=k + 5)
+    lg = book.league_means("epl", asof)["goals"]
+    exp = book.expected("epl", "A", "B", asof)["goals"]
+    assert abs(exp.home - lg.home) < 0.02, (exp.home, lg.home)
+    assert abs(exp.away - lg.away) < 0.02, (exp.away, lg.away)

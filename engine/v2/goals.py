@@ -28,6 +28,9 @@ RHO = -0.05
 # average improves both 1X2 and O/U log loss. It does NOT shrink supremacy, so
 # the match balance keeps its team-specific signal.
 TOTAL_SHRINK = 0.60
+# After the baseline fix the blended supremacy was too flat (real goal difference
+# moved ~1.25x the prediction). Walk-forward tested on a train and a test window.
+SUP_STRETCH = 1.25
 
 
 def poisson_pmf(mu: float, upto: int = MAX_GOALS) -> List[float]:
@@ -113,7 +116,7 @@ class GoalPrediction:
 
 class GoalModel:
     def __init__(self, book: TeamBook, power: Power, as_of: date,
-                 xg_weight: float = 0.60, elo_weight: float = 0.35,
+                 xg_weight: float = 0.60, elo_weight: float = 0.50,
                  injuries: Optional[InjuryBook] = None,
                  total_shrink: float = TOTAL_SHRINK):
         self.book, self.power, self.as_of = book, power, as_of
@@ -151,6 +154,7 @@ class GoalModel:
             sup = sup_model
         else:
             sup = self.elo_weight * sup_elo + (1 - self.elo_weight) * sup_model
+        sup *= SUP_STRETCH
 
         # keep the total intact; Elo only moves the balance
         lh = max(0.15, (total_model + sup) / 2.0)

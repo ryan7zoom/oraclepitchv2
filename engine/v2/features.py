@@ -171,14 +171,14 @@ class TeamBook:
             return None
         att = self.rate(league, team, stat, venue, "for", as_of)
         dfn = self.rate(league, opp, stat, "away" if venue == "home" else "home", "against", as_of)
-        base = lg[stat].home if venue == "home" else lg[stat].away
-        if att is None or dfn is None or base <= 0:
-            return None
         base_att = lg[stat].home if venue == "home" else lg[stat].away
-        base_dfn = lg[stat].away if venue == "home" else lg[stat].home
-        if base_att <= 0 or base_dfn <= 0:
+        if att is None or dfn is None or base_att <= 0:
             return None
-        return base * (att / base_att) * (dfn / base_dfn)
+        # `dfn` is what the opponent concedes at the opposite venue, which is already
+        # measured in this side's scale (shrunk toward base_att in rate()). Divide it
+        # by the SAME baseline. Dividing by the other side's mean inflated every home
+        # side and deflated every away side by (league home mean / league away mean).
+        return base_att * (att / base_att) * (dfn / base_att)
 
     # ---- form ------------------------------------------------------------
     def points(self, league: str, team: str, as_of: date, n: int = 5) -> List[int]:
