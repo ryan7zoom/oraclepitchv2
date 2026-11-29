@@ -18,7 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List
 
 from engine.trends.names import display
-from engine.v2 import MODEL_VERSION, builder, calib, form, goals, ledger, markets, parlays, ratings, render, shapes, sim
+from engine.v2 import MODEL_VERSION, builder, calib, form, goals, ledger, markets, parlays, ratings, render, shapes, sim, trends
 from engine.v2.features import LEAGUES, TeamBook
 from engine.v2.fixtures import Fixture, fetch as fetch_fixtures, from_json, league_name
 from engine.v2.injuries import InjuryBook
@@ -93,6 +93,10 @@ def _card(fx: Fixture, book: TeamBook, power: Power, model: goals.GoalModel,
     r = pred.result()
     return {
         "parlay_options": parlays.game_options(sm, slots),
+        "trends": (trends.team_trends(book, fx.league, fx.home, display(fx.home), fx.date, True, sm)
+                   + trends.team_trends(book, fx.league, fx.away, display(fx.away), fx.date, False, sm)),
+        "last5": {"home": trends.last_games(book, fx.league, fx.home, fx.date),
+                  "away": trends.last_games(book, fx.league, fx.away, fx.date)},
         "kickoff_dt": fx.kickoff,
         "league": fx.league,
         "league_name": league_name(fx.league),
@@ -142,6 +146,7 @@ def _as_dict(card: dict) -> dict:
                        for n in card["match_form"]],
         "most": [{"label": x["label"], "prob": round(x["prob"], 4)} for x in card["most"]],
         "form": card["form"],
+        "last5": card["last5"],
         "safe_builder": (card["shapes"]["pick"].to_dict()
                          if card.get("shapes") and card["shapes"].get("pick") else None),
     }
@@ -164,6 +169,25 @@ def _parlays(cards: List[dict], now: datetime) -> List[dict]:
         if best:
             label = next(c["date_label"] for c in cards if c["date"] == d)
             out.append({"date": d, "date_label": label, "games": len(by_day[d]), "parlays": best})
+    return out
+
+
+def _best_trends(cards: List[dict], now: datetime) -> List[dict]:
+    by_day: Dict[str, List[dict]] = {}
+    for c in cards:
+        ko = c.get("kickoff_dt")
+        if ko is not None and ko <= now:
+            continue
+        for t in c["trends"]:
+            by_day.setdefault(c["date"], []).append(
+                dict(t, match=f"{display(c['home'])} v {display(c['away'])}",
+                     league_name=c["league_name"], kickoff=c["kickoff"]))
+    out = []
+    for d in sorted(by_day):
+        best = trends.pick_best(by_day[d])
+        if best:
+            label = next(c["date_label"] for c in cards if c["date"] == d)
+            out.append({"date": d, "date_label": label, "trends": best})
     return out
 
 
@@ -214,6 +238,7 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
     ledger.write(ledger_path, rows)
     record = ledger.summary(rows)
     best_parlays = _parlays(cards, now)
+    best_trends = _best_trends(cards, now)
     payload = {
         "generated_at": now.isoformat(),
         "model_version": MODEL_VERSION,
@@ -222,6 +247,7 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
         "data_through": through,
         "fixtures": [_as_dict(c) for c in cards],
         "best_parlays": best_parlays,
+        "best_trends": best_trends,
         "warnings": warnings,
         "record": record,
     }
@@ -231,7 +257,7 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=1, ensure_ascii=False)
     page = render.render(cards, now.astimezone(GMT8), data_through, source, warnings,
-                         record=record, backtest=_backtest(), best_parlays=best_parlays)
+                         record=record, backtest=_backtest(), best_parlays=best_parlays, best_trends=best_trends)
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(page)
     log.info(f"wrote {json_path} and {html_path}: {len(cards)} fixtures; graded {graded}")

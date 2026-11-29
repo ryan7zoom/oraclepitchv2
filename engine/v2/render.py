@@ -139,6 +139,19 @@ details.about>summary{cursor:pointer;color:var(--ink);font-weight:550}
 .pg{margin-top:14px}.pgh{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:6px;font-size:.85rem;color:var(--mute)}
 .pgh b{color:var(--ink);font-size:1rem}.pgj{margin-left:auto;color:var(--ok);font-weight:650}
 .legs li b{margin-left:auto}
+.tr{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.95rem}
+.tr .h{flex:none;min-width:52px;text-align:center;font-size:.8rem;font-weight:650;color:var(--ok);background:var(--ok-soft);border-radius:8px;padding:2px 6px}
+.tr .tx{flex:1}.tr small{display:block;color:var(--mute);font-size:.78rem;margin-top:2px}
+.mp{flex:none;font-size:.78rem;font-weight:650;border-radius:8px;padding:2px 8px}
+.mp.ok{color:var(--ok);background:var(--ok-soft)}.mp.warn{color:#b26a00;background:rgba(255,159,10,.16)}
+.split{display:grid;grid-template-columns:1fr 1px 1fr;gap:0 16px}
+.vline{background:var(--line)}
+.l5{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:.88rem;border-top:1px solid var(--line)}
+.l5 .rc{flex:none;width:22px;height:22px;border-radius:6px;text-align:center;line-height:22px;font-size:.72rem;font-weight:700;color:#fff;background:var(--mute)}
+.l5.rW .rc{background:#1fa971}.l5.rL .rc{background:#e5484d}
+.l5 .sc small{display:block;color:var(--mute);font-size:.72rem}
+.xg{color:var(--mute);font-style:normal;font-size:.78rem}
+@media(max-width:600px){.split{grid-template-columns:1fr 1px 1fr;gap:0 10px}.l5{font-size:.8rem}}
 .foot{color:var(--mute);font-size:12.5px;margin:30px 4px 0}
 .empty{border-radius:20px;padding:22px;color:var(--mute)}
 @media(max-width:600px){h1{font-size:32px}.two{grid-template-columns:1fr}.teams{font-size:19px}
@@ -248,6 +261,66 @@ def _notes(items) -> str:
                    f'<span>{escape(n.label)}</span></div>' for n in items)
 
 
+def _xg(x) -> str:
+    return f" <i class=\"xg\">({x:.2f} xG)</i>" if x is not None else ""
+
+
+def _last5_col(team_raw: str, rows: list) -> str:
+    if not rows:
+        return '<div class="small">No finished games in the data.</div>'
+    out = []
+    for g in rows:
+        h, a = display(g["home"]), display(g["away"])
+        hb = f"<b>{escape(h)}</b>" if g["home"] == team_raw else escape(h)
+        ab = f"<b>{escape(a)}</b>" if g["away"] == team_raw else escape(a)
+        out.append(
+            f'<div class="l5 r{g["result"]}"><span class="rc">{g["result"]}</span>'
+            f'<span class="sc">{hb} {g["gh"]}{_xg(g["xh"])} &ndash; {g["ga"]}{_xg(g["xa"])} {ab}'
+            f'<small>{escape(g["date"])}</small></span></div>')
+    return "".join(out)
+
+
+def _last5_html(card: dict) -> str:
+    l5 = card.get("last5")
+    if not l5:
+        return ""
+    return (f'<details class="more" open><summary>Last 5 games</summary><div class="inside">'
+            f'<div class="split"><div><div class="small"><b>{escape(display(card["home"]))}</b></div>'
+            f'{_last5_col(card["home"], l5["home"])}</div><div class="vline"></div>'
+            f'<div><div class="small"><b>{escape(display(card["away"]))}</b></div>'
+            f'{_last5_col(card["away"], l5["away"])}</div></div>'
+            f'<div class="small">League matches in the data only; xG is available for this season.</div>'
+            f'</div></details>')
+
+
+def _trend_row(t: dict) -> str:
+    m = t.get("model")
+    chip = ""
+    if m is not None:
+        cls = "ok" if m >= 0.70 else "warn"
+        chip = f'<span class="mp {cls}" title="Opponent-adjusted chance for this match">today {m*100:.0f}%</span>'
+    return (f'<div class="tr"><span class="h">{t["hits"]}/{t["window"]}</span>'
+            f'<span class="tx">{escape(t["text"])}<small>{escape(t["match"])} &middot; '
+            f'{escape(t["league_name"])} &middot; {escape(str(t["kickoff"]))}</small></span>{chip}</div>')
+
+
+def _trends_html(best) -> str:
+    if not best:
+        return ""
+    out = []
+    for i, day in enumerate(best):
+        title = "Best trends today" if i == 0 else f"Best trends {day['date_label']}"
+        rows = "".join(_trend_row(t) for t in day["trends"])
+        out.append(
+            f'<details class="bps-sec glass"{" open" if i == 0 else ""}><summary><h2>{escape(title)}</h2>'
+            f'<small>{escape(day["date_label"])} &middot; history only</small></summary>'
+            f'<p class="fine">Streaks that keep happening, ranked by how reliable the record is '
+            f'(19/20 ranks above 9/10). Lines are never far below the team&rsquo;s own average. '
+            f'&ldquo;today&rdquo; is the opponent-adjusted chance for this match; amber means '
+            f'this opponent makes the streak harder.</p>{rows}</details>')
+    return "".join(out)
+
+
 def _match_html(card: dict) -> str:
     p = card["pred"]
     home, away = display(card["home"]), display(card["away"])
@@ -277,6 +350,7 @@ def _match_html(card: dict) -> str:
  </summary>
  <div class="body">
   {_safe_html(sh)}
+  {_last5_html(card)}
   <div class="sec">Prediction</div>
   <div class="pick"><b>{escape(pick)}</b><br>
    Main total: {escape(main.label)} at {_pct(main.prob)}, fair {_money(main.fair)}</div>
@@ -335,7 +409,8 @@ def _parlays_html(best) -> str:
 
 def render(cards: List[dict], generated_at: datetime, data_through: str,
            model_source: str, warnings: List[str], tz_label: str = "GMT+8",
-           record: dict = None, backtest: dict = None, best_parlays: list = None) -> str:
+           record: dict = None, backtest: dict = None, best_parlays: list = None,
+           best_trends: list = None) -> str:
     leagues = [lg for lg in LEAGUE_NAMES if any(c["league"] == lg for c in cards)]
     chips = '<button class="glass on" data-l="all">All</button>' + "".join(
         f'<button class="glass" data-l="{lg}">{escape(LEAGUE_NAMES[lg])}</button>' for lg in leagues)
@@ -384,6 +459,7 @@ def render(cards: List[dict], generated_at: datetime, data_through: str,
 <button id="theme" class="glass">Dark mode</button></div>
 {rec}
 {_parlays_html(best_parlays)}
+{_trends_html(best_trends)}
 <div class="chips">{chips}</div>
 {warn}
 {''.join(parts)}
