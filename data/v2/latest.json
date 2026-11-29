@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-29T03:50:16.903985+00:00",
+ "generated_at": "2026-11-29T12:52:35.876382+00:00",
  "model_version": "2.0.0",
  "model_source": "ClubElo",
  "xg_snapshot_date": "2026-11-28",
@@ -12,585 +12,6 @@
   "saudi": "2026-11-28"
  },
  "fixtures": [
-  {
-   "league": "serie_a",
-   "date": "2026-11-29",
-   "kickoff": "19:30",
-   "home": "Udinese",
-   "away": "Fiorentina",
-   "home_name": "Udinese",
-   "away_name": "Fiorentina",
-   "probabilities": {
-    "H": 0.3251,
-    "D": 0.2536,
-    "A": 0.4213
-   },
-   "expected_goals": [
-    1.381,
-    1.599
-   ],
-   "pick": "Fiorentina win 42% · Match total over 2.5 goals 57% · BTTS yes 60%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total over 2.5 goals",
-    "prob": 0.5722
-   },
-   "builder": {
-    "best": {
-     "joint": 0.3052,
-     "fair": 3.28,
-     "legs": [
-      {
-       "label": "Udinese under 2.5 goals",
-       "prob": 0.8382,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8187,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Match total corners under 11.5",
-       "prob": 0.7798,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      },
-      {
-       "label": "Fiorentina or draw",
-       "prob": 0.6749,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Match total cards over 2.5",
-       "prob": 0.6848,
-       "source": "form",
-       "hit": "7/10",
-       "group": "cards"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.5851,
-     "fair": 1.71,
-     "legs": [
-      {
-       "label": "Udinese under 2.5 goals",
-       "prob": 0.8382,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8187,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Match total corners under 11.5",
-       "prob": 0.7798,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Udinese team corners over 3.5",
-     "hit": "7/10",
-     "prob": 0.6362,
-     "stat": "corners",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Udinese team corners under 6.5",
-     "hit": "11/15",
-     "prob": 0.7489,
-     "stat": "corners",
-     "direction": "under",
-     "line": 6.5,
-     "subject": "home"
-    },
-    {
-     "label": "Udinese team shots over 11.5",
-     "hit": "8/10",
-     "prob": 0.6601,
-     "stat": "shots",
-     "direction": "over",
-     "line": 11.5,
-     "subject": "home"
-    },
-    {
-     "label": "Udinese team shots on target over 3.5",
-     "hit": "6/10",
-     "prob": 0.6985,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Fiorentina team shots over 10.5",
-     "hit": "4/10",
-     "prob": 0.6796,
-     "stat": "shots",
-     "direction": "over",
-     "line": 10.5,
-     "subject": "away"
-    },
-    {
-     "label": "Fiorentina team shots on target over 3.5",
-     "hit": "5/10",
-     "prob": 0.6848,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "away"
-    },
-    {
-     "label": "Match total corners under 11.5",
-     "hit": "12/15",
-     "prob": 0.7798,
-     "stat": "corners",
-     "direction": "under",
-     "line": 11.5,
-     "subject": "total"
-    },
-    {
-     "label": "Match total cards over 2.5",
-     "hit": "7/10",
-     "prob": 0.6848,
-     "stat": "cards",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Udinese team corners over 3.5",
-     "hit": "7/10",
-     "prob": 0.6362,
-     "stat": "corners",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Udinese team corners under 6.5",
-     "hit": "11/15",
-     "prob": 0.7489,
-     "stat": "corners",
-     "direction": "under",
-     "line": 6.5,
-     "subject": "home"
-    },
-    {
-     "label": "Udinese team shots over 11.5",
-     "hit": "8/10",
-     "prob": 0.6601,
-     "stat": "shots",
-     "direction": "over",
-     "line": 11.5,
-     "subject": "home"
-    },
-    {
-     "label": "Udinese team shots on target over 3.5",
-     "hit": "6/10",
-     "prob": 0.6985,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Fiorentina team shots over 10.5",
-     "hit": "4/10",
-     "prob": 0.6796,
-     "stat": "shots",
-     "direction": "over",
-     "line": 10.5,
-     "subject": "away"
-    },
-    {
-     "label": "Fiorentina team shots on target over 3.5",
-     "hit": "5/10",
-     "prob": 0.6848,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners under 11.5",
-     "hit": "12/15",
-     "prob": 0.7798,
-     "stat": "corners",
-     "direction": "under",
-     "line": 11.5
-    },
-    {
-     "label": "Match total cards over 2.5",
-     "hit": "7/10",
-     "prob": 0.6848,
-     "stat": "cards",
-     "direction": "over",
-     "line": 2.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Udinese most corners",
-     "prob": 0.5049
-    },
-    {
-     "label": "Fiorentina most corners",
-     "prob": 0.4007
-    },
-    {
-     "label": "Udinese most cards",
-     "prob": 0.4236
-    },
-    {
-     "label": "Fiorentina most cards",
-     "prob": 0.3537
-    }
-   ],
-   "form": {
-    "home": "DLLDL",
-    "away": "LDWDL"
-   },
-   "safe_builder": {
-    "joint": 0.7966,
-    "fair": 1.26,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Under 5.5 goals",
-      "prob": 0.9261,
-      "fair": 1.08,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Udinese 7+ shots",
-      "prob": 0.9326,
-      "fair": 1.07,
-      "side": "underdog",
-      "source": "form"
-     },
-     {
-      "label": "Udinese 2+ corners",
-      "prob": 0.8982,
-      "fair": 1.11,
-      "side": "underdog",
-      "source": "form"
-     }
-    ]
-   }
-  },
-  {
-   "league": "epl",
-   "date": "2026-11-29",
-   "kickoff": "20:00",
-   "home": "Everton",
-   "away": "Liverpool",
-   "home_name": "Everton",
-   "away_name": "Liverpool",
-   "probabilities": {
-    "H": 0.3131,
-    "D": 0.2742,
-    "A": 0.4126
-   },
-   "expected_goals": [
-    1.197,
-    1.41
-   ],
-   "pick": "Liverpool win 41% · Match total under 2.5 goals 52% · BTTS yes 53%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total under 2.5 goals",
-    "prob": 0.5169
-   },
-   "builder": {
-    "best": {
-     "joint": 0.457,
-     "fair": 2.19,
-     "legs": [
-      {
-       "label": "Liverpool team corners under 10.5",
-       "prob": 0.9025,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8765,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Everton under 2.5 goals",
-       "prob": 0.8802,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total cards under 6.5",
-       "prob": 0.8442,
-       "source": "form",
-       "hit": "12/15",
-       "group": "cards"
-      },
-      {
-       "label": "Liverpool or draw",
-       "prob": 0.6869,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.7402,
-     "fair": 1.35,
-     "legs": [
-      {
-       "label": "Liverpool team corners under 10.5",
-       "prob": 0.9025,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8765,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Everton under 2.5 goals",
-       "prob": 0.8802,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Everton team shots over 10.5",
-     "hit": "6/10",
-     "prob": 0.6382,
-     "stat": "shots",
-     "direction": "over",
-     "line": 10.5,
-     "subject": "home"
-    },
-    {
-     "label": "Everton team shots on target over 3.5",
-     "hit": "9/10",
-     "prob": 0.6016,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Liverpool team corners over 4.5",
-     "hit": "7/10",
-     "prob": 0.6265,
-     "stat": "corners",
-     "direction": "over",
-     "line": 4.5,
-     "subject": "away"
-    },
-    {
-     "label": "Liverpool team corners under 10.5",
-     "hit": "12/15",
-     "prob": 0.9025,
-     "stat": "corners",
-     "direction": "under",
-     "line": 10.5,
-     "subject": "away"
-    },
-    {
-     "label": "Liverpool team shots over 13.5",
-     "hit": "6/10",
-     "prob": 0.6383,
-     "stat": "shots",
-     "direction": "over",
-     "line": 13.5,
-     "subject": "away"
-    },
-    {
-     "label": "Liverpool team shots on target over 3.5",
-     "hit": "11/15",
-     "prob": 0.6773,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "away"
-    },
-    {
-     "label": "Match total corners under 12.5",
-     "hit": "12/15",
-     "prob": 0.7772,
-     "stat": "corners",
-     "direction": "under",
-     "line": 12.5,
-     "subject": "total"
-    },
-    {
-     "label": "Match total cards under 6.5",
-     "hit": "12/15",
-     "prob": 0.8442,
-     "stat": "cards",
-     "direction": "under",
-     "line": 6.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Everton team shots over 10.5",
-     "hit": "6/10",
-     "prob": 0.6382,
-     "stat": "shots",
-     "direction": "over",
-     "line": 10.5,
-     "subject": "home"
-    },
-    {
-     "label": "Everton team shots on target over 3.5",
-     "hit": "9/10",
-     "prob": 0.6016,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Liverpool team corners over 4.5",
-     "hit": "7/10",
-     "prob": 0.6265,
-     "stat": "corners",
-     "direction": "over",
-     "line": 4.5,
-     "subject": "away"
-    },
-    {
-     "label": "Liverpool team corners under 10.5",
-     "hit": "12/15",
-     "prob": 0.9025,
-     "stat": "corners",
-     "direction": "under",
-     "line": 10.5,
-     "subject": "away"
-    },
-    {
-     "label": "Liverpool team shots over 13.5",
-     "hit": "6/10",
-     "prob": 0.6383,
-     "stat": "shots",
-     "direction": "over",
-     "line": 13.5,
-     "subject": "away"
-    },
-    {
-     "label": "Liverpool team shots on target over 3.5",
-     "hit": "11/15",
-     "prob": 0.6773,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners under 12.5",
-     "hit": "12/15",
-     "prob": 0.7772,
-     "stat": "corners",
-     "direction": "under",
-     "line": 12.5
-    },
-    {
-     "label": "Match total cards under 6.5",
-     "hit": "12/15",
-     "prob": 0.8442,
-     "stat": "cards",
-     "direction": "under",
-     "line": 6.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Everton most corners",
-     "prob": 0.2979
-    },
-    {
-     "label": "Liverpool most corners",
-     "prob": 0.6168
-    },
-    {
-     "label": "Everton most cards",
-     "prob": 0.4175
-    },
-    {
-     "label": "Liverpool most cards",
-     "prob": 0.3628
-    }
-   ],
-   "form": {
-    "home": "LWWLL",
-    "away": "WWLWW"
-   },
-   "safe_builder": {
-    "joint": 0.7911,
-    "fair": 1.26,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Under 4.5 goals",
-      "prob": 0.8844,
-      "fair": 1.13,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Everton 7+ shots",
-      "prob": 0.8986,
-      "fair": 1.11,
-      "side": "underdog",
-      "source": "form"
-     }
-    ]
-   }
-  },
   {
    "league": "la_liga",
    "date": "2026-11-29",
@@ -6905,7 +6326,7 @@
   {
    "date": "2026-11-29",
    "date_label": "Sun 29 Nov",
-   "games": 11,
+   "games": 9,
    "parlays": [
     {
      "joint": 0.5712,
@@ -7060,6 +6481,114 @@
          "label": "Napoli to score",
          "prob": 0.873,
          "fair": 1.15,
+         "side": "favourite",
+         "source": "model"
+        }
+       ]
+      }
+     ],
+     "n_legs": 4,
+     "form_legs": 0
+    },
+    {
+     "joint": 0.5686,
+     "fair": 1.76,
+     "games": [
+      {
+       "label": "Sassuolo v Napoli",
+       "league_name": "Serie A",
+       "kickoff": "22:00",
+       "joint": 0.8083,
+       "fair": 1.24,
+       "legs": [
+        {
+         "label": "Napoli double chance",
+         "prob": 0.8574,
+         "fair": 1.17,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Napoli to score",
+         "prob": 0.873,
+         "fair": 1.15,
+         "side": "favourite",
+         "source": "model"
+        }
+       ]
+      },
+      {
+       "label": "Fulham v Bournemouth",
+       "league_name": "Premier League",
+       "kickoff": "22:05",
+       "joint": 0.7034,
+       "fair": 1.42,
+       "legs": [
+        {
+         "label": "Bournemouth to score",
+         "prob": 0.7613,
+         "fair": 1.31,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Under 5.5 goals",
+         "prob": 0.9413,
+         "fair": 1.06,
+         "side": "favourite",
+         "source": "model"
+        }
+       ]
+      }
+     ],
+     "n_legs": 4,
+     "form_legs": 0
+    },
+    {
+     "joint": 0.5677,
+     "fair": 1.76,
+     "games": [
+      {
+       "label": "Brighton v Newcastle",
+       "league_name": "Premier League",
+       "kickoff": "22:05",
+       "joint": 0.7223,
+       "fair": 1.38,
+       "legs": [
+        {
+         "label": "Brighton double chance",
+         "prob": 0.7278,
+         "fair": 1.37,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Under 6.5 goals",
+         "prob": 0.9915,
+         "fair": 1.01,
+         "side": "favourite",
+         "source": "model"
+        }
+       ]
+      },
+      {
+       "label": "Freiburg v RB Leipzig",
+       "league_name": "Bundesliga",
+       "kickoff": "22:30",
+       "joint": 0.7859,
+       "fair": 1.27,
+       "legs": [
+        {
+         "label": "Freiburg to score",
+         "prob": 0.8371,
+         "fair": 1.19,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Under 6.5 goals",
+         "prob": 0.9487,
+         "fair": 1.05,
          "side": "favourite",
          "source": "model"
         }
@@ -7252,121 +6781,6 @@
       }
      ],
      "n_legs": 4,
-     "form_legs": 1
-    },
-    {
-     "joint": 0.5711,
-     "fair": 1.75,
-     "games": [
-      {
-       "label": "Sassuolo v Napoli",
-       "league_name": "Serie A",
-       "kickoff": "22:00",
-       "joint": 0.7113,
-       "fair": 1.41,
-       "legs": [
-        {
-         "label": "Napoli to score",
-         "prob": 0.873,
-         "fair": 1.15,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Under 4.5 goals",
-         "prob": 0.8382,
-         "fair": 1.19,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Sunderland v Tottenham",
-       "league_name": "Premier League",
-       "kickoff": "22:05",
-       "joint": 0.8028,
-       "fair": 1.25,
-       "legs": [
-        {
-         "label": "Under 5.5 goals",
-         "prob": 0.9847,
-         "fair": 1.02,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Tottenham 8+ shots",
-         "prob": 0.8163,
-         "fair": 1.23,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 1
-    },
-    {
-     "joint": 0.5706,
-     "fair": 1.75,
-     "games": [
-      {
-       "label": "Udinese v Fiorentina",
-       "league_name": "Serie A",
-       "kickoff": "19:30",
-       "joint": 0.9153,
-       "fair": 1.09,
-       "legs": [
-        {
-         "label": "Under 6.5 goals",
-         "prob": 0.9722,
-         "fair": 1.03,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Udinese 2+ shots on target",
-         "prob": 0.9427,
-         "fair": 1.06,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      },
-      {
-       "label": "Brighton v Newcastle",
-       "league_name": "Premier League",
-       "kickoff": "22:05",
-       "joint": 0.6234,
-       "fair": 1.6,
-       "legs": [
-        {
-         "label": "Brighton double chance",
-         "prob": 0.7278,
-         "fair": 1.37,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Brighton to score",
-         "prob": 0.7571,
-         "fair": 1.32,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Under 5.5 goals",
-         "prob": 0.9707,
-         "fair": 1.03,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      }
-     ],
-     "n_legs": 5,
      "form_legs": 1
     }
    ]
