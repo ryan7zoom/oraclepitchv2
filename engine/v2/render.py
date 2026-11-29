@@ -127,6 +127,18 @@ details.more[open]>summary::before{transform:rotate(90deg)}
 details.more .inside{margin-top:10px}
 details.about{border-radius:18px;padding:14px 18px;margin:18px 0 0;color:var(--mute);font-size:13.5px}
 details.about>summary{cursor:pointer;color:var(--ink);font-weight:550}
+.bps-sec{border-radius:24px;padding:16px 18px;margin:18px 0 0}
+.bps-sec>summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bps-sec>summary::-webkit-details-marker{display:none}
+.bps-sec h2{font-size:1.25rem;margin:0}
+.bps-sec small{color:var(--mute);font-size:.8rem}
+.bp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:14px}
+.bp>summary::-webkit-details-marker{display:none}
+.bps{display:flex;flex-direction:column;gap:3px;font-size:.9rem;color:var(--mute)}
+.bps b{color:var(--ink)}
+.pg{margin-top:14px}.pgh{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:6px;font-size:.85rem;color:var(--mute)}
+.pgh b{color:var(--ink);font-size:1rem}.pgj{margin-left:auto;color:var(--ok);font-weight:650}
+.legs li b{margin-left:auto}
 .foot{color:var(--mute);font-size:12.5px;margin:30px 4px 0}
 .empty{border-radius:20px;padding:22px;color:var(--mute)}
 @media(max-width:600px){h1{font-size:32px}.two{grid-template-columns:1fr}.teams{font-size:19px}
@@ -283,9 +295,47 @@ def _match_html(card: dict) -> str:
 </details>"""
 
 
+def _parlay_html(p: dict, rank: int) -> str:
+    games = []
+    for g in p["games"]:
+        legs = "".join(
+            f'<li style="--w:{l["prob"]*100:.0f}%"><span>{escape(l["label"])}</span>'
+            f'<b>{l["prob"]*100:.0f}%</b>'
+            + ('<span class="tag">form + opponent</span>' if l["source"] != "model" else "")
+            + "</li>" for l in g["legs"])
+        games.append(
+            f'<div class="pg"><div class="pgh"><b>{escape(g["label"])}</b>'
+            f'<span>{escape(g["league_name"])} &middot; {escape(str(g["kickoff"]))}</span>'
+            f'<span class="pgj">{g["joint"]*100:.0f}% &middot; fair {g["fair"]:.2f}</span></div>'
+            f'<ul class="legs">{legs}</ul></div>')
+    return (f'<details class="ticket bp"{" open" if rank == 1 else ""}><summary>'
+            f'<span class="ring" style="--p:{p["joint"]*100:.0f}"><span>{p["joint"]*100:.0f}%</span></span>'
+            f'<span class="bps"><b>Parlay {rank}: {len(p["games"])} games, {p["n_legs"]} legs</b>'
+            f'<span>Combined chance {p["joint"]*100:.1f}% &middot; fair price <b>{p["fair"]:.2f}</b></span></span>'
+            f'</summary>{"".join(games)}</details>')
+
+
+def _parlays_html(best) -> str:
+    if not best:
+        return ('<section class="bps-sec"><h2>Best parlays today</h2>'
+                '<div class="empty glass">No parlay that meets the rules from games that have not started yet.</div></section>')
+    out = []
+    for i, day in enumerate(best):
+        title = "Best parlays today" if i == 0 else f"Best parlays {day['date_label']}"
+        body = "".join(_parlay_html(p, n + 1) for n, p in enumerate(day["parlays"]))
+        out.append(
+            f'<details class="bps-sec glass"{" open" if i == 0 else ""}><summary><h2>{escape(title)}</h2>'
+            f'<small>{escape(day["date_label"])} &middot; {day["games"]} games not started</small></summary>'
+            f'<p class="fine">Rules: 2 or 3 games, at least 2 legs from every game, fair price of the whole '
+            f'parlay at least 1.75. Ranked by the chance of every leg hitting. Each game&rsquo;s chance comes from '
+            f'the correlated simulation; games are independent, so the parlay chance is their product. '
+            f'Compare the fair price with what your bookmaker pays.</p>{body}</details>')
+    return "".join(out)
+
+
 def render(cards: List[dict], generated_at: datetime, data_through: str,
            model_source: str, warnings: List[str], tz_label: str = "GMT+8",
-           record: dict = None, backtest: dict = None) -> str:
+           record: dict = None, backtest: dict = None, best_parlays: list = None) -> str:
     leagues = [lg for lg in LEAGUE_NAMES if any(c["league"] == lg for c in cards)]
     chips = '<button class="glass on" data-l="all">All</button>' + "".join(
         f'<button class="glass" data-l="{lg}">{escape(LEAGUE_NAMES[lg])}</button>' for lg in leagues)
@@ -320,7 +370,7 @@ def render(cards: List[dict], generated_at: datetime, data_through: str,
               f'the model has not beaten the closing line yet.</div></details>')
     how = ('<details class="about glass"><summary>How to read this</summary>'
            '<p>Each percentage is the model&rsquo;s chance. The safe-style builder is the combination of 2 to 5 legs '
-           'with the highest combined chance that still has a fair price of at least 1.20. The combined chance is '
+           'with the highest combined chance that still has a fair price of at least 1.25. The combined chance is '
            'measured on a correlated simulation of the same match, not multiplied. Legs marked <b>form</b> come from '
            'recent team rates, not the model. Form notes are historical hit rates such as <b>9/10</b>. '
            'Ratings refresh weekly; results, odds and injuries refresh daily.</p></details>')
@@ -333,6 +383,7 @@ def render(cards: List[dict], generated_at: datetime, data_through: str,
 <p class="sub">{len(LEAGUE_NAMES)} leagues, model v2, {escape(model_source)}, data through {escape(data_through)}</p></div>
 <button id="theme" class="glass">Dark mode</button></div>
 {rec}
+{_parlays_html(best_parlays)}
 <div class="chips">{chips}</div>
 {warn}
 {''.join(parts)}

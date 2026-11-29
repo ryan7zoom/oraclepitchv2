@@ -18,7 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List
 
 from engine.trends.names import display
-from engine.v2 import MODEL_VERSION, builder, form, goals, ledger, markets, ratings, render, shapes, sim
+from engine.v2 import MODEL_VERSION, builder, calib, form, goals, ledger, markets, parlays, ratings, render, shapes, sim
 from engine.v2.features import LEAGUES, TeamBook
 from engine.v2.fixtures import Fixture, fetch as fetch_fixtures, from_json, league_name
 from engine.v2.injuries import InjuryBook
@@ -75,9 +75,11 @@ def _has_team_stats(book: TeamBook, league: str, as_of) -> bool:
 
 
 def _card(fx: Fixture, book: TeamBook, power: Power, model: goals.GoalModel,
-          corr, n_sim: int) -> dict:
+          corr, n_sim: int, calibrator=None) -> dict:
     pred = model.predict(fx.league, fx.home, fx.away)
     stats = book.expected(fx.league, fx.home, fx.away, fx.date)
+    if calibrator is not None:
+        stats = calibrator.apply(stats)       # opponent-strength correction
     sm = sim.simulate(pred, stats, corr, n=n_sim, seed=zlib.crc32(fx.key.encode()) % (2**32))
     ms = markets.build(pred)
     form_cands = form.candidates(book, fx.league, fx.home, fx.away, fx.date, sm)
@@ -86,8 +88,12 @@ def _card(fx: Fixture, book: TeamBook, power: Power, model: goals.GoalModel,
     slips = builder.build(pred, ms, form_cands, sm, max_legs=5)
     safe_shapes = shapes.build(pred, sm, display(fx.home), display(fx.away),
                                include_underdog=_has_team_stats(book, fx.league, fx.date))
+    slots, _, _, _ = shapes.make_slots(pred, sm, display(fx.home), display(fx.away),
+                                       include_underdog=_has_team_stats(book, fx.league, fx.date))
     r = pred.result()
     return {
+        "parlay_options": parlays.game_options(sm, slots),
+        "kickoff_dt": fx.kickoff,
         "league": fx.league,
         "league_name": league_name(fx.league),
         "date": fx.date.isoformat(),
@@ -141,6 +147,26 @@ def _as_dict(card: dict) -> dict:
     }
 
 
+def _parlays(cards: List[dict], now: datetime) -> List[dict]:
+    """Best parlays per day from games that have not kicked off yet."""
+    by_day: Dict[str, List[dict]] = {}
+    for c in cards:
+        ko = c.get("kickoff_dt")
+        if ko is not None and ko <= now:
+            continue
+        by_day.setdefault(c["date"], []).append({
+            "label": f"{display(c['home'])} v {display(c['away'])}",
+            "league_name": c["league_name"], "kickoff": c["kickoff"],
+            "options": c["parlay_options"]})
+    out = []
+    for d in sorted(by_day):
+        best = parlays.build_day(by_day[d])
+        if best:
+            label = next(c["date_label"] for c in cards if c["date"] == d)
+            out.append({"date": d, "date_label": label, "games": len(by_day[d]), "parlays": best})
+    return out
+
+
 def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
         json_path: str, html_path: str, use_clubelo: bool = True,
         n_sim: int = 12000, now: datetime = None,
@@ -158,6 +184,7 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
     power_cache: Dict[date, Power] = {}
     model_cache: Dict[tuple, goals.GoalModel] = {}
     corr_cache: Dict[tuple, object] = {}
+    calib_cache: Dict[tuple, object] = {}
     source = "local Elo"
 
     for fx in fixtures:
@@ -173,8 +200,11 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
             model_cache[key] = goals.GoalModel(book, power, as_of, injuries=injuries)
         if key not in corr_cache:
             corr_cache[key] = sim.estimate_corr(book, fx.league, as_of)
+        if key not in calib_cache:
+            calib_cache[key] = calib.Calibrator.fit(book, fx.league, as_of)
         source = power.source
-        cards.append(_card(fx, book, power, model_cache[key], corr_cache[key], n_sim))
+        cards.append(_card(fx, book, power, model_cache[key], corr_cache[key], n_sim,
+                           calib_cache[key]))
 
     through = {lg: (book.last_date(lg).isoformat() if book.last_date(lg) else None) for lg in LEAGUES}
     data_through = max((d for d in through.values() if d), default="n/a")
@@ -183,6 +213,7 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
     graded = ledger.grade(rows, book.raw)
     ledger.write(ledger_path, rows)
     record = ledger.summary(rows)
+    best_parlays = _parlays(cards, now)
     payload = {
         "generated_at": now.isoformat(),
         "model_version": MODEL_VERSION,
@@ -190,6 +221,7 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
         "xg_snapshot_date": xg_date.isoformat() if xg_date else None,
         "data_through": through,
         "fixtures": [_as_dict(c) for c in cards],
+        "best_parlays": best_parlays,
         "warnings": warnings,
         "record": record,
     }
@@ -199,7 +231,7 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=1, ensure_ascii=False)
     page = render.render(cards, now.astimezone(GMT8), data_through, source, warnings,
-                         record=record, backtest=_backtest())
+                         record=record, backtest=_backtest(), best_parlays=best_parlays)
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(page)
     log.info(f"wrote {json_path} and {html_path}: {len(cards)} fixtures; graded {graded}")

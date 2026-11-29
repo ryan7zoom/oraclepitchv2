@@ -40,6 +40,10 @@ HALF_LIFE_DAYS = 150.0      # a match this old counts half as much
 PRIOR_GAMES = 6.0           # shrink a team's rate toward the league average
 MIN_GAMES = 3
 LOOKBACK_DAYS = 730
+# For these stats the opponent's defence is measured over ALL its games (home and
+# away together). A venue-only figure is a thin sample and shrinks toward the
+# league average, which made a strong defence (Al Hilal) look ordinary.
+ALL_GAMES_DEFENCE = ("shots", "sot", "corners")
 
 
 @dataclass
@@ -170,6 +174,12 @@ class TeamBook:
         if self.sample(league, team, stat, as_of) < MIN_GAMES:
             return None
         att = self.rate(league, team, stat, venue, "for", as_of)
+        if stat in ALL_GAMES_DEFENCE:
+            dfn_all = self.rate(league, opp, stat, None, "against", as_of)
+            allm = (lg[stat].home + lg[stat].away) / 2.0
+            if att is None or dfn_all is None or allm <= 0:
+                return None
+            return att * (dfn_all / allm)
         dfn = self.rate(league, opp, stat, "away" if venue == "home" else "home", "against", as_of)
         base_att = lg[stat].home if venue == "home" else lg[stat].away
         if att is None or dfn is None or base_att <= 0:

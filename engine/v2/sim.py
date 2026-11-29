@@ -21,7 +21,7 @@ from engine.v2.goals import GoalPrediction
 
 VARS = ["g_h", "g_a", "c_h", "c_a", "s_h", "s_a", "t_h", "t_a", "yc_h", "yc_a"]
 MAX = {"g": 10, "c": 30, "s": 45, "t": 20, "yc": 12}
-DISPERSION = {"g": 0.0, "c": 0.08, "s": 0.06, "t": 0.05, "yc": 0.10}
+DISPERSION = {"g": 0.0, "c": 0.15, "s": 0.10, "t": 0.06, "yc": 0.10}
 DEFAULT_MEANS = {"c": 5.0, "s": 12.0, "t": 4.0, "yc": 2.0}
 
 

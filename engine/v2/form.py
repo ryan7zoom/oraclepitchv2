@@ -21,6 +21,9 @@ from engine.v2.sim import Sim
 
 TARGET_RATE = 0.80
 MIN_RATE = 0.70
+# A history line is only shown if the opponent-adjusted simulation agrees. History
+# alone ignores who the team is playing; the simulation does not.
+MIN_MODEL_PROB = 0.60
 MAX_UNDER_RATE = 0.85       # don't show a 15/15 Under as a trend
 MIN_GAMES = 8
 WINDOWS = (15, 12, 10, 8)
@@ -219,6 +222,8 @@ def candidates(book: TeamBook, league: str, home: str, away: str, as_of: date,
             c = FormCandidate(stat, subject, direction, line, hits, window, rate, 0.0,
                               label, team)
             c.prob = sim.probability(c.mask(sim))
+            if c.prob < MIN_MODEL_PROB:
+                continue          # history says yes, the opponent-aware model says no
             out.append(c)
     # one candidate per (stat, subject, direction), best rate
     best_by = {}
@@ -226,7 +231,7 @@ def candidates(book: TeamBook, league: str, home: str, away: str, as_of: date,
         k = (c.stat, c.subject, c.direction)
         if k not in best_by or c.rate > best_by[k].rate:
             best_by[k] = c
-    return sorted(best_by.values(), key=lambda c: (-c.rate, -c.window, c.stat))
+    return sorted(best_by.values(), key=lambda c: (-c.prob, -c.rate, c.stat))
 
 
 def _total_values(book: TeamBook, league: str, home: str, away: str,

@@ -11,7 +11,7 @@ shapes the user actually bets.
 Rules (set by the user):
   * 2 to 5 legs, never two legs from the same slot (no under 4.5 + under 6.5,
     no double chance + win, no 7+ shots + 8+ shots).
-  * The combined fair price must be at least MIN_FAIR (1.20). Below that the
+  * The combined fair price must be at least MIN_FAIR (1.25). Below that the
     builder is "chalk". There is no upper cap on the price.
   * Within that, pick the combination with the HIGHEST combined chance.
 
@@ -35,7 +35,7 @@ from engine.v2.sim import Sim
 
 MIN_LEGS = 2
 MAX_LEGS = 5
-MIN_FAIR = 1.20
+MIN_FAIR = 1.25
 MAX_JOINT = 1.0 / MIN_FAIR
 # in a 3+ leg builder every leg must lower the chance by at least this much,
 # otherwise it is padding (a leg that is almost certain adds nothing)
@@ -134,8 +134,9 @@ def choose(sim: Sim, slots: List[List[Shape]]) -> Optional[Builder]:
     return None
 
 
-def build(pred: GoalPrediction, sim: Sim, home_name: str = "", away_name: str = "",
-          include_underdog: bool = True) -> Dict[str, object]:
+def make_slots(pred: GoalPrediction, sim: Sim, home_name: str = "", away_name: str = "",
+               include_underdog: bool = True):
+    """The leg slots for one match. Returns (slots, favourite, underdog, fav_win_prob)."""
     home_name = home_name or pred.home
     away_name = away_name or pred.away
     r = pred.result()
@@ -167,11 +168,16 @@ def build(pred: GoalPrediction, sim: Sim, home_name: str = "", away_name: str = 
              leg(f"{dog} 8+ shots", s >= 8, "underdog", "form", "shots")],
             [leg(f"{dog} 2+ corners", c >= 2, "underdog", "form", "corners")],
         ]
+    return slots, fav, dog, float(r["H"] if fav_home else r["A"])
 
+
+def build(pred: GoalPrediction, sim: Sim, home_name: str = "", away_name: str = "",
+          include_underdog: bool = True) -> Dict[str, object]:
+    slots, fav, dog, fav_win = make_slots(pred, sim, home_name, away_name, include_underdog)
     pick = choose(sim, slots)
     return {
         "favourite": fav, "underdog": dog,
-        "fav_win_prob": float(r["H"] if fav_home else r["A"]),
+        "fav_win_prob": fav_win,
         "underdog_shown": include_underdog,
         "pick": pick,
     }
