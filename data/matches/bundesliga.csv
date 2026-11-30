@@ -1619,9 +1619,12 @@ bundesliga,2026,2026-11-21,Schalke 04,Stuttgart,0,0,0,0,21,15,7,4,4,5,0,1,0,0,2,
 bundesliga,2026,2026-11-21,Union Berlin,RB Leipzig,1,5,1,1,14,32,8,10,4,8,2,2,0,0,2,1,0.86,5.94,401884732,espn+fd,0
 bundesliga,2026,2026-11-22,Augsburg,Mainz,3,1,2,0,22,7,9,4,6,0,1,3,0,0,0,4,4.04,1.2,401884733,espn+fd,0
 bundesliga,2026,2026-11-22,Werder Bremen,Hamburg,4,0,0,0,19,17,7,2,1,8,3,3,0,0,2,1,1.52,1.54,401884730,espn+fd,0
-bundesliga,2026,2026-11-27,Werder Bremen,M'gladbach,3,3,1,1,20,20,8,6,7,4,2,3,0,0,3,2,,,401884720,espn,0
-bundesliga,2026,2026-11-28,FC Koln,Elversberg,5,0,3,0,19,24,6,6,5,10,1,1,0,0,2,0,,,401884721,espn,0
-bundesliga,2026,2026-11-28,Hamburg,Bayern Munich,0,0,0,0,9,11,3,0,4,4,3,0,0,1,2,1,,,401884722,espn,0
-bundesliga,2026,2026-11-28,Mainz,Union Berlin,2,1,0,1,17,10,6,4,6,4,2,1,0,0,1,2,,,401884723,espn,0
-bundesliga,2026,2026-11-28,Paderborn,Schalke 04,8,1,3,0,24,8,11,3,2,3,0,2,0,0,5,2,,,401884719,espn,0
-bundesliga,2026,2026-11-28,Stuttgart,Ein Frankfurt,2,2,1,1,19,20,5,7,6,8,4,1,0,0,1,1,,,401884726,espn,0
+bundesliga,2026,2026-11-27,Werder Bremen,M'gladbach,3,3,1,1,20,20,8,6,7,4,2,3,0,0,3,2,1.47,2.71,401884720,espn+fd,0
+bundesliga,2026,2026-11-28,FC Koln,Elversberg,5,0,3,0,19,24,6,6,5,10,1,1,0,0,2,0,2.88,2.16,401884721,espn+fd,0
+bundesliga,2026,2026-11-28,Hamburg,Bayern Munich,0,0,0,0,9,11,3,0,4,4,3,0,0,1,2,1,0.55,0.47,401884722,espn+fd,0
+bundesliga,2026,2026-11-28,Mainz,Union Berlin,2,1,0,1,17,10,6,4,6,4,2,1,0,0,1,2,1.63,0.65,401884723,espn+fd,0
+bundesliga,2026,2026-11-28,Paderborn,Schalke 04,8,1,3,0,24,8,11,3,2,3,0,2,0,0,5,2,4.93,1.29,401884719,espn+fd,0
+bundesliga,2026,2026-11-28,Stuttgart,Ein Frankfurt,2,2,1,1,19,20,5,7,6,8,4,1,0,0,1,1,2.21,1.09,401884726,espn+fd,0
+bundesliga,2026,2026-11-29,Dortmund,Leverkusen,1,2,1,0,13,25,4,7,2,5,2,1,0,0,,,1.02,2.89,,fd,0
+bundesliga,2026,2026-11-29,Freiburg,RB Leipzig,2,2,2,0,13,16,3,6,4,4,0,3,0,0,,,1.99,1.77,,fd,0
+bundesliga,2026,2026-11-29,Hoffenheim,Augsburg,0,4,0,4,13,19,4,8,8,7,0,2,1,0,,,1.14,2.03,,fd,0
