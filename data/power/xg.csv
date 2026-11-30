@@ -1,385 +1,385 @@
 date,league,team,venue,kind,value,n
-2026-11-28,epl,Arsenal,home,for,1.7212,5
-2026-11-28,epl,Arsenal,home,against,0.9905,5
-2026-11-28,epl,Arsenal,away,for,1.3425,6
-2026-11-28,epl,Arsenal,away,against,1.4380,6
-2026-11-28,epl,Aston Villa,home,for,1.4239,6
-2026-11-28,epl,Aston Villa,home,against,1.3540,6
-2026-11-28,epl,Aston Villa,away,for,1.4600,5
-2026-11-28,epl,Aston Villa,away,against,1.8114,5
-2026-11-28,epl,Bournemouth,home,for,1.8940,6
-2026-11-28,epl,Bournemouth,home,against,1.2449,6
-2026-11-28,epl,Bournemouth,away,for,1.4502,5
-2026-11-28,epl,Bournemouth,away,against,1.4925,5
-2026-11-28,epl,Brentford,home,for,1.7508,6
-2026-11-28,epl,Brentford,home,against,1.1660,6
-2026-11-28,epl,Brentford,away,for,1.2370,5
-2026-11-28,epl,Brentford,away,against,1.7116,5
-2026-11-28,epl,Brighton,home,for,1.8568,5
-2026-11-28,epl,Brighton,home,against,1.2531,5
-2026-11-28,epl,Brighton,away,for,1.4927,6
-2026-11-28,epl,Brighton,away,against,1.6039,6
-2026-11-28,epl,Chelsea,home,for,1.5503,6
-2026-11-28,epl,Chelsea,home,against,1.4203,6
-2026-11-28,epl,Chelsea,away,for,1.2075,5
-2026-11-28,epl,Chelsea,away,against,1.6800,5
-2026-11-28,epl,Coventry,home,for,1.4455,6
-2026-11-28,epl,Coventry,home,against,1.4452,6
-2026-11-28,epl,Coventry,away,for,1.1609,5
-2026-11-28,epl,Coventry,away,against,1.5529,5
-2026-11-28,epl,Crystal Palace,home,for,1.6380,5
-2026-11-28,epl,Crystal Palace,home,against,1.6682,5
-2026-11-28,epl,Crystal Palace,away,for,1.2892,6
-2026-11-28,epl,Crystal Palace,away,against,1.8875,6
-2026-11-28,epl,Everton,home,for,1.4742,5
-2026-11-28,epl,Everton,home,against,1.3400,5
-2026-11-28,epl,Everton,away,for,1.2899,6
-2026-11-28,epl,Everton,away,against,1.6896,6
-2026-11-28,epl,Fulham,home,for,1.6034,5
-2026-11-28,epl,Fulham,home,against,1.3073,5
-2026-11-28,epl,Fulham,away,for,1.2644,6
-2026-11-28,epl,Fulham,away,against,1.5413,6
-2026-11-28,epl,Hull,home,for,1.4448,6
-2026-11-28,epl,Hull,home,against,1.5185,6
-2026-11-28,epl,Hull,away,for,1.1294,5
-2026-11-28,epl,Hull,away,against,1.4804,5
-2026-11-28,epl,Ipswich,home,for,1.4032,5
-2026-11-28,epl,Ipswich,home,against,1.4531,5
-2026-11-28,epl,Ipswich,away,for,1.3320,6
-2026-11-28,epl,Ipswich,away,against,1.9478,6
-2026-11-28,epl,Leeds,home,for,1.6202,5
-2026-11-28,epl,Leeds,home,against,1.2048,5
-2026-11-28,epl,Leeds,away,for,1.3383,6
-2026-11-28,epl,Leeds,away,against,1.4765,6
-2026-11-28,epl,Liverpool,home,for,1.7220,6
-2026-11-28,epl,Liverpool,home,against,1.2563,6
-2026-11-28,epl,Liverpool,away,for,1.5707,5
-2026-11-28,epl,Liverpool,away,against,1.5260,5
-2026-11-28,epl,Man City,home,for,1.9494,6
-2026-11-28,epl,Man City,home,against,1.3921,6
-2026-11-28,epl,Man City,away,for,1.4322,5
-2026-11-28,epl,Man City,away,against,1.3212,5
-2026-11-28,epl,Man United,home,for,1.8453,5
-2026-11-28,epl,Man United,home,against,1.5998,5
-2026-11-28,epl,Man United,away,for,1.2409,6
-2026-11-28,epl,Man United,away,against,1.8907,6
-2026-11-28,epl,Newcastle,home,for,1.4958,6
-2026-11-28,epl,Newcastle,home,against,1.5535,6
-2026-11-28,epl,Newcastle,away,for,1.2534,5
-2026-11-28,epl,Newcastle,away,against,1.5015,5
-2026-11-28,epl,Nott'm Forest,home,for,1.3588,5
-2026-11-28,epl,Nott'm Forest,home,against,1.2357,5
-2026-11-28,epl,Nott'm Forest,away,for,1.7000,6
-2026-11-28,epl,Nott'm Forest,away,against,1.5646,6
-2026-11-28,epl,Sunderland,home,for,1.5900,5
-2026-11-28,epl,Sunderland,home,against,1.2440,5
-2026-11-28,epl,Sunderland,away,for,1.3159,6
-2026-11-28,epl,Sunderland,away,against,1.7586,6
-2026-11-28,epl,Tottenham,home,for,1.7070,6
-2026-11-28,epl,Tottenham,home,against,1.0592,6
-2026-11-28,epl,Tottenham,away,for,1.1844,5
-2026-11-28,epl,Tottenham,away,against,1.5846,5
-2026-11-28,la_liga,Alaves,home,for,1.6548,7
-2026-11-28,la_liga,Alaves,home,against,1.1634,7
-2026-11-28,la_liga,Alaves,away,for,1.1872,6
-2026-11-28,la_liga,Alaves,away,against,1.6436,6
-2026-11-28,la_liga,Ath Bilbao,home,for,1.6536,7
-2026-11-28,la_liga,Ath Bilbao,home,against,0.9969,7
-2026-11-28,la_liga,Ath Bilbao,away,for,1.4167,5
-2026-11-28,la_liga,Ath Bilbao,away,against,1.6087,5
-2026-11-28,la_liga,Ath Madrid,home,for,1.7119,6
-2026-11-28,la_liga,Ath Madrid,home,against,1.3169,6
-2026-11-28,la_liga,Ath Madrid,away,for,1.5796,7
-2026-11-28,la_liga,Ath Madrid,away,against,1.2567,7
-2026-11-28,la_liga,Barcelona,home,for,2.3715,7
-2026-11-28,la_liga,Barcelona,home,against,1.1173,7
-2026-11-28,la_liga,Barcelona,away,for,2.0724,6
-2026-11-28,la_liga,Barcelona,away,against,1.4339,6
-2026-11-28,la_liga,Betis,home,for,1.6137,6
-2026-11-28,la_liga,Betis,home,against,1.5669,6
-2026-11-28,la_liga,Betis,away,for,1.3896,7
-2026-11-28,la_liga,Betis,away,against,1.6235,7
-2026-11-28,la_liga,Celta,home,for,1.5177,7
-2026-11-28,la_liga,Celta,home,against,1.2603,7
-2026-11-28,la_liga,Celta,away,for,1.1581,6
-2026-11-28,la_liga,Celta,away,against,1.5376,6
-2026-11-28,la_liga,Elche,home,for,1.3875,6
-2026-11-28,la_liga,Elche,home,against,1.5527,6
-2026-11-28,la_liga,Elche,away,for,1.2204,7
-2026-11-28,la_liga,Elche,away,against,1.5317,7
-2026-11-28,la_liga,Espanol,home,for,1.3322,6
-2026-11-28,la_liga,Espanol,home,against,1.2180,6
-2026-11-28,la_liga,Espanol,away,for,1.0870,7
-2026-11-28,la_liga,Espanol,away,against,1.4865,7
-2026-11-28,la_liga,Getafe,home,for,1.2714,7
-2026-11-28,la_liga,Getafe,home,against,1.4772,7
-2026-11-28,la_liga,Getafe,away,for,0.9434,6
-2026-11-28,la_liga,Getafe,away,against,1.6319,6
-2026-11-28,la_liga,La Coruna,home,for,1.4671,6
-2026-11-28,la_liga,La Coruna,home,against,1.1944,6
-2026-11-28,la_liga,La Coruna,away,for,1.1652,7
-2026-11-28,la_liga,La Coruna,away,against,1.5924,7
-2026-11-28,la_liga,Levante,home,for,1.6879,6
-2026-11-28,la_liga,Levante,home,against,1.4369,6
-2026-11-28,la_liga,Levante,away,for,1.0039,7
-2026-11-28,la_liga,Levante,away,against,1.8489,7
-2026-11-28,la_liga,Malaga,home,for,1.4845,6
-2026-11-28,la_liga,Malaga,home,against,1.5718,6
-2026-11-28,la_liga,Malaga,away,for,1.0012,7
-2026-11-28,la_liga,Malaga,away,against,1.5849,7
-2026-11-28,la_liga,Osasuna,home,for,1.4886,7
-2026-11-28,la_liga,Osasuna,home,against,1.2129,7
-2026-11-28,la_liga,Osasuna,away,for,1.3530,6
-2026-11-28,la_liga,Osasuna,away,against,1.7639,6
-2026-11-28,la_liga,Real Madrid,home,for,2.0446,6
-2026-11-28,la_liga,Real Madrid,home,against,1.1498,6
-2026-11-28,la_liga,Real Madrid,away,for,1.8900,7
-2026-11-28,la_liga,Real Madrid,away,against,1.3303,7
-2026-11-28,la_liga,Santander,home,for,1.7455,7
-2026-11-28,la_liga,Santander,home,against,1.6427,7
-2026-11-28,la_liga,Santander,away,for,1.2663,6
-2026-11-28,la_liga,Santander,away,against,2.1560,6
-2026-11-28,la_liga,Sevilla,home,for,1.5004,7
-2026-11-28,la_liga,Sevilla,home,against,1.2164,7
-2026-11-28,la_liga,Sevilla,away,for,1.1780,6
-2026-11-28,la_liga,Sevilla,away,against,1.5304,6
-2026-11-28,la_liga,Sociedad,home,for,1.5115,6
-2026-11-28,la_liga,Sociedad,home,against,1.2704,6
-2026-11-28,la_liga,Sociedad,away,for,1.5924,7
-2026-11-28,la_liga,Sociedad,away,against,1.9262,7
-2026-11-28,la_liga,Valencia,home,for,1.2879,7
-2026-11-28,la_liga,Valencia,home,against,1.5450,7
-2026-11-28,la_liga,Valencia,away,for,1.1407,6
-2026-11-28,la_liga,Valencia,away,against,1.3750,6
-2026-11-28,la_liga,Vallecano,home,for,1.4092,6
-2026-11-28,la_liga,Vallecano,home,against,1.3729,6
-2026-11-28,la_liga,Vallecano,away,for,1.3801,6
-2026-11-28,la_liga,Vallecano,away,against,1.6274,6
-2026-11-28,la_liga,Villarreal,home,for,1.8336,6
-2026-11-28,la_liga,Villarreal,home,against,1.1667,6
-2026-11-28,la_liga,Villarreal,away,for,1.4139,7
-2026-11-28,la_liga,Villarreal,away,against,1.5497,7
-2026-11-28,bundesliga,Augsburg,home,for,2.1186,6
-2026-11-28,bundesliga,Augsburg,home,against,1.8272,6
-2026-11-28,bundesliga,Augsburg,away,for,1.7948,4
-2026-11-28,bundesliga,Augsburg,away,against,2.1968,4
-2026-11-28,bundesliga,Bayern Munich,home,for,2.4449,5
-2026-11-28,bundesliga,Bayern Munich,home,against,1.3707,5
-2026-11-28,bundesliga,Bayern Munich,away,for,2.2148,5
-2026-11-28,bundesliga,Bayern Munich,away,against,1.5558,5
-2026-11-28,bundesliga,Dortmund,home,for,1.8339,5
-2026-11-28,bundesliga,Dortmund,home,against,1.3465,5
-2026-11-28,bundesliga,Dortmund,away,for,1.5098,5
-2026-11-28,bundesliga,Dortmund,away,against,1.8145,5
-2026-11-28,bundesliga,Ein Frankfurt,home,for,1.9793,5
-2026-11-28,bundesliga,Ein Frankfurt,home,against,1.6331,5
-2026-11-28,bundesliga,Ein Frankfurt,away,for,1.5747,5
-2026-11-28,bundesliga,Ein Frankfurt,away,against,2.0780,5
-2026-11-28,bundesliga,Elversberg,home,for,1.7898,5
-2026-11-28,bundesliga,Elversberg,home,against,1.8019,5
-2026-11-28,bundesliga,Elversberg,away,for,1.4082,5
-2026-11-28,bundesliga,Elversberg,away,against,1.8591,5
-2026-11-28,bundesliga,FC Koln,home,for,1.7565,5
-2026-11-28,bundesliga,FC Koln,home,against,1.5046,5
-2026-11-28,bundesliga,FC Koln,away,for,1.6208,5
-2026-11-28,bundesliga,FC Koln,away,against,1.7793,5
-2026-11-28,bundesliga,Freiburg,home,for,1.8783,5
-2026-11-28,bundesliga,Freiburg,home,against,1.3355,5
-2026-11-28,bundesliga,Freiburg,away,for,1.5594,5
-2026-11-28,bundesliga,Freiburg,away,against,1.6896,5
-2026-11-28,bundesliga,Hamburg,home,for,1.7480,4
-2026-11-28,bundesliga,Hamburg,home,against,1.8117,4
-2026-11-28,bundesliga,Hamburg,away,for,1.3707,6
-2026-11-28,bundesliga,Hamburg,away,against,1.7629,6
-2026-11-28,bundesliga,Hoffenheim,home,for,2.0076,5
-2026-11-28,bundesliga,Hoffenheim,home,against,1.6624,5
-2026-11-28,bundesliga,Hoffenheim,away,for,1.6507,5
-2026-11-28,bundesliga,Hoffenheim,away,against,1.6855,5
-2026-11-28,bundesliga,Leverkusen,home,for,2.2154,5
-2026-11-28,bundesliga,Leverkusen,home,against,1.4397,5
-2026-11-28,bundesliga,Leverkusen,away,for,1.6501,5
-2026-11-28,bundesliga,Leverkusen,away,against,1.9891,5
-2026-11-28,bundesliga,M'gladbach,home,for,1.7234,5
-2026-11-28,bundesliga,M'gladbach,home,against,1.7142,5
-2026-11-28,bundesliga,M'gladbach,away,for,1.5885,5
-2026-11-28,bundesliga,M'gladbach,away,against,2.0439,5
-2026-11-28,bundesliga,Mainz,home,for,1.8103,5
-2026-11-28,bundesliga,Mainz,home,against,1.7971,5
-2026-11-28,bundesliga,Mainz,away,for,1.7338,5
-2026-11-28,bundesliga,Mainz,away,against,1.8934,5
-2026-11-28,bundesliga,Paderborn,home,for,1.7246,5
-2026-11-28,bundesliga,Paderborn,home,against,1.5689,5
-2026-11-28,bundesliga,Paderborn,away,for,1.2845,5
-2026-11-28,bundesliga,Paderborn,away,against,2.1425,5
-2026-11-28,bundesliga,RB Leipzig,home,for,2.3597,5
-2026-11-28,bundesliga,RB Leipzig,home,against,1.5050,5
-2026-11-28,bundesliga,RB Leipzig,away,for,2.0969,5
-2026-11-28,bundesliga,RB Leipzig,away,against,1.7634,5
-2026-11-28,bundesliga,Schalke 04,home,for,1.4731,5
-2026-11-28,bundesliga,Schalke 04,home,against,1.8849,5
-2026-11-28,bundesliga,Schalke 04,away,for,1.5784,5
-2026-11-28,bundesliga,Schalke 04,away,against,1.8950,5
-2026-11-28,bundesliga,Stuttgart,home,for,1.7850,4
-2026-11-28,bundesliga,Stuttgart,home,against,1.7611,4
-2026-11-28,bundesliga,Stuttgart,away,for,1.8757,6
-2026-11-28,bundesliga,Stuttgart,away,against,2.0458,6
-2026-11-28,bundesliga,Union Berlin,home,for,1.5676,6
-2026-11-28,bundesliga,Union Berlin,home,against,1.8786,6
-2026-11-28,bundesliga,Union Berlin,away,for,1.2712,4
-2026-11-28,bundesliga,Union Berlin,away,against,2.2072,4
-2026-11-28,bundesliga,Werder Bremen,home,for,1.9174,5
-2026-11-28,bundesliga,Werder Bremen,home,against,1.4837,5
-2026-11-28,bundesliga,Werder Bremen,away,for,1.5439,5
-2026-11-28,bundesliga,Werder Bremen,away,against,1.8015,5
-2026-11-28,serie_a,Atalanta,home,for,1.8685,7
-2026-11-28,serie_a,Atalanta,home,against,1.7241,7
-2026-11-28,serie_a,Atalanta,away,for,1.3534,5
-2026-11-28,serie_a,Atalanta,away,against,1.7349,5
-2026-11-28,serie_a,Bologna,home,for,1.5911,6
-2026-11-28,serie_a,Bologna,home,against,1.6180,6
-2026-11-28,serie_a,Bologna,away,for,1.6754,6
-2026-11-28,serie_a,Bologna,away,against,1.3961,6
-2026-11-28,serie_a,Cagliari,home,for,1.2720,5
-2026-11-28,serie_a,Cagliari,home,against,1.6874,5
-2026-11-28,serie_a,Cagliari,away,for,1.4682,7
-2026-11-28,serie_a,Cagliari,away,against,1.5881,7
-2026-11-28,serie_a,Como,home,for,1.6629,5
-2026-11-28,serie_a,Como,home,against,1.1545,5
-2026-11-28,serie_a,Como,away,for,1.4877,7
-2026-11-28,serie_a,Como,away,against,1.6250,7
-2026-11-28,serie_a,Fiorentina,home,for,1.6791,6
-2026-11-28,serie_a,Fiorentina,home,against,1.4647,6
-2026-11-28,serie_a,Fiorentina,away,for,1.5026,6
-2026-11-28,serie_a,Fiorentina,away,against,1.6603,6
-2026-11-28,serie_a,Frosinone,home,for,1.7586,6
-2026-11-28,serie_a,Frosinone,home,against,1.5697,6
-2026-11-28,serie_a,Frosinone,away,for,1.5131,6
-2026-11-28,serie_a,Frosinone,away,against,1.9883,6
-2026-11-28,serie_a,Genoa,home,for,1.3351,7
-2026-11-28,serie_a,Genoa,home,against,1.4008,7
-2026-11-28,serie_a,Genoa,away,for,1.3397,5
-2026-11-28,serie_a,Genoa,away,against,1.4693,5
-2026-11-28,serie_a,Inter,home,for,2.0190,6
-2026-11-28,serie_a,Inter,home,against,1.2101,6
-2026-11-28,serie_a,Inter,away,for,2.0689,6
-2026-11-28,serie_a,Inter,away,against,1.5312,6
-2026-11-28,serie_a,Juventus,home,for,1.4770,6
-2026-11-28,serie_a,Juventus,home,against,1.0619,6
-2026-11-28,serie_a,Juventus,away,for,1.5703,6
-2026-11-28,serie_a,Juventus,away,against,1.3501,6
-2026-11-28,serie_a,Lazio,home,for,1.5666,6
-2026-11-28,serie_a,Lazio,home,against,1.2849,6
-2026-11-28,serie_a,Lazio,away,for,1.5167,6
-2026-11-28,serie_a,Lazio,away,against,1.5068,6
-2026-11-28,serie_a,Lecce,home,for,1.4017,5
-2026-11-28,serie_a,Lecce,home,against,1.6704,5
-2026-11-28,serie_a,Lecce,away,for,1.3975,7
-2026-11-28,serie_a,Lecce,away,against,1.5886,7
-2026-11-28,serie_a,Milan,home,for,1.8003,6
-2026-11-28,serie_a,Milan,home,against,1.4126,6
-2026-11-28,serie_a,Milan,away,for,1.5001,6
-2026-11-28,serie_a,Milan,away,against,1.4560,6
-2026-11-28,serie_a,Monza,home,for,1.5782,6
-2026-11-28,serie_a,Monza,home,against,1.5675,6
-2026-11-28,serie_a,Monza,away,for,1.5300,6
-2026-11-28,serie_a,Monza,away,against,1.5009,6
-2026-11-28,serie_a,Napoli,home,for,1.8099,6
-2026-11-28,serie_a,Napoli,home,against,1.2469,6
-2026-11-28,serie_a,Napoli,away,for,1.5149,6
-2026-11-28,serie_a,Napoli,away,against,1.5062,6
-2026-11-28,serie_a,Parma,home,for,1.4157,7
-2026-11-28,serie_a,Parma,home,against,1.6929,7
-2026-11-28,serie_a,Parma,away,for,1.1470,5
-2026-11-28,serie_a,Parma,away,against,1.9109,5
-2026-11-28,serie_a,Roma,home,for,2.0329,6
-2026-11-28,serie_a,Roma,home,against,1.3381,6
-2026-11-28,serie_a,Roma,away,for,1.8681,6
-2026-11-28,serie_a,Roma,away,against,1.6113,6
-2026-11-28,serie_a,Sassuolo,home,for,1.4287,6
-2026-11-28,serie_a,Sassuolo,home,against,1.7368,6
-2026-11-28,serie_a,Sassuolo,away,for,1.4177,6
-2026-11-28,serie_a,Sassuolo,away,against,1.8239,6
-2026-11-28,serie_a,Torino,home,for,1.4671,6
-2026-11-28,serie_a,Torino,home,against,1.3862,6
-2026-11-28,serie_a,Torino,away,for,1.2199,6
-2026-11-28,serie_a,Torino,away,against,1.5823,6
-2026-11-28,serie_a,Udinese,home,for,1.4638,6
-2026-11-28,serie_a,Udinese,home,against,1.9230,6
-2026-11-28,serie_a,Udinese,away,for,1.3510,6
-2026-11-28,serie_a,Udinese,away,against,1.7349,6
-2026-11-28,serie_a,Venezia,home,for,1.5199,6
-2026-11-28,serie_a,Venezia,home,against,1.7887,6
-2026-11-28,serie_a,Venezia,away,for,1.4567,6
-2026-11-28,serie_a,Venezia,away,against,1.6179,6
-2026-11-28,ligue_1,Angers,home,for,1.6353,6
-2026-11-28,ligue_1,Angers,home,against,1.4666,6
-2026-11-28,ligue_1,Angers,away,for,1.2119,5
-2026-11-28,ligue_1,Angers,away,against,2.0825,5
-2026-11-28,ligue_1,Auxerre,home,for,1.5367,5
-2026-11-28,ligue_1,Auxerre,home,against,1.2515,5
-2026-11-28,ligue_1,Auxerre,away,for,1.3295,6
-2026-11-28,ligue_1,Auxerre,away,against,2.1588,6
-2026-11-28,ligue_1,Brest,home,for,2.0185,5
-2026-11-28,ligue_1,Brest,home,against,1.2093,5
-2026-11-28,ligue_1,Brest,away,for,1.4096,6
-2026-11-28,ligue_1,Brest,away,against,1.6937,6
-2026-11-28,ligue_1,Le Havre,home,for,1.5984,6
-2026-11-28,ligue_1,Le Havre,home,against,1.7379,6
-2026-11-28,ligue_1,Le Havre,away,for,1.4782,5
-2026-11-28,ligue_1,Le Havre,away,against,1.7868,5
-2026-11-28,ligue_1,Le Mans,home,for,1.5872,5
-2026-11-28,ligue_1,Le Mans,home,against,1.4587,5
-2026-11-28,ligue_1,Le Mans,away,for,1.6177,6
-2026-11-28,ligue_1,Le Mans,away,against,1.9104,6
-2026-11-28,ligue_1,Lens,home,for,1.8759,6
-2026-11-28,ligue_1,Lens,home,against,1.3411,6
-2026-11-28,ligue_1,Lens,away,for,1.3779,5
-2026-11-28,ligue_1,Lens,away,against,1.7295,5
-2026-11-28,ligue_1,Lille,home,for,1.6314,6
-2026-11-28,ligue_1,Lille,home,against,1.1338,6
-2026-11-28,ligue_1,Lille,away,for,1.2389,5
-2026-11-28,ligue_1,Lille,away,against,1.8988,5
-2026-11-28,ligue_1,Lorient,home,for,1.5432,6
-2026-11-28,ligue_1,Lorient,home,against,1.3071,6
-2026-11-28,ligue_1,Lorient,away,for,1.3195,5
-2026-11-28,ligue_1,Lorient,away,against,1.4094,5
-2026-11-28,ligue_1,Lyon,home,for,1.9614,5
-2026-11-28,ligue_1,Lyon,home,against,1.2498,5
-2026-11-28,ligue_1,Lyon,away,for,1.0922,6
-2026-11-28,ligue_1,Lyon,away,against,1.5679,6
-2026-11-28,ligue_1,Marseille,home,for,1.6703,6
-2026-11-28,ligue_1,Marseille,home,against,2.1058,6
-2026-11-28,ligue_1,Marseille,away,for,1.5529,5
-2026-11-28,ligue_1,Marseille,away,against,1.7566,5
-2026-11-28,ligue_1,Monaco,home,for,1.7808,5
-2026-11-28,ligue_1,Monaco,home,against,1.1966,5
-2026-11-28,ligue_1,Monaco,away,for,1.1540,6
-2026-11-28,ligue_1,Monaco,away,against,1.6786,6
-2026-11-28,ligue_1,Nice,home,for,1.6678,6
-2026-11-28,ligue_1,Nice,home,against,1.5027,6
-2026-11-28,ligue_1,Nice,away,for,1.3229,5
-2026-11-28,ligue_1,Nice,away,against,1.7852,5
-2026-11-28,ligue_1,Paris FC,home,for,2.0168,6
-2026-11-28,ligue_1,Paris FC,home,against,1.2180,6
-2026-11-28,ligue_1,Paris FC,away,for,1.3732,5
-2026-11-28,ligue_1,Paris FC,away,against,1.4020,5
-2026-11-28,ligue_1,Paris SG,home,for,1.9602,4
-2026-11-28,ligue_1,Paris SG,home,against,1.1853,4
-2026-11-28,ligue_1,Paris SG,away,for,2.0026,7
-2026-11-28,ligue_1,Paris SG,away,against,1.5749,7
-2026-11-28,ligue_1,Rennes,home,for,1.8239,6
-2026-11-28,ligue_1,Rennes,home,against,1.4329,6
-2026-11-28,ligue_1,Rennes,away,for,1.6530,5
-2026-11-28,ligue_1,Rennes,away,against,2.1172,5
-2026-11-28,ligue_1,Strasbourg,home,for,1.7780,5
-2026-11-28,ligue_1,Strasbourg,home,against,1.4925,5
-2026-11-28,ligue_1,Strasbourg,away,for,1.1888,6
-2026-11-28,ligue_1,Strasbourg,away,against,1.7162,6
-2026-11-28,ligue_1,Toulouse,home,for,1.8161,5
-2026-11-28,ligue_1,Toulouse,home,against,1.2481,5
-2026-11-28,ligue_1,Toulouse,away,for,1.4146,6
-2026-11-28,ligue_1,Toulouse,away,against,1.6742,6
-2026-11-28,ligue_1,Troyes,home,for,1.7610,6
-2026-11-28,ligue_1,Troyes,home,against,1.3452,6
-2026-11-28,ligue_1,Troyes,away,for,1.1530,5
-2026-11-28,ligue_1,Troyes,away,against,1.6812,5
+2026-11-30,epl,Arsenal,home,for,1.7343,6
+2026-11-30,epl,Arsenal,home,against,1.0081,6
+2026-11-30,epl,Arsenal,away,for,1.3483,6
+2026-11-30,epl,Arsenal,away,against,1.4343,6
+2026-11-30,epl,Aston Villa,home,for,1.4202,6
+2026-11-30,epl,Aston Villa,home,against,1.3597,6
+2026-11-30,epl,Aston Villa,away,for,1.5344,6
+2026-11-30,epl,Aston Villa,away,against,1.7151,6
+2026-11-30,epl,Bournemouth,home,for,1.8878,6
+2026-11-30,epl,Bournemouth,home,against,1.2512,6
+2026-11-30,epl,Bournemouth,away,for,1.4921,6
+2026-11-30,epl,Bournemouth,away,against,1.4984,6
+2026-11-30,epl,Brentford,home,for,1.7454,6
+2026-11-30,epl,Brentford,home,against,1.1727,6
+2026-11-30,epl,Brentford,away,for,1.3519,6
+2026-11-30,epl,Brentford,away,against,1.7682,6
+2026-11-30,epl,Brighton,home,for,1.8392,6
+2026-11-30,epl,Brighton,home,against,1.2359,6
+2026-11-30,epl,Brighton,away,for,1.4977,6
+2026-11-30,epl,Brighton,away,against,1.5993,6
+2026-11-30,epl,Chelsea,home,for,1.5460,6
+2026-11-30,epl,Chelsea,home,against,1.4257,6
+2026-11-30,epl,Chelsea,away,for,1.2124,6
+2026-11-30,epl,Chelsea,away,against,1.6456,6
+2026-11-30,epl,Coventry,home,for,1.4417,6
+2026-11-30,epl,Coventry,home,against,1.4505,6
+2026-11-30,epl,Coventry,away,for,1.1140,6
+2026-11-30,epl,Coventry,away,against,1.6656,6
+2026-11-30,epl,Crystal Palace,home,for,1.5877,6
+2026-11-30,epl,Crystal Palace,home,against,1.6368,6
+2026-11-30,epl,Crystal Palace,away,for,1.2953,6
+2026-11-30,epl,Crystal Palace,away,against,1.8814,6
+2026-11-30,epl,Everton,home,for,1.3994,6
+2026-11-30,epl,Everton,home,against,1.3690,6
+2026-11-30,epl,Everton,away,for,1.2960,6
+2026-11-30,epl,Everton,away,against,1.6846,6
+2026-11-30,epl,Fulham,home,for,1.5985,6
+2026-11-30,epl,Fulham,home,against,1.3636,6
+2026-11-30,epl,Fulham,away,for,1.2706,6
+2026-11-30,epl,Fulham,away,against,1.5370,6
+2026-11-30,epl,Hull,home,for,1.4410,6
+2026-11-30,epl,Hull,home,against,1.5234,6
+2026-11-30,epl,Hull,away,for,1.1502,6
+2026-11-30,epl,Hull,away,against,1.4450,6
+2026-11-30,epl,Ipswich,home,for,1.3472,6
+2026-11-30,epl,Ipswich,home,against,1.5276,6
+2026-11-30,epl,Ipswich,away,for,1.3379,6
+2026-11-30,epl,Ipswich,away,against,1.9414,6
+2026-11-30,epl,Leeds,home,for,1.7257,6
+2026-11-30,epl,Leeds,home,against,1.1539,6
+2026-11-30,epl,Leeds,away,for,1.3441,6
+2026-11-30,epl,Leeds,away,against,1.4725,6
+2026-11-30,epl,Liverpool,home,for,1.7168,6
+2026-11-30,epl,Liverpool,home,against,1.2625,6
+2026-11-30,epl,Liverpool,away,for,1.5771,6
+2026-11-30,epl,Liverpool,away,against,1.4461,6
+2026-11-30,epl,Man City,home,for,1.9430,6
+2026-11-30,epl,Man City,home,against,1.3977,6
+2026-11-30,epl,Man City,away,for,1.4071,6
+2026-11-30,epl,Man City,away,against,1.3728,6
+2026-11-30,epl,Man United,home,for,1.8892,6
+2026-11-30,epl,Man United,home,against,1.6798,6
+2026-11-30,epl,Man United,away,for,1.2473,6
+2026-11-30,epl,Man United,away,against,1.8846,6
+2026-11-30,epl,Newcastle,home,for,1.4917,6
+2026-11-30,epl,Newcastle,home,against,1.5582,6
+2026-11-30,epl,Newcastle,away,for,1.2364,6
+2026-11-30,epl,Newcastle,away,against,1.5184,6
+2026-11-30,epl,Nott'm Forest,home,for,1.3555,6
+2026-11-30,epl,Nott'm Forest,home,against,1.2379,6
+2026-11-30,epl,Nott'm Forest,away,for,1.7039,6
+2026-11-30,epl,Nott'm Forest,away,against,1.5602,6
+2026-11-30,epl,Sunderland,home,for,1.5051,6
+2026-11-30,epl,Sunderland,home,against,1.2645,6
+2026-11-30,epl,Sunderland,away,for,1.3219,6
+2026-11-30,epl,Sunderland,away,against,1.7532,6
+2026-11-30,epl,Tottenham,home,for,1.7018,6
+2026-11-30,epl,Tottenham,home,against,1.0665,6
+2026-11-30,epl,Tottenham,away,for,1.2107,6
+2026-11-30,epl,Tottenham,away,against,1.4998,6
+2026-11-30,la_liga,Alaves,home,for,1.6409,7
+2026-11-30,la_liga,Alaves,home,against,1.1800,7
+2026-11-30,la_liga,Alaves,away,for,1.2094,7
+2026-11-30,la_liga,Alaves,away,against,1.6547,7
+2026-11-30,la_liga,Ath Bilbao,home,for,1.6399,7
+2026-11-30,la_liga,Ath Bilbao,home,against,1.0141,7
+2026-11-30,la_liga,Ath Bilbao,away,for,1.6149,6
+2026-11-30,la_liga,Ath Bilbao,away,against,1.6230,6
+2026-11-30,la_liga,Ath Madrid,home,for,1.6967,6
+2026-11-30,la_liga,Ath Madrid,home,against,1.3340,6
+2026-11-30,la_liga,Ath Madrid,away,for,1.6517,8
+2026-11-30,la_liga,Ath Madrid,away,against,1.2104,8
+2026-11-30,la_liga,Barcelona,home,for,2.3545,7
+2026-11-30,la_liga,Barcelona,home,against,1.1339,7
+2026-11-30,la_liga,Barcelona,away,for,2.1607,7
+2026-11-30,la_liga,Barcelona,away,against,1.4115,7
+2026-11-30,la_liga,Betis,home,for,1.5223,7
+2026-11-30,la_liga,Betis,home,against,1.5314,7
+2026-11-30,la_liga,Betis,away,for,1.4049,7
+2026-11-30,la_liga,Betis,away,against,1.6100,7
+2026-11-30,la_liga,Celta,home,for,1.4540,8
+2026-11-30,la_liga,Celta,home,against,1.2597,8
+2026-11-30,la_liga,Celta,away,for,1.1757,6
+2026-11-30,la_liga,Celta,away,against,1.5235,6
+2026-11-30,la_liga,Elche,home,for,1.3259,7
+2026-11-30,la_liga,Elche,home,against,1.6326,7
+2026-11-30,la_liga,Elche,away,for,1.2367,7
+2026-11-30,la_liga,Elche,away,against,1.5185,7
+2026-11-30,la_liga,Espanol,home,for,1.3189,6
+2026-11-30,la_liga,Espanol,home,against,1.2358,6
+2026-11-30,la_liga,Espanol,away,for,1.1036,7
+2026-11-30,la_liga,Espanol,away,against,1.4737,7
+2026-11-30,la_liga,Getafe,home,for,1.2596,7
+2026-11-30,la_liga,Getafe,home,against,1.4921,7
+2026-11-30,la_liga,Getafe,away,for,0.9623,6
+2026-11-30,la_liga,Getafe,away,against,1.6172,6
+2026-11-30,la_liga,La Coruna,home,for,1.4414,7
+2026-11-30,la_liga,La Coruna,home,against,1.3642,7
+2026-11-30,la_liga,La Coruna,away,for,1.1815,7
+2026-11-30,la_liga,La Coruna,away,against,1.5792,7
+2026-11-30,la_liga,Levante,home,for,1.6488,7
+2026-11-30,la_liga,Levante,home,against,1.4810,7
+2026-11-30,la_liga,Levante,away,for,1.0213,7
+2026-11-30,la_liga,Levante,away,against,1.8340,7
+2026-11-30,la_liga,Malaga,home,for,1.5092,7
+2026-11-30,la_liga,Malaga,home,against,1.7442,7
+2026-11-30,la_liga,Malaga,away,for,1.0184,7
+2026-11-30,la_liga,Malaga,away,against,1.5715,7
+2026-11-30,la_liga,Osasuna,home,for,1.4758,7
+2026-11-30,la_liga,Osasuna,home,against,1.2291,7
+2026-11-30,la_liga,Osasuna,away,for,1.3327,7
+2026-11-30,la_liga,Osasuna,away,against,1.6478,7
+2026-11-30,la_liga,Real Madrid,home,for,2.0194,7
+2026-11-30,la_liga,Real Madrid,home,against,1.1755,7
+2026-11-30,la_liga,Real Madrid,away,for,1.9030,7
+2026-11-30,la_liga,Real Madrid,away,against,1.3182,7
+2026-11-30,la_liga,Santander,home,for,1.7314,7
+2026-11-30,la_liga,Santander,home,against,1.6568,7
+2026-11-30,la_liga,Santander,away,for,1.3273,7
+2026-11-30,la_liga,Santander,away,against,2.0730,7
+2026-11-30,la_liga,Sevilla,home,for,1.4874,7
+2026-11-30,la_liga,Sevilla,home,against,1.2326,7
+2026-11-30,la_liga,Sevilla,away,for,1.2030,7
+2026-11-30,la_liga,Sevilla,away,against,1.4983,7
+2026-11-30,la_liga,Sociedad,home,for,1.4814,7
+2026-11-30,la_liga,Sociedad,home,against,1.2869,7
+2026-11-30,la_liga,Sociedad,away,for,1.6068,7
+2026-11-30,la_liga,Sociedad,away,against,1.9111,7
+2026-11-30,la_liga,Valencia,home,for,1.2191,8
+2026-11-30,la_liga,Valencia,home,against,1.5093,8
+2026-11-30,la_liga,Valencia,away,for,1.1584,6
+2026-11-30,la_liga,Valencia,away,against,1.3618,6
+2026-11-30,la_liga,Vallecano,home,for,1.3959,6
+2026-11-30,la_liga,Vallecano,home,against,1.3894,6
+2026-11-30,la_liga,Vallecano,away,for,1.3615,7
+2026-11-30,la_liga,Vallecano,away,against,1.5341,7
+2026-11-30,la_liga,Villarreal,home,for,1.8180,6
+2026-11-30,la_liga,Villarreal,home,against,1.1842,6
+2026-11-30,la_liga,Villarreal,away,for,1.4001,8
+2026-11-30,la_liga,Villarreal,away,against,1.4827,8
+2026-11-30,bundesliga,Augsburg,home,for,2.1215,6
+2026-11-30,bundesliga,Augsburg,home,against,1.8287,6
+2026-11-30,bundesliga,Augsburg,away,for,1.8197,5
+2026-11-30,bundesliga,Augsburg,away,against,2.0953,5
+2026-11-30,bundesliga,Bayern Munich,home,for,2.4462,5
+2026-11-30,bundesliga,Bayern Munich,home,against,1.3747,5
+2026-11-30,bundesliga,Bayern Munich,away,for,2.0556,6
+2026-11-30,bundesliga,Bayern Munich,away,against,1.4700,6
+2026-11-30,bundesliga,Dortmund,home,for,1.7637,6
+2026-11-30,bundesliga,Dortmund,home,against,1.4917,6
+2026-11-30,bundesliga,Dortmund,away,for,1.5130,5
+2026-11-30,bundesliga,Dortmund,away,against,1.8192,5
+2026-11-30,bundesliga,Ein Frankfurt,home,for,1.9831,5
+2026-11-30,bundesliga,Ein Frankfurt,home,against,1.6357,5
+2026-11-30,bundesliga,Ein Frankfurt,away,for,1.5332,6
+2026-11-30,bundesliga,Ein Frankfurt,away,against,2.0931,6
+2026-11-30,bundesliga,Elversberg,home,for,1.7947,5
+2026-11-30,bundesliga,Elversberg,home,against,1.8036,5
+2026-11-30,bundesliga,Elversberg,away,for,1.4800,6
+2026-11-30,bundesliga,Elversberg,away,against,1.9559,6
+2026-11-30,bundesliga,FC Koln,home,for,1.8635,6
+2026-11-30,bundesliga,FC Koln,home,against,1.5674,6
+2026-11-30,bundesliga,FC Koln,away,for,1.6235,5
+2026-11-30,bundesliga,FC Koln,away,against,1.7842,5
+2026-11-30,bundesliga,Freiburg,home,for,1.8926,6
+2026-11-30,bundesliga,Freiburg,home,against,1.3792,6
+2026-11-30,bundesliga,Freiburg,away,for,1.5624,5
+2026-11-30,bundesliga,Freiburg,away,against,1.6951,5
+2026-11-30,bundesliga,Hamburg,home,for,1.6355,5
+2026-11-30,bundesliga,Hamburg,home,against,1.6816,5
+2026-11-30,bundesliga,Hamburg,away,for,1.3745,6
+2026-11-30,bundesliga,Hamburg,away,against,1.7676,6
+2026-11-30,bundesliga,Hoffenheim,home,for,1.9318,6
+2026-11-30,bundesliga,Hoffenheim,home,against,1.6983,6
+2026-11-30,bundesliga,Hoffenheim,away,for,1.6533,5
+2026-11-30,bundesliga,Hoffenheim,away,against,1.6910,5
+2026-11-30,bundesliga,Leverkusen,home,for,2.2179,5
+2026-11-30,bundesliga,Leverkusen,home,against,1.4434,5
+2026-11-30,bundesliga,Leverkusen,away,for,1.7658,6
+2026-11-30,bundesliga,Leverkusen,away,against,1.9040,6
+2026-11-30,bundesliga,M'gladbach,home,for,1.7286,5
+2026-11-30,bundesliga,M'gladbach,home,against,1.7163,5
+2026-11-30,bundesliga,M'gladbach,away,for,1.6930,6
+2026-11-30,bundesliga,M'gladbach,away,against,1.9950,6
+2026-11-30,bundesliga,Mainz,home,for,1.7983,6
+2026-11-30,bundesliga,Mainz,home,against,1.6941,6
+2026-11-30,bundesliga,Mainz,away,for,1.7359,5
+2026-11-30,bundesliga,Mainz,away,against,1.8977,5
+2026-11-30,bundesliga,Paderborn,home,for,2.0203,6
+2026-11-30,bundesliga,Paderborn,home,against,1.5463,6
+2026-11-30,bundesliga,Paderborn,away,for,1.2890,5
+2026-11-30,bundesliga,Paderborn,away,against,2.1455,5
+2026-11-30,bundesliga,RB Leipzig,home,for,2.3615,5
+2026-11-30,bundesliga,RB Leipzig,home,against,1.5084,5
+2026-11-30,bundesliga,RB Leipzig,away,for,2.0675,6
+2026-11-30,bundesliga,RB Leipzig,away,against,1.7884,6
+2026-11-30,bundesliga,Schalke 04,home,for,1.4797,5
+2026-11-30,bundesliga,Schalke 04,home,against,1.8862,5
+2026-11-30,bundesliga,Schalke 04,away,for,1.5548,6
+2026-11-30,bundesliga,Schalke 04,away,against,2.1755,6
+2026-11-30,bundesliga,Stuttgart,home,for,1.8315,5
+2026-11-30,bundesliga,Stuttgart,home,against,1.6972,5
+2026-11-30,bundesliga,Stuttgart,away,for,1.8769,6
+2026-11-30,bundesliga,Stuttgart,away,against,2.0490,6
+2026-11-30,bundesliga,Union Berlin,home,for,1.5732,6
+2026-11-30,bundesliga,Union Berlin,home,against,1.8798,6
+2026-11-30,bundesliga,Union Berlin,away,for,1.2149,5
+2026-11-30,bundesliga,Union Berlin,away,against,2.1532,5
+2026-11-30,bundesliga,Werder Bremen,home,for,1.8812,6
+2026-11-30,bundesliga,Werder Bremen,home,against,1.5965,6
+2026-11-30,bundesliga,Werder Bremen,away,for,1.5471,5
+2026-11-30,bundesliga,Werder Bremen,away,against,1.8063,5
+2026-11-30,serie_a,Atalanta,home,for,1.8680,7
+2026-11-30,serie_a,Atalanta,home,against,1.7090,7
+2026-11-30,serie_a,Atalanta,away,for,1.3381,5
+2026-11-30,serie_a,Atalanta,away,against,1.7350,5
+2026-11-30,serie_a,Bologna,home,for,1.5919,6
+2026-11-30,serie_a,Bologna,home,against,1.6023,6
+2026-11-30,serie_a,Bologna,away,for,1.6015,7
+2026-11-30,serie_a,Bologna,away,against,1.3855,7
+2026-11-30,serie_a,Cagliari,home,for,1.2747,5
+2026-11-30,serie_a,Cagliari,home,against,1.6701,5
+2026-11-30,serie_a,Cagliari,away,for,1.4545,7
+2026-11-30,serie_a,Cagliari,away,against,1.5890,7
+2026-11-30,serie_a,Como,home,for,1.6355,6
+2026-11-30,serie_a,Como,home,against,1.1075,6
+2026-11-30,serie_a,Como,away,for,1.4735,7
+2026-11-30,serie_a,Como,away,against,1.6257,7
+2026-11-30,serie_a,Fiorentina,home,for,1.6795,6
+2026-11-30,serie_a,Fiorentina,home,against,1.4498,6
+2026-11-30,serie_a,Fiorentina,away,for,1.4018,7
+2026-11-30,serie_a,Fiorentina,away,against,1.5856,7
+2026-11-30,serie_a,Frosinone,home,for,1.7784,7
+2026-11-30,serie_a,Frosinone,home,against,1.4724,7
+2026-11-30,serie_a,Frosinone,away,for,1.4982,6
+2026-11-30,serie_a,Frosinone,away,against,1.9871,6
+2026-11-30,serie_a,Genoa,home,for,1.3372,7
+2026-11-30,serie_a,Genoa,home,against,1.3871,7
+2026-11-30,serie_a,Genoa,away,for,1.2864,6
+2026-11-30,serie_a,Genoa,away,against,1.5500,6
+2026-11-30,serie_a,Inter,home,for,2.0462,7
+2026-11-30,serie_a,Inter,home,against,1.1708,7
+2026-11-30,serie_a,Inter,away,for,2.0512,6
+2026-11-30,serie_a,Inter,away,against,1.5323,6
+2026-11-30,serie_a,Juventus,home,for,1.4785,6
+2026-11-30,serie_a,Juventus,home,against,1.0492,6
+2026-11-30,serie_a,Juventus,away,for,1.4883,7
+2026-11-30,serie_a,Juventus,away,against,1.3520,7
+2026-11-30,serie_a,Lazio,home,for,1.5675,6
+2026-11-30,serie_a,Lazio,home,against,1.2711,6
+2026-11-30,serie_a,Lazio,away,for,1.5808,7
+2026-11-30,serie_a,Lazio,away,against,1.4732,7
+2026-11-30,serie_a,Lecce,home,for,1.4037,5
+2026-11-30,serie_a,Lecce,home,against,1.6531,5
+2026-11-30,serie_a,Lecce,away,for,1.3841,7
+2026-11-30,serie_a,Lecce,away,against,1.5894,7
+2026-11-30,serie_a,Milan,home,for,1.8000,6
+2026-11-30,serie_a,Milan,home,against,1.3983,6
+2026-11-30,serie_a,Milan,away,for,1.4848,6
+2026-11-30,serie_a,Milan,away,against,1.4575,6
+2026-11-30,serie_a,Monza,home,for,1.5791,6
+2026-11-30,serie_a,Monza,home,against,1.5524,6
+2026-11-30,serie_a,Monza,away,for,1.4596,7
+2026-11-30,serie_a,Monza,away,against,1.6552,7
+2026-11-30,serie_a,Napoli,home,for,1.8097,6
+2026-11-30,serie_a,Napoli,home,against,1.2334,6
+2026-11-30,serie_a,Napoli,away,for,1.5005,7
+2026-11-30,serie_a,Napoli,away,against,1.4578,7
+2026-11-30,serie_a,Parma,home,for,1.4173,7
+2026-11-30,serie_a,Parma,home,against,1.6781,7
+2026-11-30,serie_a,Parma,away,for,1.0840,6
+2026-11-30,serie_a,Parma,away,against,1.9173,6
+2026-11-30,serie_a,Roma,home,for,2.1378,7
+2026-11-30,serie_a,Roma,home,against,1.2856,7
+2026-11-30,serie_a,Roma,away,for,1.8513,6
+2026-11-30,serie_a,Roma,away,against,1.6120,6
+2026-11-30,serie_a,Sassuolo,home,for,1.3883,7
+2026-11-30,serie_a,Sassuolo,home,against,1.7030,7
+2026-11-30,serie_a,Sassuolo,away,for,1.4029,6
+2026-11-30,serie_a,Sassuolo,away,against,1.8235,6
+2026-11-30,serie_a,Torino,home,for,1.4374,7
+2026-11-30,serie_a,Torino,home,against,1.4613,7
+2026-11-30,serie_a,Torino,away,for,1.2063,6
+2026-11-30,serie_a,Torino,away,against,1.5832,6
+2026-11-30,serie_a,Udinese,home,for,1.4054,7
+2026-11-30,serie_a,Udinese,home,against,1.7819,7
+2026-11-30,serie_a,Udinese,away,for,1.3369,6
+2026-11-30,serie_a,Udinese,away,against,1.7350,6
+2026-11-30,serie_a,Venezia,home,for,1.4980,7
+2026-11-30,serie_a,Venezia,home,against,1.7038,7
+2026-11-30,serie_a,Venezia,away,for,1.4421,6
+2026-11-30,serie_a,Venezia,away,against,1.6186,6
+2026-11-30,ligue_1,Angers,home,for,1.5808,7
+2026-11-30,ligue_1,Angers,home,against,1.5071,7
+2026-11-30,ligue_1,Angers,away,for,1.2382,5
+2026-11-30,ligue_1,Angers,away,against,2.0768,5
+2026-11-30,ligue_1,Auxerre,home,for,1.4792,6
+2026-11-30,ligue_1,Auxerre,home,against,1.3989,6
+2026-11-30,ligue_1,Auxerre,away,for,1.3532,6
+2026-11-30,ligue_1,Auxerre,away,against,2.1531,6
+2026-11-30,ligue_1,Brest,home,for,2.0401,6
+2026-11-30,ligue_1,Brest,home,against,1.3016,6
+2026-11-30,ligue_1,Brest,away,for,1.4331,6
+2026-11-30,ligue_1,Brest,away,against,1.6904,6
+2026-11-30,ligue_1,Le Havre,home,for,1.5232,7
+2026-11-30,ligue_1,Le Havre,home,against,1.9148,7
+2026-11-30,ligue_1,Le Havre,away,for,1.5031,5
+2026-11-30,ligue_1,Le Havre,away,against,1.7828,5
+2026-11-30,ligue_1,Le Mans,home,for,1.5239,6
+2026-11-30,ligue_1,Le Mans,home,against,1.4551,6
+2026-11-30,ligue_1,Le Mans,away,for,1.6398,6
+2026-11-30,ligue_1,Le Mans,away,against,1.9060,6
+2026-11-30,ligue_1,Lens,home,for,1.8717,6
+2026-11-30,ligue_1,Lens,home,against,1.3647,6
+2026-11-30,ligue_1,Lens,away,for,1.4303,6
+2026-11-30,ligue_1,Lens,away,against,1.6615,6
+2026-11-30,ligue_1,Lille,home,for,1.6284,6
+2026-11-30,ligue_1,Lille,home,against,1.1585,6
+2026-11-30,ligue_1,Lille,away,for,1.2568,6
+2026-11-30,ligue_1,Lille,away,against,1.8053,6
+2026-11-30,ligue_1,Lorient,home,for,1.5407,6
+2026-11-30,ligue_1,Lorient,home,against,1.3308,6
+2026-11-30,ligue_1,Lorient,away,for,1.3396,6
+2026-11-30,ligue_1,Lorient,away,against,1.5347,6
+2026-11-30,ligue_1,Lyon,home,for,1.8814,6
+2026-11-30,ligue_1,Lyon,home,against,1.3502,6
+2026-11-30,ligue_1,Lyon,away,for,1.1170,6
+2026-11-30,ligue_1,Lyon,away,against,1.5653,6
+2026-11-30,ligue_1,Marseille,home,for,1.6671,6
+2026-11-30,ligue_1,Marseille,home,against,2.1256,6
+2026-11-30,ligue_1,Marseille,away,for,1.6704,6
+2026-11-30,ligue_1,Marseille,away,against,1.6781,6
+2026-11-30,ligue_1,Monaco,home,for,1.7768,5
+2026-11-30,ligue_1,Monaco,home,against,1.2230,5
+2026-11-30,ligue_1,Monaco,away,for,1.2556,7
+2026-11-30,ligue_1,Monaco,away,against,1.6302,7
+2026-11-30,ligue_1,Nice,home,for,1.7639,7
+2026-11-30,ligue_1,Nice,home,against,1.4725,7
+2026-11-30,ligue_1,Nice,away,for,1.3487,5
+2026-11-30,ligue_1,Nice,away,against,1.7811,5
+2026-11-30,ligue_1,Paris FC,home,for,2.0119,6
+2026-11-30,ligue_1,Paris FC,home,against,1.2424,6
+2026-11-30,ligue_1,Paris FC,away,for,1.4500,6
+2026-11-30,ligue_1,Paris FC,away,against,1.4829,6
+2026-11-30,ligue_1,Paris SG,home,for,2.0359,5
+2026-11-30,ligue_1,Paris SG,home,against,1.2203,5
+2026-11-30,ligue_1,Paris SG,away,for,2.0218,7
+2026-11-30,ligue_1,Paris SG,away,against,1.5724,7
+2026-11-30,ligue_1,Rennes,home,for,1.8198,6
+2026-11-30,ligue_1,Rennes,home,against,1.4566,6
+2026-11-30,ligue_1,Rennes,away,for,1.6904,6
+2026-11-30,ligue_1,Rennes,away,against,2.1356,6
+2026-11-30,ligue_1,Strasbourg,home,for,1.7740,5
+2026-11-30,ligue_1,Strasbourg,home,against,1.5172,5
+2026-11-30,ligue_1,Strasbourg,away,for,1.4159,7
+2026-11-30,ligue_1,Strasbourg,away,against,1.6301,7
+2026-11-30,ligue_1,Toulouse,home,for,1.8644,6
+2026-11-30,ligue_1,Toulouse,home,against,1.3262,6
+2026-11-30,ligue_1,Toulouse,away,for,1.4378,6
+2026-11-30,ligue_1,Toulouse,away,against,1.6711,6
+2026-11-30,ligue_1,Troyes,home,for,1.7574,6
+2026-11-30,ligue_1,Troyes,home,against,1.3689,6
+2026-11-30,ligue_1,Troyes,away,for,1.1543,6
+2026-11-30,ligue_1,Troyes,away,against,1.7834,6
