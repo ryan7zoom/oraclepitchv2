@@ -263,11 +263,11 @@ date,league,team,player,status,importance
 2026-12-01,epl,Brentford,Collins,out,0.19
 2026-12-01,epl,Brentford,Hickey,out,0.12
 2026-12-01,epl,Brentford,Thiago,out,0.58
-2026-12-01,epl,Brentford,Wilson,doubtful,0.28
+2026-12-01,epl,Brentford,Wilson,out,0.28
 2026-12-01,epl,Brentford,Yarmoliuk,doubtful,0.25
 2026-12-01,epl,Brighton,Boscagli,out,0.46
 2026-12-01,epl,Brighton,Dunk,out,0.31
-2026-12-01,epl,Brighton,O'Riley,doubtful,0.35
+2026-12-01,epl,Brighton,O'Riley,out,0.35
 2026-12-01,epl,Brighton,Vuskovic,doubtful,0.45
 2026-12-01,epl,Brighton,Wieffer,doubtful,0.14
 2026-12-01,epl,Brighton,Yalcouyé,out,0.35
@@ -283,13 +283,12 @@ date,league,team,player,status,importance
 2026-12-01,epl,Crystal Palace,Chadi Riad,out,0.04
 2026-12-01,epl,Crystal Palace,Disasi,out,0.28
 2026-12-01,epl,Crystal Palace,Sarr,out,0.03
-2026-12-01,epl,Crystal Palace,Tomiyasu,out,0.07
+2026-12-01,epl,Crystal Palace,Tomiyasu,doubtful,0.07
 2026-12-01,epl,Everton,Beto,out,0.11
 2026-12-01,epl,Everton,Tarkowski,out,0.37
 2026-12-01,epl,Fulham,Andersen,out,0.09
 2026-12-01,epl,Fulham,Bobb,out,0.55
 2026-12-01,epl,Fulham,Smith Rowe,out,0.07
-2026-12-01,epl,Hull,Coyle,doubtful,0.38
 2026-12-01,epl,Hull,Drameh,out,0.03
 2026-12-01,epl,Hull,Gelhardt,out,0.38
 2026-12-01,epl,Hull,Iroegbunam,out,0.20
@@ -297,14 +296,14 @@ date,league,team,player,status,importance
 2026-12-01,epl,Hull,Morita,out,0.04
 2026-12-01,epl,Leeds,Bogle,out,0.53
 2026-12-01,epl,Liverpool,Gakpo,out,0.44
-2026-12-01,epl,Liverpool,Gravenberch,doubtful,0.17
+2026-12-01,epl,Liverpool,Gravenberch,out,0.17
 2026-12-01,epl,Man City,Semenyo,out,0.33
 2026-12-01,epl,Man United,Baleba,out,0.13
 2026-12-01,epl,Man United,Maguire,out,0.41
 2026-12-01,epl,Man United,Mazraoui,doubtful,0.12
 2026-12-01,epl,Man United,Rashford,out,0.27
 2026-12-01,epl,Man United,Šeško,out,0.21
-2026-12-01,epl,Newcastle,Fernandez-Pardo,doubtful,0.24
+2026-12-01,epl,Newcastle,Fernandez-Pardo,out,0.24
 2026-12-01,epl,Newcastle,Joelinton,out,0.14
 2026-12-01,epl,Newcastle,Steur,doubtful,0.15
 2026-12-01,epl,Newcastle,Woltemade,out,0.06

@@ -1,13 +1,13 @@
 {
-  "run_at": "2026-12-01T12:51:40.231144+00:00",
+  "run_at": "2026-12-01T22:09:17.413703+00:00",
   "epl": {
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 0,
+    "espn_created": 1,
     "unmatched_espn_names": [],
-    "rows_total": 2020,
-    "latest_match": "2026-11-29",
+    "rows_total": 2021,
+    "latest_match": "2026-12-01",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -23,7 +23,7 @@
   },
   "la_liga": {
     "errors": [],
-    "odds_rows": 1,
+    "odds_rows": 0,
     "espn_filled": 0,
     "espn_created": 0,
     "unmatched_espn_names": [],
@@ -65,7 +65,7 @@
   },
   "serie_a": {
     "errors": [],
-    "odds_rows": 2,
+    "odds_rows": 0,
     "espn_filled": 0,
     "espn_created": 0,
     "unmatched_espn_names": [],
