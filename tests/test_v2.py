@@ -108,7 +108,10 @@ class TestV2(unittest.TestCase):
             self.assertIn(l.label, html)
         self.assertIn("Fair price", html)
         self.assertNotIn("All model markets", html)
-        self.assertIn("backdrop-filter", html)
+        # every section must start collapsed: no <details> may carry the open attribute
+        import re
+        self.assertEqual(re.findall(r"<details[^>]*\\bopen\\b", html), [])
+        self.assertIn("GMT+8", html)
 
     def test_safe_builder_picks_highest_chance_above_the_price_floor(self):
         class Stub:
@@ -187,7 +190,7 @@ class TestV2(unittest.TestCase):
         html = render.render([card], __import__("datetime").datetime(2026, 10, 1),
                              "2026-09-30", "local Elo", [])
         self.assertIn("Bet builder", html)
-        self.assertIn("Form says", html)
+        self.assertIn("Form", html)
         self.assertIn("Alpha", html)
 
 

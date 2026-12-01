@@ -15,8 +15,8 @@ No Champions League. No handicaps inside the builder.
 
 The schedule is split deliberately:
 
-- **Daily (04:00 UTC):** results, closing odds, Premier League injuries, fixtures, predictions, builder, page.
-- **Weekly (Monday 05:00 UTC):** fresh ClubElo and xG rating snapshots.
+- **Every 12 hours (08:00 and 20:00 GMT+8):** results, closing odds, Premier League injuries, fixtures, predictions, builder, page.
+- **Weekly (Monday 13:00 GMT+8):** fresh ClubElo and xG rating snapshots.
 - **Manual daily run:** can force the ratings refresh with the `refresh_ratings` input, or run the weekly workflow manually.
 
 ```

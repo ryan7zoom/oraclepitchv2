@@ -32,6 +32,10 @@ DEFAULT_JSON = "data/v2/latest.json"
 DEFAULT_HTML = "docs/index.html"
 
 
+def _aware(dt: datetime) -> datetime:
+    return dt if dt.tzinfo else dt.replace(tzinfo=GMT8)
+
+
 def _pick_text(pred: goals.GoalPrediction) -> str:
     r = pred.result()
     best = max(r, key=r.get)
@@ -157,7 +161,7 @@ def _parlays(cards: List[dict], now: datetime) -> List[dict]:
     by_day: Dict[str, List[dict]] = {}
     for c in cards:
         ko = c.get("kickoff_dt")
-        if ko is not None and ko <= now:
+        if ko is not None and _aware(ko) <= now:
             continue
         by_day.setdefault(c["date"], []).append({
             "label": f"{display(c['home'])} v {display(c['away'])}",
@@ -177,7 +181,7 @@ def _best_trends(cards: List[dict], now: datetime) -> List[dict]:
     days: Dict[str, Dict[str, List[dict]]] = {}
     for c in sorted(cards, key=lambda c: (c["date"], c["kickoff"])):
         ko = c.get("kickoff_dt")
-        if (ko is not None and ko <= now) or not c["trends"]:
+        if (ko is not None and _aware(ko) <= now) or not c["trends"]:
             continue
         days.setdefault(c["date"], {}).setdefault(c["league"], []).append(
             {"match": f"{display(c['home'])} v {display(c['away'])}",
@@ -196,6 +200,8 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
         n_sim: int = 12000, now: datetime = None,
         ledger_path: str = "data/v2/ledger.csv") -> dict:
     now = now or datetime.now(timezone.utc)
+    # Drop games that have already kicked off: no predictions, trends or parlays for them.
+    fixtures = [f for f in fixtures if f.kickoff is None or _aware(f.kickoff) > now]
     xg_snapshot, xg_date = ratings.load()
     book = TeamBook.from_dir(data_dir, xg_snapshot=xg_snapshot)
     injuries = InjuryBook.load()
@@ -266,7 +272,7 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
 
 def main():
     p = argparse.ArgumentParser(description="Build the v2 prediction page")
-    p.add_argument("--date", default=None, help="YYYY-MM-DD (default: today UTC)")
+    p.add_argument("--date", default=None, help="YYYY-MM-DD (default: today, GMT+8)")
     p.add_argument("--days", type=int, default=3)
     p.add_argument("--fixtures", default=None, help="JSON fixture list (testing)")
     p.add_argument("--data-dir", default="data/matches")
@@ -276,7 +282,7 @@ def main():
     p.add_argument("--sims", type=int, default=12000)
     a = p.parse_args()
 
-    today = (date.fromisoformat(a.date) if a.date else datetime.now(timezone.utc).date())
+    today = (date.fromisoformat(a.date) if a.date else datetime.now(GMT8).date())
     if a.fixtures:
         fixtures = from_json(a.fixtures)
         warnings = []
