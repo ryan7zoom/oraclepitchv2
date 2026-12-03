@@ -8,7 +8,7 @@ This document explains everything the project contains and how it works. It uses
 
 ## The Big Idea
 
-Think of a friend who loves football and has a huge notebook. Every time two teams are about to play, he opens the notebook and asks himself some questions:
+A friend who loves football and has a huge notebook. Every time two teams are about to play, he opens the notebook and asks himself some questions:
 
 - How have these two teams played over the last few months?
 - Is one of them much stronger than the other?
