@@ -351,3 +351,41 @@ Please never risk money that you cannot afford to lose.
 ## Summary
 
 OraclePitch reads thousands of old football matches, gives every team a fair strength score, and uses those scores to work out how many goals each team will probably score in an upcoming match. It then plays that match 12,000 times in its head to see how corners, shots, and cards behave, and builds bundles of events that are likely to happen together. It does all of this automatically every day, shows the results on a web page, writes down every guess before the match starts, and checks itself honestly afterwards.
+
+---
+
+## Changes in this version
+
+- **Cards are gone.** Cards are too high-variance to price honestly (referee mood, how a match unfolds), so they no longer appear in trends, parlays, builders or the match page.
+- **Trends are tighter.** A trend now needs the model's chance for that exact match to be between 55% and 78%, so near-certain "chalk" lines are dropped. "Team to score 1+" is still a trend (up to 92%), because the model is well calibrated there.
+- **Parlays are less safe.** Every parlay must pay a fair price of at least 3.00 (it was 1.75), and no single leg may be above 80%. Within those rules it is still the most likely parlay.
+- **Pick your bets.** Each match has a panel where you tick any markets. Goal markets are combined exactly from the score grid. Halves, corners and shots are multiplied as if independent, and the panel says so.
+- **Half-time markets** (team to score in the 2nd half, 1st/2nd-half goals) use the league's second-half share of goals. A team-specific split was tested over the last season in five leagues and did slightly worse, so it is switched off.
+- **Why lines.** Every row says why: expected goals and what happened in the last 5 games.
+- **Model vs market.** If you add a free key from the-odds-api.com as a GitHub secret named `ODDS_API_KEY`, the page shows the bookmakers' consensus chance (margin removed) next to the model's, and lists where the model likes an outcome more than the market. Without a key this part is simply off. In testing the model is still behind the closing market, so a gap means "look closer", not "bet it".
+- **Rest days** (league games only) are shown as context, not used by the model. Over 8,440 league matches, the home team with less rest actually did slightly better, because the busiest teams are often the strongest. Cup and European games are not in the data.
+- **Fair price on trends.** Trend rows with a "today" chance show the fair price (1 divided by the chance).
+
+### What is still missing
+
+Referee and foul data, goal minutes (late goals), player-level props, lineups and news. These need data sources that are not in the project yet.
+
+### Why your price and the bookmaker's price can be far apart
+
+Measured on 2,360 past matches (`python -m engine.v2.calibrate`, shown on the page as "Can I trust a price gap?"):
+
+- When the model rated an outcome 10+ points above the bookmakers' closing price, it said 49%, the market said 35%, and it **actually happened 35%**. The market was right. Large gaps are mostly model error, not value.
+- The model's log loss was 0.992 against the market's 0.971, and mixing the model into the market made it worse at every weight.
+- "Team to score 1+" chances are well calibrated (said 80%, got 80%), so those are fair to use.
+- Bookmaker margin is about 5% on match result and over/under 2.5. A price a bit under fair is normal.
+- Real gaps usually mean information the model lacks (lineups, injuries, rotation, news), or a market defined differently (extra time, lines, voids).
+
+Absences are automatic. The Premier League uses the FPL feed (with player value). For La Liga, Bundesliga, Serie A, Ligue 1 and Saudi, `python -m engine.v2.absences` pulls injuries from API-Football every day. It needs one free key (api-football.com, 100 requests a day, about 15 used) saved as a GitHub secret named `API_FOOTBALL_KEY`. Without the key those leagues just stay neutral. Because the feed gives no player value, every absence counts a flat, deliberately small amount.
+
+### Fixed in this version
+
+- **Old injury snapshots were being added together.** `data/injuries.csv` keeps one snapshot per day, and the model summed all of them, so one absence could count many times and many Premier League teams were pushed to the 0.80 floor. Now only the newest fresh snapshot counts (older than 4 days is ignored). Premier League chances will shift because of this.
+
+### New design
+
+Midnight indigo with a violet and cyan accent (light mode is cool white). Home, draw and away have their own colours in a stacked bar, which is the standard way win probabilities are drawn on sports sites. Each match also has a scoreline heat map (home goals down, away goals across).

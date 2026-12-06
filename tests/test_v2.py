@@ -194,6 +194,99 @@ class TestV2(unittest.TestCase):
         self.assertIn("Alpha", html)
 
 
+class HalvesTests(unittest.TestCase):
+    def test_half_markets_are_valid_probabilities(self):
+        from datetime import date
+        from engine.v2 import halves
+        from engine.v2.features import TeamBook
+        ms = []
+        for i in range(60):
+            ms.append(Match("epl", 2026, date(2026, 1, 1) + timedelta(days=i),
+                            "A" if i % 2 else "B", "B" if i % 2 else "A",
+                            ft_h=2, ft_a=1, ht_h=1, ht_a=0))
+        book = TeamBook({"epl": ms})
+        out = halves.markets(book, "epl", "A", "B", date(2026, 6, 1), 1.5, 1.2, "A", "B")
+        self.assertTrue(out)
+        for m in out:
+            self.assertGreaterEqual(m["prob"], 0.0)
+            self.assertLessEqual(m["prob"], 1.0)
+        by = {m["label"]: m["prob"] for m in out}
+        self.assertGreater(by["1st half over 0.5 goals"], by["1st half over 1.5 goals"])
+        self.assertGreater(by["A to score in the 2nd half"], 0.4)
+
+
+class MarketTests(unittest.TestCase):
+    def _event(self, books):
+        return {"home_team": "H", "away_team": "A", "bookmakers": [
+            {"key": f"b{i}", "markets": [
+                {"key": "h2h", "outcomes": [{"name": "H", "price": h}, {"name": "Draw", "price": d}, {"name": "A", "price": a}]},
+                {"key": "totals", "outcomes": [{"name": "Over", "point": 2.5, "price": o}, {"name": "Under", "point": 2.5, "price": u}]}]}
+            for i, (h, d, a, o, u) in enumerate(books)]}
+
+    def test_consensus_removes_margin_and_sums_to_one(self):
+        from engine.v2 import market
+        ev = self._event([(2.0, 3.5, 4.0, 1.9, 1.9)] * 3)
+        c = market.consensus(ev)
+        self.assertAlmostEqual(c["H"] + c["D"] + c["A"], 1.0, places=6)
+        self.assertAlmostEqual(c["over25"] + c["under25"], 1.0, places=6)
+        self.assertAlmostEqual(c["over25"], 0.5, places=6)
+        self.assertEqual(c["books"], 3)
+
+    def test_too_few_books_gives_no_consensus(self):
+        from engine.v2 import market
+        self.assertIsNone(market.consensus(self._event([(2.0, 3.5, 4.0, 1.9, 1.9)] * 2)))
+
+    def test_cards_are_not_used_anywhere(self):
+        from engine.v2 import trends, parlays
+        self.assertNotIn("cards", trends.STATS)
+        self.assertGreaterEqual(parlays.MIN_FAIR, 3.0)
+
+
+class CalibrateTests(unittest.TestCase):
+    def test_analyse_buckets_and_gap_bands(self):
+        from engine.v2 import calibrate
+        rows = []
+        for i in range(400):
+            hit = i % 3 == 0
+            rows.append({"model": {"H": 0.5, "D": 0.25, "A": 0.25}, "out": "H" if hit else "A",
+                         "mkt": {"H": 0.35, "D": 0.3, "A": 0.35}, "over": 0.55, "aover": i % 2 == 0,
+                         "btts": 0.55, "abtts": i % 2 == 0, "h05": 0.8, "a05": 0.7,
+                         "ah": 1 if i % 5 else 0, "aa": 1})
+        res = calibrate.analyse(rows)
+        self.assertEqual(res["n"], 400)
+        self.assertTrue(res["gap_bands"])
+        self.assertTrue(res["team_to_score"])
+        self.assertEqual([b["w"] for b in res["blend"]][0], 0.0)
+
+    def test_team_to_score_is_a_trend_family_again(self):
+        from engine.v2 import trends
+        self.assertGreater(trends.SCORED_CAP, trends.CHALK_CAP)
+
+
+class AbsencesTests(unittest.TestCase):
+    def test_only_newest_fresh_snapshot_counts(self):
+        rows = [
+            {"date": "2026-12-01", "league": "epl", "team": "A", "player": "x", "status": "out", "importance": "1"},
+            {"date": "2026-12-05", "league": "epl", "team": "A", "player": "y", "status": "out", "importance": "0.5"},
+            {"date": "2026-12-05", "league": "serie_a", "team": "B", "player": "z", "status": "out", "importance": "1"},
+        ]
+        ib = InjuryBook(rows)
+        self.assertAlmostEqual(ib.factor("epl", "A", date(2026, 12, 6)), 1 - 0.06 * 0.5)   # old day ignored
+        self.assertEqual(ib.factor("epl", "A", date(2026, 12, 20)), 1.0)                    # stale snapshot ignored
+
+    def test_parse_api_football_payload(self):
+        from engine.v2 import absences
+        class R:
+            def resolve(self, n): return {"Inter": "Inter"}.get(n)
+        items = [{"player": {"name": "P1", "type": "Missing Fixture"}, "team": {"name": "Inter"}},
+                 {"player": {"name": "P2", "type": "Questionable"}, "team": {"name": "Inter"}},
+                 {"player": {"name": "P1", "type": "Missing Fixture"}, "team": {"name": "Inter"}},
+                 {"player": {"name": "P3", "type": "Missing Fixture"}, "team": {"name": "Nobody FC"}}]
+        rows, missed = absences.parse(items, R(), "serie_a", date(2026, 12, 6))
+        self.assertEqual([(r["player"], r["status"]) for r in rows], [("P1", "out"), ("P2", "doubtful")])
+        self.assertEqual(missed, ["Nobody FC"])
+
+
 if __name__ == "__main__":
     unittest.main()
 
