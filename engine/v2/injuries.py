@@ -23,6 +23,7 @@ PATH = "data/injuries.csv"
 OUT_FACTOR = 0.06          # each "importance unit" out removes 6% of a team's threat
 DOUBT_FACTOR = 0.03
 FLOOR = 0.80
+STALE_DAYS = 4             # ignore a league's absences if its newest snapshot is older than this
 
 
 class InjuryBook:
@@ -36,8 +37,29 @@ class InjuryBook:
         with open(path, newline="", encoding="utf-8") as f:
             return cls(list(csv.DictReader(f)))
 
+    def _snapshot(self, league: str, as_of: date):
+        """Only the newest snapshot day (<= as_of) counts, and only if it is fresh.
+        The file keeps daily history; adding old days together would count one
+        absence many times."""
+        latest = None
+        for r in self.rows:
+            if r.get("league") != league:
+                continue
+            try:
+                d = date.fromisoformat(r.get("date", ""))
+            except (ValueError, TypeError):
+                continue
+            if d <= as_of and (latest is None or d > latest):
+                latest = d
+        if latest is None or (as_of - latest).days > STALE_DAYS:
+            return None
+        return latest
+
     def factor(self, league: str, team: str, as_of: date) -> float:
         loss = 0.0
+        snap = self._snapshot(league, as_of)
+        if snap is None:
+            return 1.0
         for r in self.rows:
             if r.get("league") != league or r.get("team") != team:
                 continue
@@ -46,7 +68,7 @@ class InjuryBook:
                 imp = float(r.get("importance", 0) or 0)
             except (ValueError, TypeError):
                 continue
-            if d > as_of:
+            if d != snap:
                 continue
             status = (r.get("status") or "").lower()
             if status == "out":

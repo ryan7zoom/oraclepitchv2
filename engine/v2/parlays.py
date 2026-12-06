@@ -7,7 +7,7 @@ Rules
   * 2 or 3 games per parlay.
   * Every game contributes at least 2 legs (up to 5, same slots as shapes.py,
     never two legs from the same slot, so nothing can conflict).
-  * The combined fair price of the whole parlay is at least MIN_FAIR (1.75).
+  * The combined fair price of the whole parlay is at least MIN_FAIR (3.00), and no single leg above MAX_LEG (0.80).
     No upper cap.
   * Best = highest combined chance; ties (within TIE) go to the parlay that leans
     on fewer form-based legs, then fewer legs, then fewer games.
@@ -34,9 +34,10 @@ from engine.v2 import shapes
 
 MIN_GAMES, MAX_GAMES = 2, 3
 MIN_LEGS_PER_GAME, MAX_LEGS_PER_GAME = 2, 5
-MIN_FAIR = 1.75
+MIN_FAIR = 3.00
 MAX_JOINT = 1.0 / MIN_FAIR
 GAME_MATTER = 0.05
+MAX_LEG = 0.80
 TIE = 0.005
 SHOW = 8
 MAX_SHARED = 3
@@ -51,6 +52,8 @@ def game_options(sim, slots) -> List[dict]:
     for pick in product(*[[None] + opts for opts in slots]):
         legs = [x for x in pick if x is not None]
         if not (MIN_LEGS_PER_GAME <= len(legs) <= MAX_LEGS_PER_GAME) or shapes._redundant(legs):
+            continue
+        if any(l.prob > MAX_LEG for l in legs):       # no near-certain padding legs
             continue
         j = shapes._joint(sim, legs)
         if j <= 0 or not shapes._all_matter(sim, legs, j):

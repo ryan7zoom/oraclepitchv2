@@ -5,34 +5,38 @@ The v2 match dashboard, Apple-style glass.
 
 Each match is one frosted card. Opened, it shows the safe-style bet builder
 first (one combined bet, the combined chance as a ring), then the prediction,
-the history-based form notes, the older goals/corners/cards builders and the
-most-corners / most-cards table.
+the history-based form notes, the older goals/corners/shots builders and the
+most-corners table. Cards are not used anywhere (too high-variance).
 """
 
+import json
 from datetime import datetime
 from html import escape
 from typing import Dict, List
 
 from engine.trends.names import display
 from engine.v2.features import LEAGUE_NAMES
+from engine.v2 import picker
 
 LIGHT = (
-    "--bg:#f1f2ec;--ink:#14201b;--mute:#5a675f;--faint:#8c978f;"
-    "--glass:#ffffff;--glass2:#ffffff;--inner:#f6f7f2;"
-    "--edge:#dfe3d9;--hi:transparent;--line:#e3e6dd;"
-    "--accent:#0f6b4f;--accent-soft:rgba(15,107,79,.10);--ok:#0f8a5f;--ok-soft:rgba(15,138,95,.12);"
-    "--warn:#d9731a;--bad:#d64545;--track:#e2e6dc;--hole:#ffffff;"
-    "--shadow:0 1px 0 rgba(20,32,27,.04),0 6px 20px rgba(20,32,27,.06);"
-    "--pitch:#0f4d3a;--pitch2:#0b3a2c;--chalk:#f4f6ee;color-scheme:light"
+    "--bg:#f4f5ff;--ink:#14122e;--mute:#5b5878;--faint:#9391ad;"
+    "--glass:#ffffff;--glass2:#ffffff;--inner:#f0f1fc;"
+    "--edge:#e1e2f3;--hi:transparent;--line:#e6e7f5;"
+    "--accent:#5b3df5;--accent-soft:rgba(91,61,245,.10);--ok:#059669;--ok-soft:rgba(5,150,105,.12);"
+    "--warn:#d97706;--bad:#e11d48;--track:#e3e4f4;--hole:#ffffff;"
+    "--home:#0891b2;--draw:#a8a6c0;--away:#e11d48;"
+    "--shadow:0 1px 0 rgba(20,18,46,.04),0 8px 28px rgba(60,40,160,.09);"
+    "--pitch:#2a1a8c;--pitch2:#120c4a;--chalk:#f6f5ff;color-scheme:light"
 )
 DARK = (
-    "--bg:#0a1310;--ink:#e9f0ea;--mute:#98a89e;--faint:#66756c;"
-    "--glass:#111d18;--glass2:#14231d;--inner:#0e1915;"
-    "--edge:#1f332a;--hi:transparent;--line:#1d3027;"
-    "--accent:#5fd6a0;--accent-soft:rgba(95,214,160,.12);--ok:#5fd6a0;--ok-soft:rgba(95,214,160,.13);"
-    "--warn:#f0a04b;--bad:#ff7b72;--track:#213a2f;--hole:#111d18;"
-    "--shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.35);"
-    "--pitch:#0d3a2c;--pitch2:#082a20;--chalk:#e9f0ea;color-scheme:dark"
+    "--bg:#07081a;--ink:#eceafc;--mute:#a09db8;--faint:#6d6a88;"
+    "--glass:#101230;--glass2:#14173a;--inner:#0c0e26;"
+    "--edge:#23265a;--hi:transparent;--line:#1d2050;"
+    "--accent:#9d7bff;--accent-soft:rgba(157,123,255,.14);--ok:#34d399;--ok-soft:rgba(52,211,153,.14);"
+    "--warn:#fbbf24;--bad:#fb7185;--track:#242859;--hole:#101230;"
+    "--home:#22d3ee;--draw:#6d6a88;--away:#fb7185;"
+    "--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 36px rgba(0,0,0,.45);"
+    "--pitch:#241680;--pitch2:#0a0a2e;--chalk:#eceafc;color-scheme:dark"
 )
 
 BASE_CSS = """
@@ -197,6 +201,36 @@ document.querySelectorAll('details.daygrp').forEach(function(g){var s=false;g.qu
 })();
 """
 
+DESIGN_CSS = """
+/* masthead: aurora instead of pitch lines */
+.mast{background:radial-gradient(60% 120% at 12% 0%,rgba(139,92,246,.55),transparent 60%),
+radial-gradient(50% 110% at 92% 30%,rgba(34,211,238,.38),transparent 62%),
+linear-gradient(180deg,var(--pitch),var(--pitch2));border-bottom:0}
+.mast::before{background:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.5px) 0 0/22px 22px;opacity:.5}
+h1{background:linear-gradient(90deg,#fff,#c9b8ff 55%,#7ee8fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* cards */
+.glass{border-radius:18px}
+details.m{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+details.m:hover{transform:translateY(-2px);border-color:var(--accent)}
+details.m[open]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.chips button.on{background:linear-gradient(135deg,#7c4dff,#22d3ee);border-color:transparent;color:#fff}
+/* win / draw / away bar */
+.bar{height:10px;border-radius:6px;gap:3px}.bar i{border-radius:6px}
+.pcts span{position:relative}
+.pcts span:nth-child(1) b{color:var(--home)}.pcts span:nth-child(3) b{color:var(--away)}
+/* scoreline heat map */
+.heat{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;max-width:360px;margin:8px 0 6px}
+.hx{display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--faint);font-weight:600}
+.hc{aspect-ratio:1/.78;display:flex;align-items:center;justify-content:center;border-radius:7px;font-size:11px;font-weight:700;
+font-variant-numeric:tabular-nums;color:var(--ink);background:color-mix(in srgb,var(--accent) var(--v),var(--inner))}
+/* ticket cards and section accents */
+.ticket,.bps-sec{border-left:3px solid var(--accent)}
+.sec{letter-spacing:.08em;color:var(--accent)}
+.tr .h{background:var(--accent-soft);color:var(--accent)}
+"""
+CSS = CSS + picker.CSS + ".tr .h.up{color:var(--ok);background:var(--ok-soft)}.tr .h.dn{color:var(--warn)}" + DESIGN_CSS
+JS = JS + picker.JS
+
 
 def _pct(x: float) -> str:
     return f"{x * 100:.0f}%"
@@ -207,9 +241,33 @@ def _money(x: float) -> str:
 
 
 def _bar(r: Dict[str, float]) -> str:
-    return (f'<div class="bar"><i style="width:{r["H"]*100:.1f}%;background:var(--accent)"></i>'
-            f'<i style="width:{r["D"]*100:.1f}%;background:var(--faint)"></i>'
-            f'<i style="width:{r["A"]*100:.1f}%;background:var(--warn)"></i></div>')
+    return (f'<div class="bar"><i style="width:{r["H"]*100:.1f}%;background:var(--home)"></i>'
+            f'<i style="width:{r["D"]*100:.1f}%;background:var(--draw)"></i>'
+            f'<i style="width:{r["A"]*100:.1f}%;background:var(--away)"></i></div>')
+
+
+def _heat(card: dict) -> str:
+    """Scoreline heat map: how likely each exact score is (home goals down, away goals across)."""
+    pred = card.get("pred")
+    if pred is None:
+        return ""
+    g, n = pred.grid, min(6, len(pred.grid))
+    mx = max(g[i][j] for i in range(n) for j in range(n)) or 1.0
+    top = sorted(((g[i][j], i, j) for i in range(n) for j in range(n)), reverse=True)[:3]
+    rows = ['<span class="hx"></span>' + "".join(f'<span class="hx">{j}</span>' for j in range(n))]
+    for i in range(n):
+        cells = ""
+        for j in range(n):
+            v = g[i][j]
+            label = f"{v * 100:.0f}" if v >= 0.04 else ""
+            cells += (f'<span class="hc" style="--v:{v / mx * 100:.0f}%" '
+                      f'title="{i}-{j}: {v * 100:.1f}%">{label}</span>')
+        rows.append(f'<span class="hx">{i}</span>{cells}')
+    best = ", ".join(f"{i}\u2013{j} ({v * 100:.0f}%)" for v, i, j in top)
+    return ('<div class="sec">Scoreline map</div>'
+            f'<div class="heat" style="--n:{n + 1}">{"".join(rows)}</div>'
+            f'<div class="small">{escape(card.get("home_name", ""))} goals down, '
+            f'{escape(card.get("away_name", ""))} goals across. Most likely: {best}.</div>')
 
 
 def _form_dots(s: str) -> str:
@@ -300,8 +358,8 @@ def _trend_row(t: dict) -> str:
     chip = ""
     if m is not None:
         cls = "ok" if m >= 0.65 else "warn"
-        chip = (f'<span class="mp {cls}" title="Opponent-adjusted chance for this match">'
-                f'today {m*100:.0f}%</span>')
+        chip = (f'<span class="mp {cls}" title="Opponent-adjusted chance for this match. Fair price = 1 / chance">'
+                f'today {m*100:.0f}% &middot; fair {1/m:.2f}</span>') if m > 0 else ""
     return (f'<div class="tr"><span class="h">{t["hits"]}/{t["window"]}</span>'
             f'<span class="tx">{escape(t["text"])}<small>{escape(t.get("support") or t["label"])}</small></span>{chip}</div>')
 
@@ -358,7 +416,10 @@ def _match_html(card: dict) -> str:
   <div class="pcts"><span>Home<b>{_pct(r['H'])}</b></span><span>Draw<b>{_pct(r['D'])}</b></span><span>Away<b>{_pct(r['A'])}</b></span></div>
  </summary>
  <div class="body">
+  {_ctx_line(card)}
+  {_heat(card)}
   {_safe_html(sh)}
+  {picker.html(card)}
   {_last5_html(card)}
   <div class="sec">Prediction</div>
   <div class="pick"><b>{escape(pick)}</b><br>
@@ -368,11 +429,11 @@ def _match_html(card: dict) -> str:
    <div><div class="small"><b>Team</b></div>{team_notes or notes}</div>
    <div><div class="small"><b>Match total</b></div>{match_notes}</div>
   </div>
-  <details class="more"><summary>Bet builder (goals, corners, cards)</summary><div class="inside">
+  <details class="more"><summary>Bet builder (older version: goals, corners, shots)</summary><div class="inside">
   {_builder_html(best, f"Best {len(best.legs)}-leg same-game builder") if best.legs else ''}
   {_builder_html(safe, "Safer 3-leg version") if safe.legs and best.legs and len(safe.legs) < len(best.legs) else ""}
   </div></details>
-  <div class="sec">Most corners / most cards</div>
+  <div class="sec">Most corners</div>
   {_most_table(card.get('most', []))}
  </div>
 </details>"""
@@ -413,10 +474,74 @@ def _parlays_html(best) -> str:
     return "".join(out)
 
 
+def _radar_html(radar) -> str:
+    if not radar:
+        return ""
+    rows = "".join(
+        f'<div class="tr"><span class="h {"up" if r["gap"] > 0 else "dn"}">{r["gap"] * 100:+.0f}</span>'
+        f'<span class="tx">{escape(r["label"])} <small>{escape(r["match"])} &middot; {escape(str(r["date"]))} {escape(str(r["kickoff"]))}'
+        f' &middot; model {r["model"] * 100:.0f}% vs market {r["market"] * 100:.0f}%</small></span></div>'
+        for r in radar)
+    return ('<details class="bps-sec glass" open><summary><h2>Where the model and the market disagree</h2>'
+            f'<small>{len(radar)} gaps</small></summary>'
+            '<p class="caption">Points = model chance minus the bookmakers&rsquo; consensus (margin removed). '
+            'Past gaps of 6+ points were usually the model being wrong (see &ldquo;Can I trust a price gap?&rdquo;). '
+            'Treat a gap as &ldquo;check lineups and news&rdquo;, not &ldquo;bet it&rdquo;.</p>'
+            f'{rows}</details>')
+
+
+def _trust_html() -> str:
+    """'Can I trust a price gap?' from data/v2/calibration.json (written by engine.v2.calibrate)."""
+    try:
+        with open("data/v2/calibration.json", encoding="utf-8") as f:
+            c = json.load(f)
+    except (OSError, ValueError):
+        return ""
+    bands = c.get("gap_bands") or []
+    if not bands:
+        return ""
+    rows = "".join(
+        f'<div class="tr"><span class="h">{b["lo"] * 100:.0f}+ pts</span><span class="tx">'
+        f'Model said {b["model"] * 100:.0f}%, market said {b["market"] * 100:.0f}%, '
+        f'<b>actually happened {b["actual"] * 100:.0f}%</b> <small>{b["n"]} outcomes</small></span></div>'
+        for b in bands)
+    sc = c.get("team_to_score") or []
+    cal = "".join(f'<span class="mp">{b["lo"] * 100:.0f}-{b["hi"] * 100:.0f}%: said {b["model"] * 100:.0f}, '
+                  f'got {b["actual"] * 100:.0f}</span> ' for b in sc)
+    bl = {round(x["w"], 2): x["logloss"] for x in c.get("blend") or []}
+    verdict = ""
+    if 0.0 in bl and 1.0 in bl:
+        verdict = (f'<p class="caption">Log loss on the same {c["n_market"]} matches: market alone {bl[0.0]:.3f}, '
+                   f'model alone {bl[1.0]:.3f} (lower is better). Giving the model any weight made it worse.</p>')
+    return ('<details class="bps-sec glass"><summary><h2>Can I trust a price gap?</h2>'
+            f'<small>{c["n_market"]} past matches</small></summary>'
+            '<p class="caption">When the model rated an outcome above the bookmakers&rsquo; closing price, '
+            'who was right?</p>'
+            f'{rows}{verdict}'
+            '<p class="caption">Team to score 1+ is well calibrated, so those chances are fair to use: '
+            f'{cal}</p>'
+            '<p class="caption">Bookmaker margin is also built into every price (about 5% on match result and '
+            'over/under 2.5, more on props), so a price a little under fair is normal, not a trap.</p></details>')
+
+
+def _ctx_line(card: dict) -> str:
+    rest = card.get("rest") or {}
+    h, a = rest.get("home") or {}, rest.get("away") or {}
+    bits = []
+    if h and a:
+        bits.append(f'League rest {h["days"]}d v {a["days"]}d')
+        if h["n14"] >= 4 or a["n14"] >= 4:
+            bits.append(f'games in 14 days {h["n14"]} v {a["n14"]}')
+    m = card.get("market")
+    if m:
+        bits.append(f'Market {m["H"] * 100:.0f}/{m["D"] * 100:.0f}/{m["A"] * 100:.0f} ({m["books"]} books)')
+    return f'<div class="small">{" &middot; ".join(bits)}</div>' if bits else ""
+
+
 def render(cards: List[dict], generated_at: datetime, data_through: str,
            model_source: str, warnings: List[str], tz_label: str = "GMT+8",
            record: dict = None, backtest: dict = None, best_parlays: list = None,
-           best_trends: list = None) -> str:
+           best_trends: list = None, radar: list = None) -> str:
     leagues = [lg for lg in LEAGUE_NAMES if any(c["league"] == lg for c in cards)]
     chips = '<button class="glass on" data-l="all">All</button>' + "".join(
         f'<button class="glass" data-l="{lg}">{escape(LEAGUE_NAMES[lg])}</button>' for lg in leagues)
@@ -469,6 +594,8 @@ def render(cards: List[dict], generated_at: datetime, data_through: str,
 <span class="stamp">Updated {generated_at.strftime('%a %d %b, %H:%M')} {escape(tz_label)}</span></div>
 <button id="theme" class="glass">Dark mode</button></div></header>
 {rec}
+{_radar_html(radar)}
+{_trust_html()}
 {_trends_html(best_trends)}
 {_parlays_html(best_parlays)}
 <div class="chips">{chips}</div>

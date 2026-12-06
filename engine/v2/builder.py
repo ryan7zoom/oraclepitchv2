@@ -148,8 +148,7 @@ def _form_legs(cands: Sequence[FormCandidate]) -> List[Leg]:
 
 def _most_legs(sim: Sim, home: str, away: str) -> List[Leg]:
     out = []
-    for kind, ch, ca, label in (("most_corners", "c_h", "c_a", "most corners"),
-                                ("most_cards", "yc_h", "yc_a", "most cards")):
+    for kind, ch, ca, label in (("most_corners", "c_h", "c_a", "most corners"),):
         a, b = sim.column(ch), sim.column(ca)
         ph, pa = float((a > b).mean()), float((b > a).mean())
         for side, p, name in (("home", ph, home), ("away", pa, away)):

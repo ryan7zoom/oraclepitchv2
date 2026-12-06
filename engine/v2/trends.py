@@ -27,10 +27,11 @@ from engine.v2.features import TeamBook
 MIN_WINDOW, MAX_WINDOW = 10, 21
 MIN_HIT_RATE = 0.60       # the line was cleared in most games, by the team and by the opponent's games
 Z = 1.645
-MODEL_MIN, CHALK_CAP = 0.50, 0.85       # the model's chance for THIS match
+MODEL_MIN, CHALK_CAP = 0.55, 0.78       # the model's chance for THIS match
+SCORED_CAP = 0.92                       # "team to score" is naturally short-priced; the model is well calibrated there
 MIN_OPP_GAMES = 8
 MAX_PER_MATCH = 5
-STATS = ("sot", "shots", "corners", "cards")
+STATS = ("sot", "shots", "corners")      # cards deliberately excluded: too high-variance
 WORDS = {"sot": "shots on target", "shots": "shots", "corners": "corners", "cards": "cards"}
 COLS = {"sot": ("sot_h", "sot_a"), "shots": ("sh_h", "sh_a"),
         "corners": ("co_h", "co_a"), "cards": ("yc_h", "yc_a")}
@@ -171,7 +172,8 @@ def team_trends(book: TeamBook, league: str, team: str, name: str, as_of: date,
 
             def model_ok(d, line, family=family):
                 m = _model_prob(sim, family, d, line, team_home)
-                return m is None or MODEL_MIN <= m <= CHALK_CAP
+                cap = SCORED_CAP if family == "scored" else CHALK_CAP
+                return m is None or MODEL_MIN <= m <= cap
 
             best = _best_window(tv, ov, family, model_ok)
             if not best:

@@ -195,9 +195,6 @@ def candidates(book: TeamBook, league: str, home: str, away: str, as_of: date,
         ("sot", "home", home, ("over",)),
         ("sot", "away", away, ("over",)),
         ("sot", "total", "", ("over",)),
-        ("cards", "total", "", ("over", "under")),
-        ("cards", "home", home, ("over", "under")),
-        ("cards", "away", away, ("over", "under")),
     ]
     for stat, subject, team, directions in specs:
         if subject == "total":

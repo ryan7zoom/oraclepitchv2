@@ -18,7 +18,7 @@ from datetime import date, datetime, timedelta, timezone
 from typing import Dict, List
 
 from engine.trends.names import display
-from engine.v2 import MODEL_VERSION, builder, calib, form, goals, ledger, markets, parlays, ratings, render, shapes, sim, trends
+from engine.v2 import halves, market, MODEL_VERSION, builder, calib, form, goals, ledger, markets, parlays, ratings, render, shapes, sim, trends
 from engine.v2.features import LEAGUES, TeamBook
 from engine.v2.fixtures import Fixture, fetch as fetch_fixtures, from_json, league_name
 from engine.v2.injuries import InjuryBook
@@ -61,7 +61,7 @@ def _backtest() -> dict:
 
 def _most(sm, home: str, away: str) -> list:
     out = []
-    for ch, ca, label in (("c_h", "c_a", "most corners"), ("yc_h", "yc_a", "most cards")):
+    for ch, ca, label in (("c_h", "c_a", "most corners"),):
         a, b = sm.column(ch), sm.column(ca)
         out.append({"label": f"{display(home)} {label}", "prob": float((a > b).mean())})
         out.append({"label": f"{display(away)} {label}", "prob": float((b > a).mean())})
@@ -76,6 +76,16 @@ def _has_team_stats(book: TeamBook, league: str, as_of) -> bool:
     ok = sum(1 for m in ms if m.sot_h is not None and m.sot_a is not None
              and m.co_h is not None and m.co_a is not None)
     return ok / len(ms) >= 0.5
+
+
+def _rest(book: TeamBook, league: str, team: str, as_of) -> dict:
+    """League-only rest: days since the last league game and league games in the last 14 days.
+    Cup and European games are not in the data, so this understates real fatigue."""
+    played = [m.date for m in book._games(league, team, as_of) if m.finished]
+    if not played:
+        return {}
+    last = max(played)
+    return {"days": (as_of - last).days, "n14": sum(1 for d in played if (as_of - d).days <= 14)}
 
 
 def _card(fx: Fixture, book: TeamBook, power: Power, model: goals.GoalModel,
@@ -121,6 +131,10 @@ def _card(fx: Fixture, book: TeamBook, power: Power, model: goals.GoalModel,
         "most": _most(sm, fx.home, fx.away),
         "form": {"home": _form(book.points(fx.league, fx.home, fx.date)),
                  "away": _form(book.points(fx.league, fx.away, fx.date))},
+        "rest": {"home": _rest(book, fx.league, fx.home, fx.date),
+                 "away": _rest(book, fx.league, fx.away, fx.date)},
+        "halves": halves.markets(book, fx.league, fx.home, fx.away, fx.date, pred.lam_h, pred.lam_a,
+                                 display(fx.home), display(fx.away)),
         "pick": _pick_text(pred),
         "probabilities": {"H": round(r["H"], 4), "D": round(r["D"], 4), "A": round(r["A"], 4)},
     }
@@ -236,6 +250,13 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
         cards.append(_card(fx, book, power, model_cache[key], corr_cache[key], n_sim,
                            calib_cache[key]))
 
+    if cards:
+        mkt, mwarn = market.refresh(book, sorted({c["league"] for c in cards}))
+        warnings.extend(mwarn)
+        for c in cards:
+            c["market"] = mkt.get(market.key_for(c))
+    radar = market.under_the_radar(cards)
+
     through = {lg: (book.last_date(lg).isoformat() if book.last_date(lg) else None) for lg in LEAGUES}
     data_through = max((d for d in through.values() if d), default="n/a")
     rows = ledger.read(ledger_path)
@@ -254,6 +275,7 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
         "fixtures": [_as_dict(c) for c in cards],
         "best_parlays": best_parlays,
         "best_trends": best_trends,
+        "under_the_radar": radar,
         "warnings": warnings,
         "record": record,
     }
@@ -263,7 +285,8 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=1, ensure_ascii=False)
     page = render.render(cards, now.astimezone(GMT8), data_through, source, warnings,
-                         record=record, backtest=_backtest(), best_parlays=best_parlays, best_trends=best_trends)
+                         record=record, backtest=_backtest(), best_parlays=best_parlays, best_trends=best_trends,
+                         radar=radar)
     with open(html_path, "w", encoding="utf-8") as f:
         f.write(page)
     log.info(f"wrote {json_path} and {html_path}: {len(cards)} fixtures; graded {graded}")
