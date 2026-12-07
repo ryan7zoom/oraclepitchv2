@@ -1,10 +1,10 @@
 {
-  "run_at": "2026-12-07T13:44:49.110071+00:00",
+  "run_at": "2026-12-07T14:33:48.946800+00:00",
   "epl": {
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 3,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "rows_total": 2040,
     "latest_match": "2026-12-06",
@@ -25,7 +25,7 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 4,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "rows_total": 2050,
     "latest_match": "2026-12-06",
@@ -46,7 +46,7 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 2,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "rows_total": 1638,
     "latest_match": "2026-12-06",
@@ -67,7 +67,7 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 4,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "rows_total": 2038,
     "latest_match": "2026-12-06",
@@ -88,7 +88,7 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 3,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "rows_total": 1795,
     "latest_match": "2026-12-06",
@@ -127,5 +127,5 @@
     },
     "offsides_missing_last_2_seasons": 0
   },
-  "_espn_requests_used": 78
+  "_espn_requests_used": 61
 }
