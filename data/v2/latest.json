@@ -1,1101 +1,17 @@
 {
- "generated_at": "2026-12-07T14:34:00.670776+00:00",
+ "generated_at": "2026-12-08T15:06:39.046099+00:00",
  "model_version": "2.0.0",
  "model_source": "ClubElo",
- "xg_snapshot_date": "2026-11-30",
+ "xg_snapshot_date": "2026-12-07",
  "data_through": {
   "epl": "2026-12-06",
-  "la_liga": "2026-12-06",
+  "la_liga": "2026-12-07",
   "bundesliga": "2026-12-06",
-  "serie_a": "2026-12-06",
+  "serie_a": "2026-12-07",
   "ligue_1": "2026-12-06",
-  "saudi": "2026-12-05"
+  "saudi": "2026-12-07"
  },
  "fixtures": [
-  {
-   "league": "serie_a",
-   "date": "2026-12-08",
-   "kickoff": "01:30",
-   "home": "Venezia",
-   "away": "Sassuolo",
-   "home_name": "Venezia",
-   "away_name": "Sassuolo",
-   "probabilities": {
-    "H": 0.3647,
-    "D": 0.2639,
-    "A": 0.3714
-   },
-   "expected_goals": [
-    1.4,
-    1.415
-   ],
-   "pick": "Sassuolo win 37% · Match total over 2.5 goals 53% · BTTS yes 58%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total over 2.5 goals",
-    "prob": 0.534
-   },
-   "builder": {
-    "best": {
-     "joint": 0.2878,
-     "fair": 3.48,
-     "legs": [
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8454,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Venezia under 2.5 goals",
-       "prob": 0.8335,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total corners under 11.5",
-       "prob": 0.7579,
-       "source": "form",
-       "hit": "11/15",
-       "group": "corners"
-      },
-      {
-       "label": "Sassuolo or draw",
-       "prob": 0.6353,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Sassuolo team shots over 10.5",
-       "prob": 0.685,
-       "source": "form",
-       "hit": "7/10",
-       "group": "shots"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.5819,
-     "fair": 1.72,
-     "legs": [
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8454,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Venezia under 2.5 goals",
-       "prob": 0.8335,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total corners under 11.5",
-       "prob": 0.7579,
-       "source": "form",
-       "hit": "11/15",
-       "group": "corners"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Venezia team corners over 3.5",
-     "hit": "4/10",
-     "prob": 0.6487,
-     "stat": "corners",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Venezia team corners under 5.5",
-     "hit": "11/15",
-     "prob": 0.6322,
-     "stat": "corners",
-     "direction": "under",
-     "line": 5.5,
-     "subject": "home"
-    },
-    {
-     "label": "Venezia team shots over 13.5",
-     "hit": "5/10",
-     "prob": 0.6525,
-     "stat": "shots",
-     "direction": "over",
-     "line": 13.5,
-     "subject": "home"
-    },
-    {
-     "label": "Venezia team shots on target over 4.5",
-     "hit": "4/10",
-     "prob": 0.6951,
-     "stat": "sot",
-     "direction": "over",
-     "line": 4.5,
-     "subject": "home"
-    },
-    {
-     "label": "Sassuolo team corners under 5.5",
-     "hit": "12/15",
-     "prob": 0.6978,
-     "stat": "corners",
-     "direction": "under",
-     "line": 5.5,
-     "subject": "away"
-    },
-    {
-     "label": "Sassuolo team shots over 10.5",
-     "hit": "7/10",
-     "prob": 0.685,
-     "stat": "shots",
-     "direction": "over",
-     "line": 10.5,
-     "subject": "away"
-    },
-    {
-     "label": "Sassuolo team shots on target over 3.5",
-     "hit": "6/10",
-     "prob": 0.7192,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "away"
-    },
-    {
-     "label": "Match total corners under 11.5",
-     "hit": "11/15",
-     "prob": 0.7579,
-     "stat": "corners",
-     "direction": "under",
-     "line": 11.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Venezia team corners over 3.5",
-     "hit": "4/10",
-     "prob": 0.6487,
-     "stat": "corners",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Venezia team corners under 5.5",
-     "hit": "11/15",
-     "prob": 0.6322,
-     "stat": "corners",
-     "direction": "under",
-     "line": 5.5,
-     "subject": "home"
-    },
-    {
-     "label": "Venezia team shots over 13.5",
-     "hit": "5/10",
-     "prob": 0.6525,
-     "stat": "shots",
-     "direction": "over",
-     "line": 13.5,
-     "subject": "home"
-    },
-    {
-     "label": "Venezia team shots on target over 4.5",
-     "hit": "4/10",
-     "prob": 0.6951,
-     "stat": "sot",
-     "direction": "over",
-     "line": 4.5,
-     "subject": "home"
-    },
-    {
-     "label": "Sassuolo team corners under 5.5",
-     "hit": "12/15",
-     "prob": 0.6978,
-     "stat": "corners",
-     "direction": "under",
-     "line": 5.5,
-     "subject": "away"
-    },
-    {
-     "label": "Sassuolo team shots over 10.5",
-     "hit": "7/10",
-     "prob": 0.685,
-     "stat": "shots",
-     "direction": "over",
-     "line": 10.5,
-     "subject": "away"
-    },
-    {
-     "label": "Sassuolo team shots on target over 3.5",
-     "hit": "6/10",
-     "prob": 0.7192,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners under 11.5",
-     "hit": "11/15",
-     "prob": 0.7579,
-     "stat": "corners",
-     "direction": "under",
-     "line": 11.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Venezia most corners",
-     "prob": 0.4958
-    },
-    {
-     "label": "Sassuolo most corners",
-     "prob": 0.4082
-    }
-   ],
-   "form": {
-    "home": "DLWLL",
-    "away": "DLLLL"
-   },
-   "last5": {
-    "home": [
-     {
-      "date": "27 Nov",
-      "home": "Venezia",
-      "away": "Bologna",
-      "gh": 0,
-      "ga": 0,
-      "xh": 1.25,
-      "xa": 0.97,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "22 Nov",
-      "home": "Juventus",
-      "away": "Venezia",
-      "gh": 4,
-      "ga": 0,
-      "xh": 1.84,
-      "xa": 0.88,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "06 Nov",
-      "home": "Venezia",
-      "away": "Udinese",
-      "gh": 2,
-      "ga": 1,
-      "xh": 1.52,
-      "xa": 1.03,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "01 Nov",
-      "home": "Como",
-      "away": "Venezia",
-      "gh": 1,
-      "ga": 0,
-      "xh": 1.63,
-      "xa": 0.19,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "28 Oct",
-      "home": "Venezia",
-      "away": "Inter",
-      "gh": 0,
-      "ga": 2,
-      "xh": 1.59,
-      "xa": 2.33,
-      "own_home": true,
-      "result": "L"
-     }
-    ],
-    "away": [
-     {
-      "date": "29 Nov",
-      "home": "Sassuolo",
-      "away": "Napoli",
-      "gh": 0,
-      "ga": 0,
-      "xh": 0.93,
-      "xa": 1.51,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "22 Nov",
-      "home": "Sassuolo",
-      "away": "Genoa",
-      "gh": 0,
-      "ga": 2,
-      "xh": 1.66,
-      "xa": 2.11,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "07 Nov",
-      "home": "Roma",
-      "away": "Sassuolo",
-      "gh": 3,
-      "ga": 0,
-      "xh": 3.73,
-      "xa": 0.28,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "02 Nov",
-      "home": "Sassuolo",
-      "away": "Fiorentina",
-      "gh": 2,
-      "ga": 4,
-      "xh": 0.87,
-      "xa": 2.54,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "27 Oct",
-      "home": "Sassuolo",
-      "away": "Lazio",
-      "gh": 2,
-      "ga": 6,
-      "xh": 0.76,
-      "xa": 3.57,
-      "own_home": true,
-      "result": "L"
-     }
-    ]
-   },
-   "safe_builder": {
-    "joint": 0.7985,
-    "fair": 1.25,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Under 4.5 goals",
-      "prob": 0.8528,
-      "fair": 1.17,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Venezia 8+ shots",
-      "prob": 0.9398,
-      "fair": 1.06,
-      "side": "underdog",
-      "source": "form"
-     }
-    ]
-   }
-  },
-  {
-   "league": "serie_a",
-   "date": "2026-12-08",
-   "kickoff": "03:45",
-   "home": "Fiorentina",
-   "away": "Cagliari",
-   "home_name": "Fiorentina",
-   "away_name": "Cagliari",
-   "probabilities": {
-    "H": 0.4375,
-    "D": 0.2621,
-    "A": 0.3004
-   },
-   "expected_goals": [
-    1.544,
-    1.242
-   ],
-   "pick": "Fiorentina win 44% · Match total over 2.5 goals 53% · BTTS yes 57%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total over 2.5 goals",
-    "prob": 0.5272
-   },
-   "builder": {
-    "best": {
-     "joint": 0.3029,
-     "fair": 3.3,
-     "legs": [
-      {
-       "label": "Cagliari under 2.5 goals",
-       "prob": 0.8703,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8498,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Cagliari team corners under 5.5",
-       "prob": 0.8133,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      },
-      {
-       "label": "Fiorentina or draw",
-       "prob": 0.6996,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Fiorentina most corners",
-       "prob": 0.7048,
-       "source": "form",
-       "hit": "",
-       "group": "most_corners"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.6495,
-     "fair": 1.54,
-     "legs": [
-      {
-       "label": "Cagliari under 2.5 goals",
-       "prob": 0.8703,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8498,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Cagliari team corners under 5.5",
-       "prob": 0.8133,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Fiorentina team corners under 7.5",
-     "hit": "9/12",
-     "prob": 0.6287,
-     "stat": "corners",
-     "direction": "under",
-     "line": 7.5,
-     "subject": "home"
-    },
-    {
-     "label": "Fiorentina team shots over 14.5",
-     "hit": "5/10",
-     "prob": 0.6922,
-     "stat": "shots",
-     "direction": "over",
-     "line": 14.5,
-     "subject": "home"
-    },
-    {
-     "label": "Fiorentina team shots on target over 4.5",
-     "hit": "4/10",
-     "prob": 0.6202,
-     "stat": "sot",
-     "direction": "over",
-     "line": 4.5,
-     "subject": "home"
-    },
-    {
-     "label": "Cagliari team corners over 2.5",
-     "hit": "5/10",
-     "prob": 0.6251,
-     "stat": "corners",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
-     "label": "Cagliari team corners under 5.5",
-     "hit": "12/15",
-     "prob": 0.8133,
-     "stat": "corners",
-     "direction": "under",
-     "line": 5.5,
-     "subject": "away"
-    },
-    {
-     "label": "Cagliari team shots over 9.5",
-     "hit": "5/10",
-     "prob": 0.6138,
-     "stat": "shots",
-     "direction": "over",
-     "line": 9.5,
-     "subject": "away"
-    },
-    {
-     "label": "Match total corners under 13.5",
-     "hit": "11/15",
-     "prob": 0.8102,
-     "stat": "corners",
-     "direction": "under",
-     "line": 13.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Fiorentina team corners under 7.5",
-     "hit": "9/12",
-     "prob": 0.6287,
-     "stat": "corners",
-     "direction": "under",
-     "line": 7.5,
-     "subject": "home"
-    },
-    {
-     "label": "Fiorentina team shots over 14.5",
-     "hit": "5/10",
-     "prob": 0.6922,
-     "stat": "shots",
-     "direction": "over",
-     "line": 14.5,
-     "subject": "home"
-    },
-    {
-     "label": "Fiorentina team shots on target over 4.5",
-     "hit": "4/10",
-     "prob": 0.6202,
-     "stat": "sot",
-     "direction": "over",
-     "line": 4.5,
-     "subject": "home"
-    },
-    {
-     "label": "Cagliari team corners over 2.5",
-     "hit": "5/10",
-     "prob": 0.6251,
-     "stat": "corners",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
-     "label": "Cagliari team corners under 5.5",
-     "hit": "12/15",
-     "prob": 0.8133,
-     "stat": "corners",
-     "direction": "under",
-     "line": 5.5,
-     "subject": "away"
-    },
-    {
-     "label": "Cagliari team shots over 9.5",
-     "hit": "5/10",
-     "prob": 0.6138,
-     "stat": "shots",
-     "direction": "over",
-     "line": 9.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners under 13.5",
-     "hit": "11/15",
-     "prob": 0.8102,
-     "stat": "corners",
-     "direction": "under",
-     "line": 13.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Fiorentina most corners",
-     "prob": 0.7048
-    },
-    {
-     "label": "Cagliari most corners",
-     "prob": 0.2192
-    }
-   ],
-   "form": {
-    "home": "LLDWD",
-    "away": "LLWLL"
-   },
-   "last5": {
-    "home": [
-     {
-      "date": "29 Nov",
-      "home": "Udinese",
-      "away": "Fiorentina",
-      "gh": 1,
-      "ga": 0,
-      "xh": 0.77,
-      "xa": 0.47,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "23 Nov",
-      "home": "Monza",
-      "away": "Fiorentina",
-      "gh": 3,
-      "ga": 0,
-      "xh": 1.66,
-      "xa": 1.78,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "08 Nov",
-      "home": "Fiorentina",
-      "away": "Juventus",
-      "gh": 2,
-      "ga": 2,
-      "xh": 2.1,
-      "xa": 2.44,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "02 Nov",
-      "home": "Sassuolo",
-      "away": "Fiorentina",
-      "gh": 2,
-      "ga": 4,
-      "xh": 0.87,
-      "xa": 2.54,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "29 Oct",
-      "home": "Fiorentina",
-      "away": "Atalanta",
-      "gh": 2,
-      "ga": 2,
-      "xh": 1.64,
-      "xa": 1.14,
-      "own_home": true,
-      "result": "D"
-     }
-    ],
-    "away": [
-     {
-      "date": "30 Nov",
-      "home": "Cagliari",
-      "away": "Milan",
-      "gh": 0,
-      "ga": 1,
-      "xh": 0.55,
-      "xa": 1.18,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "21 Nov",
-      "home": "Como",
-      "away": "Cagliari",
-      "gh": 2,
-      "ga": 0,
-      "xh": 0.81,
-      "xa": 0.66,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "07 Nov",
-      "home": "Cagliari",
-      "away": "Frosinone",
-      "gh": 1,
-      "ga": 0,
-      "xh": 0.98,
-      "xa": 2.1,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "01 Nov",
-      "home": "Lazio",
-      "away": "Cagliari",
-      "gh": 2,
-      "ga": 1,
-      "xh": 1.02,
-      "xa": 0.99,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "27 Oct",
-      "home": "Roma",
-      "away": "Cagliari",
-      "gh": 4,
-      "ga": 2,
-      "xh": 2.87,
-      "xa": 2.61,
-      "own_home": false,
-      "result": "L"
-     }
-    ]
-   },
-   "safe_builder": {
-    "joint": 0.7917,
-    "fair": 1.26,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Under 5.5 goals",
-      "prob": 0.9442,
-      "fair": 1.06,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Cagliari 7+ shots",
-      "prob": 0.8423,
-      "fair": 1.19,
-      "side": "underdog",
-      "source": "form"
-     }
-    ]
-   }
-  },
-  {
-   "league": "la_liga",
-   "date": "2026-12-08",
-   "kickoff": "04:00",
-   "home": "Sevilla",
-   "away": "Malaga",
-   "home_name": "Sevilla",
-   "away_name": "Málaga",
-   "probabilities": {
-    "H": 0.7061,
-    "D": 0.2054,
-    "A": 0.0885
-   },
-   "expected_goals": [
-    1.943,
-    0.537
-   ],
-   "pick": "Sevilla win 71% · Match total under 2.5 goals 55% · BTTS no 64%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total under 2.5 goals",
-    "prob": 0.549
-   },
-   "builder": {
-    "best": {
-     "joint": 0.5087,
-     "fair": 1.97,
-     "legs": [
-      {
-       "label": "Malaga under 1.5 goals",
-       "prob": 0.8985,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8939,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Match total corners under 11.5",
-       "prob": 0.8347,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      },
-      {
-       "label": "No draw",
-       "prob": 0.7946,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Sevilla most corners",
-       "prob": 0.642,
-       "source": "form",
-       "hit": "",
-       "group": "most_corners"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.6912,
-     "fair": 1.45,
-     "legs": [
-      {
-       "label": "Malaga under 1.5 goals",
-       "prob": 0.8985,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8939,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Match total corners under 11.5",
-       "prob": 0.8347,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Sevilla team shots over 14.5",
-     "hit": "5/10",
-     "prob": 0.64,
-     "stat": "shots",
-     "direction": "over",
-     "line": 14.5,
-     "subject": "home"
-    },
-    {
-     "label": "Sevilla team shots on target over 4.5",
-     "hit": "6/10",
-     "prob": 0.6338,
-     "stat": "sot",
-     "direction": "over",
-     "line": 4.5,
-     "subject": "home"
-    },
-    {
-     "label": "Match total corners under 11.5",
-     "hit": "12/15",
-     "prob": 0.8347,
-     "stat": "corners",
-     "direction": "under",
-     "line": 11.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Sevilla team shots over 14.5",
-     "hit": "5/10",
-     "prob": 0.64,
-     "stat": "shots",
-     "direction": "over",
-     "line": 14.5,
-     "subject": "home"
-    },
-    {
-     "label": "Sevilla team shots on target over 4.5",
-     "hit": "6/10",
-     "prob": 0.6338,
-     "stat": "sot",
-     "direction": "over",
-     "line": 4.5,
-     "subject": "home"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners under 11.5",
-     "hit": "12/15",
-     "prob": 0.8347,
-     "stat": "corners",
-     "direction": "under",
-     "line": 11.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Sevilla most corners",
-     "prob": 0.642
-    },
-    {
-     "label": "Malaga most corners",
-     "prob": 0.2637
-    }
-   ],
-   "form": {
-    "home": "WDDLW",
-    "away": "LLLLD"
-   },
-   "last5": {
-    "home": [
-     {
-      "date": "29 Nov",
-      "home": "Sociedad",
-      "away": "Sevilla",
-      "gh": 2,
-      "ga": 4,
-      "xh": 1.31,
-      "xa": 1.28,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "21 Nov",
-      "home": "Sevilla",
-      "away": "Betis",
-      "gh": 1,
-      "ga": 1,
-      "xh": 2.32,
-      "xa": 0.62,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "06 Nov",
-      "home": "Sevilla",
-      "away": "Alaves",
-      "gh": 0,
-      "ga": 0,
-      "xh": 1.6,
-      "xa": 0.54,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "01 Nov",
-      "home": "Getafe",
-      "away": "Sevilla",
-      "gh": 3,
-      "ga": 1,
-      "xh": 1.58,
-      "xa": 0.77,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "26 Oct",
-      "home": "Sevilla",
-      "away": "Osasuna",
-      "gh": 2,
-      "ga": 0,
-      "xh": 1.14,
-      "xa": 0.77,
-      "own_home": true,
-      "result": "W"
-     }
-    ],
-    "away": [
-     {
-      "date": "28 Nov",
-      "home": "Malaga",
-      "away": "Ath Bilbao",
-      "gh": 3,
-      "ga": 4,
-      "xh": 1.92,
-      "xa": 3.41,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "22 Nov",
-      "home": "Osasuna",
-      "away": "Malaga",
-      "gh": 1,
-      "ga": 0,
-      "xh": 1.23,
-      "xa": 0.64,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "07 Nov",
-      "home": "Malaga",
-      "away": "Santander",
-      "gh": 1,
-      "ga": 2,
-      "xh": 2.02,
-      "xa": 2.31,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "31 Oct",
-      "home": "Betis",
-      "away": "Malaga",
-      "gh": 2,
-      "ga": 1,
-      "xh": 1.8,
-      "xa": 1.16,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "23 Oct",
-      "home": "Alaves",
-      "away": "Malaga",
-      "gh": 1,
-      "ga": 1,
-      "xh": 1.84,
-      "xa": 0.71,
-      "own_home": false,
-      "result": "D"
-     }
-    ]
-   },
-   "safe_builder": {
-    "joint": 0.7878,
-    "fair": 1.27,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Sevilla double chance",
-      "prob": 0.9097,
-      "fair": 1.1,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Sevilla to score",
-      "prob": 0.8589,
-      "fair": 1.16,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Under 5.5 goals",
-      "prob": 0.9574,
-      "fair": 1.04,
-      "side": "favourite",
-      "source": "model"
-     }
-    ]
-   }
-  },
   {
    "league": "la_liga",
    "date": "2026-12-10",
@@ -1105,57 +21,57 @@
    "home_name": "Rayo Vallecano",
    "away_name": "Athletic Club",
    "probabilities": {
-    "H": 0.279,
-    "D": 0.2539,
-    "A": 0.467
+    "H": 0.2743,
+    "D": 0.2541,
+    "A": 0.4716
    },
    "expected_goals": [
-    1.229,
-    1.652
+    1.211,
+    1.654
    ],
-   "pick": "Athletic Club win 47% · Match total over 2.5 goals 55% · BTTS yes 58%",
+   "pick": "Athletic Club win 47% · Match total over 2.5 goals 55% · BTTS yes 57%",
    "elo_source": "ClubElo",
    "xg_used": true,
    "main_total": {
     "label": "Match total over 2.5 goals",
-    "prob": 0.5497
+    "prob": 0.5459
    },
    "builder": {
     "best": {
-     "joint": 0.3361,
-     "fair": 2.98,
+     "joint": 0.3395,
+     "fair": 2.95,
      "legs": [
       {
        "label": "Vallecano under 2.5 goals",
-       "prob": 0.8731,
+       "prob": 0.8771,
        "source": "model",
        "hit": "",
        "group": "team_goals"
       },
       {
        "label": "Match total under 4.5 goals",
-       "prob": 0.8348,
+       "prob": 0.8374,
        "source": "model",
        "hit": "",
        "group": "goals"
       },
       {
        "label": "Ath Bilbao or draw",
-       "prob": 0.721,
+       "prob": 0.7257,
        "source": "model",
        "hit": "",
        "group": "result"
       },
       {
        "label": "Match total corners under 13.5",
-       "prob": 0.7489,
+       "prob": 0.7494,
        "source": "form",
        "hit": "12/15",
        "group": "corners"
       },
       {
        "label": "Ath Bilbao team shots on target over 2.5",
-       "prob": 0.7256,
+       "prob": 0.7251,
        "source": "form",
        "hit": "7/10",
        "group": "sot"
@@ -1163,26 +79,26 @@
      ]
     },
     "safe": {
-     "joint": 0.6037,
-     "fair": 1.66,
+     "joint": 0.6101,
+     "fair": 1.64,
      "legs": [
       {
        "label": "Vallecano under 2.5 goals",
-       "prob": 0.8731,
+       "prob": 0.8771,
        "source": "model",
        "hit": "",
        "group": "team_goals"
       },
       {
        "label": "Match total under 4.5 goals",
-       "prob": 0.8348,
+       "prob": 0.8374,
        "source": "model",
        "hit": "",
        "group": "goals"
       },
       {
        "label": "Ath Bilbao or draw",
-       "prob": 0.721,
+       "prob": 0.7257,
        "source": "model",
        "hit": "",
        "group": "result"
@@ -1203,7 +119,7 @@
     {
      "label": "Vallecano team shots on target over 3.5",
      "hit": "13/15",
-     "prob": 0.734,
+     "prob": 0.7345,
      "stat": "sot",
      "direction": "over",
      "line": 3.5,
@@ -1212,7 +128,7 @@
     {
      "label": "Ath Bilbao team shots over 10.5",
      "hit": "6/10",
-     "prob": 0.6438,
+     "prob": 0.6436,
      "stat": "shots",
      "direction": "over",
      "line": 10.5,
@@ -1221,7 +137,7 @@
     {
      "label": "Ath Bilbao team shots on target over 2.5",
      "hit": "7/10",
-     "prob": 0.7256,
+     "prob": 0.7251,
      "stat": "sot",
      "direction": "over",
      "line": 2.5,
@@ -1230,7 +146,7 @@
     {
      "label": "Match total corners under 13.5",
      "hit": "12/15",
-     "prob": 0.7489,
+     "prob": 0.7494,
      "stat": "corners",
      "direction": "under",
      "line": 13.5,
@@ -1250,7 +166,7 @@
     {
      "label": "Vallecano team shots on target over 3.5",
      "hit": "13/15",
-     "prob": 0.734,
+     "prob": 0.7345,
      "stat": "sot",
      "direction": "over",
      "line": 3.5,
@@ -1259,7 +175,7 @@
     {
      "label": "Ath Bilbao team shots over 10.5",
      "hit": "6/10",
-     "prob": 0.6438,
+     "prob": 0.6436,
      "stat": "shots",
      "direction": "over",
      "line": 10.5,
@@ -1268,7 +184,7 @@
     {
      "label": "Ath Bilbao team shots on target over 2.5",
      "hit": "7/10",
-     "prob": 0.7256,
+     "prob": 0.7251,
      "stat": "sot",
      "direction": "over",
      "line": 2.5,
@@ -1279,7 +195,7 @@
     {
      "label": "Match total corners under 13.5",
      "hit": "12/15",
-     "prob": 0.7489,
+     "prob": 0.7494,
      "stat": "corners",
      "direction": "under",
      "line": 13.5
@@ -1288,11 +204,11 @@
    "most": [
     {
      "label": "Rayo Vallecano most corners",
-     "prob": 0.4671
+     "prob": 0.4665
     },
     {
      "label": "Athletic Club most corners",
-     "prob": 0.4497
+     "prob": 0.45
     }
    ],
    "form": {
@@ -1307,8 +223,8 @@
       "away": "Levante",
       "gh": 2,
       "ga": 1,
-      "xh": null,
-      "xa": null,
+      "xh": 2.85,
+      "xa": 0.92,
       "own_home": true,
       "result": "W"
      },
@@ -1364,8 +280,8 @@
       "away": "Real Madrid",
       "gh": 1,
       "ga": 1,
-      "xh": null,
-      "xa": null,
+      "xh": 1.01,
+      "xa": 0.76,
       "own_home": true,
       "result": "D"
      },
@@ -1416,35 +332,21 @@
     ]
    },
    "safe_builder": {
-    "joint": 0.7956,
+    "joint": 0.7925,
     "fair": 1.26,
     "floor_met": true,
     "legs": [
      {
-      "label": "Under 5.5 goals",
-      "prob": 0.9237,
-      "fair": 1.08,
+      "label": "Under 4.5 goals",
+      "prob": 0.8382,
+      "fair": 1.19,
       "side": "favourite",
       "source": "model"
      },
      {
       "label": "Rayo Vallecano 2+ shots on target",
-      "prob": 0.951,
+      "prob": 0.9512,
       "fair": 1.05,
-      "side": "underdog",
-      "source": "form"
-     },
-     {
-      "label": "Rayo Vallecano 7+ shots",
-      "prob": 0.9308,
-      "fair": 1.07,
-      "side": "underdog",
-      "source": "form"
-     },
-     {
-      "label": "Rayo Vallecano 2+ corners",
-      "prob": 0.9325,
-      "fair": 1.07,
       "side": "underdog",
       "source": "form"
      }
@@ -1460,57 +362,57 @@
    "home_name": "Abha",
    "away_name": "Al Riyadh",
    "probabilities": {
-    "H": 0.4544,
-    "D": 0.2683,
-    "A": 0.2772
+    "H": 0.456,
+    "D": 0.2693,
+    "A": 0.2747
    },
    "expected_goals": [
-    1.51,
-    1.127
+    1.503,
+    1.113
    ],
-   "pick": "Abha win 45% · Match total under 2.5 goals 51% · BTTS yes 53%",
+   "pick": "Abha win 46% · Match total under 2.5 goals 51% · BTTS yes 53%",
    "elo_source": "local Elo",
    "xg_used": false,
    "main_total": {
     "label": "Match total under 2.5 goals",
-    "prob": 0.5092
+    "prob": 0.5145
    },
    "builder": {
     "best": {
-     "joint": 0.3612,
-     "fair": 2.77,
+     "joint": 0.3563,
+     "fair": 2.81,
      "legs": [
       {
        "label": "Al Riyadh under 2.5 goals",
-       "prob": 0.8949,
+       "prob": 0.8978,
        "source": "model",
        "hit": "",
        "group": "team_goals"
       },
       {
        "label": "Match total under 4.5 goals",
-       "prob": 0.8722,
+       "prob": 0.8752,
        "source": "model",
        "hit": "",
        "group": "goals"
       },
       {
        "label": "Al Riyadh team corners under 6.5",
-       "prob": 0.8851,
+       "prob": 0.8652,
        "source": "form",
        "hit": "11/15",
        "group": "corners"
       },
       {
        "label": "Abha or draw",
-       "prob": 0.7228,
+       "prob": 0.7253,
        "source": "model",
        "hit": "",
        "group": "result"
       },
       {
        "label": "Abha most corners",
-       "prob": 0.6638,
+       "prob": 0.634,
        "source": "form",
        "hit": "",
        "group": "most_corners"
@@ -1518,26 +420,26 @@
      ]
     },
     "safe": {
-     "joint": 0.7418,
-     "fair": 1.35,
+     "joint": 0.7283,
+     "fair": 1.37,
      "legs": [
       {
        "label": "Al Riyadh under 2.5 goals",
-       "prob": 0.8949,
+       "prob": 0.8978,
        "source": "model",
        "hit": "",
        "group": "team_goals"
       },
       {
        "label": "Match total under 4.5 goals",
-       "prob": 0.8722,
+       "prob": 0.8752,
        "source": "model",
        "hit": "",
        "group": "goals"
       },
       {
        "label": "Al Riyadh team corners under 6.5",
-       "prob": 0.8851,
+       "prob": 0.8652,
        "source": "form",
        "hit": "11/15",
        "group": "corners"
@@ -1547,18 +449,9 @@
    },
    "form_notes": [
     {
-     "label": "Al Riyadh team corners over 2.5",
-     "hit": "7/10",
-     "prob": 0.6316,
-     "stat": "corners",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
      "label": "Al Riyadh team corners under 6.5",
      "hit": "11/15",
-     "prob": 0.8851,
+     "prob": 0.8652,
      "stat": "corners",
      "direction": "under",
      "line": 6.5,
@@ -1567,7 +460,7 @@
     {
      "label": "Al Riyadh team shots over 8.5",
      "hit": "12/15",
-     "prob": 0.6578,
+     "prob": 0.6437,
      "stat": "shots",
      "direction": "over",
      "line": 8.5,
@@ -1576,7 +469,7 @@
     {
      "label": "Al Riyadh team shots on target over 2.5",
      "hit": "6/10",
-     "prob": 0.6432,
+     "prob": 0.6314,
      "stat": "sot",
      "direction": "over",
      "line": 2.5,
@@ -1585,7 +478,7 @@
     {
      "label": "Match total corners under 12.5",
      "hit": "12/15",
-     "prob": 0.7989,
+     "prob": 0.8004,
      "stat": "corners",
      "direction": "under",
      "line": 12.5,
@@ -1594,18 +487,9 @@
    ],
    "team_form": [
     {
-     "label": "Al Riyadh team corners over 2.5",
-     "hit": "7/10",
-     "prob": 0.6316,
-     "stat": "corners",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
      "label": "Al Riyadh team corners under 6.5",
      "hit": "11/15",
-     "prob": 0.8851,
+     "prob": 0.8652,
      "stat": "corners",
      "direction": "under",
      "line": 6.5,
@@ -1614,7 +498,7 @@
     {
      "label": "Al Riyadh team shots over 8.5",
      "hit": "12/15",
-     "prob": 0.6578,
+     "prob": 0.6437,
      "stat": "shots",
      "direction": "over",
      "line": 8.5,
@@ -1623,7 +507,7 @@
     {
      "label": "Al Riyadh team shots on target over 2.5",
      "hit": "6/10",
-     "prob": 0.6432,
+     "prob": 0.6314,
      "stat": "sot",
      "direction": "over",
      "line": 2.5,
@@ -1634,7 +518,7 @@
     {
      "label": "Match total corners under 12.5",
      "hit": "12/15",
-     "prob": 0.7989,
+     "prob": 0.8004,
      "stat": "corners",
      "direction": "under",
      "line": 12.5
@@ -1643,19 +527,30 @@
    "most": [
     {
      "label": "Abha most corners",
-     "prob": 0.6638
+     "prob": 0.634
     },
     {
      "label": "Al Riyadh most corners",
-     "prob": 0.2553
+     "prob": 0.2839
     }
    ],
    "form": {
-    "home": "LLDLL",
+    "home": "DLLDL",
     "away": "LLLWL"
    },
    "last5": {
     "home": [
+     {
+      "date": "07 Dec",
+      "home": "Abha",
+      "away": "Al Kholood",
+      "gh": 1,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "D"
+     },
      {
       "date": "03 Dec",
       "home": "Al Taawoun",
@@ -1698,17 +593,6 @@
       "xh": null,
       "xa": null,
       "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "24 Oct",
-      "home": "Neom SC",
-      "away": "Abha",
-      "gh": 2,
-      "ga": 0,
-      "xh": null,
-      "xa": null,
-      "own_home": false,
       "result": "L"
      }
     ],
@@ -1771,21 +655,21 @@
     ]
    },
    "safe_builder": {
-    "joint": 0.7913,
+    "joint": 0.7952,
     "fair": 1.26,
     "floor_met": true,
     "legs": [
      {
-      "label": "Under 5.5 goals",
-      "prob": 0.9575,
-      "fair": 1.04,
+      "label": "Under 6.5 goals",
+      "prob": 0.9875,
+      "fair": 1.01,
       "side": "favourite",
       "source": "model"
      },
      {
-      "label": "Al Riyadh 2+ shots on target",
-      "prob": 0.831,
-      "fair": 1.2,
+      "label": "Al Riyadh 7+ shots",
+      "prob": 0.8063,
+      "fair": 1.24,
       "side": "underdog",
       "source": "form"
      }
@@ -1801,57 +685,57 @@
    "home_name": "Al Faisaly",
    "away_name": "Al Khaleej",
    "probabilities": {
-    "H": 0.4313,
+    "H": 0.4316,
     "D": 0.249,
-    "A": 0.3196
+    "A": 0.3194
    },
    "expected_goals": [
     1.659,
-    1.402
+    1.401
    ],
    "pick": "Al Faisaly win 43% · Match total over 2.5 goals 59% · BTTS yes 62%",
    "elo_source": "local Elo",
    "xg_used": false,
    "main_total": {
     "label": "Match total over 2.5 goals",
-    "prob": 0.5904
+    "prob": 0.5902
    },
    "builder": {
     "best": {
-     "joint": 0.2612,
-     "fair": 3.83,
+     "joint": 0.2607,
+     "fair": 3.84,
      "legs": [
       {
        "label": "Match total corners under 11.5",
-       "prob": 0.847,
+       "prob": 0.8464,
        "source": "form",
        "hit": "7/10",
        "group": "corners"
       },
       {
        "label": "Al Khaleej under 2.5 goals",
-       "prob": 0.833,
+       "prob": 0.8332,
        "source": "model",
        "hit": "",
        "group": "team_goals"
       },
       {
        "label": "Match total under 4.5 goals",
-       "prob": 0.8049,
+       "prob": 0.805,
        "source": "model",
        "hit": "",
        "group": "goals"
       },
       {
        "label": "Al Faisaly or draw",
-       "prob": 0.6804,
+       "prob": 0.6806,
        "source": "model",
        "hit": "",
        "group": "result"
       },
       {
        "label": "Both teams score",
-       "prob": 0.6159,
+       "prob": 0.6157,
        "source": "model",
        "hit": "",
        "group": "btts"
@@ -1859,26 +743,26 @@
      ]
     },
     "safe": {
-     "joint": 0.6318,
+     "joint": 0.6315,
      "fair": 1.58,
      "legs": [
       {
        "label": "Match total corners under 11.5",
-       "prob": 0.847,
+       "prob": 0.8464,
        "source": "form",
        "hit": "7/10",
        "group": "corners"
       },
       {
        "label": "Al Khaleej under 2.5 goals",
-       "prob": 0.833,
+       "prob": 0.8332,
        "source": "model",
        "hit": "",
        "group": "team_goals"
       },
       {
        "label": "Match total under 4.5 goals",
-       "prob": 0.8049,
+       "prob": 0.805,
        "source": "model",
        "hit": "",
        "group": "goals"
@@ -1890,7 +774,7 @@
     {
      "label": "Al Khaleej team corners under 6.5",
      "hit": "9/12",
-     "prob": 0.815,
+     "prob": 0.8147,
      "stat": "corners",
      "direction": "under",
      "line": 6.5,
@@ -1899,7 +783,7 @@
     {
      "label": "Al Khaleej team shots over 8.5",
      "hit": "5/10",
-     "prob": 0.6883,
+     "prob": 0.6881,
      "stat": "shots",
      "direction": "over",
      "line": 8.5,
@@ -1908,7 +792,7 @@
     {
      "label": "Al Khaleej team shots on target over 2.5",
      "hit": "4/10",
-     "prob": 0.659,
+     "prob": 0.658,
      "stat": "sot",
      "direction": "over",
      "line": 2.5,
@@ -1917,7 +801,7 @@
     {
      "label": "Match total corners under 11.5",
      "hit": "7/10",
-     "prob": 0.847,
+     "prob": 0.8464,
      "stat": "corners",
      "direction": "under",
      "line": 11.5,
@@ -1928,7 +812,7 @@
     {
      "label": "Al Khaleej team corners under 6.5",
      "hit": "9/12",
-     "prob": 0.815,
+     "prob": 0.8147,
      "stat": "corners",
      "direction": "under",
      "line": 6.5,
@@ -1937,7 +821,7 @@
     {
      "label": "Al Khaleej team shots over 8.5",
      "hit": "5/10",
-     "prob": 0.6883,
+     "prob": 0.6881,
      "stat": "shots",
      "direction": "over",
      "line": 8.5,
@@ -1946,7 +830,7 @@
     {
      "label": "Al Khaleej team shots on target over 2.5",
      "hit": "4/10",
-     "prob": 0.659,
+     "prob": 0.658,
      "stat": "sot",
      "direction": "over",
      "line": 2.5,
@@ -1957,7 +841,7 @@
     {
      "label": "Match total corners under 11.5",
      "hit": "7/10",
-     "prob": 0.847,
+     "prob": 0.8464,
      "stat": "corners",
      "direction": "under",
      "line": 11.5
@@ -1966,11 +850,11 @@
    "most": [
     {
      "label": "Al Faisaly most corners",
-     "prob": 0.437
+     "prob": 0.4364
     },
     {
      "label": "Al Khaleej most corners",
-     "prob": 0.4597
+     "prob": 0.4607
     }
    ],
    "form": {
@@ -2094,275 +978,978 @@
     ]
    },
    "safe_builder": {
-    "joint": 0.7983,
+    "joint": 0.7991,
     "fair": 1.25,
     "floor_met": true,
     "legs": [
      {
       "label": "Under 5.5 goals",
-      "prob": 0.923,
+      "prob": 0.9228,
       "fair": 1.08,
       "side": "favourite",
       "source": "model"
      },
      {
       "label": "Al Khaleej 2+ corners",
-      "prob": 0.8658,
-      "fair": 1.16,
+      "prob": 0.8668,
+      "fair": 1.15,
       "side": "underdog",
       "source": "form"
+     }
+    ]
+   }
+  },
+  {
+   "league": "saudi",
+   "date": "2026-12-11",
+   "kickoff": "01:30",
+   "home": "Al Diriyah",
+   "away": "Al Fayha",
+   "home_name": "Al Diriyah",
+   "away_name": "Al Fayha",
+   "probabilities": {
+    "H": 0.4827,
+    "D": 0.2728,
+    "A": 0.2445
+   },
+   "expected_goals": [
+    1.495,
+    0.991
+   ],
+   "pick": "Al Diriyah win 48% · Match total under 2.5 goals 55% · BTTS no 51%",
+   "elo_source": "local Elo",
+   "xg_used": false,
+   "main_total": {
+    "label": "Match total under 2.5 goals",
+    "prob": 0.5473
+   },
+   "builder": {
+    "best": {
+     "joint": 0.3042,
+     "fair": 3.29,
+     "legs": [
+      {
+       "label": "Match total under 4.5 goals",
+       "prob": 0.893,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "Al Diriyah under 2.5 goals",
+       "prob": 0.81,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "Al Diriyah or draw",
+       "prob": 0.7555,
+       "source": "model",
+       "hit": "",
+       "group": "result"
+      },
+      {
+       "label": "Al Diriyah most corners",
+       "prob": 0.6825,
+       "source": "form",
+       "hit": "",
+       "group": "most_corners"
+      }
+     ]
+    },
+    "safe": {
+     "joint": 0.5434,
+     "fair": 1.84,
+     "legs": [
+      {
+       "label": "Match total under 4.5 goals",
+       "prob": 0.893,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "Al Diriyah under 2.5 goals",
+       "prob": 0.81,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "Al Diriyah or draw",
+       "prob": 0.7555,
+       "source": "model",
+       "hit": "",
+       "group": "result"
+      }
+     ]
+    }
+   },
+   "form_notes": [],
+   "team_form": [],
+   "match_form": [],
+   "most": [
+    {
+     "label": "Al Diriyah most corners",
+     "prob": 0.6825
+    },
+    {
+     "label": "Al Fayha most corners",
+     "prob": 0.2076
+    }
+   ],
+   "form": {
+    "home": "LDLLW",
+    "away": "WLWDL"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "03 Dec",
+      "home": "Al Hilal",
+      "away": "Al Diriyah",
+      "gh": 3,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "26 Nov",
+      "home": "Al Faisaly",
+      "away": "Al Diriyah",
+      "gh": 2,
+      "ga": 2,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "30 Oct",
+      "home": "Al Diriyah",
+      "away": "Neom SC",
+      "gh": 1,
+      "ga": 2,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "23 Oct",
+      "home": "Al Ittihad",
+      "away": "Al Diriyah",
+      "gh": 2,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "20 Oct",
+      "home": "Al Diriyah",
+      "away": "Al Riyadh",
+      "gh": 1,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "05 Dec",
+      "home": "Al Fayha",
+      "away": "Al Fateh",
+      "gh": 3,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "27 Nov",
+      "home": "Al Qadsiah",
+      "away": "Al Fayha",
+      "gh": 2,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Al Fayha",
+      "away": "Al Faisaly",
+      "gh": 4,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "22 Oct",
+      "home": "Al Hazem",
+      "away": "Al Fayha",
+      "gh": 2,
+      "ga": 2,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "19 Oct",
+      "home": "Al Fayha",
+      "away": "Al Ahli",
+      "gh": 2,
+      "ga": 3,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "L"
+     }
+    ]
+   },
+   "safe_builder": {
+    "joint": 0.7578,
+    "fair": 1.32,
+    "floor_met": true,
+    "legs": [
+     {
+      "label": "Al Diriyah to score",
+      "prob": 0.7678,
+      "fair": 1.3,
+      "side": "favourite",
+      "source": "model"
+     },
+     {
+      "label": "Under 6.5 goals",
+      "prob": 0.99,
+      "fair": 1.01,
+      "side": "favourite",
+      "source": "model"
+     }
+    ]
+   }
+  },
+  {
+   "league": "saudi",
+   "date": "2026-12-11",
+   "kickoff": "19:40",
+   "home": "Al Qadsiah",
+   "away": "Al Fateh",
+   "home_name": "Al Qadsiah",
+   "away_name": "Al Fateh",
+   "probabilities": {
+    "H": 0.7871,
+    "D": 0.1465,
+    "A": 0.0663
+   },
+   "expected_goals": [
+    2.555,
+    0.627
+   ],
+   "pick": "Al Qadsiah win 79% · Match total under 3.5 goals 61% · BTTS no 57%",
+   "elo_source": "local Elo",
+   "xg_used": false,
+   "main_total": {
+    "label": "Match total under 3.5 goals",
+    "prob": 0.6067
+   },
+   "builder": {
+    "best": {
+     "joint": 0.506,
+     "fair": 1.98,
+     "legs": [
+      {
+       "label": "Match total under 5.5 goals",
+       "prob": 0.8968,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "Al Qadsiah under 4.5 goals",
+       "prob": 0.8838,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "No draw",
+       "prob": 0.8535,
+       "source": "model",
+       "hit": "",
+       "group": "result"
+      },
+      {
+       "label": "Al Qadsiah most corners",
+       "prob": 0.8311,
+       "source": "form",
+       "hit": "",
+       "group": "most_corners"
+      },
+      {
+       "label": "Match total corners under 15.5",
+       "prob": 0.7912,
+       "source": "form",
+       "hit": "11/15",
+       "group": "corners"
+      }
+     ]
+    },
+    "safe": {
+     "joint": 0.7285,
+     "fair": 1.37,
+     "legs": [
+      {
+       "label": "Match total under 5.5 goals",
+       "prob": 0.8968,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "Al Qadsiah under 4.5 goals",
+       "prob": 0.8838,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "No draw",
+       "prob": 0.8535,
+       "source": "model",
+       "hit": "",
+       "group": "result"
+      }
+     ]
+    }
+   },
+   "form_notes": [
+    {
+     "label": "Al Qadsiah team corners under 11.5",
+     "hit": "11/15",
+     "prob": 0.742,
+     "stat": "corners",
+     "direction": "under",
+     "line": 11.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Qadsiah team shots over 14.5",
+     "hit": "4/10",
+     "prob": 0.687,
+     "stat": "shots",
+     "direction": "over",
+     "line": 14.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Qadsiah team shots on target over 5.5",
+     "hit": "8/10",
+     "prob": 0.6574,
+     "stat": "sot",
+     "direction": "over",
+     "line": 5.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Fateh team shots over 7.5",
+     "hit": "12/15",
+     "prob": 0.6118,
+     "stat": "shots",
+     "direction": "over",
+     "line": 7.5,
+     "subject": "away"
+    },
+    {
+     "label": "Al Fateh team shots on target over 2.5",
+     "hit": "12/15",
+     "prob": 0.6194,
+     "stat": "sot",
+     "direction": "over",
+     "line": 2.5,
+     "subject": "away"
+    },
+    {
+     "label": "Match total corners under 15.5",
+     "hit": "11/15",
+     "prob": 0.7912,
+     "stat": "corners",
+     "direction": "under",
+     "line": 15.5,
+     "subject": "total"
+    }
+   ],
+   "team_form": [
+    {
+     "label": "Al Qadsiah team corners under 11.5",
+     "hit": "11/15",
+     "prob": 0.742,
+     "stat": "corners",
+     "direction": "under",
+     "line": 11.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Qadsiah team shots over 14.5",
+     "hit": "4/10",
+     "prob": 0.687,
+     "stat": "shots",
+     "direction": "over",
+     "line": 14.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Qadsiah team shots on target over 5.5",
+     "hit": "8/10",
+     "prob": 0.6574,
+     "stat": "sot",
+     "direction": "over",
+     "line": 5.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Fateh team shots over 7.5",
+     "hit": "12/15",
+     "prob": 0.6118,
+     "stat": "shots",
+     "direction": "over",
+     "line": 7.5,
+     "subject": "away"
+    },
+    {
+     "label": "Al Fateh team shots on target over 2.5",
+     "hit": "12/15",
+     "prob": 0.6194,
+     "stat": "sot",
+     "direction": "over",
+     "line": 2.5,
+     "subject": "away"
+    }
+   ],
+   "match_form": [
+    {
+     "label": "Match total corners under 15.5",
+     "hit": "11/15",
+     "prob": 0.7912,
+     "stat": "corners",
+     "direction": "under",
+     "line": 15.5
+    }
+   ],
+   "most": [
+    {
+     "label": "Al Qadsiah most corners",
+     "prob": 0.8311
+    },
+    {
+     "label": "Al Fateh most corners",
+     "prob": 0.1218
+    }
+   ],
+   "form": {
+    "home": "LWWLW",
+    "away": "LWLLL"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "04 Dec",
+      "home": "Al Nassr",
+      "away": "Al Qadsiah",
+      "gh": 1,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "27 Nov",
+      "home": "Al Qadsiah",
+      "away": "Al Fayha",
+      "gh": 2,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "29 Oct",
+      "home": "Al Riyadh",
+      "away": "Al Qadsiah",
+      "gh": 0,
+      "ga": 6,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "23 Oct",
+      "home": "Al Qadsiah",
+      "away": "Al Hilal",
+      "gh": 2,
+      "ga": 3,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "20 Oct",
+      "home": "Al Taawoun",
+      "away": "Al Qadsiah",
+      "gh": 0,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "05 Dec",
+      "home": "Al Fayha",
+      "away": "Al Fateh",
+      "gh": 3,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "26 Nov",
+      "home": "Al Fateh",
+      "away": "Al Riyadh",
+      "gh": 1,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Al Hilal",
+      "away": "Al Fateh",
+      "gh": 2,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "22 Oct",
+      "home": "Al Fateh",
+      "away": "Al Shabab",
+      "gh": 1,
+      "ga": 3,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "18 Oct",
+      "home": "Al Fateh",
+      "away": "Al Khaleej",
+      "gh": 2,
+      "ga": 3,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "L"
+     }
+    ]
+   },
+   "safe_builder": {
+    "joint": 0.7932,
+    "fair": 1.26,
+    "floor_met": true,
+    "legs": [
+     {
+      "label": "Al Qadsiah double chance",
+      "prob": 0.9193,
+      "fair": 1.09,
+      "side": "favourite",
+      "source": "model"
+     },
+     {
+      "label": "Al Qadsiah to score",
+      "prob": 0.919,
+      "fair": 1.09,
+      "side": "favourite",
+      "source": "model"
+     },
+     {
+      "label": "Under 5.5 goals",
+      "prob": 0.9073,
+      "fair": 1.1,
+      "side": "favourite",
+      "source": "model"
+     }
+    ]
+   }
+  },
+  {
+   "league": "saudi",
+   "date": "2026-12-11",
+   "kickoff": "22:50",
+   "home": "Al Kholood",
+   "away": "Al Hilal",
+   "home_name": "Al Kholood",
+   "away_name": "Al Hilal",
+   "probabilities": {
+    "H": 0.0715,
+    "D": 0.1384,
+    "A": 0.7901
+   },
+   "expected_goals": [
+    0.743,
+    2.754
+   ],
+   "pick": "Al Hilal win 79% · Match total under 3.5 goals 54% · BTTS no 51%",
+   "elo_source": "local Elo",
+   "xg_used": false,
+   "main_total": {
+    "label": "Match total under 3.5 goals",
+    "prob": 0.5375
+   },
+   "builder": {
+    "best": {
+     "joint": 0.6546,
+     "fair": 1.53,
+     "legs": [
+      {
+       "label": "Al Kholood team corners under 5.5",
+       "prob": 0.9197,
+       "source": "form",
+       "hit": "11/15",
+       "group": "corners"
+      },
+      {
+       "label": "Match total over 1.5 goals",
+       "prob": 0.8668,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "No draw",
+       "prob": 0.8616,
+       "source": "model",
+       "hit": "",
+       "group": "result"
+      },
+      {
+       "label": "Al Hilal over 1.5 goals",
+       "prob": 0.7609,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "Al Hilal most corners",
+       "prob": 0.7837,
+       "source": "form",
+       "hit": "",
+       "group": "most_corners"
+      }
+     ]
+    },
+    "safe": {
+     "joint": 0.7105,
+     "fair": 1.41,
+     "legs": [
+      {
+       "label": "Al Kholood team corners under 5.5",
+       "prob": 0.9197,
+       "source": "form",
+       "hit": "11/15",
+       "group": "corners"
+      },
+      {
+       "label": "Match total over 1.5 goals",
+       "prob": 0.8668,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "No draw",
+       "prob": 0.8616,
+       "source": "model",
+       "hit": "",
+       "group": "result"
+      }
+     ]
+    }
+   },
+   "form_notes": [
+    {
+     "label": "Al Kholood team corners under 5.5",
+     "hit": "11/15",
+     "prob": 0.9197,
+     "stat": "corners",
+     "direction": "under",
+     "line": 5.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Kholood team shots on target over 1.5",
+     "hit": "11/15",
+     "prob": 0.6839,
+     "stat": "sot",
+     "direction": "over",
+     "line": 1.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Hilal team shots over 15.5",
+     "hit": "11/15",
+     "prob": 0.696,
+     "stat": "shots",
+     "direction": "over",
+     "line": 15.5,
+     "subject": "away"
+    },
+    {
+     "label": "Al Hilal team shots on target over 5.5",
+     "hit": "11/15",
+     "prob": 0.7332,
+     "stat": "sot",
+     "direction": "over",
+     "line": 5.5,
+     "subject": "away"
+    },
+    {
+     "label": "Match total corners under 12.5",
+     "hit": "12/15",
+     "prob": 0.8133,
+     "stat": "corners",
+     "direction": "under",
+     "line": 12.5,
+     "subject": "total"
+    }
+   ],
+   "team_form": [
+    {
+     "label": "Al Kholood team corners under 5.5",
+     "hit": "11/15",
+     "prob": 0.9197,
+     "stat": "corners",
+     "direction": "under",
+     "line": 5.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Kholood team shots on target over 1.5",
+     "hit": "11/15",
+     "prob": 0.6839,
+     "stat": "sot",
+     "direction": "over",
+     "line": 1.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Hilal team shots over 15.5",
+     "hit": "11/15",
+     "prob": 0.696,
+     "stat": "shots",
+     "direction": "over",
+     "line": 15.5,
+     "subject": "away"
+    },
+    {
+     "label": "Al Hilal team shots on target over 5.5",
+     "hit": "11/15",
+     "prob": 0.7332,
+     "stat": "sot",
+     "direction": "over",
+     "line": 5.5,
+     "subject": "away"
+    }
+   ],
+   "match_form": [
+    {
+     "label": "Match total corners under 12.5",
+     "hit": "12/15",
+     "prob": 0.8133,
+     "stat": "corners",
+     "direction": "under",
+     "line": 12.5
+    }
+   ],
+   "most": [
+    {
+     "label": "Al Kholood most corners",
+     "prob": 0.1505
+    },
+    {
+     "label": "Al Hilal most corners",
+     "prob": 0.7837
+    }
+   ],
+   "form": {
+    "home": "DWWLL",
+    "away": "WWWWW"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "07 Dec",
+      "home": "Abha",
+      "away": "Al Kholood",
+      "gh": 1,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "04 Dec",
+      "home": "Neom SC",
+      "away": "Al Kholood",
+      "gh": 1,
+      "ga": 3,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "27 Nov",
+      "home": "Al Kholood",
+      "away": "Al Khaleej",
+      "gh": 2,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "29 Oct",
+      "home": "Al Nassr",
+      "away": "Al Kholood",
+      "gh": 5,
+      "ga": 3,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "24 Oct",
+      "home": "Al Kholood",
+      "away": "Al Ettifaq",
+      "gh": 0,
+      "ga": 3,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "L"
+     }
+    ],
+    "away": [
+     {
+      "date": "03 Dec",
+      "home": "Al Hilal",
+      "away": "Al Diriyah",
+      "gh": 3,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "28 Nov",
+      "home": "Al Ettifaq",
+      "away": "Al Hilal",
+      "gh": 1,
+      "ga": 3,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Al Hilal",
+      "away": "Al Fateh",
+      "gh": 2,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "23 Oct",
+      "home": "Al Qadsiah",
+      "away": "Al Hilal",
+      "gh": 2,
+      "ga": 3,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "19 Oct",
+      "home": "Al Hilal",
+      "away": "Al Hazem",
+      "gh": 1,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "W"
+     }
+    ]
+   },
+   "safe_builder": {
+    "joint": 0.7798,
+    "fair": 1.28,
+    "floor_met": true,
+    "legs": [
+     {
+      "label": "Al Hilal double chance",
+      "prob": 0.9099,
+      "fair": 1.1,
+      "side": "favourite",
+      "source": "model"
+     },
+     {
+      "label": "Under 5.5 goals",
+      "prob": 0.8662,
+      "fair": 1.15,
+      "side": "favourite",
+      "source": "model"
      }
     ]
    }
   }
  ],
  "best_parlays": [
-  {
-   "date": "2026-12-08",
-   "date_label": "Tue 08 Dec",
-   "games": 3,
-   "parlays": [
-    {
-     "joint": 0.3328,
-     "fair": 3.0,
-     "games": [
-      {
-       "label": "Venezia v Sassuolo",
-       "league_name": "Serie A",
-       "kickoff": "01:30",
-       "joint": 0.5715,
-       "fair": 1.75,
-       "legs": [
-        {
-         "label": "Sassuolo double chance",
-         "prob": 0.6252,
-         "fair": 1.6,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Sassuolo to score",
-         "prob": 0.7552,
-         "fair": 1.32,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Sevilla v Malaga",
-       "league_name": "La Liga",
-       "kickoff": "04:00",
-       "joint": 0.5823,
-       "fair": 1.72,
-       "legs": [
-        {
-         "label": "Malaga 2+ shots on target",
-         "prob": 0.7844,
-         "fair": 1.27,
-         "side": "underdog",
-         "source": "form"
-        },
-        {
-         "label": "Malaga 8+ shots",
-         "prob": 0.6284,
-         "fair": 1.59,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 2
-    },
-    {
-     "joint": 0.3291,
-     "fair": 3.04,
-     "games": [
-      {
-       "label": "Fiorentina v Cagliari",
-       "league_name": "Serie A",
-       "kickoff": "03:45",
-       "joint": 0.6043,
-       "fair": 1.65,
-       "legs": [
-        {
-         "label": "Fiorentina to score",
-         "prob": 0.7868,
-         "fair": 1.27,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Cagliari 8+ shots",
-         "prob": 0.7747,
-         "fair": 1.29,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      },
-      {
-       "label": "Sevilla v Malaga",
-       "league_name": "La Liga",
-       "kickoff": "04:00",
-       "joint": 0.5446,
-       "fair": 1.84,
-       "legs": [
-        {
-         "label": "Sevilla to win",
-         "prob": 0.7133,
-         "fair": 1.4,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Malaga 2+ corners",
-         "prob": 0.7662,
-         "fair": 1.31,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 2
-    },
-    {
-     "joint": 0.2885,
-     "fair": 3.47,
-     "games": [
-      {
-       "label": "Venezia v Sassuolo",
-       "league_name": "Serie A",
-       "kickoff": "01:30",
-       "joint": 0.5715,
-       "fair": 1.75,
-       "legs": [
-        {
-         "label": "Sassuolo double chance",
-         "prob": 0.6252,
-         "fair": 1.6,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Sassuolo to score",
-         "prob": 0.7552,
-         "fair": 1.32,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Fiorentina v Cagliari",
-       "league_name": "Serie A",
-       "kickoff": "03:45",
-       "joint": 0.5048,
-       "fair": 1.98,
-       "legs": [
-        {
-         "label": "Fiorentina double chance",
-         "prob": 0.6836,
-         "fair": 1.46,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Cagliari 8+ shots",
-         "prob": 0.7747,
-         "fair": 1.29,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 1
-    },
-    {
-     "joint": 0.2356,
-     "fair": 4.24,
-     "games": [
-      {
-       "label": "Venezia v Sassuolo",
-       "league_name": "Serie A",
-       "kickoff": "01:30",
-       "joint": 0.5715,
-       "fair": 1.75,
-       "legs": [
-        {
-         "label": "Sassuolo double chance",
-         "prob": 0.6252,
-         "fair": 1.6,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Sassuolo to score",
-         "prob": 0.7552,
-         "fair": 1.32,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Fiorentina v Cagliari",
-       "league_name": "Serie A",
-       "kickoff": "03:45",
-       "joint": 0.6308,
-       "fair": 1.59,
-       "legs": [
-        {
-         "label": "Fiorentina double chance",
-         "prob": 0.6836,
-         "fair": 1.46,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Fiorentina to score",
-         "prob": 0.7868,
-         "fair": 1.27,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Sevilla v Malaga",
-       "league_name": "La Liga",
-       "kickoff": "04:00",
-       "joint": 0.6536,
-       "fair": 1.53,
-       "legs": [
-        {
-         "label": "Malaga 2+ shots on target",
-         "prob": 0.7844,
-         "fair": 1.27,
-         "side": "underdog",
-         "source": "form"
-        },
-        {
-         "label": "Malaga 7+ shots",
-         "prob": 0.7248,
-         "fair": 1.38,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      }
-     ],
-     "n_legs": 6,
-     "form_legs": 2
-    }
-   ]
-  },
   {
    "date": "2026-12-10",
    "date_label": "Thu 10 Dec",
@@ -2376,19 +1963,19 @@
        "label": "Abha v Al Riyadh",
        "league_name": "Saudi Pro League",
        "kickoff": "20:30",
-       "joint": 0.652,
+       "joint": 0.653,
        "fair": 1.53,
        "legs": [
         {
          "label": "Abha double chance",
-         "prob": 0.7126,
+         "prob": 0.7147,
          "fair": 1.4,
          "side": "favourite",
          "source": "model"
         },
         {
          "label": "Abha to score",
-         "prob": 0.7809,
+         "prob": 0.7794,
          "fair": 1.28,
          "side": "favourite",
          "source": "model"
@@ -2399,19 +1986,19 @@
        "label": "Al Faisaly v Al Khaleej",
        "league_name": "Saudi Pro League",
        "kickoff": "22:45",
-       "joint": 0.4647,
-       "fair": 2.15,
+       "joint": 0.464,
+       "fair": 2.16,
        "legs": [
         {
          "label": "Al Faisaly double chance",
-         "prob": 0.6622,
+         "prob": 0.6623,
          "fair": 1.51,
          "side": "favourite",
          "source": "model"
         },
         {
          "label": "Al Khaleej 8+ shots",
-         "prob": 0.7659,
+         "prob": 0.765,
          "fair": 1.31,
          "side": "underdog",
          "source": "form"
@@ -2423,315 +2010,262 @@
      "form_legs": 1
     }
    ]
-  }
- ],
- "best_trends": [
+  },
   {
-   "date": "2026-12-08",
-   "date_label": "Tue 08 Dec",
-   "leagues": [
+   "date": "2026-12-11",
+   "date_label": "Fri 11 Dec",
+   "games": 3,
+   "parlays": [
     {
-     "league": "serie_a",
-     "league_name": "Serie A",
-     "matches": [
+     "joint": 0.3253,
+     "fair": 3.07,
+     "games": [
       {
-       "match": "Venezia v Sassuolo",
+       "label": "Al Diriyah v Al Fayha",
+       "league_name": "Saudi Pro League",
        "kickoff": "01:30",
-       "trends": [
+       "joint": 0.6597,
+       "fair": 1.52,
+       "legs": [
         {
-         "team": "Venezia",
-         "family": "total",
-         "label": "Match goals",
-         "scope": "home",
-         "direction": "under",
-         "line": 3,
-         "hits": 17,
-         "window": 19,
-         "rate": 0.895,
-         "avg": 1.95,
-         "opp_avg": 2.71,
-         "opp_rate": 0.81,
-         "score": 0.6907,
-         "model": 0.6875833333333333,
-         "support": "Venezia matches avg 1.9 · Sassuolo matches avg 2.7 (17/21 clear it)",
-         "text": "Venezia matches had under 3.5 goals in 17 of their last 19 home games"
+         "label": "Al Diriyah double chance",
+         "prob": 0.7339,
+         "fair": 1.36,
+         "side": "favourite",
+         "source": "model"
         },
         {
-         "team": "Sassuolo",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "all",
-         "direction": "over",
-         "line": 1,
-         "hits": 15,
-         "window": 21,
-         "rate": 0.714,
-         "avg": 1.24,
-         "opp_avg": 1.81,
-         "opp_rate": 0.857,
-         "score": 0.5977,
-         "model": 0.7551666666666667,
-         "support": "Sassuolo avg 1.2 · Venezia allow 1.8 (18/21 clear it)",
-         "text": "Sassuolo scored 1+ goals in 15 of their last 21 games"
-        },
-        {
-         "team": "Sassuolo",
-         "family": "corners",
-         "label": "Corners",
-         "scope": "away",
-         "direction": "over",
-         "line": 4,
-         "hits": 12,
-         "window": 15,
-         "rate": 0.8,
-         "avg": 4.2,
-         "opp_avg": 5.76,
-         "opp_rate": 0.762,
-         "score": 0.5887,
-         "model": 0.5810833333333333,
-         "support": "Sassuolo avg 4.2 · Venezia allow 5.8 (16/21 clear it)",
-         "text": "Sassuolo had 4+ corners in 12 of their last 15 away games"
-        },
-        {
-         "team": "Sassuolo",
-         "family": "shots_m",
-         "label": "Match shots",
-         "scope": "away",
-         "direction": "over",
-         "line": 25,
-         "hits": 9,
-         "window": 11,
-         "rate": 0.818,
-         "avg": 30.64,
-         "opp_avg": 25.19,
-         "opp_rate": 0.667,
-         "score": 0.5386,
-         "model": 0.7734166666666666,
-         "support": "Sassuolo matches avg 30.6 · Venezia matches avg 25.2 (14/21 clear it)",
-         "text": "Sassuolo matches had over 24.5 shots in 9 of their last 11 away games"
-        },
-        {
-         "team": "Sassuolo",
-         "family": "sot",
-         "label": "Shots on target",
-         "scope": "all",
-         "direction": "over",
-         "line": 4,
-         "hits": 13,
-         "window": 20,
-         "rate": 0.65,
-         "avg": 4.3,
-         "opp_avg": 5.14,
-         "opp_rate": 0.762,
-         "score": 0.5139,
-         "model": 0.7191666666666666,
-         "support": "Sassuolo avg 4.3 · Venezia allow 5.1 (16/21 clear it)",
-         "text": "Sassuolo had 4+ shots on target in 13 of their last 20 games"
+         "label": "Al Diriyah to score",
+         "prob": 0.7678,
+         "fair": 1.3,
+         "side": "favourite",
+         "source": "model"
         }
        ]
       },
       {
-       "match": "Fiorentina v Cagliari",
-       "kickoff": "03:45",
-       "trends": [
+       "label": "Al Kholood v Al Hilal",
+       "league_name": "Saudi Pro League",
+       "kickoff": "22:50",
+       "joint": 0.4931,
+       "fair": 2.03,
+       "legs": [
         {
-         "team": "Fiorentina",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "home",
-         "direction": "over",
-         "line": 1,
-         "hits": 16,
-         "window": 20,
-         "rate": 0.8,
-         "avg": 1.15,
-         "opp_avg": 1.71,
-         "opp_rate": 0.81,
-         "score": 0.6277,
-         "model": 0.7868333333333334,
-         "support": "Fiorentina avg 1.1 · Cagliari allow 1.7 (17/21 clear it)",
-         "text": "Fiorentina scored 1+ goals in 16 of their last 20 home games"
+         "label": "Al Hilal to win",
+         "prob": 0.7808,
+         "fair": 1.28,
+         "side": "favourite",
+         "source": "model"
         },
         {
-         "team": "Fiorentina",
-         "family": "total",
-         "label": "Match goals",
-         "scope": "all",
-         "direction": "over",
-         "line": 2,
-         "hits": 14,
-         "window": 15,
-         "rate": 0.933,
-         "avg": 3.33,
-         "opp_avg": 2.29,
-         "opp_rate": 0.619,
-         "score": 0.6259,
-         "model": 0.7794166666666666,
-         "support": "Fiorentina matches avg 3.3 · Cagliari matches avg 2.3 (13/21 clear it)",
-         "text": "Fiorentina matches had over 1.5 goals in 14 of their last 15 games"
-        },
-        {
-         "team": "Fiorentina",
-         "family": "sot",
-         "label": "Shots on target",
-         "scope": "home",
-         "direction": "over",
-         "line": 4,
-         "hits": 9,
-         "window": 11,
-         "rate": 0.818,
-         "avg": 4.45,
-         "opp_avg": 5.19,
-         "opp_rate": 0.81,
-         "score": 0.5985,
-         "model": 0.7638333333333334,
-         "support": "Fiorentina avg 4.5 · Cagliari allow 5.2 (17/21 clear it)",
-         "text": "Fiorentina had 4+ shots on target in 9 of their last 11 home games"
-        },
-        {
-         "team": "Cagliari",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "away",
-         "direction": "over",
-         "line": 1,
-         "hits": 14,
-         "window": 20,
-         "rate": 0.7,
-         "avg": 1.0,
-         "opp_avg": 1.19,
-         "opp_rate": 0.714,
-         "score": 0.5238,
-         "model": 0.70775,
-         "support": "Cagliari avg 1.0 · Fiorentina allow 1.2 (15/21 clear it)",
-         "text": "Cagliari scored 1+ goals in 14 of their last 20 away games"
-        },
-        {
-         "team": "Cagliari",
-         "family": "sot",
-         "label": "Shots on target",
-         "scope": "all",
-         "direction": "over",
-         "line": 3,
-         "hits": 6,
-         "window": 10,
-         "rate": 0.6,
-         "avg": 3.4,
-         "opp_avg": 5.48,
-         "opp_rate": 0.905,
-         "score": 0.5106,
-         "model": 0.766,
-         "support": "Cagliari avg 3.4 · Fiorentina allow 5.5 (19/21 clear it)",
-         "text": "Cagliari had 3+ shots on target in 6 of their last 10 games"
+         "label": "Al Kholood 2+ shots on target",
+         "prob": 0.6839,
+         "fair": 1.46,
+         "side": "underdog",
+         "source": "form"
         }
        ]
       }
-     ]
+     ],
+     "n_legs": 4,
+     "form_legs": 1
     },
     {
-     "league": "la_liga",
-     "league_name": "La Liga",
-     "matches": [
+     "joint": 0.3264,
+     "fair": 3.06,
+     "games": [
       {
-       "match": "Sevilla v Malaga",
-       "kickoff": "04:00",
-       "trends": [
+       "label": "Al Qadsiah v Al Fateh",
+       "league_name": "Saudi Pro League",
+       "kickoff": "19:40",
+       "joint": 0.6143,
+       "fair": 1.63,
+       "legs": [
         {
-         "team": "Sevilla",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "all",
-         "direction": "over",
-         "line": 1,
-         "hits": 11,
-         "window": 12,
-         "rate": 0.917,
-         "avg": 1.42,
-         "opp_avg": 2.0,
-         "opp_rate": 0.929,
-         "score": 0.713,
-         "model": 0.8589166666666667,
-         "support": "Sevilla avg 1.4 · Malaga allow 2.0 (13/14 clear it)",
-         "text": "Sevilla scored 1+ goals in 11 of their last 12 games"
+         "label": "Al Fateh 7+ shots",
+         "prob": 0.7074,
+         "fair": 1.41,
+         "side": "underdog",
+         "source": "form"
         },
         {
-         "team": "Sevilla",
-         "family": "total",
-         "label": "Match goals",
-         "scope": "home",
-         "direction": "under",
-         "line": 3,
-         "hits": 16,
-         "window": 18,
-         "rate": 0.889,
-         "avg": 2.17,
-         "opp_avg": 2.86,
-         "opp_rate": 0.714,
-         "score": 0.626,
-         "model": 0.76325,
-         "support": "Sevilla matches avg 2.2 · Malaga matches avg 2.9 (10/14 clear it)",
-         "text": "Sevilla matches had under 3.5 goals in 16 of their last 18 home games"
+         "label": "Al Fateh 2+ corners",
+         "prob": 0.7652,
+         "fair": 1.31,
+         "side": "underdog",
+         "source": "form"
+        }
+       ]
+      },
+      {
+       "label": "Al Kholood v Al Hilal",
+       "league_name": "Saudi Pro League",
+       "kickoff": "22:50",
+       "joint": 0.5312,
+       "fair": 1.88,
+       "legs": [
+        {
+         "label": "Al Hilal to win",
+         "prob": 0.7808,
+         "fair": 1.28,
+         "side": "favourite",
+         "source": "model"
         },
         {
-         "team": "Sevilla",
-         "family": "sot",
-         "label": "Shots on target",
-         "scope": "all",
-         "direction": "over",
-         "line": 4,
-         "hits": 15,
-         "window": 21,
-         "rate": 0.714,
-         "avg": 4.38,
-         "opp_avg": 5.71,
-         "opp_rate": 0.857,
-         "score": 0.58,
-         "model": 0.77175,
-         "support": "Sevilla avg 4.4 · Malaga allow 5.7 (12/14 clear it)",
-         "text": "Sevilla had 4+ shots on target in 15 of their last 21 games"
-        },
-        {
-         "team": "Sevilla",
-         "family": "corners",
-         "label": "Corners",
-         "scope": "home",
-         "direction": "over",
-         "line": 4,
-         "hits": 16,
-         "window": 21,
-         "rate": 0.762,
-         "avg": 4.38,
-         "opp_avg": 5.21,
-         "opp_rate": 0.786,
-         "score": 0.5782,
-         "model": 0.68175,
-         "support": "Sevilla avg 4.4 · Malaga allow 5.2 (11/14 clear it)",
-         "text": "Sevilla had 4+ corners in 16 of their last 21 home games"
-        },
-        {
-         "team": "Malaga",
-         "family": "corners_m",
-         "label": "Match corners",
-         "scope": "all",
-         "direction": "over",
-         "line": 7,
-         "hits": 12,
-         "window": 14,
-         "rate": 0.857,
-         "avg": 10.29,
-         "opp_avg": 7.33,
-         "opp_rate": 0.619,
-         "score": 0.5646,
-         "model": 0.6993333333333334,
-         "support": "Malaga matches avg 10.3 · Sevilla matches avg 7.3 (13/21 clear it)",
-         "text": "Malaga matches had over 6.5 corners in 12 of their last 14 games"
+         "label": "Under 4.5 goals",
+         "prob": 0.7288,
+         "fair": 1.37,
+         "side": "favourite",
+         "source": "model"
         }
        ]
       }
-     ]
+     ],
+     "n_legs": 4,
+     "form_legs": 2
+    },
+    {
+     "joint": 0.2976,
+     "fair": 3.36,
+     "games": [
+      {
+       "label": "Al Diriyah v Al Fayha",
+       "league_name": "Saudi Pro League",
+       "kickoff": "01:30",
+       "joint": 0.6597,
+       "fair": 1.52,
+       "legs": [
+        {
+         "label": "Al Diriyah double chance",
+         "prob": 0.7339,
+         "fair": 1.36,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Al Diriyah to score",
+         "prob": 0.7678,
+         "fair": 1.3,
+         "side": "favourite",
+         "source": "model"
+        }
+       ]
+      },
+      {
+       "label": "Al Qadsiah v Al Fateh",
+       "league_name": "Saudi Pro League",
+       "kickoff": "19:40",
+       "joint": 0.4511,
+       "fair": 2.22,
+       "legs": [
+        {
+         "label": "Al Qadsiah to win",
+         "prob": 0.7758,
+         "fair": 1.29,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Al Fateh 7+ shots",
+         "prob": 0.7074,
+         "fair": 1.41,
+         "side": "underdog",
+         "source": "form"
+        },
+        {
+         "label": "Al Fateh 2+ corners",
+         "prob": 0.7652,
+         "fair": 1.31,
+         "side": "underdog",
+         "source": "form"
+        }
+       ]
+      }
+     ],
+     "n_legs": 5,
+     "form_legs": 2
+    },
+    {
+     "joint": 0.2153,
+     "fair": 4.64,
+     "games": [
+      {
+       "label": "Al Diriyah v Al Fayha",
+       "league_name": "Saudi Pro League",
+       "kickoff": "01:30",
+       "joint": 0.6597,
+       "fair": 1.52,
+       "legs": [
+        {
+         "label": "Al Diriyah double chance",
+         "prob": 0.7339,
+         "fair": 1.36,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Al Diriyah to score",
+         "prob": 0.7678,
+         "fair": 1.3,
+         "side": "favourite",
+         "source": "model"
+        }
+       ]
+      },
+      {
+       "label": "Al Qadsiah v Al Fateh",
+       "league_name": "Saudi Pro League",
+       "kickoff": "19:40",
+       "joint": 0.6143,
+       "fair": 1.63,
+       "legs": [
+        {
+         "label": "Al Fateh 7+ shots",
+         "prob": 0.7074,
+         "fair": 1.41,
+         "side": "underdog",
+         "source": "form"
+        },
+        {
+         "label": "Al Fateh 2+ corners",
+         "prob": 0.7652,
+         "fair": 1.31,
+         "side": "underdog",
+         "source": "form"
+        }
+       ]
+      },
+      {
+       "label": "Al Kholood v Al Hilal",
+       "league_name": "Saudi Pro League",
+       "kickoff": "22:50",
+       "joint": 0.5312,
+       "fair": 1.88,
+       "legs": [
+        {
+         "label": "Al Hilal to win",
+         "prob": 0.7808,
+         "fair": 1.28,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Under 4.5 goals",
+         "prob": 0.7288,
+         "fair": 1.37,
+         "side": "favourite",
+         "source": "model"
+        }
+       ]
+      }
+     ],
+     "n_legs": 6,
+     "form_legs": 2
     }
    ]
-  },
+  }
+ ],
+ "best_trends": [
   {
    "date": "2026-12-10",
    "date_label": "Thu 10 Dec",
@@ -2758,7 +2292,7 @@
          "opp_avg": 1.38,
          "opp_rate": 0.714,
          "score": 0.6289,
-         "model": 0.7039166666666666,
+         "model": 0.6985,
          "support": "Rayo Vallecano avg 1.4 · Athletic Club allow 1.4 (15/21 clear it)",
          "text": "Rayo Vallecano scored 1+ goals in 18 of their last 21 games"
         },
@@ -2776,7 +2310,7 @@
          "opp_avg": 2.81,
          "opp_rate": 0.667,
          "score": 0.5932,
-         "model": 0.6798333333333333,
+         "model": 0.6839166666666666,
          "support": "Rayo Vallecano matches avg 2.7 · Athletic Club matches avg 2.8 (14/21 clear it)",
          "text": "Rayo Vallecano matches had under 3.5 goals in 16 of their last 19 games"
         },
@@ -2794,7 +2328,7 @@
          "opp_avg": 1.38,
          "opp_rate": 0.762,
          "score": 0.5611,
-         "model": 0.80675,
+         "model": 0.8068333333333333,
          "support": "Athletic Club avg 1.4 · Rayo Vallecano allow 1.4 (16/21 clear it)",
          "text": "Athletic Club scored 1+ goals in 12 of their last 16 games"
         },
@@ -2812,7 +2346,7 @@
          "opp_avg": 5.29,
          "opp_rate": 0.619,
          "score": 0.5436,
-         "model": 0.5815833333333333,
+         "model": 0.5829166666666666,
          "support": "Rayo Vallecano avg 6.2 · Athletic Club allow 5.3 (13/21 clear it)",
          "text": "Rayo Vallecano had 5+ shots on target in 13 of their last 16 home games"
         },
@@ -2830,7 +2364,7 @@
          "opp_avg": 9.38,
          "opp_rate": 0.667,
          "score": 0.5351,
-         "model": 0.5689166666666666,
+         "model": 0.5685833333333333,
          "support": "Rayo Vallecano matches avg 10.0 · Athletic Club matches avg 9.4 (14/21 clear it)",
          "text": "Rayo Vallecano matches had over 8.5 shots on target in 13 of their last 17 home games"
         }
@@ -2857,11 +2391,11 @@
          "window": 21,
          "rate": 0.667,
          "avg": 1.1,
-         "opp_avg": 1.69,
-         "opp_rate": 0.923,
-         "score": 0.5794,
-         "model": 0.6743333333333333,
-         "support": "Al Riyadh avg 1.1 · Abha allow 1.7 (12/13 clear it)",
+         "opp_avg": 1.64,
+         "opp_rate": 0.929,
+         "score": 0.5861,
+         "model": 0.6695833333333333,
+         "support": "Al Riyadh avg 1.1 · Abha allow 1.6 (13/14 clear it)",
          "text": "Al Riyadh scored 1+ goals in 14 of their last 21 games"
         },
         {
@@ -2875,30 +2409,12 @@
          "window": 21,
          "rate": 0.81,
          "avg": 3.14,
-         "opp_avg": 2.31,
-         "opp_rate": 0.692,
-         "score": 0.568,
-         "model": 0.758,
-         "support": "Al Riyadh matches avg 3.1 · Abha matches avg 2.3 (9/13 clear it)",
+         "opp_avg": 2.29,
+         "opp_rate": 0.714,
+         "score": 0.5799,
+         "model": 0.7536666666666667,
+         "support": "Al Riyadh matches avg 3.1 · Abha matches avg 2.3 (10/14 clear it)",
          "text": "Al Riyadh matches had over 1.5 goals in 17 of their last 21 away games"
-        },
-        {
-         "team": "Al Riyadh",
-         "family": "sot_m",
-         "label": "Match shots on target",
-         "scope": "away",
-         "direction": "over",
-         "line": 7,
-         "hits": 17,
-         "window": 21,
-         "rate": 0.81,
-         "avg": 9.29,
-         "opp_avg": 6.62,
-         "opp_rate": 0.615,
-         "score": 0.5392,
-         "model": 0.6890833333333334,
-         "support": "Al Riyadh matches avg 9.3 · Abha matches avg 6.6 (8/13 clear it)",
-         "text": "Al Riyadh matches had over 6.5 shots on target in 17 of their last 21 away games"
         },
         {
          "team": "Al Riyadh",
@@ -2911,11 +2427,11 @@
          "window": 14,
          "rate": 0.643,
          "avg": 3.43,
-         "opp_avg": 3.85,
-         "opp_rate": 0.769,
-         "score": 0.4721,
-         "model": 0.64325,
-         "support": "Al Riyadh avg 3.4 · Abha allow 3.8 (10/13 clear it)",
+         "opp_avg": 3.79,
+         "opp_rate": 0.786,
+         "score": 0.4825,
+         "model": 0.6314166666666666,
+         "support": "Al Riyadh avg 3.4 · Abha allow 3.8 (11/14 clear it)",
          "text": "Al Riyadh had 3+ shots on target in 9 of their last 14 games"
         },
         {
@@ -2929,11 +2445,11 @@
          "window": 13,
          "rate": 0.692,
          "avg": 3.38,
-         "opp_avg": 3.69,
-         "opp_rate": 0.615,
-         "score": 0.4359,
-         "model": 0.6315833333333334,
-         "support": "Al Riyadh avg 3.4 · Abha allow 3.7 (8/13 clear it)",
+         "opp_avg": 4.0,
+         "opp_rate": 0.643,
+         "score": 0.449,
+         "model": 0.6589166666666667,
+         "support": "Al Riyadh avg 3.4 · Abha allow 4.0 (9/14 clear it)",
          "text": "Al Riyadh had 3+ corners in 9 of their last 13 games"
         }
        ]
@@ -2956,7 +2472,7 @@
          "opp_avg": 2.0,
          "opp_rate": 0.786,
          "score": 0.6093,
-         "model": 0.7509166666666667,
+         "model": 0.7508333333333334,
          "support": "Al Khaleej avg 1.3 · Al Faisaly allow 2.0 (11/14 clear it)",
          "text": "Al Khaleej scored 1+ goals in 17 of their last 21 away games"
         },
@@ -2974,7 +2490,7 @@
          "opp_avg": 1.86,
          "opp_rate": 0.762,
          "score": 0.5945,
-         "model": 0.808,
+         "model": 0.80775,
          "support": "Al Faisaly avg 1.2 · Al Khaleej allow 1.9 (16/21 clear it)",
          "text": "Al Faisaly scored 1+ goals in 10 of their last 12 games"
         },
@@ -2992,7 +2508,7 @@
          "opp_avg": 22.07,
          "opp_rate": 0.714,
          "score": 0.5799,
-         "model": 0.6084166666666667,
+         "model": 0.6069166666666667,
          "support": "Al Khaleej matches avg 25.3 · Al Faisaly matches avg 22.1 (10/14 clear it)",
          "text": "Al Khaleej matches had over 21.5 shots in 17 of their last 21 away games"
         },
@@ -3010,7 +2526,7 @@
          "opp_avg": 4.9,
          "opp_rate": 0.857,
          "score": 0.5415,
-         "model": 0.7086666666666667,
+         "model": 0.7085833333333333,
          "support": "Al Faisaly avg 3.2 · Al Khaleej allow 4.9 (18/21 clear it)",
          "text": "Al Faisaly had 3+ corners in 7 of their last 10 games"
         },
@@ -3028,9 +2544,255 @@
          "opp_avg": 4.71,
          "opp_rate": 0.929,
          "score": 0.5293,
-         "model": 0.659,
+         "model": 0.658,
          "support": "Al Khaleej avg 3.3 · Al Faisaly allow 4.7 (13/14 clear it)",
          "text": "Al Khaleej had 3+ shots on target in 9 of their last 15 games"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "date_label": "Fri 11 Dec",
+   "leagues": [
+    {
+     "league": "saudi",
+     "league_name": "Saudi Pro League",
+     "matches": [
+      {
+       "match": "Al Diriyah v Al Fayha",
+       "kickoff": "01:30",
+       "trends": [
+        {
+         "team": "Al Diriyah",
+         "family": "total",
+         "label": "Match goals",
+         "scope": "all",
+         "direction": "over",
+         "line": 2,
+         "hits": 10,
+         "window": 12,
+         "rate": 0.833,
+         "avg": 2.33,
+         "opp_avg": 2.9,
+         "opp_rate": 0.857,
+         "score": 0.637,
+         "model": 0.7248333333333333,
+         "support": "Al Diriyah matches avg 2.3 · Al Fayha matches avg 2.9 (18/21 clear it)",
+         "text": "Al Diriyah matches had over 1.5 goals in 10 of their last 12 games"
+        },
+        {
+         "team": "Al Diriyah",
+         "family": "scored",
+         "label": "Team goals",
+         "scope": "all",
+         "direction": "over",
+         "line": 1,
+         "hits": 8,
+         "window": 13,
+         "rate": 0.615,
+         "avg": 0.92,
+         "opp_avg": 1.67,
+         "opp_rate": 0.905,
+         "score": 0.5352,
+         "model": 0.76775,
+         "support": "Al Diriyah avg 0.9 · Al Fayha allow 1.7 (19/21 clear it)",
+         "text": "Al Diriyah scored 1+ goals in 8 of their last 13 games"
+        },
+        {
+         "team": "Al Fayha",
+         "family": "scored",
+         "label": "Team goals",
+         "scope": "all",
+         "direction": "over",
+         "line": 1,
+         "hits": 8,
+         "window": 11,
+         "rate": 0.727,
+         "avg": 1.64,
+         "opp_avg": 1.29,
+         "opp_rate": 0.714,
+         "score": 0.4855,
+         "model": 0.6271666666666667,
+         "support": "Al Fayha avg 1.6 · Al Diriyah allow 1.3 (10/14 clear it)",
+         "text": "Al Fayha scored 1+ goals in 8 of their last 11 games"
+        }
+       ]
+      },
+      {
+       "match": "Al Qadsiah v Al Fateh",
+       "kickoff": "19:40",
+       "trends": [
+        {
+         "team": "Al Fateh",
+         "family": "corners",
+         "label": "Corners",
+         "scope": "away",
+         "direction": "over",
+         "line": 3,
+         "hits": 16,
+         "window": 21,
+         "rate": 0.762,
+         "avg": 4.71,
+         "opp_avg": 3.0,
+         "opp_rate": 0.619,
+         "score": 0.5274,
+         "model": 0.5715833333333333,
+         "support": "Al Fateh avg 4.7 · Al Qadsiah allow 3.0 (13/21 clear it)",
+         "text": "Al Fateh had 3+ corners in 16 of their last 21 away games"
+        },
+        {
+         "team": "Al Qadsiah",
+         "family": "corners_m",
+         "label": "Match corners",
+         "scope": "home",
+         "direction": "over",
+         "line": 10,
+         "hits": 11,
+         "window": 16,
+         "rate": 0.688,
+         "avg": 10.44,
+         "opp_avg": 11.14,
+         "opp_rate": 0.714,
+         "score": 0.5033,
+         "model": 0.6969166666666666,
+         "support": "Al Qadsiah matches avg 10.4 · Al Fateh matches avg 11.1 (15/21 clear it)",
+         "text": "Al Qadsiah matches had over 9.5 corners in 11 of their last 16 home games"
+        },
+        {
+         "team": "Al Fateh",
+         "family": "sot_m",
+         "label": "Match shots on target",
+         "scope": "all",
+         "direction": "over",
+         "line": 9,
+         "hits": 11,
+         "window": 17,
+         "rate": 0.647,
+         "avg": 9.47,
+         "opp_avg": 9.86,
+         "opp_rate": 0.667,
+         "score": 0.4641,
+         "model": 0.6844166666666667,
+         "support": "Al Fateh matches avg 9.5 · Al Qadsiah matches avg 9.9 (14/21 clear it)",
+         "text": "Al Fateh matches had over 8.5 shots on target in 11 of their last 17 games"
+        },
+        {
+         "team": "Al Fateh",
+         "family": "total",
+         "label": "Match goals",
+         "scope": "all",
+         "direction": "over",
+         "line": 3,
+         "hits": 7,
+         "window": 10,
+         "rate": 0.7,
+         "avg": 3.4,
+         "opp_avg": 3.43,
+         "opp_rate": 0.619,
+         "score": 0.4413,
+         "model": 0.6193333333333333,
+         "support": "Al Fateh matches avg 3.4 · Al Qadsiah matches avg 3.4 (13/21 clear it)",
+         "text": "Al Fateh matches had over 2.5 goals in 7 of their last 10 games"
+        }
+       ]
+      },
+      {
+       "match": "Al Kholood v Al Hilal",
+       "kickoff": "22:50",
+       "trends": [
+        {
+         "team": "Al Kholood",
+         "family": "total",
+         "label": "Match goals",
+         "scope": "home",
+         "direction": "under",
+         "line": 4,
+         "hits": 17,
+         "window": 20,
+         "rate": 0.85,
+         "avg": 2.85,
+         "opp_avg": 3.57,
+         "opp_rate": 0.714,
+         "score": 0.621,
+         "model": 0.7288333333333333,
+         "support": "Al Kholood matches avg 2.9 · Al Hilal matches avg 3.6 (15/21 clear it)",
+         "text": "Al Kholood matches had under 4.5 goals in 17 of their last 20 home games"
+        },
+        {
+         "team": "Al Kholood",
+         "family": "shots_m",
+         "label": "Match shots",
+         "scope": "home",
+         "direction": "over",
+         "line": 22,
+         "hits": 9,
+         "window": 14,
+         "rate": 0.643,
+         "avg": 22.43,
+         "opp_avg": 27.38,
+         "opp_rate": 0.857,
+         "score": 0.5318,
+         "model": 0.77125,
+         "support": "Al Kholood matches avg 22.4 · Al Hilal matches avg 27.4 (18/21 clear it)",
+         "text": "Al Kholood matches had over 21.5 shots in 9 of their last 14 home games"
+        },
+        {
+         "team": "Al Hilal",
+         "family": "scored",
+         "label": "Team goals",
+         "scope": "away",
+         "direction": "over",
+         "line": 2,
+         "hits": 16,
+         "window": 21,
+         "rate": 0.762,
+         "avg": 2.76,
+         "opp_avg": 2.0,
+         "opp_rate": 0.619,
+         "score": 0.5274,
+         "model": 0.7558333333333334,
+         "support": "Al Hilal avg 2.8 · Al Kholood allow 2.0 (13/21 clear it)",
+         "text": "Al Hilal scored 2+ goals in 16 of their last 21 away games"
+        },
+        {
+         "team": "Al Kholood",
+         "family": "corners_m",
+         "label": "Match corners",
+         "scope": "home",
+         "direction": "over",
+         "line": 9,
+         "hits": 11,
+         "window": 15,
+         "rate": 0.733,
+         "avg": 9.4,
+         "opp_avg": 9.81,
+         "opp_rate": 0.619,
+         "score": 0.489,
+         "model": 0.5629166666666666,
+         "support": "Al Kholood matches avg 9.4 · Al Hilal matches avg 9.8 (13/21 clear it)",
+         "text": "Al Kholood matches had over 8.5 corners in 11 of their last 15 home games"
+        },
+        {
+         "team": "Al Hilal",
+         "family": "corners",
+         "label": "Corners",
+         "scope": "away",
+         "direction": "over",
+         "line": 5,
+         "hits": 14,
+         "window": 21,
+         "rate": 0.667,
+         "avg": 6.48,
+         "opp_avg": 5.14,
+         "opp_rate": 0.619,
+         "score": 0.4687,
+         "model": 0.7035833333333333,
+         "support": "Al Hilal avg 6.5 · Al Kholood allow 5.1 (13/21 clear it)",
+         "text": "Al Hilal had 5+ corners in 14 of their last 21 away games"
         }
        ]
       }
@@ -3044,10 +2806,10 @@
   "No ODDS_API_KEY set: model-vs-market view is off (add a free key from the-odds-api.com)."
  ],
  "record": {
-  "n": 49,
-  "result_acc": 0.42857142857142855,
-  "over_acc": 0.5510204081632653,
-  "btts_acc": 0.6530612244897959,
+  "n": 50,
+  "result_acc": 0.42,
+  "over_acc": 0.54,
+  "btts_acc": 0.66,
   "from": "2026-11-28"
  }
 }
