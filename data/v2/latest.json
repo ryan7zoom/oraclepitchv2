@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T18:45:19.572812+00:00",
+ "generated_at": "2026-12-14T20:19:38.902517+00:00",
  "model_version": "2.0.0",
  "model_source": "ClubElo",
  "xg_snapshot_date": "2026-12-07",
@@ -7,2915 +7,11 @@
   "epl": "2026-12-13",
   "la_liga": "2026-12-13",
   "bundesliga": "2026-12-13",
-  "serie_a": "2026-12-13",
+  "serie_a": "2026-12-14",
   "ligue_1": "2026-12-13",
   "saudi": "2026-12-12"
  },
  "fixtures": [
-  {
-   "league": "epl",
-   "date": "2026-12-14",
-   "kickoff": "03:00",
-   "home": "Crystal Palace",
-   "away": "Man United",
-   "home_name": "Crystal Palace",
-   "away_name": "Manchester United",
-   "probabilities": {
-    "H": 0.4107,
-    "D": 0.256,
-    "A": 0.3333
-   },
-   "expected_goals": [
-    1.559,
-    1.384
-   ],
-   "pick": "Crystal Palace win 41% · Match total over 2.5 goals 56% · BTTS yes 60%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total over 2.5 goals",
-    "prob": 0.5641
-   },
-   "builder": {
-    "best": {
-     "joint": 0.3289,
-     "fair": 3.04,
-     "legs": [
-      {
-       "label": "Man United under 2.5 goals",
-       "prob": 0.8373,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8247,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Match total corners under 14.5",
-       "prob": 0.8257,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      },
-      {
-       "label": "Crystal Palace or draw",
-       "prob": 0.6667,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Crystal Palace team shots on target over 3.5",
-       "prob": 0.6695,
-       "source": "form",
-       "hit": "7/10",
-       "group": "sot"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.6317,
-     "fair": 1.58,
-     "legs": [
-      {
-       "label": "Man United under 2.5 goals",
-       "prob": 0.8373,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8247,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Match total corners under 14.5",
-       "prob": 0.8257,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Crystal Palace team corners over 3.5",
-     "hit": "7/10",
-     "prob": 0.6495,
-     "stat": "corners",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Crystal Palace team corners under 6.5",
-     "hit": "11/15",
-     "prob": 0.7389,
-     "stat": "corners",
-     "direction": "under",
-     "line": 6.5,
-     "subject": "home"
-    },
-    {
-     "label": "Crystal Palace team shots over 10.5",
-     "hit": "6/10",
-     "prob": 0.6799,
-     "stat": "shots",
-     "direction": "over",
-     "line": 10.5,
-     "subject": "home"
-    },
-    {
-     "label": "Crystal Palace team shots on target over 3.5",
-     "hit": "7/10",
-     "prob": 0.6695,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Man United team corners over 4.5",
-     "hit": "5/10",
-     "prob": 0.6386,
-     "stat": "corners",
-     "direction": "over",
-     "line": 4.5,
-     "subject": "away"
-    },
-    {
-     "label": "Man United team corners under 6.5",
-     "hit": "11/15",
-     "prob": 0.6067,
-     "stat": "corners",
-     "direction": "under",
-     "line": 6.5,
-     "subject": "away"
-    },
-    {
-     "label": "Man United team shots over 12.5",
-     "hit": "5/10",
-     "prob": 0.6584,
-     "stat": "shots",
-     "direction": "over",
-     "line": 12.5,
-     "subject": "away"
-    },
-    {
-     "label": "Man United team shots on target over 3.5",
-     "hit": "4/10",
-     "prob": 0.6993,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "away"
-    },
-    {
-     "label": "Match total corners under 14.5",
-     "hit": "12/15",
-     "prob": 0.8257,
-     "stat": "corners",
-     "direction": "under",
-     "line": 14.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Crystal Palace team corners over 3.5",
-     "hit": "7/10",
-     "prob": 0.6495,
-     "stat": "corners",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Crystal Palace team corners under 6.5",
-     "hit": "11/15",
-     "prob": 0.7389,
-     "stat": "corners",
-     "direction": "under",
-     "line": 6.5,
-     "subject": "home"
-    },
-    {
-     "label": "Crystal Palace team shots over 10.5",
-     "hit": "6/10",
-     "prob": 0.6799,
-     "stat": "shots",
-     "direction": "over",
-     "line": 10.5,
-     "subject": "home"
-    },
-    {
-     "label": "Crystal Palace team shots on target over 3.5",
-     "hit": "7/10",
-     "prob": 0.6695,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Man United team corners over 4.5",
-     "hit": "5/10",
-     "prob": 0.6386,
-     "stat": "corners",
-     "direction": "over",
-     "line": 4.5,
-     "subject": "away"
-    },
-    {
-     "label": "Man United team corners under 6.5",
-     "hit": "11/15",
-     "prob": 0.6067,
-     "stat": "corners",
-     "direction": "under",
-     "line": 6.5,
-     "subject": "away"
-    },
-    {
-     "label": "Man United team shots over 12.5",
-     "hit": "5/10",
-     "prob": 0.6584,
-     "stat": "shots",
-     "direction": "over",
-     "line": 12.5,
-     "subject": "away"
-    },
-    {
-     "label": "Man United team shots on target over 3.5",
-     "hit": "4/10",
-     "prob": 0.6993,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners under 14.5",
-     "hit": "12/15",
-     "prob": 0.8257,
-     "stat": "corners",
-     "direction": "under",
-     "line": 14.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Crystal Palace most corners",
-     "prob": 0.3743
-    },
-    {
-     "label": "Man United most corners",
-     "prob": 0.5427
-    }
-   ],
-   "form": {
-    "home": "DLLLL",
-    "away": "WLLLD"
-   },
-   "last5": {
-    "home": [
-     {
-      "date": "05 Dec",
-      "home": "Aston Villa",
-      "away": "Crystal Palace",
-      "gh": 3,
-      "ga": 3,
-      "xh": 1.96,
-      "xa": 0.62,
-      "own_home": false,
-      "result": "D"
-     },
-     {
-      "date": "02 Dec",
-      "home": "Chelsea",
-      "away": "Crystal Palace",
-      "gh": 2,
-      "ga": 1,
-      "xh": 1.83,
-      "xa": 1.18,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "29 Nov",
-      "home": "Crystal Palace",
-      "away": "Hull",
-      "gh": 2,
-      "ga": 3,
-      "xh": 1.14,
-      "xa": 1.28,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "21 Nov",
-      "home": "Coventry",
-      "away": "Crystal Palace",
-      "gh": 3,
-      "ga": 2,
-      "xh": 2.06,
-      "xa": 1.73,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "08 Nov",
-      "home": "Crystal Palace",
-      "away": "Liverpool",
-      "gh": 1,
-      "ga": 3,
-      "xh": 2.6,
-      "xa": 2.65,
-      "own_home": true,
-      "result": "L"
-     }
-    ],
-    "away": [
-     {
-      "date": "05 Dec",
-      "home": "Man United",
-      "away": "Coventry",
-      "gh": 3,
-      "ga": 1,
-      "xh": 2.21,
-      "xa": 1.18,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "02 Dec",
-      "home": "Newcastle",
-      "away": "Man United",
-      "gh": 2,
-      "ga": 1,
-      "xh": 1.97,
-      "xa": 1.4,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "28 Nov",
-      "home": "Man United",
-      "away": "Brentford",
-      "gh": 0,
-      "ga": 4,
-      "xh": 2.39,
-      "xa": 2.43,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "22 Nov",
-      "home": "Liverpool",
-      "away": "Man United",
-      "gh": 4,
-      "ga": 0,
-      "xh": 4.35,
-      "xa": 0.65,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "08 Nov",
-      "home": "Man United",
-      "away": "Aston Villa",
-      "gh": 4,
-      "ga": 4,
-      "xh": 3.55,
-      "xa": 2.88,
-      "own_home": true,
-      "result": "D"
-     }
-    ]
-   },
-   "safe_builder": {
-    "joint": 0.7914,
-    "fair": 1.26,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Under 4.5 goals",
-      "prob": 0.8357,
-      "fair": 1.2,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Man United 7+ shots",
-      "prob": 0.95,
-      "fair": 1.05,
-      "side": "underdog",
-      "source": "form"
-     }
-    ]
-   }
-  },
-  {
-   "league": "ligue_1",
-   "date": "2026-12-14",
-   "kickoff": "03:45",
-   "home": "Lyon",
-   "away": "Marseille",
-   "home_name": "Lyon",
-   "away_name": "Marseille",
-   "probabilities": {
-    "H": 0.4357,
-    "D": 0.2468,
-    "A": 0.3175
-   },
-   "expected_goals": [
-    1.688,
-    1.415
-   ],
-   "pick": "Lyon win 44% · Match total over 2.5 goals 60% · BTTS yes 62%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total over 2.5 goals",
-    "prob": 0.5995
-   },
-   "builder": {
-    "best": {
-     "joint": 0.2876,
-     "fair": 3.48,
-     "legs": [
-      {
-       "label": "Lyon team corners under 7.5",
-       "prob": 0.8365,
-       "source": "form",
-       "hit": "11/15",
-       "group": "corners"
-      },
-      {
-       "label": "Marseille under 2.5 goals",
-       "prob": 0.8299,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.7977,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Lyon or draw",
-       "prob": 0.6825,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Lyon team shots over 12.5",
-       "prob": 0.6629,
-       "source": "form",
-       "hit": "7/10",
-       "group": "shots"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.6132,
-     "fair": 1.63,
-     "legs": [
-      {
-       "label": "Lyon team corners under 7.5",
-       "prob": 0.8365,
-       "source": "form",
-       "hit": "11/15",
-       "group": "corners"
-      },
-      {
-       "label": "Marseille under 2.5 goals",
-       "prob": 0.8299,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.7977,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Lyon team corners over 3.5",
-     "hit": "7/10",
-     "prob": 0.6297,
-     "stat": "corners",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Lyon team corners under 7.5",
-     "hit": "11/15",
-     "prob": 0.8365,
-     "stat": "corners",
-     "direction": "under",
-     "line": 7.5,
-     "subject": "home"
-    },
-    {
-     "label": "Lyon team shots over 12.5",
-     "hit": "7/10",
-     "prob": 0.6629,
-     "stat": "shots",
-     "direction": "over",
-     "line": 12.5,
-     "subject": "home"
-    },
-    {
-     "label": "Marseille team shots over 10.5",
-     "hit": "8/10",
-     "prob": 0.6392,
-     "stat": "shots",
-     "direction": "over",
-     "line": 10.5,
-     "subject": "away"
-    },
-    {
-     "label": "Marseille team shots on target over 3.5",
-     "hit": "6/10",
-     "prob": 0.6522,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "away"
-    },
-    {
-     "label": "Match total corners over 8.5",
-     "hit": "5/10",
-     "prob": 0.6316,
-     "stat": "corners",
-     "direction": "over",
-     "line": 8.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Lyon team corners over 3.5",
-     "hit": "7/10",
-     "prob": 0.6297,
-     "stat": "corners",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Lyon team corners under 7.5",
-     "hit": "11/15",
-     "prob": 0.8365,
-     "stat": "corners",
-     "direction": "under",
-     "line": 7.5,
-     "subject": "home"
-    },
-    {
-     "label": "Lyon team shots over 12.5",
-     "hit": "7/10",
-     "prob": 0.6629,
-     "stat": "shots",
-     "direction": "over",
-     "line": 12.5,
-     "subject": "home"
-    },
-    {
-     "label": "Marseille team shots over 10.5",
-     "hit": "8/10",
-     "prob": 0.6392,
-     "stat": "shots",
-     "direction": "over",
-     "line": 10.5,
-     "subject": "away"
-    },
-    {
-     "label": "Marseille team shots on target over 3.5",
-     "hit": "6/10",
-     "prob": 0.6522,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners over 8.5",
-     "hit": "5/10",
-     "prob": 0.6316,
-     "stat": "corners",
-     "direction": "over",
-     "line": 8.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Lyon most corners",
-     "prob": 0.421
-    },
-    {
-     "label": "Marseille most corners",
-     "prob": 0.4895
-    }
-   ],
-   "form": {
-    "home": "WLWLW",
-    "away": "WWLWW"
-   },
-   "last5": {
-    "home": [
-     {
-      "date": "06 Dec",
-      "home": "Troyes",
-      "away": "Lyon",
-      "gh": 1,
-      "ga": 2,
-      "xh": 1.57,
-      "xa": 1.55,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "29 Nov",
-      "home": "Lyon",
-      "away": "Monaco",
-      "gh": 1,
-      "ga": 3,
-      "xh": 1.15,
-      "xa": 2.07,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "21 Nov",
-      "home": "Lille",
-      "away": "Lyon",
-      "gh": 0,
-      "ga": 1,
-      "xh": 1.06,
-      "xa": 0.85,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "08 Nov",
-      "home": "Brest",
-      "away": "Lyon",
-      "gh": 2,
-      "ga": 0,
-      "xh": 1.84,
-      "xa": 0.64,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "01 Nov",
-      "home": "Lyon",
-      "away": "Angers",
-      "gh": 2,
-      "ga": 0,
-      "xh": 2.36,
-      "xa": 0.75,
-      "own_home": true,
-      "result": "W"
-     }
-    ],
-    "away": [
-     {
-      "date": "06 Dec",
-      "home": "Marseille",
-      "away": "Nice",
-      "gh": 1,
-      "ga": 0,
-      "xh": 1.89,
-      "xa": 0.82,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "29 Nov",
-      "home": "Auxerre",
-      "away": "Marseille",
-      "gh": 0,
-      "ga": 2,
-      "xh": 0.94,
-      "xa": 2.59,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "22 Nov",
-      "home": "Marseille",
-      "away": "Le Mans",
-      "gh": 2,
-      "ga": 3,
-      "xh": 1.42,
-      "xa": 4.01,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "08 Nov",
-      "home": "Lens",
-      "away": "Marseille",
-      "gh": 1,
-      "ga": 2,
-      "xh": 2.05,
-      "xa": 2.19,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "01 Nov",
-      "home": "Marseille",
-      "away": "Toulouse",
-      "gh": 2,
-      "ga": 0,
-      "xh": 1.29,
-      "xa": 1.9,
-      "own_home": true,
-      "result": "W"
-     }
-    ]
-   },
-   "safe_builder": {
-    "joint": 0.7788,
-    "fair": 1.28,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Lyon to score",
-      "prob": 0.8192,
-      "fair": 1.22,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Under 6.5 goals",
-      "prob": 0.9596,
-      "fair": 1.04,
-      "side": "favourite",
-      "source": "model"
-     }
-    ]
-   }
-  },
-  {
-   "league": "serie_a",
-   "date": "2026-12-14",
-   "kickoff": "03:45",
-   "home": "Napoli",
-   "away": "Milan",
-   "home_name": "Napoli",
-   "away_name": "AC Milan",
-   "probabilities": {
-    "H": 0.4019,
-    "D": 0.2763,
-    "A": 0.3219
-   },
-   "expected_goals": [
-    1.377,
-    1.207
-   ],
-   "pick": "Napoli win 40% · Match total under 2.5 goals 52% · BTTS yes 53%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total under 2.5 goals",
-    "prob": 0.5224
-   },
-   "builder": {
-    "best": {
-     "joint": 0.3859,
-     "fair": 2.59,
-     "legs": [
-      {
-       "label": "Napoli team corners under 9.5",
-       "prob": 0.8945,
-       "source": "form",
-       "hit": "11/15",
-       "group": "corners"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8797,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Milan under 2.5 goals",
-       "prob": 0.878,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Napoli or draw",
-       "prob": 0.6781,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Napoli team shots on target over 3.5",
-       "prob": 0.7008,
-       "source": "form",
-       "hit": "11/15",
-       "group": "sot"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.7307,
-     "fair": 1.37,
-     "legs": [
-      {
-       "label": "Napoli team corners under 9.5",
-       "prob": 0.8945,
-       "source": "form",
-       "hit": "11/15",
-       "group": "corners"
-      },
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8797,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Milan under 2.5 goals",
-       "prob": 0.878,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Napoli team corners under 9.5",
-     "hit": "11/15",
-     "prob": 0.8945,
-     "stat": "corners",
-     "direction": "under",
-     "line": 9.5,
-     "subject": "home"
-    },
-    {
-     "label": "Napoli team shots over 11.5",
-     "hit": "13/15",
-     "prob": 0.6658,
-     "stat": "shots",
-     "direction": "over",
-     "line": 11.5,
-     "subject": "home"
-    },
-    {
-     "label": "Napoli team shots on target over 3.5",
-     "hit": "11/15",
-     "prob": 0.7008,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Milan team corners over 2.5",
-     "hit": "9/12",
-     "prob": 0.6242,
-     "stat": "corners",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
-     "label": "Milan team corners under 6.5",
-     "hit": "12/15",
-     "prob": 0.8892,
-     "stat": "corners",
-     "direction": "under",
-     "line": 6.5,
-     "subject": "away"
-    },
-    {
-     "label": "Milan team shots over 9.5",
-     "hit": "5/10",
-     "prob": 0.6124,
-     "stat": "shots",
-     "direction": "over",
-     "line": 9.5,
-     "subject": "away"
-    },
-    {
-     "label": "Milan team shots on target over 2.5",
-     "hit": "7/10",
-     "prob": 0.6422,
-     "stat": "sot",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
-     "label": "Match total corners under 12.5",
-     "hit": "6/8",
-     "prob": 0.8536,
-     "stat": "corners",
-     "direction": "under",
-     "line": 12.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Napoli team corners under 9.5",
-     "hit": "11/15",
-     "prob": 0.8945,
-     "stat": "corners",
-     "direction": "under",
-     "line": 9.5,
-     "subject": "home"
-    },
-    {
-     "label": "Napoli team shots over 11.5",
-     "hit": "13/15",
-     "prob": 0.6658,
-     "stat": "shots",
-     "direction": "over",
-     "line": 11.5,
-     "subject": "home"
-    },
-    {
-     "label": "Napoli team shots on target over 3.5",
-     "hit": "11/15",
-     "prob": 0.7008,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Milan team corners over 2.5",
-     "hit": "9/12",
-     "prob": 0.6242,
-     "stat": "corners",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
-     "label": "Milan team corners under 6.5",
-     "hit": "12/15",
-     "prob": 0.8892,
-     "stat": "corners",
-     "direction": "under",
-     "line": 6.5,
-     "subject": "away"
-    },
-    {
-     "label": "Milan team shots over 9.5",
-     "hit": "5/10",
-     "prob": 0.6124,
-     "stat": "shots",
-     "direction": "over",
-     "line": 9.5,
-     "subject": "away"
-    },
-    {
-     "label": "Milan team shots on target over 2.5",
-     "hit": "7/10",
-     "prob": 0.6422,
-     "stat": "sot",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners under 12.5",
-     "hit": "6/8",
-     "prob": 0.8536,
-     "stat": "corners",
-     "direction": "under",
-     "line": 12.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Napoli most corners",
-     "prob": 0.622
-    },
-    {
-     "label": "AC Milan most corners",
-     "prob": 0.286
-    }
-   ],
-   "form": {
-    "home": "LDWDL",
-    "away": "WWWWW"
-   },
-   "last5": {
-    "home": [
-     {
-      "date": "05 Dec",
-      "home": "Napoli",
-      "away": "Lecce",
-      "gh": 0,
-      "ga": 1,
-      "xh": 3.05,
-      "xa": 1.34,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "29 Nov",
-      "home": "Sassuolo",
-      "away": "Napoli",
-      "gh": 0,
-      "ga": 0,
-      "xh": 0.93,
-      "xa": 1.51,
-      "own_home": false,
-      "result": "D"
-     },
-     {
-      "date": "21 Nov",
-      "home": "Napoli",
-      "away": "Torino",
-      "gh": 1,
-      "ga": 0,
-      "xh": 1.74,
-      "xa": 0.53,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "08 Nov",
-      "home": "Napoli",
-      "away": "Lazio",
-      "gh": 1,
-      "ga": 1,
-      "xh": 2.32,
-      "xa": 0.86,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "01 Nov",
-      "home": "Juventus",
-      "away": "Napoli",
-      "gh": 2,
-      "ga": 0,
-      "xh": 0.79,
-      "xa": 0.52,
-      "own_home": false,
-      "result": "L"
-     }
-    ],
-    "away": [
-     {
-      "date": "06 Dec",
-      "home": "Milan",
-      "away": "Parma",
-      "gh": 1,
-      "ga": 0,
-      "xh": 1.5,
-      "xa": 0.61,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "30 Nov",
-      "home": "Cagliari",
-      "away": "Milan",
-      "gh": 0,
-      "ga": 1,
-      "xh": 0.55,
-      "xa": 1.18,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "22 Nov",
-      "home": "Milan",
-      "away": "Frosinone",
-      "gh": 5,
-      "ga": 1,
-      "xh": 2.85,
-      "xa": 1.09,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "08 Nov",
-      "home": "Genoa",
-      "away": "Milan",
-      "gh": 1,
-      "ga": 2,
-      "xh": 1.15,
-      "xa": 0.63,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "31 Oct",
-      "home": "Milan",
-      "away": "Inter",
-      "gh": 3,
-      "ga": 1,
-      "xh": 0.62,
-      "xa": 1.68,
-      "own_home": true,
-      "result": "W"
-     }
-    ]
-   },
-   "safe_builder": {
-    "joint": 0.7942,
-    "fair": 1.26,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Under 5.5 goals",
-      "prob": 0.9589,
-      "fair": 1.04,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "AC Milan 2+ shots on target",
-      "prob": 0.8333,
-      "fair": 1.2,
-      "side": "underdog",
-      "source": "form"
-     }
-    ]
-   }
-  },
-  {
-   "league": "la_liga",
-   "date": "2026-12-14",
-   "kickoff": "04:00",
-   "home": "Real Madrid",
-   "away": "Osasuna",
-   "home_name": "Real Madrid",
-   "away_name": "Osasuna",
-   "probabilities": {
-    "H": 0.7397,
-    "D": 0.1694,
-    "A": 0.0909
-   },
-   "expected_goals": [
-    2.392,
-    0.727
-   ],
-   "pick": "Real Madrid win 74% · Match total over 2.5 goals 60% · BTTS no 53%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total over 2.5 goals",
-    "prob": 0.603
-   },
-   "builder": {
-    "best": {
-     "joint": 0.473,
-     "fair": 2.11,
-     "legs": [
-      {
-       "label": "No draw",
-       "prob": 0.8306,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Real Madrid most corners",
-       "prob": 0.8343,
-       "source": "form",
-       "hit": "",
-       "group": "most_corners"
-      },
-      {
-       "label": "Osasuna under 1.5 goals",
-       "prob": 0.8347,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total over 1.5 goals",
-       "prob": 0.8218,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Real Madrid team shots on target over 5.5",
-       "prob": 0.7058,
-       "source": "form",
-       "hit": "9/10",
-       "group": "sot"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.6832,
-     "fair": 1.46,
-     "legs": [
-      {
-       "label": "No draw",
-       "prob": 0.8306,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Real Madrid most corners",
-       "prob": 0.8343,
-       "source": "form",
-       "hit": "",
-       "group": "most_corners"
-      },
-      {
-       "label": "Osasuna under 1.5 goals",
-       "prob": 0.8347,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Real Madrid team corners under 9.5",
-     "hit": "11/15",
-     "prob": 0.7041,
-     "stat": "corners",
-     "direction": "under",
-     "line": 9.5,
-     "subject": "home"
-    },
-    {
-     "label": "Real Madrid team shots over 16.5",
-     "hit": "7/10",
-     "prob": 0.6542,
-     "stat": "shots",
-     "direction": "over",
-     "line": 16.5,
-     "subject": "home"
-    },
-    {
-     "label": "Real Madrid team shots on target over 5.5",
-     "hit": "9/10",
-     "prob": 0.7058,
-     "stat": "sot",
-     "direction": "over",
-     "line": 5.5,
-     "subject": "home"
-    },
-    {
-     "label": "Osasuna team shots over 6.5",
-     "hit": "12/15",
-     "prob": 0.6641,
-     "stat": "shots",
-     "direction": "over",
-     "line": 6.5,
-     "subject": "away"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Real Madrid team corners under 9.5",
-     "hit": "11/15",
-     "prob": 0.7041,
-     "stat": "corners",
-     "direction": "under",
-     "line": 9.5,
-     "subject": "home"
-    },
-    {
-     "label": "Real Madrid team shots over 16.5",
-     "hit": "7/10",
-     "prob": 0.6542,
-     "stat": "shots",
-     "direction": "over",
-     "line": 16.5,
-     "subject": "home"
-    },
-    {
-     "label": "Real Madrid team shots on target over 5.5",
-     "hit": "9/10",
-     "prob": 0.7058,
-     "stat": "sot",
-     "direction": "over",
-     "line": 5.5,
-     "subject": "home"
-    },
-    {
-     "label": "Osasuna team shots over 6.5",
-     "hit": "12/15",
-     "prob": 0.6641,
-     "stat": "shots",
-     "direction": "over",
-     "line": 6.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [],
-   "most": [
-    {
-     "label": "Real Madrid most corners",
-     "prob": 0.8343
-    },
-    {
-     "label": "Osasuna most corners",
-     "prob": 0.1149
-    }
-   ],
-   "form": {
-    "home": "DWLWW",
-    "away": "WDWDL"
-   },
-   "last5": {
-    "home": [
-     {
-      "date": "06 Dec",
-      "home": "Ath Bilbao",
-      "away": "Real Madrid",
-      "gh": 1,
-      "ga": 1,
-      "xh": 1.01,
-      "xa": 0.76,
-      "own_home": false,
-      "result": "D"
-     },
-     {
-      "date": "02 Dec",
-      "home": "Sociedad",
-      "away": "Real Madrid",
-      "gh": 0,
-      "ga": 4,
-      "xh": 0.25,
-      "xa": 1.61,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "28 Nov",
-      "home": "Real Madrid",
-      "away": "Alaves",
-      "gh": 1,
-      "ga": 2,
-      "xh": 1.93,
-      "xa": 1.26,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "21 Nov",
-      "home": "Real Madrid",
-      "away": "Celta",
-      "gh": 2,
-      "ga": 1,
-      "xh": 3.76,
-      "xa": 1.51,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "07 Nov",
-      "home": "Valencia",
-      "away": "Real Madrid",
-      "gh": 0,
-      "ga": 3,
-      "xh": 0.18,
-      "xa": 2.34,
-      "own_home": false,
-      "result": "W"
-     }
-    ],
-    "away": [
-     {
-      "date": "06 Dec",
-      "home": "Osasuna",
-      "away": "Elche",
-      "gh": 2,
-      "ga": 0,
-      "xh": 1.59,
-      "xa": 1.32,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "29 Nov",
-      "home": "Valencia",
-      "away": "Osasuna",
-      "gh": 1,
-      "ga": 1,
-      "xh": 0.58,
-      "xa": 0.94,
-      "own_home": false,
-      "result": "D"
-     },
-     {
-      "date": "22 Nov",
-      "home": "Osasuna",
-      "away": "Malaga",
-      "gh": 1,
-      "ga": 0,
-      "xh": 1.23,
-      "xa": 0.64,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "07 Nov",
-      "home": "Osasuna",
-      "away": "Ath Bilbao",
-      "gh": 1,
-      "ga": 1,
-      "xh": 0.65,
-      "xa": 2.28,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "02 Nov",
-      "home": "La Coruna",
-      "away": "Osasuna",
-      "gh": 2,
-      "ga": 1,
-      "xh": 2.35,
-      "xa": 1.1,
-      "own_home": false,
-      "result": "L"
-     }
-    ]
-   },
-   "safe_builder": {
-    "joint": 0.7678,
-    "fair": 1.3,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Real Madrid double chance",
-      "prob": 0.9021,
-      "fair": 1.11,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Real Madrid to score",
-      "prob": 0.9089,
-      "fair": 1.1,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Under 5.5 goals",
-      "prob": 0.9031,
-      "fair": 1.11,
-      "side": "favourite",
-      "source": "model"
-     }
-    ]
-   }
-  },
-  {
-   "league": "serie_a",
-   "date": "2026-12-15",
-   "kickoff": "01:30",
-   "home": "Atalanta",
-   "away": "Genoa",
-   "home_name": "Atalanta",
-   "away_name": "Genoa",
-   "probabilities": {
-    "H": 0.6298,
-    "D": 0.2173,
-    "A": 0.153
-   },
-   "expected_goals": [
-    2.007,
-    0.886
-   ],
-   "pick": "Atalanta win 63% · Match total over 2.5 goals 55% · BTTS yes 51%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total over 2.5 goals",
-    "prob": 0.5524
-   },
-   "builder": {
-    "best": {
-     "joint": 0.4328,
-     "fair": 2.31,
-     "legs": [
-      {
-       "label": "Atalanta over 0.5 goals",
-       "prob": 0.8656,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Atalanta or draw",
-       "prob": 0.847,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Match total over 1.5 goals",
-       "prob": 0.7892,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Atalanta team corners under 9.5",
-       "prob": 0.8327,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      },
-      {
-       "label": "Atalanta most corners",
-       "prob": 0.6321,
-       "source": "form",
-       "hit": "",
-       "group": "most_corners"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.6791,
-     "fair": 1.47,
-     "legs": [
-      {
-       "label": "Atalanta over 0.5 goals",
-       "prob": 0.8656,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Atalanta or draw",
-       "prob": 0.847,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Match total over 1.5 goals",
-       "prob": 0.7892,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Atalanta team corners under 9.5",
-     "hit": "12/15",
-     "prob": 0.8327,
-     "stat": "corners",
-     "direction": "under",
-     "line": 9.5,
-     "subject": "home"
-    },
-    {
-     "label": "Atalanta team shots over 15.5",
-     "hit": "6/10",
-     "prob": 0.6432,
-     "stat": "shots",
-     "direction": "over",
-     "line": 15.5,
-     "subject": "home"
-    },
-    {
-     "label": "Atalanta team shots on target over 4.5",
-     "hit": "6/10",
-     "prob": 0.6895,
-     "stat": "sot",
-     "direction": "over",
-     "line": 4.5,
-     "subject": "home"
-    },
-    {
-     "label": "Genoa team shots over 9.5",
-     "hit": "5/10",
-     "prob": 0.6482,
-     "stat": "shots",
-     "direction": "over",
-     "line": 9.5,
-     "subject": "away"
-    },
-    {
-     "label": "Genoa team shots on target over 2.5",
-     "hit": "6/10",
-     "prob": 0.7167,
-     "stat": "sot",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
-     "label": "Match total corners under 11.5",
-     "hit": "9/12",
-     "prob": 0.6512,
-     "stat": "corners",
-     "direction": "under",
-     "line": 11.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Atalanta team corners under 9.5",
-     "hit": "12/15",
-     "prob": 0.8327,
-     "stat": "corners",
-     "direction": "under",
-     "line": 9.5,
-     "subject": "home"
-    },
-    {
-     "label": "Atalanta team shots over 15.5",
-     "hit": "6/10",
-     "prob": 0.6432,
-     "stat": "shots",
-     "direction": "over",
-     "line": 15.5,
-     "subject": "home"
-    },
-    {
-     "label": "Atalanta team shots on target over 4.5",
-     "hit": "6/10",
-     "prob": 0.6895,
-     "stat": "sot",
-     "direction": "over",
-     "line": 4.5,
-     "subject": "home"
-    },
-    {
-     "label": "Genoa team shots over 9.5",
-     "hit": "5/10",
-     "prob": 0.6482,
-     "stat": "shots",
-     "direction": "over",
-     "line": 9.5,
-     "subject": "away"
-    },
-    {
-     "label": "Genoa team shots on target over 2.5",
-     "hit": "6/10",
-     "prob": 0.7167,
-     "stat": "sot",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners under 11.5",
-     "hit": "9/12",
-     "prob": 0.6512,
-     "stat": "corners",
-     "direction": "under",
-     "line": 11.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Atalanta most corners",
-     "prob": 0.6321
-    },
-    {
-     "label": "Genoa most corners",
-     "prob": 0.2891
-    }
-   ],
-   "form": {
-    "home": "DWDWL",
-    "away": "DLWLW"
-   },
-   "last5": {
-    "home": [
-     {
-      "date": "06 Dec",
-      "home": "Lazio",
-      "away": "Atalanta",
-      "gh": 2,
-      "ga": 2,
-      "xh": 1.1,
-      "xa": 1.98,
-      "own_home": false,
-      "result": "D"
-     },
-     {
-      "date": "30 Nov",
-      "home": "Lecce",
-      "away": "Atalanta",
-      "gh": 1,
-      "ga": 2,
-      "xh": 1.62,
-      "xa": 1.81,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "22 Nov",
-      "home": "Atalanta",
-      "away": "Inter",
-      "gh": 4,
-      "ga": 4,
-      "xh": 2.92,
-      "xa": 3.33,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "08 Nov",
-      "home": "Monza",
-      "away": "Atalanta",
-      "gh": 0,
-      "ga": 1,
-      "xh": 1.35,
-      "xa": 1.36,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "02 Nov",
-      "home": "Atalanta",
-      "away": "Parma",
-      "gh": 0,
-      "ga": 3,
-      "xh": 2.8,
-      "xa": 0.36,
-      "own_home": true,
-      "result": "L"
-     }
-    ],
-    "away": [
-     {
-      "date": "06 Dec",
-      "home": "Genoa",
-      "away": "Torino",
-      "gh": 2,
-      "ga": 2,
-      "xh": 0.84,
-      "xa": 1.43,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "28 Nov",
-      "home": "Inter",
-      "away": "Genoa",
-      "gh": 4,
-      "ga": 0,
-      "xh": 2.35,
-      "xa": 0.9,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "22 Nov",
-      "home": "Sassuolo",
-      "away": "Genoa",
-      "gh": 0,
-      "ga": 2,
-      "xh": 1.66,
-      "xa": 2.11,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "08 Nov",
-      "home": "Genoa",
-      "away": "Milan",
-      "gh": 1,
-      "ga": 2,
-      "xh": 1.15,
-      "xa": 0.63,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "01 Nov",
-      "home": "Lecce",
-      "away": "Genoa",
-      "gh": 1,
-      "ga": 2,
-      "xh": 1.19,
-      "xa": 1.34,
-      "own_home": false,
-      "result": "W"
-     }
-    ]
-   },
-   "safe_builder": {
-    "joint": 0.7997,
-    "fair": 1.25,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Atalanta to score",
-      "prob": 0.8665,
-      "fair": 1.15,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Under 5.5 goals",
-      "prob": 0.9331,
-      "fair": 1.07,
-      "side": "favourite",
-      "source": "model"
-     }
-    ]
-   }
-  },
-  {
-   "league": "serie_a",
-   "date": "2026-12-15",
-   "kickoff": "03:45",
-   "home": "Juventus",
-   "away": "Monza",
-   "home_name": "Juventus",
-   "away_name": "Monza",
-   "probabilities": {
-    "H": 0.8201,
-    "D": 0.1391,
-    "A": 0.0409
-   },
-   "expected_goals": [
-    2.403,
-    0.387
-   ],
-   "pick": "Juventus win 82% · Match total over 2.5 goals 53% · BTTS no 71%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total over 2.5 goals",
-    "prob": 0.5281
-   },
-   "builder": {
-    "best": {
-     "joint": 0.6144,
-     "fair": 1.63,
-     "legs": [
-      {
-       "label": "Monza team corners under 5.5",
-       "prob": 0.9074,
-       "source": "form",
-       "hit": "11/15",
-       "group": "corners"
-      },
-      {
-       "label": "No draw",
-       "prob": 0.8609,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Juventus most corners",
-       "prob": 0.8322,
-       "source": "form",
-       "hit": "",
-       "group": "most_corners"
-      },
-      {
-       "label": "Match total over 1.5 goals",
-       "prob": 0.7701,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Juventus over 1.5 goals",
-       "prob": 0.6921,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.7455,
-     "fair": 1.34,
-     "legs": [
-      {
-       "label": "Monza team corners under 5.5",
-       "prob": 0.9074,
-       "source": "form",
-       "hit": "11/15",
-       "group": "corners"
-      },
-      {
-       "label": "No draw",
-       "prob": 0.8609,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Juventus most corners",
-       "prob": 0.8322,
-       "source": "form",
-       "hit": "",
-       "group": "most_corners"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Juventus team corners over 6.5",
-     "hit": "5/10",
-     "prob": 0.604,
-     "stat": "corners",
-     "direction": "over",
-     "line": 6.5,
-     "subject": "home"
-    },
-    {
-     "label": "Juventus team shots over 16.5",
-     "hit": "4/10",
-     "prob": 0.6955,
-     "stat": "shots",
-     "direction": "over",
-     "line": 16.5,
-     "subject": "home"
-    },
-    {
-     "label": "Juventus team shots on target over 6.5",
-     "hit": "3/10",
-     "prob": 0.6605,
-     "stat": "sot",
-     "direction": "over",
-     "line": 6.5,
-     "subject": "home"
-    },
-    {
-     "label": "Monza team corners under 5.5",
-     "hit": "11/15",
-     "prob": 0.9074,
-     "stat": "corners",
-     "direction": "under",
-     "line": 5.5,
-     "subject": "away"
-    },
-    {
-     "label": "Monza team shots over 6.5",
-     "hit": "9/12",
-     "prob": 0.6521,
-     "stat": "shots",
-     "direction": "over",
-     "line": 6.5,
-     "subject": "away"
-    },
-    {
-     "label": "Match total corners under 14.5",
-     "hit": "12/15",
-     "prob": 0.8148,
-     "stat": "corners",
-     "direction": "under",
-     "line": 14.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Juventus team corners over 6.5",
-     "hit": "5/10",
-     "prob": 0.604,
-     "stat": "corners",
-     "direction": "over",
-     "line": 6.5,
-     "subject": "home"
-    },
-    {
-     "label": "Juventus team shots over 16.5",
-     "hit": "4/10",
-     "prob": 0.6955,
-     "stat": "shots",
-     "direction": "over",
-     "line": 16.5,
-     "subject": "home"
-    },
-    {
-     "label": "Juventus team shots on target over 6.5",
-     "hit": "3/10",
-     "prob": 0.6605,
-     "stat": "sot",
-     "direction": "over",
-     "line": 6.5,
-     "subject": "home"
-    },
-    {
-     "label": "Monza team corners under 5.5",
-     "hit": "11/15",
-     "prob": 0.9074,
-     "stat": "corners",
-     "direction": "under",
-     "line": 5.5,
-     "subject": "away"
-    },
-    {
-     "label": "Monza team shots over 6.5",
-     "hit": "9/12",
-     "prob": 0.6521,
-     "stat": "shots",
-     "direction": "over",
-     "line": 6.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners under 14.5",
-     "hit": "12/15",
-     "prob": 0.8148,
-     "stat": "corners",
-     "direction": "under",
-     "line": 14.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Juventus most corners",
-     "prob": 0.8322
-    },
-    {
-     "label": "Monza most corners",
-     "prob": 0.1126
-    }
-   ],
-   "form": {
-    "home": "WLWDW",
-    "away": "WLWLL"
-   },
-   "last5": {
-    "home": [
-     {
-      "date": "06 Dec",
-      "home": "Juventus",
-      "away": "Udinese",
-      "gh": 4,
-      "ga": 0,
-      "xh": 1.24,
-      "xa": 0.56,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "29 Nov",
-      "home": "Como",
-      "away": "Juventus",
-      "gh": 3,
-      "ga": 0,
-      "xh": 1.35,
-      "xa": 0.77,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "22 Nov",
-      "home": "Juventus",
-      "away": "Venezia",
-      "gh": 4,
-      "ga": 0,
-      "xh": 1.84,
-      "xa": 0.88,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "08 Nov",
-      "home": "Fiorentina",
-      "away": "Juventus",
-      "gh": 2,
-      "ga": 2,
-      "xh": 2.1,
-      "xa": 2.44,
-      "own_home": false,
-      "result": "D"
-     },
-     {
-      "date": "01 Nov",
-      "home": "Juventus",
-      "away": "Napoli",
-      "gh": 2,
-      "ga": 0,
-      "xh": 0.79,
-      "xa": 0.52,
-      "own_home": true,
-      "result": "W"
-     }
-    ],
-    "away": [
-     {
-      "date": "05 Dec",
-      "home": "Monza",
-      "away": "Como",
-      "gh": 2,
-      "ga": 0,
-      "xh": 1.52,
-      "xa": 0.92,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "29 Nov",
-      "home": "Roma",
-      "away": "Monza",
-      "gh": 4,
-      "ga": 0,
-      "xh": 3.27,
-      "xa": 0.88,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "23 Nov",
-      "home": "Monza",
-      "away": "Fiorentina",
-      "gh": 3,
-      "ga": 0,
-      "xh": 1.66,
-      "xa": 1.78,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "08 Nov",
-      "home": "Monza",
-      "away": "Atalanta",
-      "gh": 0,
-      "ga": 1,
-      "xh": 1.35,
-      "xa": 1.36,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "31 Oct",
-      "home": "Bologna",
-      "away": "Monza",
-      "gh": 2,
-      "ga": 1,
-      "xh": 2.03,
-      "xa": 1.79,
-      "own_home": false,
-      "result": "L"
-     }
-    ]
-   },
-   "safe_builder": {
-    "joint": 0.7973,
-    "fair": 1.25,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Juventus to win",
-      "prob": 0.8174,
-      "fair": 1.22,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Under 6.5 goals",
-      "prob": 0.9798,
-      "fair": 1.02,
-      "side": "favourite",
-      "source": "model"
-     }
-    ]
-   }
-  },
-  {
-   "league": "epl",
-   "date": "2026-12-15",
-   "kickoff": "04:00",
-   "home": "Hull",
-   "away": "Tottenham",
-   "home_name": "Hull City",
-   "away_name": "Tottenham Hotspur",
-   "probabilities": {
-    "H": 0.2534,
-    "D": 0.2727,
-    "A": 0.4739
-   },
-   "expected_goals": [
-    1.022,
-    1.49
-   ],
-   "pick": "Tottenham win 47% · Match total under 2.5 goals 54% · BTTS yes 50%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total under 2.5 goals",
-    "prob": 0.5406
-   },
-   "builder": {
-    "best": {
-     "joint": 0.3076,
-     "fair": 3.25,
-     "legs": [
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8895,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Tottenham under 2.5 goals",
-       "prob": 0.8112,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total corners under 13.5",
-       "prob": 0.841,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      },
-      {
-       "label": "Tottenham or draw",
-       "prob": 0.7466,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Tottenham team shots over 9.5",
-       "prob": 0.6777,
-       "source": "form",
-       "hit": "7/10",
-       "group": "shots"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.6656,
-     "fair": 1.5,
-     "legs": [
-      {
-       "label": "Match total under 4.5 goals",
-       "prob": 0.8895,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Tottenham under 2.5 goals",
-       "prob": 0.8112,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total corners under 13.5",
-       "prob": 0.841,
-       "source": "form",
-       "hit": "12/15",
-       "group": "corners"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Tottenham team corners under 6.5",
-     "hit": "12/15",
-     "prob": 0.6796,
-     "stat": "corners",
-     "direction": "under",
-     "line": 6.5,
-     "subject": "away"
-    },
-    {
-     "label": "Tottenham team shots over 9.5",
-     "hit": "7/10",
-     "prob": 0.6777,
-     "stat": "shots",
-     "direction": "over",
-     "line": 9.5,
-     "subject": "away"
-    },
-    {
-     "label": "Tottenham team shots on target over 3.5",
-     "hit": "6/10",
-     "prob": 0.6245,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "away"
-    },
-    {
-     "label": "Match total corners under 13.5",
-     "hit": "12/15",
-     "prob": 0.841,
-     "stat": "corners",
-     "direction": "under",
-     "line": 13.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Tottenham team corners under 6.5",
-     "hit": "12/15",
-     "prob": 0.6796,
-     "stat": "corners",
-     "direction": "under",
-     "line": 6.5,
-     "subject": "away"
-    },
-    {
-     "label": "Tottenham team shots over 9.5",
-     "hit": "7/10",
-     "prob": 0.6777,
-     "stat": "shots",
-     "direction": "over",
-     "line": 9.5,
-     "subject": "away"
-    },
-    {
-     "label": "Tottenham team shots on target over 3.5",
-     "hit": "6/10",
-     "prob": 0.6245,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners under 13.5",
-     "hit": "12/15",
-     "prob": 0.841,
-     "stat": "corners",
-     "direction": "under",
-     "line": 13.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Hull most corners",
-     "prob": 0.3795
-    },
-    {
-     "label": "Tottenham most corners",
-     "prob": 0.5323
-    }
-   ],
-   "form": {
-    "home": "WDWWL",
-    "away": "DDWWL"
-   },
-   "last5": {
-    "home": [
-     {
-      "date": "05 Dec",
-      "home": "Bournemouth",
-      "away": "Hull",
-      "gh": 0,
-      "ga": 2,
-      "xh": 1.46,
-      "xa": 0.82,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "02 Dec",
-      "home": "Hull",
-      "away": "Nott'm Forest",
-      "gh": 1,
-      "ga": 1,
-      "xh": 1.96,
-      "xa": 1.09,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "29 Nov",
-      "home": "Crystal Palace",
-      "away": "Hull",
-      "gh": 2,
-      "ga": 3,
-      "xh": 1.14,
-      "xa": 1.28,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "22 Nov",
-      "home": "Hull",
-      "away": "Brighton",
-      "gh": 2,
-      "ga": 0,
-      "xh": 1.83,
-      "xa": 2.23,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "07 Nov",
-      "home": "Arsenal",
-      "away": "Hull",
-      "gh": 1,
-      "ga": 0,
-      "xh": 1.26,
-      "xa": 0.36,
-      "own_home": false,
-      "result": "L"
-     }
-    ],
-    "away": [
-     {
-      "date": "06 Dec",
-      "home": "Tottenham",
-      "away": "Arsenal",
-      "gh": 1,
-      "ga": 1,
-      "xh": 1.51,
-      "xa": 0.92,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "03 Dec",
-      "home": "Tottenham",
-      "away": "Fulham",
-      "gh": 1,
-      "ga": 1,
-      "xh": 0.49,
-      "xa": 0.85,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "29 Nov",
-      "home": "Sunderland",
-      "away": "Tottenham",
-      "gh": 0,
-      "ga": 2,
-      "xh": 0.71,
-      "xa": 1.4,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "21 Nov",
-      "home": "Tottenham",
-      "away": "Ipswich",
-      "gh": 2,
-      "ga": 0,
-      "xh": 2.65,
-      "xa": 0.47,
-      "own_home": true,
-      "result": "W"
-     },
-     {
-      "date": "07 Nov",
-      "home": "Leeds",
-      "away": "Tottenham",
-      "gh": 1,
-      "ga": 0,
-      "xh": 1.96,
-      "xa": 0.72,
-      "own_home": false,
-      "result": "L"
-     }
-    ]
-   },
-   "safe_builder": {
-    "joint": 0.7942,
-    "fair": 1.26,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Under 5.5 goals",
-      "prob": 0.9643,
-      "fair": 1.04,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Hull 8+ shots",
-      "prob": 0.8243,
-      "fair": 1.21,
-      "side": "underdog",
-      "source": "form"
-     }
-    ]
-   }
-  },
-  {
-   "league": "la_liga",
-   "date": "2026-12-15",
-   "kickoff": "04:00",
-   "home": "Espanol",
-   "away": "Celta",
-   "home_name": "Espanyol",
-   "away_name": "Celta Vigo",
-   "probabilities": {
-    "H": 0.2654,
-    "D": 0.2833,
-    "A": 0.4513
-   },
-   "expected_goals": [
-    1.004,
-    1.39
-   ],
-   "pick": "Celta Vigo win 45% · Match total under 2.5 goals 57% · BTTS no 52%",
-   "elo_source": "ClubElo",
-   "xg_used": true,
-   "main_total": {
-    "label": "Match total under 2.5 goals",
-    "prob": 0.5712
-   },
-   "builder": {
-    "best": {
-     "joint": 0.2723,
-     "fair": 3.67,
-     "legs": [
-      {
-       "label": "Espanol team corners under 7.5",
-       "prob": 0.8897,
-       "source": "form",
-       "hit": "11/15",
-       "group": "corners"
-      },
-      {
-       "label": "Celta under 2.5 goals",
-       "prob": 0.8359,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 3.5 goals",
-       "prob": 0.7799,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      },
-      {
-       "label": "Celta or draw",
-       "prob": 0.7346,
-       "source": "model",
-       "hit": "",
-       "group": "result"
-      },
-      {
-       "label": "Espanol team shots over 11.5",
-       "prob": 0.6636,
-       "source": "form",
-       "hit": "7/10",
-       "group": "shots"
-      }
-     ]
-    },
-    "safe": {
-     "joint": 0.6591,
-     "fair": 1.52,
-     "legs": [
-      {
-       "label": "Espanol team corners under 7.5",
-       "prob": 0.8897,
-       "source": "form",
-       "hit": "11/15",
-       "group": "corners"
-      },
-      {
-       "label": "Celta under 2.5 goals",
-       "prob": 0.8359,
-       "source": "model",
-       "hit": "",
-       "group": "team_goals"
-      },
-      {
-       "label": "Match total under 3.5 goals",
-       "prob": 0.7799,
-       "source": "model",
-       "hit": "",
-       "group": "goals"
-      }
-     ]
-    }
-   },
-   "form_notes": [
-    {
-     "label": "Espanol team corners under 7.5",
-     "hit": "11/15",
-     "prob": 0.8897,
-     "stat": "corners",
-     "direction": "under",
-     "line": 7.5,
-     "subject": "home"
-    },
-    {
-     "label": "Espanol team shots over 11.5",
-     "hit": "7/10",
-     "prob": 0.6636,
-     "stat": "shots",
-     "direction": "over",
-     "line": 11.5,
-     "subject": "home"
-    },
-    {
-     "label": "Espanol team shots on target over 3.5",
-     "hit": "5/10",
-     "prob": 0.6044,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Celta team shots over 8.5",
-     "hit": "3/10",
-     "prob": 0.6439,
-     "stat": "shots",
-     "direction": "over",
-     "line": 8.5,
-     "subject": "away"
-    },
-    {
-     "label": "Celta team shots on target over 2.5",
-     "hit": "5/10",
-     "prob": 0.7035,
-     "stat": "sot",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    },
-    {
-     "label": "Match total corners under 11.5",
-     "hit": "11/15",
-     "prob": 0.8584,
-     "stat": "corners",
-     "direction": "under",
-     "line": 11.5,
-     "subject": "total"
-    }
-   ],
-   "team_form": [
-    {
-     "label": "Espanol team corners under 7.5",
-     "hit": "11/15",
-     "prob": 0.8897,
-     "stat": "corners",
-     "direction": "under",
-     "line": 7.5,
-     "subject": "home"
-    },
-    {
-     "label": "Espanol team shots over 11.5",
-     "hit": "7/10",
-     "prob": 0.6636,
-     "stat": "shots",
-     "direction": "over",
-     "line": 11.5,
-     "subject": "home"
-    },
-    {
-     "label": "Espanol team shots on target over 3.5",
-     "hit": "5/10",
-     "prob": 0.6044,
-     "stat": "sot",
-     "direction": "over",
-     "line": 3.5,
-     "subject": "home"
-    },
-    {
-     "label": "Celta team shots over 8.5",
-     "hit": "3/10",
-     "prob": 0.6439,
-     "stat": "shots",
-     "direction": "over",
-     "line": 8.5,
-     "subject": "away"
-    },
-    {
-     "label": "Celta team shots on target over 2.5",
-     "hit": "5/10",
-     "prob": 0.7035,
-     "stat": "sot",
-     "direction": "over",
-     "line": 2.5,
-     "subject": "away"
-    }
-   ],
-   "match_form": [
-    {
-     "label": "Match total corners under 11.5",
-     "hit": "11/15",
-     "prob": 0.8584,
-     "stat": "corners",
-     "direction": "under",
-     "line": 11.5
-    }
-   ],
-   "most": [
-    {
-     "label": "Espanyol most corners",
-     "prob": 0.4858
-    },
-    {
-     "label": "Celta Vigo most corners",
-     "prob": 0.4089
-    }
-   ],
-   "form": {
-    "home": "DDWDW",
-    "away": "LLLDL"
-   },
-   "last5": {
-    "home": [
-     {
-      "date": "04 Dec",
-      "home": "Alaves",
-      "away": "Espanol",
-      "gh": 2,
-      "ga": 2,
-      "xh": 2.61,
-      "xa": 1.44,
-      "own_home": false,
-      "result": "D"
-     },
-     {
-      "date": "30 Nov",
-      "home": "Espanol",
-      "away": "Getafe",
-      "gh": 0,
-      "ga": 0,
-      "xh": 1.39,
-      "xa": 0.43,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "20 Nov",
-      "home": "Ath Bilbao",
-      "away": "Espanol",
-      "gh": 0,
-      "ga": 1,
-      "xh": 1.45,
-      "xa": 0.53,
-      "own_home": false,
-      "result": "W"
-     },
-     {
-      "date": "07 Nov",
-      "home": "Espanol",
-      "away": "La Coruna",
-      "gh": 0,
-      "ga": 0,
-      "xh": 0.7,
-      "xa": 0.23,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "30 Oct",
-      "home": "Villarreal",
-      "away": "Espanol",
-      "gh": 0,
-      "ga": 1,
-      "xh": 0.88,
-      "xa": 0.22,
-      "own_home": false,
-      "result": "W"
-     }
-    ],
-    "away": [
-     {
-      "date": "05 Dec",
-      "home": "Barcelona",
-      "away": "Celta",
-      "gh": 4,
-      "ga": 1,
-      "xh": 3.68,
-      "xa": 1.24,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "29 Nov",
-      "home": "Celta",
-      "away": "Villarreal",
-      "gh": 1,
-      "ga": 2,
-      "xh": 0.88,
-      "xa": 1.07,
-      "own_home": true,
-      "result": "L"
-     },
-     {
-      "date": "21 Nov",
-      "home": "Real Madrid",
-      "away": "Celta",
-      "gh": 2,
-      "ga": 1,
-      "xh": 3.76,
-      "xa": 1.51,
-      "own_home": false,
-      "result": "L"
-     },
-     {
-      "date": "08 Nov",
-      "home": "Celta",
-      "away": "Levante",
-      "gh": 0,
-      "ga": 0,
-      "xh": 3.16,
-      "xa": 0.28,
-      "own_home": true,
-      "result": "D"
-     },
-     {
-      "date": "31 Oct",
-      "home": "Vallecano",
-      "away": "Celta",
-      "gh": 3,
-      "ga": 0,
-      "xh": 1.09,
-      "xa": 1.39,
-      "own_home": false,
-      "result": "L"
-     }
-    ]
-   },
-   "safe_builder": {
-    "joint": 0.7947,
-    "fair": 1.26,
-    "floor_met": true,
-    "legs": [
-     {
-      "label": "Under 6.5 goals",
-      "prob": 0.9901,
-      "fair": 1.01,
-      "side": "favourite",
-      "source": "model"
-     },
-     {
-      "label": "Espanyol 2+ shots on target",
-      "prob": 0.9052,
-      "fair": 1.1,
-      "side": "underdog",
-      "source": "form"
-     },
-     {
-      "label": "Espanyol 2+ corners",
-      "prob": 0.8662,
-      "fair": 1.15,
-      "side": "underdog",
-      "source": "form"
-     }
-    ]
-   }
-  },
   {
    "league": "saudi",
    "date": "2026-12-15",
@@ -2925,13 +21,13 @@
    "home_name": "Al Hazem",
    "away_name": "Al Qadsiah",
    "probabilities": {
-    "H": 0.1058,
-    "D": 0.1822,
-    "A": 0.712
+    "H": 0.1056,
+    "D": 0.1821,
+    "A": 0.7123
    },
    "expected_goals": [
     0.774,
-    2.293
+    2.294
    ],
    "pick": "Al Qadsiah win 71% · Match total over 2.5 goals 59% · BTTS no 51%",
    "elo_source": "local Elo",
@@ -2942,7 +38,7 @@
    },
    "builder": {
     "best": {
-     "joint": 0.4929,
+     "joint": 0.4933,
      "fair": 2.03,
      "legs": [
       {
@@ -2954,7 +50,7 @@
       },
       {
        "label": "Al Qadsiah or draw",
-       "prob": 0.8942,
+       "prob": 0.8944,
        "source": "model",
        "hit": "",
        "group": "result"
@@ -2983,7 +79,7 @@
      ]
     },
     "safe": {
-     "joint": 0.7408,
+     "joint": 0.741,
      "fair": 1.35,
      "legs": [
       {
@@ -2995,7 +91,7 @@
       },
       {
        "label": "Al Qadsiah or draw",
-       "prob": 0.8942,
+       "prob": 0.8944,
        "source": "model",
        "hit": "",
        "group": "result"
@@ -3236,20 +332,20 @@
     ]
    },
    "safe_builder": {
-    "joint": 0.7987,
+    "joint": 0.799,
     "fair": 1.25,
     "floor_met": true,
     "legs": [
      {
       "label": "Al Qadsiah double chance",
-      "prob": 0.8787,
+      "prob": 0.8789,
       "fair": 1.14,
       "side": "favourite",
       "source": "model"
      },
      {
       "label": "Under 5.5 goals",
-      "prob": 0.9149,
+      "prob": 0.915,
       "fair": 1.09,
       "side": "favourite",
       "source": "model"
@@ -3266,15 +362,15 @@
    "home_name": "Al Ahli",
    "away_name": "Al Ettifaq",
    "probabilities": {
-    "H": 0.6751,
-    "D": 0.1965,
-    "A": 0.1284
+    "H": 0.6756,
+    "D": 0.1963,
+    "A": 0.128
    },
    "expected_goals": [
-    2.196,
-    0.855
+    2.197,
+    0.853
    ],
-   "pick": "Al Ahli win 68% · Match total over 2.5 goals 59% · BTTS yes 52%",
+   "pick": "Al Ahli win 68% · Match total over 2.5 goals 59% · BTTS yes 51%",
    "elo_source": "local Elo",
    "xg_used": false,
    "main_total": {
@@ -3283,19 +379,19 @@
    },
    "builder": {
     "best": {
-     "joint": 0.4946,
+     "joint": 0.4948,
      "fair": 2.02,
      "legs": [
       {
        "label": "Al Ahli over 0.5 goals",
-       "prob": 0.8887,
+       "prob": 0.8889,
        "source": "model",
        "hit": "",
        "group": "team_goals"
       },
       {
        "label": "Al Ahli or draw",
-       "prob": 0.8716,
+       "prob": 0.872,
        "source": "model",
        "hit": "",
        "group": "result"
@@ -3324,19 +420,19 @@
      ]
     },
     "safe": {
-     "joint": 0.7181,
+     "joint": 0.7184,
      "fair": 1.39,
      "legs": [
       {
        "label": "Al Ahli over 0.5 goals",
-       "prob": 0.8887,
+       "prob": 0.8889,
        "source": "model",
        "hit": "",
        "group": "team_goals"
       },
       {
        "label": "Al Ahli or draw",
-       "prob": 0.8716,
+       "prob": 0.872,
        "source": "model",
        "hit": "",
        "group": "result"
@@ -3595,13 +691,13 @@
     ]
    },
    "safe_builder": {
-    "joint": 0.7758,
+    "joint": 0.7763,
     "fair": 1.29,
     "floor_met": true,
     "legs": [
      {
       "label": "Al Ahli double chance",
-      "prob": 0.8488,
+      "prob": 0.8492,
       "fair": 1.18,
       "side": "favourite",
       "source": "model"
@@ -3627,7 +723,7 @@
    "probabilities": {
     "H": 0.3396,
     "D": 0.2488,
-    "A": 0.4117
+    "A": 0.4116
    },
    "expected_goals": [
     1.463,
@@ -3683,7 +779,7 @@
      ]
     },
     "safe": {
-     "joint": 0.618,
+     "joint": 0.6179,
      "fair": 1.62,
      "legs": [
       {
@@ -4009,12 +1105,12 @@
    "home_name": "Al Shabab",
    "away_name": "Neom SC",
    "probabilities": {
-    "H": 0.4265,
-    "D": 0.2571,
-    "A": 0.3165
+    "H": 0.4267,
+    "D": 0.257,
+    "A": 0.3163
    },
    "expected_goals": [
-    1.574,
+    1.575,
     1.327
    ],
    "pick": "Al Shabab win 43% · Match total over 2.5 goals 55% · BTTS yes 59%",
@@ -4026,7 +1122,7 @@
    },
    "builder": {
     "best": {
-     "joint": 0.3516,
+     "joint": 0.3518,
      "fair": 2.84,
      "legs": [
       {
@@ -4038,7 +1134,7 @@
       },
       {
        "label": "Neom SC under 2.5 goals",
-       "prob": 0.8508,
+       "prob": 0.8509,
        "source": "model",
        "hit": "",
        "group": "team_goals"
@@ -4052,7 +1148,7 @@
       },
       {
        "label": "Al Shabab or draw",
-       "prob": 0.6835,
+       "prob": 0.6837,
        "source": "model",
        "hit": "",
        "group": "result"
@@ -4067,7 +1163,7 @@
      ]
     },
     "safe": {
-     "joint": 0.6697,
+     "joint": 0.6698,
      "fair": 1.49,
      "legs": [
       {
@@ -4079,7 +1175,7 @@
       },
       {
        "label": "Neom SC under 2.5 goals",
-       "prob": 0.8508,
+       "prob": 0.8509,
        "source": "model",
        "hit": "",
        "group": "team_goals"
@@ -4386,12 +1482,12 @@
    "home_name": "Al Fayha",
    "away_name": "Al Nassr",
    "probabilities": {
-    "H": 0.1808,
-    "D": 0.2078,
-    "A": 0.6114
+    "H": 0.1806,
+    "D": 0.2077,
+    "A": 0.6117
    },
    "expected_goals": [
-    1.121,
+    1.12,
     2.187
    ],
    "pick": "Al Nassr win 61% · Match total under 3.5 goals 58% · BTTS yes 60%",
@@ -4403,12 +1499,12 @@
    },
    "builder": {
     "best": {
-     "joint": 0.4753,
+     "joint": 0.4756,
      "fair": 2.1,
      "legs": [
       {
        "label": "Al Fayha under 2.5 goals",
-       "prob": 0.8962,
+       "prob": 0.8964,
        "source": "model",
        "hit": "",
        "group": "team_goals"
@@ -4429,7 +1525,7 @@
       },
       {
        "label": "Al Nassr or draw",
-       "prob": 0.8192,
+       "prob": 0.8194,
        "source": "model",
        "hit": "",
        "group": "result"
@@ -4444,12 +1540,12 @@
      ]
     },
     "safe": {
-     "joint": 0.7297,
+     "joint": 0.7298,
      "fair": 1.37,
      "legs": [
       {
        "label": "Al Fayha under 2.5 goals",
-       "prob": 0.8962,
+       "prob": 0.8964,
        "source": "model",
        "hit": "",
        "group": "team_goals"
@@ -4710,7 +1806,7 @@
      },
      {
       "label": "Al Nassr to score",
-      "prob": 0.8926,
+      "prob": 0.8927,
       "fair": 1.12,
       "side": "favourite",
       "source": "model"
@@ -4727,12 +1823,12 @@
    "home_name": "Al Riyadh",
    "away_name": "Al Ittihad",
    "probabilities": {
-    "H": 0.1496,
-    "D": 0.1945,
-    "A": 0.6559
+    "H": 0.1494,
+    "D": 0.1944,
+    "A": 0.6562
    },
    "expected_goals": [
-    1.02,
+    1.019,
     2.298
    ],
    "pick": "Al Ittihad win 66% · Match total under 3.5 goals 58% · BTTS yes 58%",
@@ -4744,12 +1840,12 @@
    },
    "builder": {
     "best": {
-     "joint": 0.5232,
+     "joint": 0.5234,
      "fair": 1.91,
      "legs": [
       {
        "label": "Al Ittihad over 0.5 goals",
-       "prob": 0.8995,
+       "prob": 0.8996,
        "source": "model",
        "hit": "",
        "group": "team_goals"
@@ -4770,7 +1866,7 @@
       },
       {
        "label": "Al Ittihad or draw",
-       "prob": 0.8504,
+       "prob": 0.8506,
        "source": "model",
        "hit": "",
        "group": "result"
@@ -4785,12 +1881,12 @@
      ]
     },
     "safe": {
-     "joint": 0.738,
-     "fair": 1.36,
+     "joint": 0.7381,
+     "fair": 1.35,
      "legs": [
       {
        "label": "Al Ittihad over 0.5 goals",
-       "prob": 0.8995,
+       "prob": 0.8996,
        "source": "model",
        "hit": "",
        "group": "team_goals"
@@ -5092,13 +2188,13 @@
     ]
    },
    "safe_builder": {
-    "joint": 0.7953,
+    "joint": 0.7955,
     "fair": 1.26,
     "floor_met": true,
     "legs": [
      {
       "label": "Al Ittihad double chance",
-      "prob": 0.8342,
+      "prob": 0.8343,
       "fair": 1.2,
       "side": "favourite",
       "source": "model"
@@ -5112,636 +2208,656 @@
      }
     ]
    }
+  },
+  {
+   "league": "saudi",
+   "date": "2026-12-18",
+   "kickoff": "01:30",
+   "home": "Al Hilal",
+   "away": "Abha",
+   "home_name": "Al Hilal",
+   "away_name": "Abha",
+   "probabilities": {
+    "H": 0.8592,
+    "D": 0.1106,
+    "A": 0.0303
+   },
+   "expected_goals": [
+    2.703,
+    0.374
+   ],
+   "pick": "Al Hilal win 86% · Match total over 2.5 goals 59% · BTTS no 71%",
+   "elo_source": "local Elo",
+   "xg_used": false,
+   "main_total": {
+    "label": "Match total over 2.5 goals",
+    "prob": 0.5938
+   },
+   "builder": {
+    "best": {
+     "joint": 0.424,
+     "fair": 2.36,
+     "legs": [
+      {
+       "label": "No draw",
+       "prob": 0.8894,
+       "source": "model",
+       "hit": "",
+       "group": "result"
+      },
+      {
+       "label": "Al Hilal under 4.5 goals",
+       "prob": 0.8626,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "Match total under 4.5 goals",
+       "prob": 0.8023,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "Not both teams score",
+       "prob": 0.7065,
+       "source": "model",
+       "hit": "",
+       "group": "btts"
+      },
+      {
+       "label": "Al Hilal team corners under 9.5",
+       "prob": 0.7603,
+       "source": "form",
+       "hit": "11/15",
+       "group": "corners"
+      }
+     ]
+    },
+    "safe": {
+     "joint": 0.7027,
+     "fair": 1.42,
+     "legs": [
+      {
+       "label": "No draw",
+       "prob": 0.8894,
+       "source": "model",
+       "hit": "",
+       "group": "result"
+      },
+      {
+       "label": "Al Hilal under 4.5 goals",
+       "prob": 0.8626,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "Match total under 4.5 goals",
+       "prob": 0.8023,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      }
+     ]
+    }
+   },
+   "form_notes": [
+    {
+     "label": "Al Hilal team corners over 5.5",
+     "hit": "6/10",
+     "prob": 0.6227,
+     "stat": "corners",
+     "direction": "over",
+     "line": 5.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Hilal team corners under 9.5",
+     "hit": "11/15",
+     "prob": 0.7603,
+     "stat": "corners",
+     "direction": "under",
+     "line": 9.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Hilal team shots over 12.5",
+     "hit": "11/15",
+     "prob": 0.6416,
+     "stat": "shots",
+     "direction": "over",
+     "line": 12.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Hilal team shots on target over 3.5",
+     "hit": "13/15",
+     "prob": 0.7381,
+     "stat": "sot",
+     "direction": "over",
+     "line": 3.5,
+     "subject": "home"
+    }
+   ],
+   "team_form": [
+    {
+     "label": "Al Hilal team corners over 5.5",
+     "hit": "6/10",
+     "prob": 0.6227,
+     "stat": "corners",
+     "direction": "over",
+     "line": 5.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Hilal team corners under 9.5",
+     "hit": "11/15",
+     "prob": 0.7603,
+     "stat": "corners",
+     "direction": "under",
+     "line": 9.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Hilal team shots over 12.5",
+     "hit": "11/15",
+     "prob": 0.6416,
+     "stat": "shots",
+     "direction": "over",
+     "line": 12.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Hilal team shots on target over 3.5",
+     "hit": "13/15",
+     "prob": 0.7381,
+     "stat": "sot",
+     "direction": "over",
+     "line": 3.5,
+     "subject": "home"
+    }
+   ],
+   "match_form": [],
+   "most": [
+    {
+     "label": "Al Hilal most corners",
+     "prob": 0.8603
+    },
+    {
+     "label": "Abha most corners",
+     "prob": 0.0867
+    }
+   ],
+   "form": {
+    "home": "DWWWW",
+    "away": "DDLLD"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "11 Dec",
+      "home": "Al Kholood",
+      "away": "Al Hilal",
+      "gh": 2,
+      "ga": 2,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "03 Dec",
+      "home": "Al Hilal",
+      "away": "Al Diriyah",
+      "gh": 3,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "28 Nov",
+      "home": "Al Ettifaq",
+      "away": "Al Hilal",
+      "gh": 1,
+      "ga": 3,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "W"
+     },
+     {
+      "date": "31 Oct",
+      "home": "Al Hilal",
+      "away": "Al Fateh",
+      "gh": 2,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "23 Oct",
+      "home": "Al Qadsiah",
+      "away": "Al Hilal",
+      "gh": 2,
+      "ga": 3,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "W"
+     }
+    ],
+    "away": [
+     {
+      "date": "10 Dec",
+      "home": "Abha",
+      "away": "Al Riyadh",
+      "gh": 0,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "07 Dec",
+      "home": "Abha",
+      "away": "Al Kholood",
+      "gh": 1,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "03 Dec",
+      "home": "Al Taawoun",
+      "away": "Abha",
+      "gh": 2,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "26 Nov",
+      "home": "Abha",
+      "away": "Al Shabab",
+      "gh": 0,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "30 Oct",
+      "home": "Abha",
+      "away": "Al Ittihad",
+      "gh": 1,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "D"
+     }
+    ]
+   },
+   "safe_builder": {
+    "joint": 0.7732,
+    "fair": 1.29,
+    "floor_met": true,
+    "legs": [
+     {
+      "label": "Al Hilal double chance",
+      "prob": 0.9594,
+      "fair": 1.04,
+      "side": "favourite",
+      "source": "model"
+     },
+     {
+      "label": "Under 4.5 goals",
+      "prob": 0.8109,
+      "fair": 1.23,
+      "side": "favourite",
+      "source": "model"
+     }
+    ]
+   }
+  },
+  {
+   "league": "saudi",
+   "date": "2026-12-18",
+   "kickoff": "21:00",
+   "home": "Al Khaleej",
+   "away": "Al Diriyah",
+   "home_name": "Al Khaleej",
+   "away_name": "Al Diriyah",
+   "probabilities": {
+    "H": 0.385,
+    "D": 0.2519,
+    "A": 0.3631
+   },
+   "expected_goals": [
+    1.547,
+    1.497
+   ],
+   "pick": "Al Khaleej win 38% · Match total over 2.5 goals 59% · BTTS yes 62%",
+   "elo_source": "local Elo",
+   "xg_used": false,
+   "main_total": {
+    "label": "Match total over 2.5 goals",
+    "prob": 0.5866
+   },
+   "builder": {
+    "best": {
+     "joint": 0.3458,
+     "fair": 2.89,
+     "legs": [
+      {
+       "label": "Match total over 1.5 goals",
+       "prob": 0.8129,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "Al Khaleej over 0.5 goals",
+       "prob": 0.7871,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "Both teams score",
+       "prob": 0.6165,
+       "source": "model",
+       "hit": "",
+       "group": "btts"
+      },
+      {
+       "label": "Al Khaleej team shots on target over 1.5",
+       "prob": 0.6311,
+       "source": "form",
+       "hit": "13/15",
+       "group": "sot"
+      },
+      {
+       "label": "Al Khaleej team shots over 4.5",
+       "prob": 0.6419,
+       "source": "form",
+       "hit": "14/15",
+       "group": "shots"
+      }
+     ]
+    },
+    "safe": {
+     "joint": 0.602,
+     "fair": 1.66,
+     "legs": [
+      {
+       "label": "Match total over 1.5 goals",
+       "prob": 0.8129,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "Al Khaleej over 0.5 goals",
+       "prob": 0.7871,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "Both teams score",
+       "prob": 0.6165,
+       "source": "model",
+       "hit": "",
+       "group": "btts"
+      }
+     ]
+    }
+   },
+   "form_notes": [
+    {
+     "label": "Al Khaleej team corners over 1.5",
+     "hit": "15/15",
+     "prob": 0.646,
+     "stat": "corners",
+     "direction": "over",
+     "line": 1.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Khaleej team shots over 4.5",
+     "hit": "14/15",
+     "prob": 0.6419,
+     "stat": "shots",
+     "direction": "over",
+     "line": 4.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Khaleej team shots on target over 1.5",
+     "hit": "13/15",
+     "prob": 0.6311,
+     "stat": "sot",
+     "direction": "over",
+     "line": 1.5,
+     "subject": "home"
+    }
+   ],
+   "team_form": [
+    {
+     "label": "Al Khaleej team corners over 1.5",
+     "hit": "15/15",
+     "prob": 0.646,
+     "stat": "corners",
+     "direction": "over",
+     "line": 1.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Khaleej team shots over 4.5",
+     "hit": "14/15",
+     "prob": 0.6419,
+     "stat": "shots",
+     "direction": "over",
+     "line": 4.5,
+     "subject": "home"
+    },
+    {
+     "label": "Al Khaleej team shots on target over 1.5",
+     "hit": "13/15",
+     "prob": 0.6311,
+     "stat": "sot",
+     "direction": "over",
+     "line": 1.5,
+     "subject": "home"
+    }
+   ],
+   "match_form": [],
+   "most": [
+    {
+     "label": "Al Khaleej most corners",
+     "prob": 0.3797
+    },
+    {
+     "label": "Al Diriyah most corners",
+     "prob": 0.4876
+    }
+   ],
+   "form": {
+    "home": "LDLWL",
+    "away": "DLDLL"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "10 Dec",
+      "home": "Al Faisaly",
+      "away": "Al Khaleej",
+      "gh": 3,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "04 Dec",
+      "home": "Al Khaleej",
+      "away": "Al Ittihad",
+      "gh": 2,
+      "ga": 2,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "27 Nov",
+      "home": "Al Kholood",
+      "away": "Al Khaleej",
+      "gh": 2,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "29 Oct",
+      "home": "Al Khaleej",
+      "away": "Al Hazem",
+      "gh": 4,
+      "ga": 2,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "23 Oct",
+      "home": "Al Ahli",
+      "away": "Al Khaleej",
+      "gh": 4,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     }
+    ],
+    "away": [
+     {
+      "date": "10 Dec",
+      "home": "Al Diriyah",
+      "away": "Al Fayha",
+      "gh": 1,
+      "ga": 1,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "03 Dec",
+      "home": "Al Hilal",
+      "away": "Al Diriyah",
+      "gh": 3,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "26 Nov",
+      "home": "Al Faisaly",
+      "away": "Al Diriyah",
+      "gh": 2,
+      "ga": 2,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "30 Oct",
+      "home": "Al Diriyah",
+      "away": "Neom SC",
+      "gh": 1,
+      "ga": 2,
+      "xh": null,
+      "xa": null,
+      "own_home": true,
+      "result": "L"
+     },
+     {
+      "date": "23 Oct",
+      "home": "Al Ittihad",
+      "away": "Al Diriyah",
+      "gh": 2,
+      "ga": 0,
+      "xh": null,
+      "xa": null,
+      "own_home": false,
+      "result": "L"
+     }
+    ]
+   },
+   "safe_builder": {
+    "joint": 0.7778,
+    "fair": 1.29,
+    "floor_met": true,
+    "legs": [
+     {
+      "label": "Under 6.5 goals",
+      "prob": 0.9722,
+      "fair": 1.03,
+      "side": "favourite",
+      "source": "model"
+     },
+     {
+      "label": "Al Diriyah 2+ shots on target",
+      "prob": 0.8046,
+      "fair": 1.24,
+      "side": "underdog",
+      "source": "form"
+     }
+    ]
+   }
   }
  ],
  "best_parlays": [
-  {
-   "date": "2026-12-14",
-   "date_label": "Mon 14 Dec",
-   "games": 4,
-   "parlays": [
-    {
-     "joint": 0.3333,
-     "fair": 3.0,
-     "games": [
-      {
-       "label": "Napoli v AC Milan",
-       "league_name": "Serie A",
-       "kickoff": "03:45",
-       "joint": 0.5978,
-       "fair": 1.67,
-       "legs": [
-        {
-         "label": "Napoli double chance",
-         "prob": 0.6648,
-         "fair": 1.5,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Napoli to score",
-         "prob": 0.7475,
-         "fair": 1.34,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Real Madrid v Osasuna",
-       "league_name": "La Liga",
-       "kickoff": "04:00",
-       "joint": 0.5576,
-       "fair": 1.79,
-       "legs": [
-        {
-         "label": "Real Madrid to win",
-         "prob": 0.7405,
-         "fair": 1.35,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Under 4.5 goals",
-         "prob": 0.797,
-         "fair": 1.25,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 0
-    },
-    {
-     "joint": 0.3318,
-     "fair": 3.01,
-     "games": [
-      {
-       "label": "Crystal Palace v Man United",
-       "league_name": "Premier League",
-       "kickoff": "03:00",
-       "joint": 0.6063,
-       "fair": 1.65,
-       "legs": [
-        {
-         "label": "Crystal Palace double chance",
-         "prob": 0.6494,
-         "fair": 1.54,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Crystal Palace to score",
-         "prob": 0.7891,
-         "fair": 1.27,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Lyon v Marseille",
-       "league_name": "Ligue 1",
-       "kickoff": "03:45",
-       "joint": 0.5473,
-       "fair": 1.83,
-       "legs": [
-        {
-         "label": "Lyon double chance",
-         "prob": 0.6785,
-         "fair": 1.47,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Under 4.5 goals",
-         "prob": 0.7979,
-         "fair": 1.25,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 0
-    },
-    {
-     "joint": 0.3308,
-     "fair": 3.02,
-     "games": [
-      {
-       "label": "Crystal Palace v Man United",
-       "league_name": "Premier League",
-       "kickoff": "03:00",
-       "joint": 0.6063,
-       "fair": 1.65,
-       "legs": [
-        {
-         "label": "Crystal Palace double chance",
-         "prob": 0.6494,
-         "fair": 1.54,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Crystal Palace to score",
-         "prob": 0.7891,
-         "fair": 1.27,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Real Madrid v Osasuna",
-       "league_name": "La Liga",
-       "kickoff": "04:00",
-       "joint": 0.5456,
-       "fair": 1.83,
-       "legs": [
-        {
-         "label": "Under 4.5 goals",
-         "prob": 0.797,
-         "fair": 1.25,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Osasuna 2+ corners",
-         "prob": 0.6824,
-         "fair": 1.47,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 1
-    },
-    {
-     "joint": 0.3271,
-     "fair": 3.06,
-     "games": [
-      {
-       "label": "Lyon v Marseille",
-       "league_name": "Ligue 1",
-       "kickoff": "03:45",
-       "joint": 0.5473,
-       "fair": 1.83,
-       "legs": [
-        {
-         "label": "Lyon double chance",
-         "prob": 0.6785,
-         "fair": 1.47,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Under 4.5 goals",
-         "prob": 0.7979,
-         "fair": 1.25,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Napoli v AC Milan",
-       "league_name": "Serie A",
-       "kickoff": "03:45",
-       "joint": 0.5978,
-       "fair": 1.67,
-       "legs": [
-        {
-         "label": "Napoli double chance",
-         "prob": 0.6648,
-         "fair": 1.5,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Napoli to score",
-         "prob": 0.7475,
-         "fair": 1.34,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 0
-    },
-    {
-     "joint": 0.3203,
-     "fair": 3.12,
-     "games": [
-      {
-       "label": "Lyon v Marseille",
-       "league_name": "Ligue 1",
-       "kickoff": "03:45",
-       "joint": 0.5473,
-       "fair": 1.83,
-       "legs": [
-        {
-         "label": "Lyon double chance",
-         "prob": 0.6785,
-         "fair": 1.47,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Under 4.5 goals",
-         "prob": 0.7979,
-         "fair": 1.25,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Real Madrid v Osasuna",
-       "league_name": "La Liga",
-       "kickoff": "04:00",
-       "joint": 0.5853,
-       "fair": 1.71,
-       "legs": [
-        {
-         "label": "Osasuna 2+ shots on target",
-         "prob": 0.7309,
-         "fair": 1.37,
-         "side": "underdog",
-         "source": "form"
-        },
-        {
-         "label": "Osasuna 7+ shots",
-         "prob": 0.6641,
-         "fair": 1.51,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 2
-    },
-    {
-     "joint": 0.2962,
-     "fair": 3.38,
-     "games": [
-      {
-       "label": "Crystal Palace v Man United",
-       "league_name": "Premier League",
-       "kickoff": "03:00",
-       "joint": 0.6063,
-       "fair": 1.65,
-       "legs": [
-        {
-         "label": "Crystal Palace double chance",
-         "prob": 0.6494,
-         "fair": 1.54,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Crystal Palace to score",
-         "prob": 0.7891,
-         "fair": 1.27,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Napoli v AC Milan",
-       "league_name": "Serie A",
-       "kickoff": "03:45",
-       "joint": 0.4886,
-       "fair": 2.05,
-       "legs": [
-        {
-         "label": "Napoli double chance",
-         "prob": 0.6648,
-         "fair": 1.5,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "AC Milan 8+ shots",
-         "prob": 0.7739,
-         "fair": 1.29,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 1
-    }
-   ]
-  },
-  {
-   "date": "2026-12-15",
-   "date_label": "Tue 15 Dec",
-   "games": 5,
-   "parlays": [
-    {
-     "joint": 0.3329,
-     "fair": 3.0,
-     "games": [
-      {
-       "label": "Espanyol v Celta Vigo",
-       "league_name": "La Liga",
-       "kickoff": "04:00",
-       "joint": 0.6379,
-       "fair": 1.57,
-       "legs": [
-        {
-         "label": "Celta Vigo double chance",
-         "prob": 0.7252,
-         "fair": 1.38,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Celta Vigo to score",
-         "prob": 0.7505,
-         "fair": 1.33,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Al Hazem v Al Qadsiah",
-       "league_name": "Saudi Pro League",
-       "kickoff": "22:50",
-       "joint": 0.5218,
-       "fair": 1.92,
-       "legs": [
-        {
-         "label": "Al Qadsiah to win",
-         "prob": 0.7118,
-         "fair": 1.4,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Al Hazem 2+ corners",
-         "prob": 0.7549,
-         "fair": 1.32,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 1
-    },
-    {
-     "joint": 0.3239,
-     "fair": 3.09,
-     "games": [
-      {
-       "label": "Juventus v Monza",
-       "league_name": "Serie A",
-       "kickoff": "03:45",
-       "joint": 0.4908,
-       "fair": 2.04,
-       "legs": [
-        {
-         "label": "Monza 2+ shots on target",
-         "prob": 0.7305,
-         "fair": 1.37,
-         "side": "underdog",
-         "source": "form"
-        },
-        {
-         "label": "Monza 8+ shots",
-         "prob": 0.5408,
-         "fair": 1.85,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      },
-      {
-       "label": "Hull v Tottenham",
-       "league_name": "Premier League",
-       "kickoff": "04:00",
-       "joint": 0.66,
-       "fair": 1.52,
-       "legs": [
-        {
-         "label": "Tottenham double chance",
-         "prob": 0.7318,
-         "fair": 1.37,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Tottenham to score",
-         "prob": 0.7727,
-         "fair": 1.29,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 2
-    },
-    {
-     "joint": 0.3264,
-     "fair": 3.06,
-     "games": [
-      {
-       "label": "Juventus v Monza",
-       "league_name": "Serie A",
-       "kickoff": "03:45",
-       "joint": 0.5421,
-       "fair": 1.84,
-       "legs": [
-        {
-         "label": "Monza 7+ shots",
-         "prob": 0.6521,
-         "fair": 1.53,
-         "side": "underdog",
-         "source": "form"
-        },
-        {
-         "label": "Monza 2+ corners",
-         "prob": 0.7069,
-         "fair": 1.41,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      },
-      {
-       "label": "Al Hazem v Al Qadsiah",
-       "league_name": "Saudi Pro League",
-       "kickoff": "22:50",
-       "joint": 0.6021,
-       "fair": 1.66,
-       "legs": [
-        {
-         "label": "Al Hazem 7+ shots",
-         "prob": 0.7041,
-         "fair": 1.42,
-         "side": "underdog",
-         "source": "form"
-        },
-        {
-         "label": "Al Hazem 2+ corners",
-         "prob": 0.7549,
-         "fair": 1.32,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 4
-    },
-    {
-     "joint": 0.3131,
-     "fair": 3.19,
-     "games": [
-      {
-       "label": "Juventus v Monza",
-       "league_name": "Serie A",
-       "kickoff": "03:45",
-       "joint": 0.4908,
-       "fair": 2.04,
-       "legs": [
-        {
-         "label": "Monza 2+ shots on target",
-         "prob": 0.7305,
-         "fair": 1.37,
-         "side": "underdog",
-         "source": "form"
-        },
-        {
-         "label": "Monza 8+ shots",
-         "prob": 0.5408,
-         "fair": 1.85,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      },
-      {
-       "label": "Espanyol v Celta Vigo",
-       "league_name": "La Liga",
-       "kickoff": "04:00",
-       "joint": 0.6379,
-       "fair": 1.57,
-       "legs": [
-        {
-         "label": "Celta Vigo double chance",
-         "prob": 0.7252,
-         "fair": 1.38,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Celta Vigo to score",
-         "prob": 0.7505,
-         "fair": 1.33,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 2
-    },
-    {
-     "joint": 0.3114,
-     "fair": 3.21,
-     "games": [
-      {
-       "label": "Hull v Tottenham",
-       "league_name": "Premier League",
-       "kickoff": "04:00",
-       "joint": 0.66,
-       "fair": 1.52,
-       "legs": [
-        {
-         "label": "Tottenham double chance",
-         "prob": 0.7318,
-         "fair": 1.37,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Tottenham to score",
-         "prob": 0.7727,
-         "fair": 1.29,
-         "side": "favourite",
-         "source": "model"
-        }
-       ]
-      },
-      {
-       "label": "Al Hazem v Al Qadsiah",
-       "league_name": "Saudi Pro League",
-       "kickoff": "22:50",
-       "joint": 0.4718,
-       "fair": 2.12,
-       "legs": [
-        {
-         "label": "Al Qadsiah to win",
-         "prob": 0.7118,
-         "fair": 1.4,
-         "side": "favourite",
-         "source": "model"
-        },
-        {
-         "label": "Al Hazem 7+ shots",
-         "prob": 0.7041,
-         "fair": 1.42,
-         "side": "underdog",
-         "source": "form"
-        }
-       ]
-      }
-     ],
-     "n_legs": 4,
-     "form_legs": 1
-    }
-   ]
-  },
   {
    "date": "2026-12-16",
    "date_label": "Wed 16 Dec",
    "games": 3,
    "parlays": [
     {
-     "joint": 0.3221,
+     "joint": 0.3224,
      "fair": 3.1,
      "games": [
       {
        "label": "Al Ahli v Al Ettifaq",
        "league_name": "Saudi Pro League",
        "kickoff": "01:30",
-       "joint": 0.52,
+       "joint": 0.5203,
        "fair": 1.92,
        "legs": [
         {
          "label": "Al Ahli to win",
-         "prob": 0.6663,
+         "prob": 0.6667,
          "fair": 1.5,
          "side": "favourite",
          "source": "model"
@@ -5759,19 +2875,19 @@
        "label": "Al Shabab v Neom SC",
        "league_name": "Saudi Pro League",
        "kickoff": "22:45",
-       "joint": 0.6194,
+       "joint": 0.6197,
        "fair": 1.61,
        "legs": [
         {
          "label": "Al Shabab double chance",
-         "prob": 0.6656,
+         "prob": 0.6658,
          "fair": 1.5,
          "side": "favourite",
          "source": "model"
         },
         {
          "label": "Al Shabab to score",
-         "prob": 0.7884,
+         "prob": 0.7885,
          "fair": 1.27,
          "side": "favourite",
          "source": "model"
@@ -5825,7 +2941,7 @@
        "legs": [
         {
          "label": "Under 4.5 goals",
-         "prob": 0.7653,
+         "prob": 0.7652,
          "fair": 1.31,
          "side": "favourite",
          "source": "model"
@@ -5844,793 +2960,74 @@
      "form_legs": 3
     }
    ]
-  }
- ],
- "best_trends": [
-  {
-   "date": "2026-12-14",
-   "date_label": "Mon 14 Dec",
-   "leagues": [
-    {
-     "league": "epl",
-     "league_name": "Premier League",
-     "matches": [
-      {
-       "match": "Crystal Palace v Man United",
-       "kickoff": "03:00",
-       "trends": [
-        {
-         "team": "Man United",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "away",
-         "direction": "over",
-         "line": 1,
-         "hits": 17,
-         "window": 21,
-         "rate": 0.81,
-         "avg": 1.38,
-         "opp_avg": 1.62,
-         "opp_rate": 0.714,
-         "score": 0.5962,
-         "model": 0.7520833333333333,
-         "support": "Man United avg 1.4 · Crystal Palace allow 1.6 (15/21 clear it)",
-         "text": "Man United scored 1+ goals in 17 of their last 21 away games"
-        },
-        {
-         "team": "Crystal Palace",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "home",
-         "direction": "over",
-         "line": 1,
-         "hits": 11,
-         "window": 14,
-         "rate": 0.786,
-         "avg": 1.29,
-         "opp_avg": 1.43,
-         "opp_rate": 0.81,
-         "score": 0.5955,
-         "model": 0.7890833333333334,
-         "support": "Crystal Palace avg 1.3 · Man United allow 1.4 (17/21 clear it)",
-         "text": "Crystal Palace scored 1+ goals in 11 of their last 14 home games"
-        },
-        {
-         "team": "Crystal Palace",
-         "family": "sot",
-         "label": "Shots on target",
-         "scope": "all",
-         "direction": "over",
-         "line": 4,
-         "hits": 9,
-         "window": 12,
-         "rate": 0.75,
-         "avg": 4.0,
-         "opp_avg": 5.0,
-         "opp_rate": 0.81,
-         "score": 0.5623,
-         "model": 0.6695,
-         "support": "Crystal Palace avg 4.0 · Man United allow 5.0 (17/21 clear it)",
-         "text": "Crystal Palace had 4+ shots on target in 9 of their last 12 games"
-        },
-        {
-         "team": "Crystal Palace",
-         "family": "total",
-         "label": "Match goals",
-         "scope": "all",
-         "direction": "over",
-         "line": 3,
-         "hits": 16,
-         "window": 20,
-         "rate": 0.8,
-         "avg": 3.7,
-         "opp_avg": 3.24,
-         "opp_rate": 0.619,
-         "score": 0.5493,
-         "model": 0.56825,
-         "support": "Crystal Palace matches avg 3.7 · Man United matches avg 3.2 (13/21 clear it)",
-         "text": "Crystal Palace matches had over 2.5 goals in 16 of their last 20 games"
-        },
-        {
-         "team": "Man United",
-         "family": "corners",
-         "label": "Corners",
-         "scope": "all",
-         "direction": "over",
-         "line": 5,
-         "hits": 12,
-         "window": 20,
-         "rate": 0.6,
-         "avg": 5.45,
-         "opp_avg": 7.29,
-         "opp_rate": 0.714,
-         "score": 0.4652,
-         "model": 0.6385833333333333,
-         "support": "Man United avg 5.5 · Crystal Palace allow 7.3 (15/21 clear it)",
-         "text": "Man United had 5+ corners in 12 of their last 20 games"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "league": "ligue_1",
-     "league_name": "Ligue 1",
-     "matches": [
-      {
-       "match": "Lyon v Marseille",
-       "kickoff": "03:45",
-       "trends": [
-        {
-         "team": "Lyon",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "home",
-         "direction": "over",
-         "line": 1,
-         "hits": 20,
-         "window": 21,
-         "rate": 0.952,
-         "avg": 1.86,
-         "opp_avg": 1.38,
-         "opp_rate": 0.714,
-         "score": 0.7014,
-         "model": 0.8191666666666667,
-         "support": "Lyon avg 1.9 · Marseille allow 1.4 (15/21 clear it)",
-         "text": "Lyon scored 1+ goals in 20 of their last 21 home games"
-        },
-        {
-         "team": "Marseille",
-         "family": "total",
-         "label": "Match goals",
-         "scope": "away",
-         "direction": "under",
-         "line": 3,
-         "hits": 11,
-         "window": 12,
-         "rate": 0.917,
-         "avg": 2.42,
-         "opp_avg": 3.0,
-         "opp_rate": 0.667,
-         "score": 0.6142,
-         "model": 0.63,
-         "support": "Marseille matches avg 2.4 · Lyon matches avg 3.0 (14/21 clear it)",
-         "text": "Marseille matches had under 3.5 goals in 11 of their last 12 away games"
-        },
-        {
-         "team": "Marseille",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "all",
-         "direction": "over",
-         "line": 1,
-         "hits": 10,
-         "window": 11,
-         "rate": 0.909,
-         "avg": 2.09,
-         "opp_avg": 1.24,
-         "opp_rate": 0.667,
-         "score": 0.6012,
-         "model": 0.7524166666666666,
-         "support": "Marseille avg 2.1 · Lyon allow 1.2 (14/21 clear it)",
-         "text": "Marseille scored 1+ goals in 10 of their last 11 games"
-        },
-        {
-         "team": "Marseille",
-         "family": "sot_m",
-         "label": "Match shots on target",
-         "scope": "all",
-         "direction": "over",
-         "line": 9,
-         "hits": 10,
-         "window": 11,
-         "rate": 0.909,
-         "avg": 10.82,
-         "opp_avg": 9.33,
-         "opp_rate": 0.619,
-         "score": 0.5826,
-         "model": 0.6559166666666667,
-         "support": "Marseille matches avg 10.8 · Lyon matches avg 9.3 (13/21 clear it)",
-         "text": "Marseille matches had over 8.5 shots on target in 10 of their last 11 games"
-        },
-        {
-         "team": "Lyon",
-         "family": "shots_m",
-         "label": "Match shots",
-         "scope": "all",
-         "direction": "over",
-         "line": 25,
-         "hits": 10,
-         "window": 14,
-         "rate": 0.714,
-         "avg": 25.43,
-         "opp_avg": 29.48,
-         "opp_rate": 0.762,
-         "score": 0.5307,
-         "model": 0.7051666666666667,
-         "support": "Lyon matches avg 25.4 · Marseille matches avg 29.5 (16/21 clear it)",
-         "text": "Lyon matches had over 24.5 shots in 10 of their last 14 games"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "league": "serie_a",
-     "league_name": "Serie A",
-     "matches": [
-      {
-       "match": "Napoli v AC Milan",
-       "kickoff": "03:45",
-       "trends": [
-        {
-         "team": "AC Milan",
-         "family": "total",
-         "label": "Match goals",
-         "scope": "away",
-         "direction": "under",
-         "line": 3,
-         "hits": 15,
-         "window": 16,
-         "rate": 0.938,
-         "avg": 2.19,
-         "opp_avg": 2.62,
-         "opp_rate": 0.714,
-         "score": 0.6716,
-         "model": 0.7443333333333333,
-         "support": "AC Milan matches avg 2.2 · Napoli matches avg 2.6 (15/21 clear it)",
-         "text": "AC Milan matches had under 3.5 goals in 15 of their last 16 away games"
-        },
-        {
-         "team": "Napoli",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "home",
-         "direction": "over",
-         "line": 1,
-         "hits": 15,
-         "window": 17,
-         "rate": 0.882,
-         "avg": 1.59,
-         "opp_avg": 0.81,
-         "opp_rate": 0.667,
-         "score": 0.6145,
-         "model": 0.7475,
-         "support": "Napoli avg 1.6 · AC Milan allow 0.8 (14/21 clear it)",
-         "text": "Napoli scored 1+ goals in 15 of their last 17 home games"
-        },
-        {
-         "team": "AC Milan",
-         "family": "corners_m",
-         "label": "Match corners",
-         "scope": "away",
-         "direction": "over",
-         "line": 7,
-         "hits": 9,
-         "window": 12,
-         "rate": 0.75,
-         "avg": 7.25,
-         "opp_avg": 9.81,
-         "opp_rate": 0.905,
-         "score": 0.6072,
-         "model": 0.7604166666666666,
-         "support": "AC Milan matches avg 7.2 · Napoli matches avg 9.8 (19/21 clear it)",
-         "text": "AC Milan matches had over 6.5 corners in 9 of their last 12 away games"
-        },
-        {
-         "team": "AC Milan",
-         "family": "shots_m",
-         "label": "Match shots",
-         "scope": "all",
-         "direction": "over",
-         "line": 23,
-         "hits": 10,
-         "window": 14,
-         "rate": 0.714,
-         "avg": 23.36,
-         "opp_avg": 29.1,
-         "opp_rate": 0.905,
-         "score": 0.5963,
-         "model": 0.6866666666666666,
-         "support": "AC Milan matches avg 23.4 · Napoli matches avg 29.1 (19/21 clear it)",
-         "text": "AC Milan matches had over 22.5 shots in 10 of their last 14 games"
-        },
-        {
-         "team": "AC Milan",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "away",
-         "direction": "over",
-         "line": 1,
-         "hits": 18,
-         "window": 21,
-         "rate": 0.857,
-         "avg": 1.48,
-         "opp_avg": 1.0,
-         "opp_rate": 0.619,
-         "score": 0.5911,
-         "model": 0.7019166666666666,
-         "support": "AC Milan avg 1.5 · Napoli allow 1.0 (13/21 clear it)",
-         "text": "AC Milan scored 1+ goals in 18 of their last 21 away games"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "league": "la_liga",
-     "league_name": "La Liga",
-     "matches": [
-      {
-       "match": "Real Madrid v Osasuna",
-       "kickoff": "04:00",
-       "trends": [
-        {
-         "team": "Osasuna",
-         "family": "sot_m",
-         "label": "Match shots on target",
-         "scope": "all",
-         "direction": "over",
-         "line": 8,
-         "hits": 8,
-         "window": 10,
-         "rate": 0.8,
-         "avg": 8.2,
-         "opp_avg": 10.38,
-         "opp_rate": 0.905,
-         "score": 0.6241,
-         "model": 0.7729166666666667,
-         "support": "Osasuna matches avg 8.2 · Real Madrid matches avg 10.4 (19/21 clear it)",
-         "text": "Osasuna matches had over 7.5 shots on target in 8 of their last 10 games"
-        },
-        {
-         "team": "Osasuna",
-         "family": "total",
-         "label": "Match goals",
-         "scope": "all",
-         "direction": "under",
-         "line": 3,
-         "hits": 15,
-         "window": 18,
-         "rate": 0.833,
-         "avg": 2.61,
-         "opp_avg": 3.14,
-         "opp_rate": 0.667,
-         "score": 0.5838,
-         "model": 0.6224166666666666,
-         "support": "Osasuna matches avg 2.6 · Real Madrid matches avg 3.1 (14/21 clear it)",
-         "text": "Osasuna matches had under 3.5 goals in 15 of their last 18 games"
-        },
-        {
-         "team": "Osasuna",
-         "family": "shots_m",
-         "label": "Match shots",
-         "scope": "all",
-         "direction": "over",
-         "line": 26,
-         "hits": 9,
-         "window": 12,
-         "rate": 0.75,
-         "avg": 26.0,
-         "opp_avg": 28.38,
-         "opp_rate": 0.81,
-         "score": 0.5623,
-         "model": 0.6523333333333333,
-         "support": "Osasuna matches avg 26.0 · Real Madrid matches avg 28.4 (17/21 clear it)",
-         "text": "Osasuna matches had over 25.5 shots in 9 of their last 12 games"
-        }
-       ]
-      }
-     ]
-    }
-   ]
   },
   {
-   "date": "2026-12-15",
-   "date_label": "Tue 15 Dec",
-   "leagues": [
+   "date": "2026-12-18",
+   "date_label": "Fri 18 Dec",
+   "games": 2,
+   "parlays": [
     {
-     "league": "serie_a",
-     "league_name": "Serie A",
-     "matches": [
+     "joint": 0.2186,
+     "fair": 4.57,
+     "games": [
       {
-       "match": "Atalanta v Genoa",
+       "label": "Al Hilal v Abha",
+       "league_name": "Saudi Pro League",
        "kickoff": "01:30",
-       "trends": [
+       "joint": 0.3724,
+       "fair": 2.69,
+       "legs": [
         {
-         "team": "Genoa",
-         "family": "total",
-         "label": "Match goals",
-         "scope": "away",
-         "direction": "under",
-         "line": 3,
-         "hits": 13,
-         "window": 14,
-         "rate": 0.929,
-         "avg": 1.79,
-         "opp_avg": 2.81,
-         "opp_rate": 0.762,
-         "score": 0.6747,
-         "model": 0.6748333333333333,
-         "support": "Genoa matches avg 1.8 · Atalanta matches avg 2.8 (16/21 clear it)",
-         "text": "Genoa matches had under 3.5 goals in 13 of their last 14 away games"
+         "label": "Abha 2+ shots on target",
+         "prob": 0.5684,
+         "fair": 1.76,
+         "side": "underdog",
+         "source": "form"
         },
         {
-         "team": "Genoa",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "all",
-         "direction": "over",
-         "line": 1,
-         "hits": 10,
-         "window": 12,
-         "rate": 0.833,
-         "avg": 1.25,
-         "opp_avg": 1.71,
-         "opp_rate": 0.857,
-         "score": 0.637,
-         "model": 0.59325,
-         "support": "Genoa avg 1.2 · Atalanta allow 1.7 (18/21 clear it)",
-         "text": "Genoa scored 1+ goals in 10 of their last 12 games"
-        },
-        {
-         "team": "Atalanta",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "all",
-         "direction": "over",
-         "line": 1,
-         "hits": 13,
-         "window": 15,
-         "rate": 0.867,
-         "avg": 1.73,
-         "opp_avg": 1.38,
-         "opp_rate": 0.762,
-         "score": 0.6339,
-         "model": 0.8665,
-         "support": "Atalanta avg 1.7 · Genoa allow 1.4 (16/21 clear it)",
-         "text": "Atalanta scored 1+ goals in 13 of their last 15 games"
-        },
-        {
-         "team": "Genoa",
-         "family": "sot",
-         "label": "Shots on target",
-         "scope": "all",
-         "direction": "over",
-         "line": 3,
-         "hits": 9,
-         "window": 13,
-         "rate": 0.692,
-         "avg": 3.31,
-         "opp_avg": 5.67,
-         "opp_rate": 0.905,
-         "score": 0.5785,
-         "model": 0.7166666666666667,
-         "support": "Genoa avg 3.3 · Atalanta allow 5.7 (19/21 clear it)",
-         "text": "Genoa had 3+ shots on target in 9 of their last 13 games"
-        },
-        {
-         "team": "Genoa",
-         "family": "shots",
-         "label": "Shots",
-         "scope": "all",
-         "direction": "over",
-         "line": 11,
-         "hits": 11,
-         "window": 16,
-         "rate": 0.688,
-         "avg": 11.38,
-         "opp_avg": 15.52,
-         "opp_rate": 0.714,
-         "score": 0.5033,
-         "model": 0.5660833333333334,
-         "support": "Genoa avg 11.4 · Atalanta allow 15.5 (15/21 clear it)",
-         "text": "Genoa had 11+ shots in 11 of their last 16 games"
+         "label": "Abha 2+ corners",
+         "prob": 0.5571,
+         "fair": 1.8,
+         "side": "underdog",
+         "source": "form"
         }
        ]
       },
       {
-       "match": "Juventus v Monza",
-       "kickoff": "03:45",
-       "trends": [
+       "label": "Al Khaleej v Al Diriyah",
+       "league_name": "Saudi Pro League",
+       "kickoff": "21:00",
+       "joint": 0.5871,
+       "fair": 1.7,
+       "legs": [
         {
-         "team": "Juventus",
-         "family": "total",
-         "label": "Match goals",
-         "scope": "home",
-         "direction": "over",
-         "line": 2,
-         "hits": 12,
-         "window": 12,
-         "rate": 1.0,
-         "avg": 2.42,
-         "opp_avg": 3.33,
-         "opp_rate": 0.952,
-         "score": 0.8145,
-         "model": 0.7729166666666667,
-         "support": "Juventus matches avg 2.4 · Monza matches avg 3.3 (20/21 clear it)",
-         "text": "Juventus matches had over 1.5 goals in all of their last 12 home games"
+         "label": "Al Khaleej double chance",
+         "prob": 0.6227,
+         "fair": 1.61,
+         "side": "favourite",
+         "source": "model"
         },
         {
-         "team": "Monza",
-         "family": "sot",
-         "label": "Shots on target",
-         "scope": "away",
-         "direction": "over",
-         "line": 2,
-         "hits": 14,
-         "window": 14,
-         "rate": 1.0,
-         "avg": 3.86,
-         "opp_avg": 2.05,
-         "opp_rate": 0.619,
-         "score": 0.6791,
-         "model": 0.7305,
-         "support": "Monza avg 3.9 · Juventus allow 2.0 (13/21 clear it)",
-         "text": "Monza had 2+ shots on target in all of their last 14 away games"
-        },
-        {
-         "team": "Juventus",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "all",
-         "direction": "over",
-         "line": 1,
-         "hits": 16,
-         "window": 21,
-         "rate": 0.762,
-         "avg": 1.43,
-         "opp_avg": 2.05,
-         "opp_rate": 0.857,
-         "score": 0.6275,
-         "model": 0.9103333333333333,
-         "support": "Juventus avg 1.4 · Monza allow 2.0 (18/21 clear it)",
-         "text": "Juventus scored 1+ goals in 16 of their last 21 games"
-        },
-        {
-         "team": "Juventus",
-         "family": "corners_m",
-         "label": "Match corners",
-         "scope": "home",
-         "direction": "over",
-         "line": 9,
-         "hits": 12,
-         "window": 18,
-         "rate": 0.667,
-         "avg": 9.89,
-         "opp_avg": 9.19,
-         "opp_rate": 0.619,
-         "score": 0.4602,
-         "model": 0.6918333333333333,
-         "support": "Juventus matches avg 9.9 · Monza matches avg 9.2 (13/21 clear it)",
-         "text": "Juventus matches had over 8.5 corners in 12 of their last 18 home games"
-        },
-        {
-         "team": "Juventus",
-         "family": "shots_m",
-         "label": "Match shots",
-         "scope": "all",
-         "direction": "over",
-         "line": 25,
-         "hits": 8,
-         "window": 13,
-         "rate": 0.615,
-         "avg": 25.38,
-         "opp_avg": 26.24,
-         "opp_rate": 0.619,
-         "score": 0.4119,
-         "model": 0.72575,
-         "support": "Juventus matches avg 25.4 · Monza matches avg 26.2 (13/21 clear it)",
-         "text": "Juventus matches had over 24.5 shots in 8 of their last 13 games"
+         "label": "Al Khaleej to score",
+         "prob": 0.7909,
+         "fair": 1.26,
+         "side": "favourite",
+         "source": "model"
         }
        ]
       }
-     ]
-    },
-    {
-     "league": "epl",
-     "league_name": "Premier League",
-     "matches": [
-      {
-       "match": "Hull v Tottenham",
-       "kickoff": "04:00",
-       "trends": [
-        {
-         "team": "Tottenham",
-         "family": "total",
-         "label": "Match goals",
-         "scope": "all",
-         "direction": "over",
-         "line": 2,
-         "hits": 9,
-         "window": 10,
-         "rate": 0.9,
-         "avg": 2.4,
-         "opp_avg": 2.36,
-         "opp_rate": 0.714,
-         "score": 0.5891,
-         "model": 0.7234166666666667,
-         "support": "Tottenham matches avg 2.4 · Hull matches avg 2.4 (10/14 clear it)",
-         "text": "Tottenham matches had over 1.5 goals in 9 of their last 10 games"
-        },
-        {
-         "team": "Tottenham",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "all",
-         "direction": "over",
-         "line": 1,
-         "hits": 9,
-         "window": 10,
-         "rate": 0.9,
-         "avg": 1.6,
-         "opp_avg": 1.0,
-         "opp_rate": 0.643,
-         "score": 0.5615,
-         "model": 0.7726666666666666,
-         "support": "Tottenham avg 1.6 · Hull allow 1.0 (9/14 clear it)",
-         "text": "Tottenham scored 1+ goals in 9 of their last 10 games"
-        },
-        {
-         "team": "Tottenham",
-         "family": "corners",
-         "label": "Corners",
-         "scope": "away",
-         "direction": "over",
-         "line": 4,
-         "hits": 12,
-         "window": 18,
-         "rate": 0.667,
-         "avg": 4.44,
-         "opp_avg": 6.14,
-         "opp_rate": 0.857,
-         "score": 0.5427,
-         "model": 0.7118333333333333,
-         "support": "Tottenham avg 4.4 · Hull allow 6.1 (12/14 clear it)",
-         "text": "Tottenham had 4+ corners in 12 of their last 18 away games"
-        },
-        {
-         "team": "Tottenham",
-         "family": "shots",
-         "label": "Shots",
-         "scope": "away",
-         "direction": "over",
-         "line": 11,
-         "hits": 9,
-         "window": 15,
-         "rate": 0.6,
-         "avg": 11.47,
-         "opp_avg": 15.14,
-         "opp_rate": 0.929,
-         "score": 0.5293,
-         "model": 0.6005833333333334,
-         "support": "Tottenham avg 11.5 · Hull allow 15.1 (13/14 clear it)",
-         "text": "Tottenham had 11+ shots in 9 of their last 15 away games"
-        },
-        {
-         "team": "Tottenham",
-         "family": "sot",
-         "label": "Shots on target",
-         "scope": "all",
-         "direction": "over",
-         "line": 4,
-         "hits": 10,
-         "window": 14,
-         "rate": 0.714,
-         "avg": 4.43,
-         "opp_avg": 5.5,
-         "opp_rate": 0.786,
-         "score": 0.5239,
-         "model": 0.6245,
-         "support": "Tottenham avg 4.4 · Hull allow 5.5 (11/14 clear it)",
-         "text": "Tottenham had 4+ shots on target in 10 of their last 14 games"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "league": "la_liga",
-     "league_name": "La Liga",
-     "matches": [
-      {
-       "match": "Espanyol v Celta Vigo",
-       "kickoff": "04:00",
-       "trends": [
-        {
-         "team": "Celta Vigo",
-         "family": "corners",
-         "label": "Corners",
-         "scope": "all",
-         "direction": "over",
-         "line": 3,
-         "hits": 11,
-         "window": 14,
-         "rate": 0.786,
-         "avg": 3.14,
-         "opp_avg": 6.1,
-         "opp_rate": 0.952,
-         "score": 0.6656,
-         "model": 0.6730833333333334,
-         "support": "Celta Vigo avg 3.1 · Espanyol allow 6.1 (20/21 clear it)",
-         "text": "Celta Vigo had 3+ corners in 11 of their last 14 games"
-        },
-        {
-         "team": "Espanyol",
-         "family": "corners_m",
-         "label": "Match corners",
-         "scope": "all",
-         "direction": "over",
-         "line": 7,
-         "hits": 18,
-         "window": 21,
-         "rate": 0.857,
-         "avg": 9.81,
-         "opp_avg": 7.48,
-         "opp_rate": 0.619,
-         "score": 0.5911,
-         "model": 0.6690833333333334,
-         "support": "Espanyol matches avg 9.8 · Celta Vigo matches avg 7.5 (13/21 clear it)",
-         "text": "Espanyol matches had over 6.5 corners in 18 of their last 21 games"
-        },
-        {
-         "team": "Espanyol",
-         "family": "sot",
-         "label": "Shots on target",
-         "scope": "all",
-         "direction": "over",
-         "line": 3,
-         "hits": 13,
-         "window": 15,
-         "rate": 0.867,
-         "avg": 3.47,
-         "opp_avg": 4.43,
-         "opp_rate": 0.619,
-         "score": 0.5762,
-         "model": 0.778,
-         "support": "Espanyol avg 3.5 · Celta Vigo allow 4.4 (13/21 clear it)",
-         "text": "Espanyol had 3+ shots on target in 13 of their last 15 games"
-        },
-        {
-         "team": "Espanyol",
-         "family": "scored",
-         "label": "Team goals",
-         "scope": "all",
-         "direction": "over",
-         "line": 1,
-         "hits": 16,
-         "window": 19,
-         "rate": 0.842,
-         "avg": 1.16,
-         "opp_avg": 1.19,
-         "opp_rate": 0.619,
-         "score": 0.5746,
-         "model": 0.638,
-         "support": "Espanyol avg 1.2 · Celta Vigo allow 1.2 (13/21 clear it)",
-         "text": "Espanyol scored 1+ goals in 16 of their last 19 games"
-        },
-        {
-         "team": "Celta Vigo",
-         "family": "sot",
-         "label": "Shots on target",
-         "scope": "all",
-         "direction": "over",
-         "line": 3,
-         "hits": 14,
-         "window": 21,
-         "rate": 0.667,
-         "avg": 3.43,
-         "opp_avg": 5.0,
-         "opp_rate": 0.857,
-         "score": 0.5689,
-         "model": 0.7035,
-         "support": "Celta Vigo avg 3.4 · Espanyol allow 5.0 (18/21 clear it)",
-         "text": "Celta Vigo had 3+ shots on target in 14 of their last 21 games"
-        }
-       ]
-      }
-     ]
-    },
+     ],
+     "n_legs": 4,
+     "form_legs": 2
+    }
+   ]
+  }
+ ],
+ "best_trends": [
+  {
+   "date": "2026-12-15",
+   "date_label": "Tue 15 Dec",
+   "leagues": [
     {
      "league": "saudi",
      "league_name": "Saudi Pro League",
@@ -6743,7 +3140,7 @@
          "opp_avg": 1.29,
          "opp_rate": 0.667,
          "score": 0.7264,
-         "model": 0.8824166666666666,
+         "model": 0.8826666666666667,
          "support": "Al Ahli avg 3.0 · Al Ettifaq allow 1.3 (14/21 clear it)",
          "text": "Al Ahli scored 1+ goals in all of their last 21 home games"
         },
@@ -6761,7 +3158,7 @@
          "opp_avg": 1.33,
          "opp_rate": 0.714,
          "score": 0.603,
-         "model": 0.5760833333333333,
+         "model": 0.57575,
          "support": "Al Ettifaq avg 1.6 · Al Ahli allow 1.3 (15/21 clear it)",
          "text": "Al Ettifaq scored 1+ goals in 15 of their last 18 games"
         },
@@ -6875,7 +3272,7 @@
          "opp_avg": 1.67,
          "opp_rate": 0.762,
          "score": 0.5611,
-         "model": 0.8068333333333333,
+         "model": 0.80675,
          "support": "Al Kholood avg 1.4 · Al Fateh allow 1.7 (16/21 clear it)",
          "text": "Al Kholood scored 1+ goals in 12 of their last 16 away games"
         }
@@ -6899,7 +3296,7 @@
          "opp_avg": 1.19,
          "opp_rate": 0.81,
          "score": 0.6744,
-         "model": 0.7884166666666667,
+         "model": 0.7885,
          "support": "Al Shabab avg 2.0 · Neom SC allow 1.2 (17/21 clear it)",
          "text": "Al Shabab scored 1+ goals in 15 of their last 17 home games"
         },
@@ -6971,7 +3368,7 @@
          "opp_avg": 2.33,
          "opp_rate": 0.857,
          "score": 0.5642,
-         "model": 0.6766666666666666,
+         "model": 0.6765,
          "support": "Al Shabab matches avg 2.7 · Neom SC matches avg 2.3 (18/21 clear it)",
          "text": "Al Shabab matches had under 3.5 goals in 8 of their last 11 games"
         }
@@ -7007,7 +3404,7 @@
          "opp_avg": 1.43,
          "opp_rate": 0.762,
          "score": 0.7655,
-         "model": 0.8925833333333333,
+         "model": 0.8926666666666667,
          "support": "Al Nassr avg 2.4 · Al Fayha allow 1.4 (16/21 clear it)",
          "text": "Al Nassr scored 1+ goals in all of their last 21 away games"
         },
@@ -7025,7 +3422,7 @@
          "opp_avg": 1.19,
          "opp_rate": 0.619,
          "score": 0.6045,
-         "model": 0.6683333333333333,
+         "model": 0.6678333333333333,
          "support": "Al Fayha avg 1.8 · Al Nassr allow 1.2 (13/21 clear it)",
          "text": "Al Fayha scored 1+ goals in 16 of their last 18 home games"
         },
@@ -7043,7 +3440,7 @@
          "opp_avg": 3.57,
          "opp_rate": 0.762,
          "score": 0.5861,
-         "model": 0.76725,
+         "model": 0.7673333333333333,
          "support": "Al Fayha matches avg 3.2 · Al Nassr matches avg 3.6 (16/21 clear it)",
          "text": "Al Fayha matches had under 4.5 goals in 14 of their last 18 home games"
         },
@@ -7103,7 +3500,7 @@
          "opp_avg": 1.52,
          "opp_rate": 0.81,
          "score": 0.5759,
-         "model": 0.64425,
+         "model": 0.644,
          "support": "Al Riyadh avg 1.0 · Al Ittihad allow 1.5 (17/21 clear it)",
          "text": "Al Riyadh scored 1+ goals in 15 of their last 21 home games"
         },
@@ -7178,6 +3575,138 @@
          "model": 0.57425,
          "support": "Al Riyadh matches avg 25.5 · Al Ittihad matches avg 26.9 (14/21 clear it)",
          "text": "Al Riyadh matches had over 24.5 shots in 11 of their last 17 games"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "date_label": "Fri 18 Dec",
+   "leagues": [
+    {
+     "league": "saudi",
+     "league_name": "Saudi Pro League",
+     "matches": [
+      {
+       "match": "Al Hilal v Abha",
+       "kickoff": "01:30",
+       "trends": [
+        {
+         "team": "Abha",
+         "family": "total",
+         "label": "Match goals",
+         "scope": "all",
+         "direction": "under",
+         "line": 3,
+         "hits": 11,
+         "window": 11,
+         "rate": 1.0,
+         "avg": 1.64,
+         "opp_avg": 3.33,
+         "opp_rate": 0.619,
+         "score": 0.6579,
+         "model": 0.6343333333333333,
+         "support": "Abha matches avg 1.6 · Al Hilal matches avg 3.3 (13/21 clear it)",
+         "text": "Abha matches had under 3.5 goals in all of their last 11 games"
+        },
+        {
+         "team": "Abha",
+         "family": "shots_m",
+         "label": "Match shots",
+         "scope": "all",
+         "direction": "over",
+         "line": 19,
+         "hits": 8,
+         "window": 13,
+         "rate": 0.615,
+         "avg": 19.23,
+         "opp_avg": 25.52,
+         "opp_rate": 0.81,
+         "score": 0.4903,
+         "model": 0.6328333333333334,
+         "support": "Abha matches avg 19.2 · Al Hilal matches avg 25.5 (17/21 clear it)",
+         "text": "Abha matches had over 18.5 shots in 8 of their last 13 games"
+        },
+        {
+         "team": "Abha",
+         "family": "sot",
+         "label": "Shots on target",
+         "scope": "all",
+         "direction": "over",
+         "line": 2,
+         "hits": 7,
+         "window": 10,
+         "rate": 0.7,
+         "avg": 2.4,
+         "opp_avg": 2.71,
+         "opp_rate": 0.714,
+         "score": 0.4791,
+         "model": 0.5684166666666667,
+         "support": "Abha avg 2.4 · Al Hilal allow 2.7 (15/21 clear it)",
+         "text": "Abha had 2+ shots on target in 7 of their last 10 games"
+        }
+       ]
+      },
+      {
+       "match": "Al Khaleej v Al Diriyah",
+       "kickoff": "21:00",
+       "trends": [
+        {
+         "team": "Al Khaleej",
+         "family": "scored",
+         "label": "Team goals",
+         "scope": "all",
+         "direction": "over",
+         "line": 1,
+         "hits": 9,
+         "window": 10,
+         "rate": 0.9,
+         "avg": 1.6,
+         "opp_avg": 1.27,
+         "opp_rate": 0.733,
+         "score": 0.5998,
+         "model": 0.7909166666666667,
+         "support": "Al Khaleej avg 1.6 · Al Diriyah allow 1.3 (11/15 clear it)",
+         "text": "Al Khaleej scored 1+ goals in 9 of their last 10 games"
+        },
+        {
+         "team": "Al Khaleej",
+         "family": "total",
+         "label": "Match goals",
+         "scope": "all",
+         "direction": "under",
+         "line": 3,
+         "hits": 9,
+         "window": 15,
+         "rate": 0.6,
+         "avg": 2.93,
+         "opp_avg": 2.13,
+         "opp_rate": 0.933,
+         "score": 0.5352,
+         "model": 0.64125,
+         "support": "Al Khaleej matches avg 2.9 · Al Diriyah matches avg 2.1 (14/15 clear it)",
+         "text": "Al Khaleej matches had under 3.5 goals in 9 of their last 15 games"
+        },
+        {
+         "team": "Al Diriyah",
+         "family": "scored",
+         "label": "Team goals",
+         "scope": "all",
+         "direction": "over",
+         "line": 1,
+         "hits": 9,
+         "window": 14,
+         "rate": 0.643,
+         "avg": 0.93,
+         "opp_avg": 1.95,
+         "opp_rate": 0.762,
+         "score": 0.4893,
+         "model": 0.7755,
+         "support": "Al Diriyah avg 0.9 · Al Khaleej allow 2.0 (16/21 clear it)",
+         "text": "Al Diriyah scored 1+ goals in 9 of their last 14 games"
         }
        ]
       }
