@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-16T15:00:32.587515+00:00",
+  "run_at": "2026-12-17T10:44:52.136882+00:00",
   "epl": {
     "errors": [],
     "odds_rows": 0,
@@ -108,12 +108,12 @@
   "saudi": {
     "errors": [],
     "espn_filled": 0,
-    "espn_created": 0,
+    "espn_created": 3,
     "unmatched_espn_names": [],
     "new_team_names": [],
     "backfill_days_left": 1,
-    "rows_total": 513,
-    "latest_match": "2026-12-15",
+    "rows_total": 516,
+    "latest_match": "2026-12-16",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -127,5 +127,5 @@
     },
     "offsides_missing_last_2_seasons": 0
   },
-  "_espn_requests_used": 62
+  "_espn_requests_used": 65
 }
