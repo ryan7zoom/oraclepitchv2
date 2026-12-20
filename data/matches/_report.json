@@ -1,13 +1,13 @@
 {
-  "run_at": "2026-12-19T09:48:46.194557+00:00",
+  "run_at": "2026-12-20T09:52:25.824670+00:00",
   "epl": {
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 0,
+    "espn_created": 5,
     "unmatched_espn_names": [],
-    "rows_total": 2050,
-    "latest_match": "2026-12-14",
+    "rows_total": 2055,
+    "latest_match": "2026-12-19",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -17,7 +17,7 @@
       "yc_h": 100.0,
       "rc_h": 100.0,
       "of_h": 98.7,
-      "xg_h": 28.3
+      "xg_h": 28.0
     },
     "offsides_missing_last_2_seasons": 7
   },
@@ -25,10 +25,10 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 0,
+    "espn_created": 4,
     "unmatched_espn_names": [],
-    "rows_total": 2063,
-    "latest_match": "2026-12-14",
+    "rows_total": 2067,
+    "latest_match": "2026-12-19",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -38,7 +38,7 @@
       "yc_h": 100.0,
       "rc_h": 100.0,
       "of_h": 96.3,
-      "xg_h": 29.8
+      "xg_h": 29.6
     },
     "offsides_missing_last_2_seasons": 20
   },
@@ -46,10 +46,10 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 1,
+    "espn_created": 5,
     "unmatched_espn_names": [],
-    "rows_total": 1648,
-    "latest_match": "2026-12-18",
+    "rows_total": 1653,
+    "latest_match": "2026-12-19",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -59,7 +59,7 @@
       "yc_h": 100.0,
       "rc_h": 100.0,
       "of_h": 99.3,
-      "xg_h": 27.6
+      "xg_h": 27.3
     },
     "offsides_missing_last_2_seasons": 3
   },
@@ -67,10 +67,10 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 2,
+    "espn_created": 3,
     "unmatched_espn_names": [],
-    "rows_total": 2052,
-    "latest_match": "2026-12-18",
+    "rows_total": 2055,
+    "latest_match": "2026-12-19",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -80,7 +80,7 @@
       "yc_h": 100.0,
       "rc_h": 100.0,
       "of_h": 98.3,
-      "xg_h": 28.2
+      "xg_h": 28.0
     },
     "offsides_missing_last_2_seasons": 9
   },
@@ -108,7 +108,7 @@
   "saudi": {
     "errors": [],
     "espn_filled": 0,
-    "espn_created": 2,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "new_team_names": [],
     "backfill_days_left": 1,
@@ -127,5 +127,5 @@
     },
     "offsides_missing_last_2_seasons": 0
   },
-  "_espn_requests_used": 67
+  "_espn_requests_used": 79
 }
