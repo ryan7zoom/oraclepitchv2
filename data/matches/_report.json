@@ -1,13 +1,13 @@
 {
-  "run_at": "2026-12-20T09:52:25.824670+00:00",
+  "run_at": "2026-12-21T11:28:15.879906+00:00",
   "epl": {
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 5,
+    "espn_created": 4,
     "unmatched_espn_names": [],
-    "rows_total": 2055,
-    "latest_match": "2026-12-19",
+    "rows_total": 2059,
+    "latest_match": "2026-12-20",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -17,7 +17,7 @@
       "yc_h": 100.0,
       "rc_h": 100.0,
       "of_h": 98.7,
-      "xg_h": 28.0
+      "xg_h": 27.8
     },
     "offsides_missing_last_2_seasons": 7
   },
@@ -25,10 +25,10 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 4,
+    "espn_created": 5,
     "unmatched_espn_names": [],
-    "rows_total": 2067,
-    "latest_match": "2026-12-19",
+    "rows_total": 2072,
+    "latest_match": "2026-12-20",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -37,8 +37,8 @@
       "co_h": 100.0,
       "yc_h": 100.0,
       "rc_h": 100.0,
-      "of_h": 96.3,
-      "xg_h": 29.6
+      "of_h": 96.4,
+      "xg_h": 29.3
     },
     "offsides_missing_last_2_seasons": 20
   },
@@ -46,10 +46,10 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 5,
+    "espn_created": 3,
     "unmatched_espn_names": [],
-    "rows_total": 1653,
-    "latest_match": "2026-12-19",
+    "rows_total": 1656,
+    "latest_match": "2026-12-20",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -59,7 +59,7 @@
       "yc_h": 100.0,
       "rc_h": 100.0,
       "of_h": 99.3,
-      "xg_h": 27.3
+      "xg_h": 27.1
     },
     "offsides_missing_last_2_seasons": 3
   },
@@ -67,10 +67,10 @@
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 3,
+    "espn_created": 5,
     "unmatched_espn_names": [],
-    "rows_total": 2055,
-    "latest_match": "2026-12-19",
+    "rows_total": 2060,
+    "latest_match": "2026-12-20",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -80,7 +80,7 @@
       "yc_h": 100.0,
       "rc_h": 100.0,
       "of_h": 98.3,
-      "xg_h": 28.0
+      "xg_h": 27.8
     },
     "offsides_missing_last_2_seasons": 9
   },
