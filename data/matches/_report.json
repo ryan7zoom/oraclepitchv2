@@ -1,8 +1,8 @@
 {
-  "run_at": "2026-12-22T10:57:33.521684+00:00",
+  "run_at": "2026-12-23T11:06:42.678185+00:00",
   "epl": {
     "errors": [],
-    "odds_rows": 10,
+    "odds_rows": 0,
     "espn_filled": 0,
     "espn_created": 0,
     "unmatched_espn_names": [],
@@ -23,7 +23,7 @@
   },
   "la_liga": {
     "errors": [],
-    "odds_rows": 10,
+    "odds_rows": 0,
     "espn_filled": 0,
     "espn_created": 0,
     "unmatched_espn_names": [],
@@ -44,7 +44,7 @@
   },
   "bundesliga": {
     "errors": [],
-    "odds_rows": 9,
+    "odds_rows": 0,
     "espn_filled": 0,
     "espn_created": 0,
     "unmatched_espn_names": [],
@@ -65,7 +65,7 @@
   },
   "serie_a": {
     "errors": [],
-    "odds_rows": 10,
+    "odds_rows": 0,
     "espn_filled": 0,
     "espn_created": 0,
     "unmatched_espn_names": [],
@@ -108,7 +108,7 @@
   "saudi": {
     "errors": [],
     "espn_filled": 0,
-    "espn_created": 2,
+    "espn_created": 0,
     "unmatched_espn_names": [],
     "new_team_names": [],
     "backfill_days_left": 1,
@@ -127,5 +127,5 @@
     },
     "offsides_missing_last_2_seasons": 0
   },
-  "_espn_requests_used": 64
+  "_espn_requests_used": 62
 }
