@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T11:08:06.245700+00:00",
+ "generated_at": "2026-12-25T11:17:41.260505+00:00",
  "model_version": "2.0.0",
  "model_source": "ClubElo",
  "xg_snapshot_date": "2026-12-21",
@@ -739,12 +739,12 @@
    "home_name": "Fulham",
    "away_name": "Brighton & Hove Albion",
    "probabilities": {
-    "H": 0.2934,
-    "D": 0.2754,
-    "A": 0.4312
+    "H": 0.297,
+    "D": 0.2749,
+    "A": 0.4281
    },
    "expected_goals": [
-    1.133,
+    1.147,
     1.426
    ],
    "pick": "Brighton win 43% · Match total under 2.5 goals 53% · BTTS yes 52%",
@@ -752,23 +752,23 @@
    "xg_used": true,
    "main_total": {
     "label": "Match total under 2.5 goals",
-    "prob": 0.5287
+    "prob": 0.5253
    },
    "builder": {
     "best": {
-     "joint": 0.3844,
-     "fair": 2.6,
+     "joint": 0.3825,
+     "fair": 2.61,
      "legs": [
       {
        "label": "Fulham under 2.5 goals",
-       "prob": 0.8937,
+       "prob": 0.8908,
        "source": "model",
        "hit": "",
        "group": "team_goals"
       },
       {
        "label": "Match total under 4.5 goals",
-       "prob": 0.8831,
+       "prob": 0.8812,
        "source": "model",
        "hit": "",
        "group": "goals"
@@ -782,7 +782,7 @@
       },
       {
        "label": "Brighton or draw",
-       "prob": 0.7066,
+       "prob": 0.703,
        "source": "model",
        "hit": "",
        "group": "result"
@@ -797,19 +797,19 @@
      ]
     },
     "safe": {
-     "joint": 0.6724,
+     "joint": 0.6695,
      "fair": 1.49,
      "legs": [
       {
        "label": "Fulham under 2.5 goals",
-       "prob": 0.8937,
+       "prob": 0.8908,
        "source": "model",
        "hit": "",
        "group": "team_goals"
       },
       {
        "label": "Match total under 4.5 goals",
-       "prob": 0.8831,
+       "prob": 0.8812,
        "source": "model",
        "hit": "",
        "group": "goals"
@@ -1068,13 +1068,13 @@
     ]
    },
    "safe_builder": {
-    "joint": 0.7964,
+    "joint": 0.7959,
     "fair": 1.26,
     "floor_met": true,
     "legs": [
      {
       "label": "Under 6.5 goals",
-      "prob": 0.9875,
+      "prob": 0.987,
       "fair": 1.01,
       "side": "favourite",
       "source": "model"
@@ -1105,29 +1105,29 @@
    "home_name": "Ipswich Town",
    "away_name": "Brentford",
    "probabilities": {
-    "H": 0.1093,
-    "D": 0.206,
-    "A": 0.6848
+    "H": 0.1126,
+    "D": 0.207,
+    "A": 0.6804
    },
    "expected_goals": [
-    0.672,
+    0.689,
     2.013
    ],
-   "pick": "Brentford win 68% · Match total over 2.5 goals 50% · BTTS no 57%",
+   "pick": "Brentford win 68% · Match total over 2.5 goals 51% · BTTS no 56%",
    "elo_source": "ClubElo",
    "xg_used": true,
    "main_total": {
     "label": "Match total over 2.5 goals",
-    "prob": 0.5027
+    "prob": 0.5069
    },
    "builder": {
     "best": {
-     "joint": 0.2614,
-     "fair": 3.83,
+     "joint": 0.2567,
+     "fair": 3.9,
      "legs": [
       {
        "label": "Match total under 4.5 goals",
-       "prob": 0.8651,
+       "prob": 0.8626,
        "source": "model",
        "hit": "",
        "group": "goals"
@@ -1141,7 +1141,7 @@
       },
       {
        "label": "Brentford or draw",
-       "prob": 0.8907,
+       "prob": 0.8874,
        "source": "model",
        "hit": "",
        "group": "result"
@@ -1155,7 +1155,7 @@
       },
       {
        "label": "Not both teams score",
-       "prob": 0.5716,
+       "prob": 0.5641,
        "source": "model",
        "hit": "",
        "group": "btts"
@@ -1163,12 +1163,12 @@
      ]
     },
     "safe": {
-     "joint": 0.7073,
-     "fair": 1.41,
+     "joint": 0.7036,
+     "fair": 1.42,
      "legs": [
       {
        "label": "Match total under 4.5 goals",
-       "prob": 0.8651,
+       "prob": 0.8626,
        "source": "model",
        "hit": "",
        "group": "goals"
@@ -1182,7 +1182,7 @@
       },
       {
        "label": "Brentford or draw",
-       "prob": 0.8907,
+       "prob": 0.8874,
        "source": "model",
        "hit": "",
        "group": "result"
@@ -1416,21 +1416,21 @@
     ]
    },
    "safe_builder": {
-    "joint": 0.7991,
+    "joint": 0.7979,
     "fair": 1.25,
     "floor_met": true,
     "legs": [
      {
-      "label": "Brentford to score",
-      "prob": 0.8625,
-      "fair": 1.16,
+      "label": "Under 4.5 goals",
+      "prob": 0.8712,
+      "fair": 1.15,
       "side": "favourite",
       "source": "model"
      },
      {
-      "label": "Ipswich 7+ shots",
-      "prob": 0.9306,
-      "fair": 1.07,
+      "label": "Ipswich 2+ shots on target",
+      "prob": 0.92,
+      "fair": 1.09,
       "side": "underdog",
       "source": "form"
      }
@@ -3016,6 +3016,760 @@
      }
     ]
    }
+  },
+  {
+   "league": "epl",
+   "date": "2026-12-28",
+   "kickoff": "00:30",
+   "home": "Man United",
+   "away": "Nott'm Forest",
+   "home_name": "Manchester United",
+   "away_name": "Nottingham Forest",
+   "probabilities": {
+    "H": 0.4116,
+    "D": 0.2422,
+    "A": 0.3462
+   },
+   "expected_goals": [
+    1.697,
+    1.543
+   ],
+   "pick": "Man United win 41% · Match total under 3.5 goals 59% · BTTS yes 65%",
+   "elo_source": "ClubElo",
+   "xg_used": true,
+   "main_total": {
+    "label": "Match total under 3.5 goals",
+    "prob": 0.5935
+   },
+   "builder": {
+    "best": {
+     "joint": 0.2932,
+     "fair": 3.41,
+     "legs": [
+      {
+       "label": "Match total under 5.5 goals",
+       "prob": 0.8899,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "Nott'm Forest under 2.5 goals",
+       "prob": 0.7979,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "Man United team corners under 7.5",
+       "prob": 0.7768,
+       "source": "form",
+       "hit": "12/15",
+       "group": "corners"
+      },
+      {
+       "label": "Man United or draw",
+       "prob": 0.6538,
+       "source": "model",
+       "hit": "",
+       "group": "result"
+      },
+      {
+       "label": "Man United team shots on target over 4.5",
+       "prob": 0.624,
+       "source": "form",
+       "hit": "8/10",
+       "group": "sot"
+      }
+     ]
+    },
+    "safe": {
+     "joint": 0.5893,
+     "fair": 1.7,
+     "legs": [
+      {
+       "label": "Match total under 5.5 goals",
+       "prob": 0.8899,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "Nott'm Forest under 2.5 goals",
+       "prob": 0.7979,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "Man United team corners under 7.5",
+       "prob": 0.7768,
+       "source": "form",
+       "hit": "12/15",
+       "group": "corners"
+      }
+     ]
+    }
+   },
+   "form_notes": [
+    {
+     "label": "Man United team corners under 7.5",
+     "hit": "12/15",
+     "prob": 0.7768,
+     "stat": "corners",
+     "direction": "under",
+     "line": 7.5,
+     "subject": "home"
+    },
+    {
+     "label": "Man United team shots over 14.5",
+     "hit": "8/10",
+     "prob": 0.6591,
+     "stat": "shots",
+     "direction": "over",
+     "line": 14.5,
+     "subject": "home"
+    },
+    {
+     "label": "Man United team shots on target over 4.5",
+     "hit": "8/10",
+     "prob": 0.624,
+     "stat": "sot",
+     "direction": "over",
+     "line": 4.5,
+     "subject": "home"
+    },
+    {
+     "label": "Nott'm Forest team corners under 5.5",
+     "hit": "11/15",
+     "prob": 0.749,
+     "stat": "corners",
+     "direction": "under",
+     "line": 5.5,
+     "subject": "away"
+    },
+    {
+     "label": "Nott'm Forest team shots over 10.5",
+     "hit": "9/10",
+     "prob": 0.6292,
+     "stat": "shots",
+     "direction": "over",
+     "line": 10.5,
+     "subject": "away"
+    },
+    {
+     "label": "Nott'm Forest team shots on target over 3.5",
+     "hit": "7/10",
+     "prob": 0.6186,
+     "stat": "sot",
+     "direction": "over",
+     "line": 3.5,
+     "subject": "away"
+    }
+   ],
+   "team_form": [
+    {
+     "label": "Man United team corners under 7.5",
+     "hit": "12/15",
+     "prob": 0.7768,
+     "stat": "corners",
+     "direction": "under",
+     "line": 7.5,
+     "subject": "home"
+    },
+    {
+     "label": "Man United team shots over 14.5",
+     "hit": "8/10",
+     "prob": 0.6591,
+     "stat": "shots",
+     "direction": "over",
+     "line": 14.5,
+     "subject": "home"
+    },
+    {
+     "label": "Man United team shots on target over 4.5",
+     "hit": "8/10",
+     "prob": 0.624,
+     "stat": "sot",
+     "direction": "over",
+     "line": 4.5,
+     "subject": "home"
+    },
+    {
+     "label": "Nott'm Forest team corners under 5.5",
+     "hit": "11/15",
+     "prob": 0.749,
+     "stat": "corners",
+     "direction": "under",
+     "line": 5.5,
+     "subject": "away"
+    },
+    {
+     "label": "Nott'm Forest team shots over 10.5",
+     "hit": "9/10",
+     "prob": 0.6292,
+     "stat": "shots",
+     "direction": "over",
+     "line": 10.5,
+     "subject": "away"
+    },
+    {
+     "label": "Nott'm Forest team shots on target over 3.5",
+     "hit": "7/10",
+     "prob": 0.6186,
+     "stat": "sot",
+     "direction": "over",
+     "line": 3.5,
+     "subject": "away"
+    }
+   ],
+   "match_form": [],
+   "most": [
+    {
+     "label": "Man United most corners",
+     "prob": 0.562
+    },
+    {
+     "label": "Nottingham Forest most corners",
+     "prob": 0.3466
+    }
+   ],
+   "form": {
+    "home": "LLWLL",
+    "away": "WDDDW"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "20 Dec",
+      "home": "Arsenal",
+      "away": "Man United",
+      "gh": 3,
+      "ga": 2,
+      "xh": 1.19,
+      "xa": 2.84,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "13 Dec",
+      "home": "Crystal Palace",
+      "away": "Man United",
+      "gh": 2,
+      "ga": 1,
+      "xh": 1.86,
+      "xa": 2.78,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "05 Dec",
+      "home": "Man United",
+      "away": "Coventry",
+      "gh": 3,
+      "ga": 1,
+      "xh": 2.21,
+      "xa": 1.18,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "02 Dec",
+      "home": "Newcastle",
+      "away": "Man United",
+      "gh": 2,
+      "ga": 1,
+      "xh": 1.97,
+      "xa": 1.4,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "28 Nov",
+      "home": "Man United",
+      "away": "Brentford",
+      "gh": 0,
+      "ga": 4,
+      "xh": 2.39,
+      "xa": 2.43,
+      "own_home": true,
+      "result": "L"
+     }
+    ],
+    "away": [
+     {
+      "date": "20 Dec",
+      "home": "Nott'm Forest",
+      "away": "Everton",
+      "gh": 2,
+      "ga": 1,
+      "xh": 2.67,
+      "xa": 0.81,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "13 Dec",
+      "home": "Sunderland",
+      "away": "Nott'm Forest",
+      "gh": 2,
+      "ga": 2,
+      "xh": 2.27,
+      "xa": 2.08,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "05 Dec",
+      "home": "Nott'm Forest",
+      "away": "Brighton",
+      "gh": 0,
+      "ga": 0,
+      "xh": 1.66,
+      "xa": 1.56,
+      "own_home": true,
+      "result": "D"
+     },
+     {
+      "date": "02 Dec",
+      "home": "Hull",
+      "away": "Nott'm Forest",
+      "gh": 1,
+      "ga": 1,
+      "xh": 1.96,
+      "xa": 1.09,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "27 Nov",
+      "home": "Nott'm Forest",
+      "away": "Chelsea",
+      "gh": 3,
+      "ga": 2,
+      "xh": 1.36,
+      "xa": 1.19,
+      "own_home": true,
+      "result": "W"
+     }
+    ]
+   },
+   "safe_builder": {
+    "joint": 0.7972,
+    "fair": 1.25,
+    "floor_met": true,
+    "legs": [
+     {
+      "label": "Under 5.5 goals",
+      "prob": 0.898,
+      "fair": 1.11,
+      "side": "favourite",
+      "source": "model"
+     },
+     {
+      "label": "Nottingham Forest 7+ shots",
+      "prob": 0.8914,
+      "fair": 1.12,
+      "side": "underdog",
+      "source": "form"
+     }
+    ]
+   }
+  },
+  {
+   "league": "epl",
+   "date": "2026-12-28",
+   "kickoff": "03:00",
+   "home": "Crystal Palace",
+   "away": "Arsenal",
+   "home_name": "Crystal Palace",
+   "away_name": "Arsenal",
+   "probabilities": {
+    "H": 0.194,
+    "D": 0.2393,
+    "A": 0.5668
+   },
+   "expected_goals": [
+    0.973,
+    1.818
+   ],
+   "pick": "Arsenal win 57% · Match total over 2.5 goals 53% · BTTS yes 53%",
+   "elo_source": "ClubElo",
+   "xg_used": true,
+   "main_total": {
+    "label": "Match total over 2.5 goals",
+    "prob": 0.5286
+   },
+   "builder": {
+    "best": {
+     "joint": 0.3868,
+     "fair": 2.59,
+     "legs": [
+      {
+       "label": "Arsenal under 3.5 goals",
+       "prob": 0.8883,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "Match total under 4.5 goals",
+       "prob": 0.849,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "Crystal Palace team corners under 6.5",
+       "prob": 0.881,
+       "source": "form",
+       "hit": "11/15",
+       "group": "corners"
+      },
+      {
+       "label": "Arsenal or draw",
+       "prob": 0.806,
+       "source": "model",
+       "hit": "",
+       "group": "result"
+      },
+      {
+       "label": "Arsenal most corners",
+       "prob": 0.6633,
+       "source": "form",
+       "hit": "",
+       "group": "most_corners"
+      }
+     ]
+    },
+    "safe": {
+     "joint": 0.7278,
+     "fair": 1.37,
+     "legs": [
+      {
+       "label": "Arsenal under 3.5 goals",
+       "prob": 0.8883,
+       "source": "model",
+       "hit": "",
+       "group": "team_goals"
+      },
+      {
+       "label": "Match total under 4.5 goals",
+       "prob": 0.849,
+       "source": "model",
+       "hit": "",
+       "group": "goals"
+      },
+      {
+       "label": "Crystal Palace team corners under 6.5",
+       "prob": 0.881,
+       "source": "form",
+       "hit": "11/15",
+       "group": "corners"
+      }
+     ]
+    }
+   },
+   "form_notes": [
+    {
+     "label": "Crystal Palace team corners over 2.5",
+     "hit": "12/15",
+     "prob": 0.6449,
+     "stat": "corners",
+     "direction": "over",
+     "line": 2.5,
+     "subject": "home"
+    },
+    {
+     "label": "Crystal Palace team corners under 6.5",
+     "hit": "11/15",
+     "prob": 0.881,
+     "stat": "corners",
+     "direction": "under",
+     "line": 6.5,
+     "subject": "home"
+    },
+    {
+     "label": "Crystal Palace team shots over 8.5",
+     "hit": "14/15",
+     "prob": 0.6836,
+     "stat": "shots",
+     "direction": "over",
+     "line": 8.5,
+     "subject": "home"
+    },
+    {
+     "label": "Crystal Palace team shots on target over 2.5",
+     "hit": "12/15",
+     "prob": 0.6008,
+     "stat": "sot",
+     "direction": "over",
+     "line": 2.5,
+     "subject": "home"
+    },
+    {
+     "label": "Arsenal team corners over 4.5",
+     "hit": "2/10",
+     "prob": 0.6502,
+     "stat": "corners",
+     "direction": "over",
+     "line": 4.5,
+     "subject": "away"
+    },
+    {
+     "label": "Arsenal team shots over 12.5",
+     "hit": "4/10",
+     "prob": 0.6331,
+     "stat": "shots",
+     "direction": "over",
+     "line": 12.5,
+     "subject": "away"
+    },
+    {
+     "label": "Arsenal team shots on target over 3.5",
+     "hit": "6/10",
+     "prob": 0.7199,
+     "stat": "sot",
+     "direction": "over",
+     "line": 3.5,
+     "subject": "away"
+    },
+    {
+     "label": "Match total corners over 8.5",
+     "hit": "8/10",
+     "prob": 0.6193,
+     "stat": "corners",
+     "direction": "over",
+     "line": 8.5,
+     "subject": "total"
+    }
+   ],
+   "team_form": [
+    {
+     "label": "Crystal Palace team corners over 2.5",
+     "hit": "12/15",
+     "prob": 0.6449,
+     "stat": "corners",
+     "direction": "over",
+     "line": 2.5,
+     "subject": "home"
+    },
+    {
+     "label": "Crystal Palace team corners under 6.5",
+     "hit": "11/15",
+     "prob": 0.881,
+     "stat": "corners",
+     "direction": "under",
+     "line": 6.5,
+     "subject": "home"
+    },
+    {
+     "label": "Crystal Palace team shots over 8.5",
+     "hit": "14/15",
+     "prob": 0.6836,
+     "stat": "shots",
+     "direction": "over",
+     "line": 8.5,
+     "subject": "home"
+    },
+    {
+     "label": "Crystal Palace team shots on target over 2.5",
+     "hit": "12/15",
+     "prob": 0.6008,
+     "stat": "sot",
+     "direction": "over",
+     "line": 2.5,
+     "subject": "home"
+    },
+    {
+     "label": "Arsenal team corners over 4.5",
+     "hit": "2/10",
+     "prob": 0.6502,
+     "stat": "corners",
+     "direction": "over",
+     "line": 4.5,
+     "subject": "away"
+    },
+    {
+     "label": "Arsenal team shots over 12.5",
+     "hit": "4/10",
+     "prob": 0.6331,
+     "stat": "shots",
+     "direction": "over",
+     "line": 12.5,
+     "subject": "away"
+    },
+    {
+     "label": "Arsenal team shots on target over 3.5",
+     "hit": "6/10",
+     "prob": 0.7199,
+     "stat": "sot",
+     "direction": "over",
+     "line": 3.5,
+     "subject": "away"
+    }
+   ],
+   "match_form": [
+    {
+     "label": "Match total corners over 8.5",
+     "hit": "8/10",
+     "prob": 0.6193,
+     "stat": "corners",
+     "direction": "over",
+     "line": 8.5
+    }
+   ],
+   "most": [
+    {
+     "label": "Crystal Palace most corners",
+     "prob": 0.2567
+    },
+    {
+     "label": "Arsenal most corners",
+     "prob": 0.6633
+    }
+   ],
+   "form": {
+    "home": "DWDLL",
+    "away": "WWDDD"
+   },
+   "last5": {
+    "home": [
+     {
+      "date": "20 Dec",
+      "home": "Sunderland",
+      "away": "Crystal Palace",
+      "gh": 2,
+      "ga": 2,
+      "xh": 1.19,
+      "xa": 0.86,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "13 Dec",
+      "home": "Crystal Palace",
+      "away": "Man United",
+      "gh": 2,
+      "ga": 1,
+      "xh": 1.86,
+      "xa": 2.78,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "05 Dec",
+      "home": "Aston Villa",
+      "away": "Crystal Palace",
+      "gh": 3,
+      "ga": 3,
+      "xh": 1.96,
+      "xa": 0.62,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "02 Dec",
+      "home": "Chelsea",
+      "away": "Crystal Palace",
+      "gh": 2,
+      "ga": 1,
+      "xh": 1.83,
+      "xa": 1.18,
+      "own_home": false,
+      "result": "L"
+     },
+     {
+      "date": "29 Nov",
+      "home": "Crystal Palace",
+      "away": "Hull",
+      "gh": 2,
+      "ga": 3,
+      "xh": 1.14,
+      "xa": 1.28,
+      "own_home": true,
+      "result": "L"
+     }
+    ],
+    "away": [
+     {
+      "date": "20 Dec",
+      "home": "Arsenal",
+      "away": "Man United",
+      "gh": 3,
+      "ga": 2,
+      "xh": 1.19,
+      "xa": 2.84,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "13 Dec",
+      "home": "Arsenal",
+      "away": "Bournemouth",
+      "gh": 4,
+      "ga": 1,
+      "xh": 3.71,
+      "xa": 1.72,
+      "own_home": true,
+      "result": "W"
+     },
+     {
+      "date": "06 Dec",
+      "home": "Tottenham",
+      "away": "Arsenal",
+      "gh": 1,
+      "ga": 1,
+      "xh": 1.51,
+      "xa": 0.92,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "02 Dec",
+      "home": "Brentford",
+      "away": "Arsenal",
+      "gh": 1,
+      "ga": 1,
+      "xh": 1.41,
+      "xa": 2.9,
+      "own_home": false,
+      "result": "D"
+     },
+     {
+      "date": "29 Nov",
+      "home": "Arsenal",
+      "away": "Man City",
+      "gh": 2,
+      "ga": 2,
+      "xh": 1.92,
+      "xa": 1.1,
+      "own_home": true,
+      "result": "D"
+     }
+    ]
+   },
+   "safe_builder": {
+    "joint": 0.7875,
+    "fair": 1.27,
+    "floor_met": true,
+    "legs": [
+     {
+      "label": "Arsenal to score",
+      "prob": 0.8427,
+      "fair": 1.19,
+      "side": "favourite",
+      "source": "model"
+     },
+     {
+      "label": "Under 5.5 goals",
+      "prob": 0.9446,
+      "fair": 1.06,
+      "side": "favourite",
+      "source": "model"
+     }
+    ]
+   }
   }
  ],
  "best_parlays": [
@@ -3079,8 +3833,8 @@
      "form_legs": 1
     },
     {
-     "joint": 0.2564,
-     "fair": 3.9,
+     "joint": 0.2556,
+     "fair": 3.91,
      "games": [
       {
        "label": "Everton v Sunderland",
@@ -3109,12 +3863,12 @@
        "label": "Fulham v Brighton",
        "league_name": "Premier League",
        "kickoff": "23:00",
-       "joint": 0.6175,
+       "joint": 0.6155,
        "fair": 1.62,
        "legs": [
         {
          "label": "Brighton double chance",
-         "prob": 0.691,
+         "prob": 0.6882,
          "fair": 1.45,
          "side": "favourite",
          "source": "model"
@@ -3187,8 +3941,8 @@
      "form_legs": 1
     },
     {
-     "joint": 0.2394,
-     "fair": 4.18,
+     "joint": 0.2386,
+     "fair": 4.19,
      "games": [
       {
        "label": "Aston Villa v Leeds",
@@ -3217,12 +3971,12 @@
        "label": "Fulham v Brighton",
        "league_name": "Premier League",
        "kickoff": "23:00",
-       "joint": 0.6175,
+       "joint": 0.6155,
        "fair": 1.62,
        "legs": [
         {
          "label": "Brighton double chance",
-         "prob": 0.691,
+         "prob": 0.6882,
          "fair": 1.45,
          "side": "favourite",
          "source": "model"
@@ -3262,6 +4016,67 @@
      ],
      "n_legs": 6,
      "form_legs": 0
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "date_label": "Mon 28 Dec",
+   "games": 2,
+   "parlays": [
+    {
+     "joint": 0.2956,
+     "fair": 3.38,
+     "games": [
+      {
+       "label": "Man United v Nottingham Forest",
+       "league_name": "Premier League",
+       "kickoff": "00:30",
+       "joint": 0.5061,
+       "fair": 1.98,
+       "legs": [
+        {
+         "label": "Man United double chance",
+         "prob": 0.6321,
+         "fair": 1.58,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Under 4.5 goals",
+         "prob": 0.7799,
+         "fair": 1.28,
+         "side": "favourite",
+         "source": "model"
+        }
+       ]
+      },
+      {
+       "label": "Crystal Palace v Arsenal",
+       "league_name": "Premier League",
+       "kickoff": "03:00",
+       "joint": 0.584,
+       "fair": 1.71,
+       "legs": [
+        {
+         "label": "Arsenal double chance",
+         "prob": 0.7927,
+         "fair": 1.26,
+         "side": "favourite",
+         "source": "model"
+        },
+        {
+         "label": "Crystal Palace 8+ shots",
+         "prob": 0.7602,
+         "fair": 1.32,
+         "side": "underdog",
+         "source": "form"
+        }
+       ]
+      }
+     ],
+     "n_legs": 4,
+     "form_legs": 1
     }
    ]
   }
@@ -3485,7 +4300,7 @@
          "opp_avg": 2.71,
          "opp_rate": 0.714,
          "score": 0.6447,
-         "model": 0.7515833333333334,
+         "model": 0.7480833333333333,
          "support": "Fulham matches avg 2.1 · Brighton matches avg 2.7 (15/21 clear it)",
          "text": "Fulham matches had under 3.5 goals in 12 of their last 13 games"
         },
@@ -3581,7 +4396,7 @@
          "opp_avg": 3.14,
          "opp_rate": 0.905,
          "score": 0.6601,
-         "model": 0.7625833333333333,
+         "model": 0.7663333333333333,
          "support": "Brentford matches avg 2.3 · Ipswich matches avg 3.1 (19/21 clear it)",
          "text": "Brentford matches had over 1.5 goals in 10 of their last 12 away games"
         },
@@ -4052,6 +4867,210 @@
          "model": 0.6148333333333333,
          "support": "Coventry matches avg 9.4 · Chelsea matches avg 9.8 (14/21 clear it)",
          "text": "Coventry matches had over 8.5 shots on target in 6 of their last 10 games"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "date_label": "Mon 28 Dec",
+   "leagues": [
+    {
+     "league": "epl",
+     "league_name": "Premier League",
+     "matches": [
+      {
+       "match": "Man United v Nottingham Forest",
+       "kickoff": "00:30",
+       "trends": [
+        {
+         "team": "Man United",
+         "family": "sot_m",
+         "label": "Match shots on target",
+         "scope": "all",
+         "direction": "over",
+         "line": 8,
+         "hits": 10,
+         "window": 10,
+         "rate": 1.0,
+         "avg": 12.1,
+         "opp_avg": 7.9,
+         "opp_rate": 0.667,
+         "score": 0.6671,
+         "model": 0.7694166666666666,
+         "support": "Man United matches avg 12.1 · Nottingham Forest matches avg 7.9 (14/21 clear it)",
+         "text": "Man United matches had over 7.5 shots on target in all of their last 10 games"
+        },
+        {
+         "team": "Man United",
+         "family": "sot",
+         "label": "Shots on target",
+         "scope": "home",
+         "direction": "over",
+         "line": 4,
+         "hits": 20,
+         "window": 21,
+         "rate": 0.952,
+         "avg": 7.05,
+         "opp_avg": 4.29,
+         "opp_rate": 0.619,
+         "score": 0.6636,
+         "model": 0.77,
+         "support": "Man United avg 7.0 · Nottingham Forest allow 4.3 (13/21 clear it)",
+         "text": "Man United had 4+ shots on target in 20 of their last 21 home games"
+        },
+        {
+         "team": "Nottingham Forest",
+         "family": "total",
+         "label": "Match goals",
+         "scope": "away",
+         "direction": "under",
+         "line": 4,
+         "hits": 19,
+         "window": 21,
+         "rate": 0.905,
+         "avg": 3.1,
+         "opp_avg": 3.57,
+         "opp_rate": 0.714,
+         "score": 0.6636,
+         "model": 0.7799166666666667,
+         "support": "Nottingham Forest matches avg 3.1 · Man United matches avg 3.6 (15/21 clear it)",
+         "text": "Nottingham Forest matches had under 4.5 goals in 19 of their last 21 away games"
+        },
+        {
+         "team": "Nottingham Forest",
+         "family": "scored",
+         "label": "Team goals",
+         "scope": "away",
+         "direction": "over",
+         "line": 1,
+         "hits": 8,
+         "window": 10,
+         "rate": 0.8,
+         "avg": 1.4,
+         "opp_avg": 1.62,
+         "opp_rate": 0.857,
+         "score": 0.601,
+         "model": 0.7885833333333333,
+         "support": "Nottingham Forest avg 1.4 · Man United allow 1.6 (18/21 clear it)",
+         "text": "Nottingham Forest scored 1+ goals in 8 of their last 10 away games"
+        },
+        {
+         "team": "Man United",
+         "family": "scored",
+         "label": "Team goals",
+         "scope": "all",
+         "direction": "over",
+         "line": 1,
+         "hits": 14,
+         "window": 21,
+         "rate": 0.667,
+         "avg": 1.52,
+         "opp_avg": 1.29,
+         "opp_rate": 0.857,
+         "score": 0.5689,
+         "model": 0.81375,
+         "support": "Man United avg 1.5 · Nottingham Forest allow 1.3 (18/21 clear it)",
+         "text": "Man United scored 1+ goals in 14 of their last 21 games"
+        }
+       ]
+      },
+      {
+       "match": "Crystal Palace v Arsenal",
+       "kickoff": "03:00",
+       "trends": [
+        {
+         "team": "Arsenal",
+         "family": "scored",
+         "label": "Team goals",
+         "scope": "away",
+         "direction": "over",
+         "line": 1,
+         "hits": 14,
+         "window": 15,
+         "rate": 0.933,
+         "avg": 1.4,
+         "opp_avg": 1.67,
+         "opp_rate": 0.762,
+         "score": 0.6836,
+         "model": 0.84275,
+         "support": "Arsenal avg 1.4 · Crystal Palace allow 1.7 (16/21 clear it)",
+         "text": "Arsenal scored 1+ goals in 14 of their last 15 away games"
+        },
+        {
+         "team": "Arsenal",
+         "family": "total",
+         "label": "Match goals",
+         "scope": "away",
+         "direction": "under",
+         "line": 3,
+         "hits": 11,
+         "window": 12,
+         "rate": 0.917,
+         "avg": 2.0,
+         "opp_avg": 2.71,
+         "opp_rate": 0.619,
+         "score": 0.5956,
+         "model": 0.69675,
+         "support": "Arsenal matches avg 2.0 · Crystal Palace matches avg 2.7 (13/21 clear it)",
+         "text": "Arsenal matches had under 3.5 goals in 11 of their last 12 away games"
+        },
+        {
+         "team": "Arsenal",
+         "family": "shots_m",
+         "label": "Match shots",
+         "scope": "away",
+         "direction": "over",
+         "line": 23,
+         "hits": 11,
+         "window": 14,
+         "rate": 0.786,
+         "avg": 23.21,
+         "opp_avg": 26.05,
+         "opp_rate": 0.762,
+         "score": 0.5748,
+         "model": 0.71575,
+         "support": "Arsenal matches avg 23.2 · Crystal Palace matches avg 26.0 (16/21 clear it)",
+         "text": "Arsenal matches had over 22.5 shots in 11 of their last 14 away games"
+        },
+        {
+         "team": "Crystal Palace",
+         "family": "sot",
+         "label": "Shots on target",
+         "scope": "home",
+         "direction": "over",
+         "line": 3,
+         "hits": 13,
+         "window": 16,
+         "rate": 0.812,
+         "avg": 4.12,
+         "opp_avg": 2.86,
+         "opp_rate": 0.667,
+         "score": 0.5622,
+         "model": 0.6008333333333333,
+         "support": "Crystal Palace avg 4.1 · Arsenal allow 2.9 (14/21 clear it)",
+         "text": "Crystal Palace had 3+ shots on target in 13 of their last 16 home games"
+        },
+        {
+         "team": "Crystal Palace",
+         "family": "corners",
+         "label": "Corners",
+         "scope": "all",
+         "direction": "over",
+         "line": 3,
+         "hits": 12,
+         "window": 20,
+         "rate": 0.6,
+         "avg": 3.15,
+         "opp_avg": 4.05,
+         "opp_rate": 0.857,
+         "score": 0.5277,
+         "model": 0.6449166666666667,
+         "support": "Crystal Palace avg 3.1 · Arsenal allow 4.0 (18/21 clear it)",
+         "text": "Crystal Palace had 3+ corners in 12 of their last 20 games"
         }
        ]
       }
