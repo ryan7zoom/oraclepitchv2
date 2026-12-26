@@ -241,7 +241,7 @@ def run(today: date, days: int, fixtures: List[Fixture], data_dir: str,
         power = power_cache[as_of]
         key = (fx.league, as_of)
         if key not in model_cache:
-            model_cache[key] = goals.GoalModel(book, power, as_of, injuries=injuries)
+            model_cache[key] = goals.GoalModel(book, power, as_of)
         if key not in corr_cache:
             corr_cache[key] = sim.estimate_corr(book, fx.league, as_of)
         if key not in calib_cache:

@@ -115,58 +115,75 @@ class GoalPrediction:
 
 
 class GoalModel:
-    def __init__(self, book: TeamBook, power: Power, as_of: date,
-                 xg_weight: float = 0.60, elo_weight: float = 0.50,
+    def __init__(self, book: TeamBook, power: Optional[Power] = None, as_of: Optional[date] = None,
+                 xg_weight: float = 0.50, elo_weight: float = 0.0,
                  injuries: Optional[InjuryBook] = None,
-                 total_shrink: float = TOTAL_SHRINK):
-        self.book, self.power, self.as_of = book, power, as_of
+                 total_shrink: float = 0.70,
+                 half_life_days: float = 550.0,
+                 ridge: float = 6.0):
+        self.book = book
+        self.power = power
+        self.as_of = as_of or date.today()
         self.xg_weight = xg_weight
         self.elo_weight = elo_weight
         self.injuries = injuries
         self.total_shrink = total_shrink
+        self.half_life_days = half_life_days
+        self.ridge = ridge
+        self._fits: Dict[str, object] = {}
         self._cache: Dict[tuple, GoalPrediction] = {}
+
+    def _fit_for(self, league: str):
+        if league not in self._fits:
+            from engine.v2 import dc_mle
+            self._fits[league] = dc_mle.fit(
+                self.book.raw.get(league, []),
+                league,
+                self.as_of,
+                half_life_days=self.half_life_days,
+                ridge=self.ridge,
+                xg_weight=self.xg_weight,
+                fit_rho=True,
+            )
+        return self._fits[league]
 
     def predict(self, league: str, home: str, away: str) -> GoalPrediction:
         key = (league, home, away)
         if key in self._cache:
             return self._cache[key]
-        stats = self.book.expected(league, home, away, self.as_of)
-        lg = self.book.league_means(league, self.as_of)
 
-        goals = stats.get("goals")
-        if goals:
-            lh, la = goals.home, goals.away
-        else:
-            lh, la = lg["goals"].home, lg["goals"].away
+        fit = self._fit_for(league)
+        lh, la = fit.lambdas(home, away)
 
-        xg = stats.get("xg")
-        xg_used = xg is not None
-        if xg:
-            lh = self.xg_weight * xg.home + (1 - self.xg_weight) * lh
-            la = self.xg_weight * xg.away + (1 - self.xg_weight) * la
+        # Preserve team scoring ratio while shrinking total goals toward league mean.
+        # Improves O/U 2.5 and BTTS calibration without distorting who is favored.
+        base_total = float(np.exp(fit.mu + fit.hfa) + np.exp(fit.mu))
+        cur_total = lh + la
+        if self.total_shrink < 1.0 and cur_total > 1e-9:
+            new_total = base_total + self.total_shrink * (cur_total - base_total)
+            scale = new_total / cur_total
+            lh = max(0.10, lh * scale)
+            la = max(0.10, la * scale)
 
         total_model = lh + la
-        base_total = lg["goals"].home + lg["goals"].away
-        total_model = base_total + self.total_shrink * (total_model - base_total)
         sup_model = lh - la
-        sup_elo = self.power.expected_supremacy(home, away, league)
-        if sup_elo is None:
-            sup = sup_model
-        else:
-            sup = self.elo_weight * sup_elo + (1 - self.elo_weight) * sup_model
-        sup *= SUP_STRETCH
+        sup_elo = self.power.expected_supremacy(home, away, league) if self.power is not None else None
+        xg_used = any(
+            m.xg_h is not None and m.xg_a is not None
+            for m in self.book.raw.get(league, [])
+            if m.finished and m.date < self.as_of
+        )
 
-        # keep the total intact; Elo only moves the balance
-        lh = max(0.15, (total_model + sup) / 2.0)
-        la = max(0.15, (total_model - sup) / 2.0)
+        # Optional injury multiplier stays disabled unless explicitly passed.
         if self.injuries is not None:
             lh *= self.injuries.factor(league, home, self.as_of)
             la *= self.injuries.factor(league, away, self.as_of)
-        grid = dc_grid(lh, la)
+
+        grid = dc_grid(lh, la, rho=fit.rho)
         pred = GoalPrediction(
             league=league, home=home, away=away, lam_h=lh, lam_a=la, grid=grid,
-            total=total_model, supremacy=sup, sup_model=sup_model,
-            sup_elo=sup_elo, xg_used=xg_used, elo_source=self.power.source_for(league),
+            total=total_model, supremacy=sup_model, sup_model=sup_model,
+            sup_elo=sup_elo, xg_used=xg_used, elo_source="Dixon-Coles MLE",
         )
         self._cache[key] = pred
         return pred
