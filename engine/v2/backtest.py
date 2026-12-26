@@ -108,9 +108,11 @@ def summarize(rows):
                                      else 1 - r["team_prob"])) for r in rs) / n
         mkt = [r for r in rs if r["mkt"]]
         ll_mkt = sum(logloss(r["mkt"][r["out"]], 1) for r in mkt) / len(mkt) if mkt else None
+        ll_model_mkt = sum(logloss(r["model"][r["out"]], 1) for r in mkt) / len(mkt) if mkt else None
         out[name] = {"n": n, "logloss": ll_model, "base": ll_base, "brier": br_model,
                      "brier_base": br_base, "over_logloss": ou_model,
                      "btts_logloss": btts_model, "team15_logloss": team_model,
+                     "model_on_market": ll_model_mkt,
                      "market": ll_mkt, "market_n": len(mkt)}
     return out
 
@@ -123,10 +125,14 @@ def main():
     a = ap.parse_args()
     rows = run(a.data_dir, a.from_season)
     res = summarize(rows)
-    print(f"{'league':12}{'n':>6}{'logloss':>10}{'base':>9}{'OU':>8}{'market':>9}{'mkt n':>7}")
+    print(f"{'league':12}{'n':>6}{'logloss':>10}{'base':>9}{'OU':>8}{'mkt_n':>7}{'mdl@mkt':>9}{'market':>9}{'gap':>8}")
     for lg, r in sorted(res.items()):
+        mm = r.get('model_on_market')
+        mk = r.get('market')
+        gap = f"{mm - mk:+.4f}" if (mm is not None and mk is not None) else "    n/a"
         print(f"{lg:12}{r['n']:6d}{r['logloss']:10.4f}{r['base']:9.4f}"
-              f"{r['over_logloss']:8.4f}{(r['market'] if r['market'] is not None else 0):9.4f}{r['market_n']:7d}")
+              f"{r['over_logloss']:8.4f}{r['market_n']:7d}"
+              f"{(mm if mm is not None else 0):9.4f}{(mk if mk is not None else 0):9.4f}{gap:>8}")
     if a.out:
         import os
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)

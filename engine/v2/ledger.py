@@ -63,16 +63,30 @@ def upsert(rows: List[dict], cards: List[dict], now: datetime) -> None:
 
 
 def grade(rows: List[dict], matches_by_league: Dict[str, list]) -> int:
-    by_key = {}
+    by_team = {}
     for lg, ms in matches_by_league.items():
         for m in ms:
             if m.finished:
-                by_key[(m.date.isoformat(), lg, m.home, m.away)] = m
+                by_team.setdefault((lg, m.home, m.away), []).append(m)
     n = 0
     for r in rows:
         if r.get("graded") == "1":
             continue
-        m = by_key.get((r["date"], r["league"], r["home"], r["away"]))
+        cands = by_team.get((r["league"], r["home"], r["away"]))
+        if not cands:
+            continue
+        try:
+            rd = date.fromisoformat(r["date"])
+        except (ValueError, TypeError):
+            continue
+        # Match within +/- 1 day to handle GMT+8 fixture dates vs UTC/local CSV dates
+        m = None
+        best_diff = 2
+        for c in cands:
+            diff = abs((c.date - rd).days)
+            if diff < best_diff:
+                best_diff = diff
+                m = c
         if m is None:
             continue
         out = "H" if m.ft_h > m.ft_a else "D" if m.ft_h == m.ft_a else "A"
@@ -89,13 +103,21 @@ def grade(rows: List[dict], matches_by_league: Dict[str, list]) -> int:
 
 
 def summary(rows: List[dict]) -> dict:
+    import math
     g = [r for r in rows if r.get("graded") == "1"]
     if not g:
         return {"n": 0}
+    probs = {"H": "p_h", "D": "p_d", "A": "p_a"}
+    ll = sum(-math.log(max(1e-9, min(1.0 - 1e-9, float(r[probs[r["result"]]]))))
+             for r in g if r.get("result") in probs) / len(g)
+    brier = sum((float(r[probs[r["result"]]]) - 1.0) ** 2
+                for r in g if r.get("result") in probs) / len(g)
     return {
         "n": len(g),
         "result_acc": sum(r["hit_result"] == "1" for r in g) / len(g),
         "over_acc": sum(r["hit_over"] == "1" for r in g) / len(g),
         "btts_acc": sum(r["hit_btts"] == "1" for r in g) / len(g),
+        "logloss": ll,
+        "brier": brier,
         "from": min(r["date"] for r in g),
     }
