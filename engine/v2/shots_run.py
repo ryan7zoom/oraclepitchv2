@@ -1109,11 +1109,10 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) 
         best_prob = max(strong_probs) if strong_probs else None
         blocks = []
         last5_map = fx.get("last5") or {}
-        for side, venue_label in (("home", "Home"), ("away", "Away")):
-            team_name = fx["markets"]["shots"][side]["team"]
-            stat_panels = []
-            for stat, title in (("shots", "Shots"), ("sot", "SOT")):
+        for stat, title in (("shots", "Shots"), ("sot", "Shots on Target")):
+            for side, venue_label in (("home", "Home"), ("away", "Away")):
                 sd = fx["markets"][stat][side]
+                team_name = sd["team"]
                 trs = "".join(
                     f"<tr class='{'strong' if r['strong'] else ''}'>"
                     f"<td><b>{escape(r.get('plus') or ('Over %g' % r['line']))}</b>"
@@ -1126,17 +1125,22 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) 
                     f"<td class='num'>{_bet_ctrl(fx, side, sd['team'], stat, r)}</td></tr>"
                     for r in sd["ladder"]
                 )
-                stat_panels.append(
+                blocks.append(
+                    f"<div class='team-group'>"
+                    f"<div class='team-group-head'><span class='team-group-title'>{escape(team_name)} &middot; {title}</span>"
+                    f"<span class='venue-pill'>{venue_label}</span></div>"
                     f"<div class='panel'>"
                     f"<div class='panel-head'><div class='panel-title'>{title}</div>"
                     f"<span class='exp-pill'>exp {sd['expected']:.1f}</span></div>"
                     f"<div class='table-wrap'><table><tr><th>Line</th><th class='num'>Prob</th>"
                     f"<th class='num'>Fair</th><th class='num'>For</th><th class='num'>Opp</th>"
                     f"<th class='num'>Book &middot; Edge</th></tr>"
-                    f"{trs}</table></div></div>"
+                    f"{trs}</table></div></div></div>"
                 )
+        for side, venue_label in (("home", "Home"), ("away", "Away")):
             recent = last5_map.get(side) or []
             if recent:
+                team_name = fx["markets"]["shots"][side]["team"]
                 sh_li = "".join(
                     f"<li><span class='last5-val'>{'—' if g.get('shots') is None else g['shots']}</span>"
                     f"<span class='last5-opp'>vs {escape(g['opp'])}</span></li>"
@@ -1147,22 +1151,14 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) 
                     f"<span class='last5-opp'>vs {escape(g['opp'])}</span></li>"
                     for g in recent
                 )
-                last5_html = (
+                blocks.append(
                     f"<div class='last5-box'>"
-                    f"<div class='last5-title'>Last {len(recent)} {venue_label} (latest &rarr; oldest)</div>"
+                    f"<div class='last5-title'>{escape(team_name)} &middot; Last {len(recent)} {venue_label} (latest &rarr; oldest)</div>"
                     f"<div class='last5-grid'>"
                     f"<div><div class='last5-col-head'>Shots</div><ul class='last5-list'>{sh_li}</ul></div>"
                     f"<div><div class='last5-col-head'>SOT</div><ul class='last5-list'>{sot_li}</ul></div>"
                     f"</div></div>"
                 )
-            else:
-                last5_html = ""
-            blocks.append(
-                f"<div class='team-group'>"
-                f"<div class='team-group-head'><span class='team-group-title'>{escape(team_name)}</span>"
-                f"<span class='venue-pill'>{venue_label}</span></div>"
-                f"{''.join(stat_panels)}{last5_html}</div>"
-            )
         sc_badge = (
             f"<span class='strong-count'>Best {best_prob*100:.0f}% &middot; {n_strong} strong</span>"
             if n_strong else ""
