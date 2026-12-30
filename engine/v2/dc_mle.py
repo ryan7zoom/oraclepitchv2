@@ -23,10 +23,11 @@ import numpy as np
 
 
 # Defaults validated by walk-forward ablation against closing odds.
-DEFAULT_HALF_LIFE = 550.0
+DEFAULT_HALF_LIFE = 730.0
 DEFAULT_RIDGE = 6.0
 DEFAULT_XG_WEIGHT = 0.50
 DEFAULT_TOTAL_SHRINK = 0.70
+DEFAULT_SUP_SCALE = 1.15
 DEFAULT_MAX_DAYS = 1100
 DEFAULT_RHO_RANGE = (-0.18, 0.12)
 

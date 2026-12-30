@@ -562,22 +562,25 @@ def render(cards: List[dict], generated_at: datetime, data_through: str,
             + "".join(f'<p class="caption">{escape(w)}</p>' for w in warnings) + '</details>') if warnings else ""
     rec = ""
     if record and record.get("n"):
+        ll_txt = f', log loss {record["logloss"]:.3f}' if "logloss" in record else ""
+        br_txt = f', Brier {record["brier"]:.3f}' if "brier" in record else ""
         rec = (f'<details class="about glass"><summary>Live record since {escape(record["from"])}</summary>'
                f'<p>{record["n"]} graded matches, result {record["result_acc"]*100:.0f}%, '
-               f'over 2.5 {record["over_acc"]*100:.0f}%, BTTS {record["btts_acc"]*100:.0f}%.</p></details>')
+               f'over 2.5 {record["over_acc"]*100:.0f}%, BTTS {record["btts_acc"]*100:.0f}%{ll_txt}{br_txt}.</p></details>')
     bt = ""
     if backtest and backtest.get("summary", {}).get("ALL"):
         a = backtest["summary"]["ALL"]
+        mdl_cmp = a.get("model_on_market") if a.get("model_on_market") is not None else a["logloss"]
         bt = (f'<details class="about glass"><summary>How good is this? '
               f'{a["n"]:,} walk-forward matches</summary>'
               f'<table><tr><th>Market</th><th>Model</th><th>League base</th><th>Closing market</th></tr>'
-              f'<tr><td>1X2 log loss</td><td>{a["logloss"]:.3f}</td><td>{a["base"]:.3f}</td>'
+              f'<tr><td>1X2 log loss (mkt subset)</td><td>{mdl_cmp:.3f}</td><td>{a["base"]:.3f}</td>'
               f'<td>{a["market"]:.3f}</td></tr>'
               f'<tr><td>Over/under 2.5</td><td>{a["over_logloss"]:.3f}</td><td>&ndash;</td>'
               f'<td>0.669</td></tr>'
               f'<tr><td>Both teams to score</td><td>{a.get("btts_logloss", 0):.3f}</td><td>&ndash;</td><td>&ndash;</td></tr>'
               f'<tr><td>Home team over 1.5</td><td>{a.get("team15_logloss", 0):.3f}</td><td>&ndash;</td><td>&ndash;</td></tr></table>'
-              f'<div class="small">Lower is better. Totals are shrunk toward the league average to reduce overconfidence; '
+              f'<div class="small">Lower is better. Uses a jointly fitted Dixon-Coles MLE model; '
               f'the model has not beaten the closing line yet.</div></details>')
     how = ('<details class="about glass"><summary>How to read this</summary>'
            '<p>Each percentage is the model&rsquo;s chance. The safe-style builder is the combination of 2 to 5 legs '

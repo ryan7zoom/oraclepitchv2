@@ -119,8 +119,9 @@ class GoalModel:
                  xg_weight: float = 0.50, elo_weight: float = 0.0,
                  injuries: Optional[InjuryBook] = None,
                  total_shrink: float = 0.70,
-                 half_life_days: float = 550.0,
-                 ridge: float = 6.0):
+                 half_life_days: float = 730.0,
+                 ridge: float = 6.0,
+                 sup_scale: float = 1.15):
         self.book = book
         self.power = power
         self.as_of = as_of or date.today()
@@ -130,6 +131,7 @@ class GoalModel:
         self.total_shrink = total_shrink
         self.half_life_days = half_life_days
         self.ridge = ridge
+        self.sup_scale = sup_scale
         self._fits: Dict[str, object] = {}
         self._cache: Dict[tuple, GoalPrediction] = {}
 
@@ -154,6 +156,13 @@ class GoalModel:
 
         fit = self._fit_for(league)
         lh, la = fit.lambdas(home, away)
+
+        # Undo mild ridge attenuation on goal supremacy (keeps total unchanged)
+        if self.sup_scale != 1.0:
+            tot = lh + la
+            sup = (lh - la) * self.sup_scale
+            lh = max(0.10, (tot + sup) / 2.0)
+            la = max(0.10, (tot - sup) / 2.0)
 
         # Preserve team scoring ratio while shrinking total goals toward league mean.
         # Improves O/U 2.5 and BTTS calibration without distorting who is favored.
