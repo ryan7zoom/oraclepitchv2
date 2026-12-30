@@ -1,4 +1,9752 @@
 {
- "generated_at": "2026-12-30T02:55:58.672420+00:00",
- "fixtures": []
+ "generated_at": "2026-12-30T03:06:09.473636+00:00",
+ "fixtures": [
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2026-12-31",
+   "date_label": "Thu 31 Dec",
+   "kickoff": "03:30",
+   "home": "Coventry",
+   "away": "Brentford",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Coventry",
+      "expected": 14.55,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8798,
+        "fair": 1.14,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8189,
+        "fair": 1.22,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.7448,
+        "fair": 1.34,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.6604,
+        "fair": 1.51,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.5703,
+        "fair": 1.75,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.4791,
+        "fair": 2.09,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Brentford",
+      "expected": 14.41,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.874,
+        "fair": 1.14,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 12.8
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 17.0
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8111,
+        "fair": 1.23,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 12.8
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 17.0
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.7351,
+        "fair": 1.36,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 12.8
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 17.0
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.6492,
+        "fair": 1.54,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.8
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.0
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.5581,
+        "fair": 1.79,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.8
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 17.0
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.4666,
+        "fair": 2.14,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 12.8
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 17.0
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Coventry",
+      "expected": 4.6,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8372,
+        "fair": 1.19,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.0
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6741,
+        "fair": 1.48,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.0
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4866,
+        "fair": 2.06,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.0
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.314,
+        "fair": 3.18,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.0
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Brentford",
+      "expected": 4.23,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7931,
+        "fair": 1.26,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.4
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.5
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6093,
+        "fair": 1.64,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 3.4
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.5
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4152,
+        "fair": 2.41,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.4
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.5
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2511,
+        "fair": 3.98,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.4
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 5.5
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2026-12-31",
+   "date_label": "Thu 31 Dec",
+   "kickoff": "03:30",
+   "home": "Crystal Palace",
+   "away": "Bournemouth",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Crystal Palace",
+      "expected": 10.78,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.6125,
+        "fair": 1.63,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.7
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 11.8
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.5025,
+        "fair": 1.99,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.7
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 11.8
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.3963,
+        "fair": 2.52,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.7
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 11.8
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.3006,
+        "fair": 3.33,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.7
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 11.8
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.2194,
+        "fair": 4.56,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.7
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.8
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1543,
+        "fair": 6.48,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 9.7
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.8
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Bournemouth",
+      "expected": 14.92,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8946,
+        "fair": 1.12,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 15.4
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 18.2
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8389,
+        "fair": 1.19,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 15.4
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 18.2
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.7697,
+        "fair": 1.3,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 15.4
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 18.2
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.6896,
+        "fair": 1.45,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 15.4
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 18.2
+        },
+        "strong": true
+       },
+       {
+        "line": 13.5,
+        "prob": 0.6023,
+        "fair": 1.66,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 15.4
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 18.2
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.5124,
+        "fair": 1.95,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 15.4
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 18.2
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Crystal Palace",
+      "expected": 3.94,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7527,
+        "fair": 1.33,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.6
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.4
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.5544,
+        "fair": 1.8,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.6
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.4
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.3591,
+        "fair": 2.78,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.6
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.4
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2053,
+        "fair": 4.87,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.6
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.4
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Bournemouth",
+      "expected": 5.23,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8935,
+        "fair": 1.12,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 5.2
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.7659,
+        "fair": 1.31,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.2
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.5991,
+        "fair": 1.67,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 5.2
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.4245,
+        "fair": 2.36,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 5.2
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2026-12-31",
+   "date_label": "Thu 31 Dec",
+   "kickoff": "03:30",
+   "home": "Fulham",
+   "away": "Arsenal",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Fulham",
+      "expected": 11.14,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.6484,
+        "fair": 1.54,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.5
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.5411,
+        "fair": 1.85,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.5
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.4348,
+        "fair": 2.3,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.5
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.3364,
+        "fair": 2.97,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 12.5
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.2507,
+        "fair": 3.99,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.5
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.5
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1802,
+        "fair": 5.55,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 10.5
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.5
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Arsenal",
+      "expected": 12.1,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.7334,
+        "fair": 1.36,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 13.7
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.5
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.6368,
+        "fair": 1.57,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.7
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.5
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.5347,
+        "fair": 1.87,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.7
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 14.5
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.4337,
+        "fair": 2.31,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.7
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.5
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.34,
+        "fair": 2.94,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 13.7
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.5
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.2575,
+        "fair": 3.88,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 13.7
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.5
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Fulham",
+      "expected": 3.1,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.5996,
+        "fair": 1.67,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.0
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.1
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.3759,
+        "fair": 2.66,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 4.0
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.1
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.2024,
+        "fair": 4.94,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.0
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.1
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.0947,
+        "fair": 10.56,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 4.0
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.1
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Arsenal",
+      "expected": 4.33,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8058,
+        "fair": 1.24,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6274,
+        "fair": 1.59,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4345,
+        "fair": 2.3,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2676,
+        "fair": 3.74,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2026-12-31",
+   "date_label": "Thu 31 Dec",
+   "kickoff": "03:30",
+   "home": "Man United",
+   "away": "Sunderland",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Man United",
+      "expected": 20.2,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.9861,
+        "fair": 1.01,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 18.5
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.9748,
+        "fair": 1.03,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 18.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.9573,
+        "fair": 1.04,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 18.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.9322,
+        "fair": 1.07,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 18.5
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.8982,
+        "fair": 1.11,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 18.5
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.8549,
+        "fair": 1.17,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 18.5
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Sunderland",
+      "expected": 9.48,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.4693,
+        "fair": 2.13,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 11.0
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.358,
+        "fair": 2.79,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 11.0
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.2612,
+        "fair": 3.83,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.0
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.1824,
+        "fair": 5.48,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.0
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.1222,
+        "fair": 8.19,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.0
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.0786,
+        "fair": 12.72,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.0
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Man United",
+      "expected": 5.69,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.9226,
+        "fair": 1.08,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 6.0
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.8187,
+        "fair": 1.22,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 6.0
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.671,
+        "fair": 1.49,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 6.0
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.503,
+        "fair": 1.99,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 6.0
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Sunderland",
+      "expected": 3.33,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.6464,
+        "fair": 1.55,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 2.8
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 6.0
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.4261,
+        "fair": 2.35,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 2.8
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 6.0
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.2427,
+        "fair": 4.12,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 2.8
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 6.0
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.1206,
+        "fair": 8.29,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 2.8
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 6.0
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2026-12-31",
+   "date_label": "Thu 31 Dec",
+   "kickoff": "03:30",
+   "home": "Newcastle",
+   "away": "Nottingham Forest",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Newcastle",
+      "expected": 13.59,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8332,
+        "fair": 1.2,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 12.9
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 12.4
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.7581,
+        "fair": 1.32,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.9
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 12.4
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.6713,
+        "fair": 1.49,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.9
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 12.4
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.5775,
+        "fair": 1.73,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 12.9
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 12.4
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.4822,
+        "fair": 2.07,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 12.9
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.4
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.3907,
+        "fair": 2.56,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 12.9
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.4
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Nottingham Forest",
+      "expected": 13.46,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8264,
+        "fair": 1.21,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 14.1
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.2
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.7495,
+        "fair": 1.33,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.1
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.2
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.6611,
+        "fair": 1.51,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 14.1
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 14.2
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.5663,
+        "fair": 1.77,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.1
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.2
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.4707,
+        "fair": 2.12,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.1
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 14.2
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.3796,
+        "fair": 2.63,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 14.1
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 14.2
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Newcastle",
+      "expected": 4.31,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8035,
+        "fair": 1.24,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 3.4
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6241,
+        "fair": 1.6,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.4
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4309,
+        "fair": 2.32,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.4
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2645,
+        "fair": 3.78,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.4
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Nottingham Forest",
+      "expected": 3.89,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7453,
+        "fair": 1.34,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.9
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.5447,
+        "fair": 1.84,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.9
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.3496,
+        "fair": 2.86,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 3.9
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.1979,
+        "fair": 5.05,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.9
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2026-12-31",
+   "date_label": "Thu 31 Dec",
+   "kickoff": "04:15",
+   "home": "Aston Villa",
+   "away": "Liverpool",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Aston Villa",
+      "expected": 14.83,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8909,
+        "fair": 1.12,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 15.6
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8339,
+        "fair": 1.2,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 15.6
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.7635,
+        "fair": 1.31,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 15.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.6822,
+        "fair": 1.47,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 15.6
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.5942,
+        "fair": 1.68,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 15.6
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.5039,
+        "fair": 1.98,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 15.6
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Liverpool",
+      "expected": 15.95,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.9273,
+        "fair": 1.08,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.7
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8845,
+        "fair": 1.13,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.7
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.8288,
+        "fair": 1.21,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.7
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.761,
+        "fair": 1.31,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.7
+        },
+        "strong": true
+       },
+       {
+        "line": 13.5,
+        "prob": 0.6835,
+        "fair": 1.46,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 19.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.7
+        },
+        "strong": true
+       },
+       {
+        "line": 14.5,
+        "prob": 0.5996,
+        "fair": 1.67,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 19.5
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 13.7
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Aston Villa",
+      "expected": 4.62,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8393,
+        "fair": 1.19,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.4
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 4.1
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6773,
+        "fair": 1.48,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.4
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.1
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4902,
+        "fair": 2.04,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.4
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.1
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.3174,
+        "fair": 3.15,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.4
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.1
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Liverpool",
+      "expected": 4.71,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8483,
+        "fair": 1.18,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6913,
+        "fair": 1.45,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.5065,
+        "fair": 1.97,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.3326,
+        "fair": 3.01,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2026-12-31",
+   "date_label": "Thu 31 Dec",
+   "kickoff": "04:15",
+   "home": "Ipswich",
+   "away": "Chelsea",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Ipswich",
+      "expected": 10.46,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.579,
+        "fair": 1.73,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 10.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 11.9
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.4674,
+        "fair": 2.14,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 10.6
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 11.9
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.3621,
+        "fair": 2.76,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.6
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.9
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.2695,
+        "fair": 3.71,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.6
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.9
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.1929,
+        "fair": 5.18,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 10.6
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.9
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1329,
+        "fair": 7.52,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 10.6
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.9
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Chelsea",
+      "expected": 15.02,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8983,
+        "fair": 1.11,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.5
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8439,
+        "fair": 1.18,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.5
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.7761,
+        "fair": 1.29,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.5
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.6972,
+        "fair": 1.43,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": true
+       },
+       {
+        "line": 13.5,
+        "prob": 0.6108,
+        "fair": 1.64,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.5213,
+        "fair": 1.92,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 14.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Ipswich",
+      "expected": 3.9,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7464,
+        "fair": 1.34,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 2.6
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.5461,
+        "fair": 1.83,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 2.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.351,
+        "fair": 2.85,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 2.6
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.199,
+        "fair": 5.03,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 2.6
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Chelsea",
+      "expected": 5.4,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.9052,
+        "fair": 1.1,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.7866,
+        "fair": 1.27,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.6265,
+        "fair": 1.6,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.4537,
+        "fair": 2.2,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "saudi",
+   "league_name": "Saudi Pro League",
+   "date": "2026-12-31",
+   "date_label": "Thu 31 Dec",
+   "kickoff": "21:10",
+   "home": "Al Ettifaq",
+   "away": "Al Fayha",
+   "markets": {
+    "shots": {
+     "alpha": 0.051,
+     "home": {
+      "team": "Al Ettifaq",
+      "expected": 14.28,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8331,
+        "fair": 1.2,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 11.2
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 13.8
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.7673,
+        "fair": 1.3,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.2
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 13.8
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.6927,
+        "fair": 1.44,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.2
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 13.8
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.6125,
+        "fair": 1.63,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.2
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.8
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.5302,
+        "fair": 1.89,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 11.2
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.8
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.4496,
+        "fair": 2.22,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 11.2
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.8
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Fayha",
+      "expected": 11.81,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.6805,
+        "fair": 1.47,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 9.5
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.1
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.5879,
+        "fair": 1.7,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 9.5
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.1
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.4941,
+        "fair": 2.02,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.1
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.4043,
+        "fair": 2.47,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 9.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 16.1
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.3222,
+        "fair": 3.1,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 9.5
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 16.1
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.2503,
+        "fair": 3.99,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 9.5
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 16.1
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0254,
+     "home": {
+      "team": "Al Ettifaq",
+      "expected": 5.43,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8923,
+        "fair": 1.12,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.8
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.1
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.7717,
+        "fair": 1.3,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 4.8
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.1
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.6169,
+        "fair": 1.62,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 4.8
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.1
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.4542,
+        "fair": 2.2,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.8
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 5.1
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Fayha",
+      "expected": 4.12,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7648,
+        "fair": 1.31,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.5
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 6.1
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.5798,
+        "fair": 1.72,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 3.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 6.1
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.394,
+        "fair": 2.54,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.5
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 6.1
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2412,
+        "fair": 4.15,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.5
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 6.1
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "saudi",
+   "league_name": "Saudi Pro League",
+   "date": "2026-12-31",
+   "date_label": "Thu 31 Dec",
+   "kickoff": "23:10",
+   "home": "Al Kholood",
+   "away": "Al Hazem",
+   "markets": {
+    "shots": {
+     "alpha": 0.051,
+     "home": {
+      "team": "Al Kholood",
+      "expected": 12.74,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.748,
+        "fair": 1.34,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.6647,
+        "fair": 1.5,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.5764,
+        "fair": 1.73,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.4877,
+        "fair": 2.05,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.4027,
+        "fair": 2.48,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.3247,
+        "fair": 3.08,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Hazem",
+      "expected": 10.67,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.5825,
+        "fair": 1.72,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 9.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.0
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.4822,
+        "fair": 2.07,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 9.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.0
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.3871,
+        "fair": 2.58,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 9.5
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.0
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.3017,
+        "fair": 3.32,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 9.5
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.0
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.2284,
+        "fair": 4.38,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 9.5
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.0
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1683,
+        "fair": 5.94,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 9.5
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.0
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0254,
+     "home": {
+      "team": "Al Kholood",
+      "expected": 4.95,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.855,
+        "fair": 1.17,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 4.2
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 6.2
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.7107,
+        "fair": 1.41,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 4.2
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 6.2
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.54,
+        "fair": 1.85,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.2
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 6.2
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.3747,
+        "fair": 2.67,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 4.2
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 6.2
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Hazem",
+      "expected": 3.97,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7431,
+        "fair": 1.35,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 3.4
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.8
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.5512,
+        "fair": 1.81,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.4
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.8
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.3651,
+        "fair": 2.74,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.4
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.8
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2173,
+        "fair": 4.6,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.4
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.8
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "saudi",
+   "league_name": "Saudi Pro League",
+   "date": "2027-01-01",
+   "date_label": "Fri 01 Jan",
+   "kickoff": "01:00",
+   "home": "Al Ittihad",
+   "away": "Al Taawoun",
+   "markets": {
+    "shots": {
+     "alpha": 0.051,
+     "home": {
+      "team": "Al Ittihad",
+      "expected": 15.34,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8759,
+        "fair": 1.14,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8218,
+        "fair": 1.22,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.7578,
+        "fair": 1.32,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.6862,
+        "fair": 1.46,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": true
+       },
+       {
+        "line": 13.5,
+        "prob": 0.6098,
+        "fair": 1.64,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.5317,
+        "fair": 1.88,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Taawoun",
+      "expected": 10.98,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.6112,
+        "fair": 1.64,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 9.2
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.7
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.5125,
+        "fair": 1.95,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 9.2
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.7
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.4171,
+        "fair": 2.4,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 9.2
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.7
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.3298,
+        "fair": 3.03,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.2
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.7
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.2535,
+        "fair": 3.94,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.2
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.7
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1897,
+        "fair": 5.27,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.2
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.7
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0254,
+     "home": {
+      "team": "Al Ittihad",
+      "expected": 5.51,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8977,
+        "fair": 1.11,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.0
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.2
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.781,
+        "fair": 1.28,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.0
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.2
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.6293,
+        "fair": 1.59,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.0
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.2
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.4676,
+        "fair": 2.14,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 5.0
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 5.2
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Taawoun",
+      "expected": 3.57,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.6793,
+        "fair": 1.47,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 2.9
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.7
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.4727,
+        "fair": 2.12,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 2.9
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 3.7
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.2908,
+        "fair": 3.44,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 2.9
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.7
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.1597,
+        "fair": 6.26,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 2.9
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.7
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "saudi",
+   "league_name": "Saudi Pro League",
+   "date": "2027-01-01",
+   "date_label": "Fri 01 Jan",
+   "kickoff": "20:50",
+   "home": "Abha",
+   "away": "Al Fateh",
+   "markets": {
+    "shots": {
+     "alpha": 0.051,
+     "home": {
+      "team": "Abha",
+      "expected": 12.33,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.7201,
+        "fair": 1.39,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 8.2
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 18.1
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.6325,
+        "fair": 1.58,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 8.2
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 18.1
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.5414,
+        "fair": 1.85,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 8.2
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 18.1
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.4518,
+        "fair": 2.21,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 8.2
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 18.1
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.3676,
+        "fair": 2.72,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 8.2
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 18.1
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.2919,
+        "fair": 3.43,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 8.2
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 18.1
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Fateh",
+      "expected": 9.69,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.4844,
+        "fair": 2.06,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 10.3
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.1
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.3831,
+        "fair": 2.61,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 10.3
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.1
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.2929,
+        "fair": 3.41,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 10.3
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.1
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.2168,
+        "fair": 4.61,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.1
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.1557,
+        "fair": 6.42,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.3
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 10.1
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1086,
+        "fair": 9.2,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 10.3
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 10.1
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0254,
+     "home": {
+      "team": "Abha",
+      "expected": 3.94,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7388,
+        "fair": 1.35,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 2.2
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 6.6
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.5457,
+        "fair": 1.83,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 2.2
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 6.6
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.3597,
+        "fair": 2.78,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 2.2
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 6.6
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2129,
+        "fair": 4.7,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 2.2
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 6.6
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Fateh",
+      "expected": 3.6,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.6846,
+        "fair": 1.46,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.7
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 3.5
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.4789,
+        "fair": 2.09,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 3.7
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 3.5
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.2964,
+        "fair": 3.37,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.7
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.5
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.1639,
+        "fair": 6.1,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.7
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.5
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "saudi",
+   "league_name": "Saudi Pro League",
+   "date": "2027-01-01",
+   "date_label": "Fri 01 Jan",
+   "kickoff": "22:00",
+   "home": "Neom SC",
+   "away": "Al Ahli",
+   "markets": {
+    "shots": {
+     "alpha": 0.051,
+     "home": {
+      "team": "Neom SC",
+      "expected": 10.81,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.5953,
+        "fair": 1.68,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.4
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 11.6
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.4957,
+        "fair": 2.02,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.4
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 11.6
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.4004,
+        "fair": 2.5,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.4
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 11.6
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.314,
+        "fair": 3.18,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.4
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.6
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.2394,
+        "fair": 4.18,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 10.4
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.6
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1777,
+        "fair": 5.63,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 10.4
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.6
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Ahli",
+      "expected": 12.53,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.734,
+        "fair": 1.36,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.6
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.6
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.6484,
+        "fair": 1.54,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.6
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.6
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.5587,
+        "fair": 1.79,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.6
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.6
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.4694,
+        "fair": 2.13,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.6
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.6
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.3847,
+        "fair": 2.6,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.6
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.6
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.3078,
+        "fair": 3.25,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.6
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.6
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0254,
+     "home": {
+      "team": "Neom SC",
+      "expected": 3.28,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.6271,
+        "fair": 1.59,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.2
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.4137,
+        "fair": 2.42,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.2
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.2396,
+        "fair": 4.17,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.2
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.1234,
+        "fair": 8.11,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.2
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Ahli",
+      "expected": 5.04,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8628,
+        "fair": 1.16,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 7.7
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 3.8
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.723,
+        "fair": 1.38,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 7.7
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.8
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.555,
+        "fair": 1.8,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 7.7
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.8
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.3898,
+        "fair": 2.57,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 7.7
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.8
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "saudi",
+   "league_name": "Saudi Pro League",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "00:30",
+   "home": "Al Nassr",
+   "away": "Al Hilal",
+   "markets": {
+    "shots": {
+     "alpha": 0.051,
+     "home": {
+      "team": "Al Nassr",
+      "expected": 12.07,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.7009,
+        "fair": 1.43,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 15.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 7.2
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.6107,
+        "fair": 1.64,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 15.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 7.2
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.5182,
+        "fair": 1.93,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 15.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 7.2
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.4283,
+        "fair": 2.33,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 15.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 7.2
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.345,
+        "fair": 2.9,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 15.3
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 7.2
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.2711,
+        "fair": 3.69,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 15.3
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 7.2
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Hilal",
+      "expected": 11.05,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.6168,
+        "fair": 1.62,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.4
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.5185,
+        "fair": 1.93,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.4
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.4231,
+        "fair": 2.36,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.4
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.3354,
+        "fair": 2.98,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.4
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.2586,
+        "fair": 3.87,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.4
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1942,
+        "fair": 5.15,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.4
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0254,
+     "home": {
+      "team": "Al Nassr",
+      "expected": 4.34,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7922,
+        "fair": 1.26,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 4.8
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 2.7
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6174,
+        "fair": 1.62,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 4.8
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 2.7
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4335,
+        "fair": 2.31,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.8
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 2.7
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2753,
+        "fair": 3.63,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.8
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 2.7
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Hilal",
+      "expected": 4.24,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7801,
+        "fair": 1.28,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 7.0
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 2.5
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6005,
+        "fair": 1.67,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 7.0
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 2.5
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4156,
+        "fair": 2.41,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 7.0
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 2.5
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2596,
+        "fair": 3.85,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 7.0
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 2.5
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "04:00",
+   "home": "Leeds",
+   "away": "Everton",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Leeds",
+      "expected": 15.7,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.9203,
+        "fair": 1.09,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 13.9
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 15.9
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8745,
+        "fair": 1.14,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.9
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 15.9
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.8157,
+        "fair": 1.23,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.9
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 15.9
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.7448,
+        "fair": 1.34,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 13.9
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 15.9
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.6647,
+        "fair": 1.5,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 13.9
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 15.9
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.5791,
+        "fair": 1.73,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 13.9
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 15.9
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Everton",
+      "expected": 10.04,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.5337,
+        "fair": 1.87,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.1
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.4212,
+        "fair": 2.37,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.1
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.3186,
+        "fair": 3.14,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.1
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.2311,
+        "fair": 4.33,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.1
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.161,
+        "fair": 6.21,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.1
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1079,
+        "fair": 9.27,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 13.3
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 10.1
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Leeds",
+      "expected": 4.4,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8152,
+        "fair": 1.23,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.641,
+        "fair": 1.56,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4494,
+        "fair": 2.23,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2806,
+        "fair": 3.56,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Everton",
+      "expected": 3.51,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.6807,
+        "fair": 1.47,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 3.8
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.6
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.4652,
+        "fair": 2.15,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.8
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.6
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.2762,
+        "fair": 3.62,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.8
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.6
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.1435,
+        "fair": 6.97,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.8
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.6
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "serie_a",
+   "league_name": "Serie A",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "19:30",
+   "home": "Cagliari",
+   "away": "Genoa",
+   "markets": {
+    "shots": {
+     "alpha": 0.0454,
+     "home": {
+      "team": "Cagliari",
+      "expected": 13.17,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.7808,
+        "fair": 1.28,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 11.4
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.3
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.7015,
+        "fair": 1.43,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 11.4
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.3
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.6153,
+        "fair": 1.63,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 11.4
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.3
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.5264,
+        "fair": 1.9,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 11.4
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.3
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.4394,
+        "fair": 2.28,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.4
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.3
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.358,
+        "fair": 2.79,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.4
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.3
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Genoa",
+      "expected": 11.6,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.6691,
+        "fair": 1.49,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 11.5
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 15.9
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.5732,
+        "fair": 1.74,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 11.5
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 15.9
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.4768,
+        "fair": 2.1,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 11.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 15.9
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.3853,
+        "fair": 2.6,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 15.9
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.3027,
+        "fair": 3.3,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 11.5
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 15.9
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.2314,
+        "fair": 4.32,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 11.5
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 15.9
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0044,
+     "home": {
+      "team": "Cagliari",
+      "expected": 4.1,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7731,
+        "fair": 1.29,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 3.7
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.4
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.5834,
+        "fair": 1.71,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 3.7
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.4
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.3899,
+        "fair": 2.56,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.7
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.4
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2315,
+        "fair": 4.32,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.7
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 5.4
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Genoa",
+      "expected": 3.54,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.6835,
+        "fair": 1.46,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.1
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.9
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.4701,
+        "fair": 2.13,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.1
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.9
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.2819,
+        "fair": 3.55,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.1
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.9
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.1486,
+        "fair": 6.73,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 3.1
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 5.9
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "20:30",
+   "home": "Brighton",
+   "away": "Man United",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Brighton",
+      "expected": 16.31,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.9364,
+        "fair": 1.07,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.9
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8977,
+        "fair": 1.11,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.9
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.8465,
+        "fair": 1.18,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.9
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.7831,
+        "fair": 1.28,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.9
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.7095,
+        "fair": 1.41,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.9
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.6285,
+        "fair": 1.59,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.9
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 13.6
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Man United",
+      "expected": 12.71,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.7787,
+        "fair": 1.28,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 18.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 10.4
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.6906,
+        "fair": 1.45,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 18.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 10.4
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.5938,
+        "fair": 1.68,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 18.5
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.4
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.4944,
+        "fair": 2.02,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 18.5
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.4
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.3984,
+        "fair": 2.51,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 18.5
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 10.4
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.3109,
+        "fair": 3.22,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 18.5
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 10.4
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Brighton",
+      "expected": 5.61,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.9183,
+        "fair": 1.09,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 6.0
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.8106,
+        "fair": 1.23,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 6.0
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.6595,
+        "fair": 1.52,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 6.0
+        },
+        "strong": true
+       },
+       {
+        "line": 5.5,
+        "prob": 0.49,
+        "fair": 2.04,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 6.0
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Man United",
+      "expected": 4.23,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7937,
+        "fair": 1.26,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 6.0
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.2
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6101,
+        "fair": 1.64,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 6.0
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.2
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.416,
+        "fair": 2.4,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 6.0
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.2
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2517,
+        "fair": 3.97,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 6.0
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.2
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "la_liga",
+   "league_name": "La Liga",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "21:00",
+   "home": "Rayo Vallecano",
+   "away": "Atl\u00e9tico Madrid",
+   "markets": {
+    "shots": {
+     "alpha": 0.0387,
+     "home": {
+      "team": "Rayo Vallecano",
+      "expected": 14.73,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8672,
+        "fair": 1.15,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 16.7
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 12.8
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8071,
+        "fair": 1.24,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 16.7
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.8
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.7361,
+        "fair": 1.36,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.7
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 12.8
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.6569,
+        "fair": 1.52,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.7
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 12.8
+        },
+        "strong": true
+       },
+       {
+        "line": 13.5,
+        "prob": 0.5732,
+        "fair": 1.74,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.7
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 12.8
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.4889,
+        "fair": 2.05,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 16.7
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 12.8
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Atl\u00e9tico Madrid",
+      "expected": 13.77,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8229,
+        "fair": 1.22,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.7
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.7507,
+        "fair": 1.33,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 14.7
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.669,
+        "fair": 1.49,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.7
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.5817,
+        "fair": 1.72,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.7
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.4934,
+        "fair": 2.03,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.7
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.4083,
+        "fair": 2.45,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.7
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Rayo Vallecano",
+      "expected": 4.76,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8537,
+        "fair": 1.17,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.3
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6998,
+        "fair": 1.43,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.3
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.5166,
+        "fair": 1.94,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.3
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.3422,
+        "fair": 2.92,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 5.3
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Atl\u00e9tico Madrid",
+      "expected": 4.7,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8474,
+        "fair": 1.18,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.3
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.4
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6898,
+        "fair": 1.45,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.3
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 4.4
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.5048,
+        "fair": 1.98,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.3
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.4
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.331,
+        "fair": 3.02,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 5.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.4
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "saudi",
+   "league_name": "Saudi Pro League",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "21:30",
+   "home": "Al Faisaly",
+   "away": "Al Riyadh",
+   "markets": {
+    "shots": {
+     "alpha": 0.051,
+     "home": {
+      "team": "Al Faisaly",
+      "expected": 13.37,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.7862,
+        "fair": 1.27,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 11.1
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 14.9
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.7099,
+        "fair": 1.41,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 11.1
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.9
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.6266,
+        "fair": 1.6,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.1
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.9
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.5406,
+        "fair": 1.85,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.1
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.9
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.4557,
+        "fair": 2.19,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.1
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.9
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.3756,
+        "fair": 2.66,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.1
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 14.9
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Riyadh",
+      "expected": 12.14,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.7058,
+        "fair": 1.42,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 10.0
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 13.8
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.6162,
+        "fair": 1.62,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.0
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.8
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.5241,
+        "fair": 1.91,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.0
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.8
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.4342,
+        "fair": 2.3,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.0
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.8
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.3506,
+        "fair": 2.85,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.0
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.8
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.2762,
+        "fair": 3.62,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 10.0
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.8
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0254,
+     "home": {
+      "team": "Al Faisaly",
+      "expected": 4.48,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8083,
+        "fair": 1.24,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.7
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6403,
+        "fair": 1.56,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.7
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4585,
+        "fair": 2.18,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 5.7
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2976,
+        "fair": 3.36,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 5.7
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Riyadh",
+      "expected": 3.82,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7208,
+        "fair": 1.39,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 4.7
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.5229,
+        "fair": 1.91,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.7
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.3375,
+        "fair": 2.96,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.7
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.1953,
+        "fair": 5.12,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.7
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "serie_a",
+   "league_name": "Serie A",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "22:00",
+   "home": "Fiorentina",
+   "away": "Lazio",
+   "markets": {
+    "shots": {
+     "alpha": 0.0454,
+     "home": {
+      "team": "Fiorentina",
+      "expected": 15.01,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8703,
+        "fair": 1.15,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.2
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.7
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.813,
+        "fair": 1.23,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.2
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 12.7
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.7454,
+        "fair": 1.34,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.2
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 12.7
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.6701,
+        "fair": 1.49,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.2
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.7
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.5901,
+        "fair": 1.69,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.2
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.7
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.5091,
+        "fair": 1.96,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 16.2
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 12.7
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Lazio",
+      "expected": 11.1,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.6258,
+        "fair": 1.6,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 14.0
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.3
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.5261,
+        "fair": 1.9,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.0
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.3
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.4287,
+        "fair": 2.33,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.0
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.3
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.339,
+        "fair": 2.95,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.0
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.3
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.2602,
+        "fair": 3.84,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.0
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 13.3
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1942,
+        "fair": 5.15,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.0
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 13.3
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0044,
+     "home": {
+      "team": "Fiorentina",
+      "expected": 4.66,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8406,
+        "fair": 1.19,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6809,
+        "fair": 1.47,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4963,
+        "fair": 2.01,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.3248,
+        "fair": 3.08,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.3
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Lazio",
+      "expected": 4.46,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8192,
+        "fair": 1.22,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.2
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6486,
+        "fair": 1.54,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.2
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4596,
+        "fair": 2.18,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.2
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2913,
+        "fair": 3.43,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 5.2
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "serie_a",
+   "league_name": "Serie A",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "22:00",
+   "home": "Torino",
+   "away": "Venezia",
+   "markets": {
+    "shots": {
+     "alpha": 0.0454,
+     "home": {
+      "team": "Torino",
+      "expected": 14.09,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8306,
+        "fair": 1.2,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 15.2
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.7625,
+        "fair": 1.31,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 15.2
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.6852,
+        "fair": 1.46,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 15.2
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.6021,
+        "fair": 1.66,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 15.2
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.5173,
+        "fair": 1.93,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 15.2
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.4346,
+        "fair": 2.3,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 15.2
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Venezia",
+      "expected": 13.78,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8154,
+        "fair": 1.23,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.6
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.6
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.7437,
+        "fair": 1.34,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.6
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.6
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.6633,
+        "fair": 1.51,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.6
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.6
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.578,
+        "fair": 1.73,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 13.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 16.6
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.4922,
+        "fair": 2.03,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 13.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 16.6
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.4095,
+        "fair": 2.44,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 13.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 16.6
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0044,
+     "home": {
+      "team": "Torino",
+      "expected": 4.84,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8586,
+        "fair": 1.16,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.3
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.0
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.7092,
+        "fair": 1.41,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 4.3
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.0
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.5297,
+        "fair": 1.89,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 4.3
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 5.0
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.3566,
+        "fair": 2.8,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 4.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 5.0
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Venezia",
+      "expected": 3.78,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7255,
+        "fair": 1.38,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.6
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.4
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.5211,
+        "fair": 1.92,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 3.6
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.4
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.3286,
+        "fair": 3.04,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.4
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.183,
+        "fair": 5.46,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.6
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 5.4
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "saudi",
+   "league_name": "Saudi Pro League",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "22:55",
+   "home": "Al Diriyah",
+   "away": "Al Shabab",
+   "markets": {
+    "shots": {
+     "alpha": 0.051,
+     "home": {
+      "team": "Al Diriyah",
+      "expected": 4.77,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.0396,
+        "fair": 25.25,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 11.1
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.02,
+        "fair": 50.12,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 11.1
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.0096,
+        "fair": 104.17,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.1
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.0044,
+        "fair": 225.83,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.1
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.002,
+        "fair": 508.74,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.1
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.0008,
+        "fair": 1187.04,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.1
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Shabab",
+      "expected": 4.81,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.0409,
+        "fair": 24.45,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.1
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.0207,
+        "fair": 48.29,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.1
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.01,
+        "fair": 99.89,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.1
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.0046,
+        "fair": 215.48,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 17.1
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.0021,
+        "fair": 483.01,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 17.1
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.0009,
+        "fair": 1121.32,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 17.1
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0254,
+     "home": {
+      "team": "Al Diriyah",
+      "expected": 2.15,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.364,
+        "fair": 2.75,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 3.7
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.1761,
+        "fair": 5.68,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.7
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.0728,
+        "fair": 13.74,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.7
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.0263,
+        "fair": 38.03,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.7
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Al Shabab",
+      "expected": 2.6,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.4773,
+        "fair": 2.1,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 6.9
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.2671,
+        "fair": 3.74,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 6.9
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.1291,
+        "fair": 7.75,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 6.9
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.0549,
+        "fair": 18.22,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 6.9
+        },
+        "opp_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 0.0
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "23:00",
+   "home": "Arsenal",
+   "away": "Ipswich",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Arsenal",
+      "expected": 18.06,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.9674,
+        "fair": 1.03,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 13.7
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.9444,
+        "fair": 1.06,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.7
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.9116,
+        "fair": 1.1,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.7
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.8681,
+        "fair": 1.15,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.7
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": true
+       },
+       {
+        "line": 13.5,
+        "prob": 0.8136,
+        "fair": 1.23,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 13.7
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.7492,
+        "fair": 1.33,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 13.7
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Ipswich",
+      "expected": 7.85,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.2761,
+        "fair": 3.62,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 10.6
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.5
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.1862,
+        "fair": 5.37,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 10.6
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.5
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.1194,
+        "fair": 8.38,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.6
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.5
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.0729,
+        "fair": 13.71,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 12.5
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.0426,
+        "fair": 23.49,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 10.6
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.5
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.0238,
+        "fair": 42.02,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 10.6
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.5
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Arsenal",
+      "expected": 6.36,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.9522,
+        "fair": 1.05,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.878,
+        "fair": 1.14,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.7601,
+        "fair": 1.32,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.6101,
+        "fair": 1.64,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Ipswich",
+      "expected": 2.28,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.398,
+        "fair": 2.51,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 2.6
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.1
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.1961,
+        "fair": 5.1,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 2.6
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.1
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.0811,
+        "fair": 12.32,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 2.6
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.1
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.0288,
+        "fair": 34.74,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 2.6
+        },
+        "opp_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.1
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "23:00",
+   "home": "Brentford",
+   "away": "Crystal Palace",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Brentford",
+      "expected": 16.01,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.9288,
+        "fair": 1.08,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 12.8
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 18.2
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8867,
+        "fair": 1.13,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 12.8
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 18.2
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.8317,
+        "fair": 1.2,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 12.8
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 18.2
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.7647,
+        "fair": 1.31,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.8
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 18.2
+        },
+        "strong": true
+       },
+       {
+        "line": 13.5,
+        "prob": 0.6878,
+        "fair": 1.45,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.8
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 18.2
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.6043,
+        "fair": 1.65,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 12.8
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 18.2
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Crystal Palace",
+      "expected": 11.0,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.6355,
+        "fair": 1.57,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.7
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.5271,
+        "fair": 1.9,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.7
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.4207,
+        "fair": 2.38,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.7
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.3232,
+        "fair": 3.09,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.7
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.2391,
+        "fair": 4.18,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.7
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1705,
+        "fair": 5.87,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 9.7
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 16.2
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Brentford",
+      "expected": 5.09,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8824,
+        "fair": 1.13,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.4
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.7468,
+        "fair": 1.34,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 3.4
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.5744,
+        "fair": 1.74,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.4
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.3991,
+        "fair": 2.51,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.4
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 6.8
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Crystal Palace",
+      "expected": 3.92,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7501,
+        "fair": 1.33,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.0
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.551,
+        "fair": 1.81,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.0
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.3558,
+        "fair": 2.81,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.0
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2027,
+        "fair": 4.93,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.0
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "23:00",
+   "home": "Liverpool",
+   "away": "Coventry",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Liverpool",
+      "expected": 23.93,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.997,
+        "fair": 1.0,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.5
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 17.0
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.994,
+        "fair": 1.01,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.5
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 17.0
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.9889,
+        "fair": 1.01,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.5
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 17.0
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.9807,
+        "fair": 1.02,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 19.5
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.0
+        },
+        "strong": true
+       },
+       {
+        "line": 13.5,
+        "prob": 0.9682,
+        "fair": 1.03,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 19.5
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 17.0
+        },
+        "strong": true
+       },
+       {
+        "line": 14.5,
+        "prob": 0.9504,
+        "fair": 1.05,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 19.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 17.0
+        },
+        "strong": true
+       }
+      ]
+     },
+     "away": {
+      "team": "Coventry",
+      "expected": 10.19,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.5499,
+        "fair": 1.82,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.4375,
+        "fair": 2.29,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.3338,
+        "fair": 3.0,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.2444,
+        "fair": 4.09,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.1719,
+        "fair": 5.82,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1164,
+        "fair": 8.59,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 12.2
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 14.4
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Liverpool",
+      "expected": 6.33,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.9513,
+        "fair": 1.05,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.5
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.8761,
+        "fair": 1.14,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.5
+        },
+        "strong": true
+       },
+       {
+        "line": 4.5,
+        "prob": 0.7569,
+        "fair": 1.32,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.5
+        },
+        "strong": true
+       },
+       {
+        "line": 5.5,
+        "prob": 0.6061,
+        "fair": 1.65,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 5.5
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Coventry",
+      "expected": 3.37,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.654,
+        "fair": 1.53,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 4.1
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.4346,
+        "fair": 2.3,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.1
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.2499,
+        "fair": 4.0,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.1
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.1254,
+        "fair": 7.97,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.1
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.1
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "23:00",
+   "home": "Nottingham Forest",
+   "away": "Fulham",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Nottingham Forest",
+      "expected": 15.52,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.9149,
+        "fair": 1.09,
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 14.1
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.5
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.867,
+        "fair": 1.15,
+        "team_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.1
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.5
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.8058,
+        "fair": 1.24,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 14.1
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 14.5
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.7328,
+        "fair": 1.36,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.1
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.5
+        },
+        "strong": true
+       },
+       {
+        "line": 13.5,
+        "prob": 0.6509,
+        "fair": 1.54,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.1
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.5
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.5641,
+        "fair": 1.77,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 14.1
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.5
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Fulham",
+      "expected": 10.56,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.59,
+        "fair": 1.69,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 12.4
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.4788,
+        "fair": 2.09,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 10.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 12.4
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.3732,
+        "fair": 2.68,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 10.5
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 12.4
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.2795,
+        "fair": 3.58,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.5
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 12.4
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.2014,
+        "fair": 4.97,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 10.5
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.4
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1397,
+        "fair": 7.16,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 10.5
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 12.4
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Nottingham Forest",
+      "expected": 4.25,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.7961,
+        "fair": 1.26,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.9
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6135,
+        "fair": 1.63,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.9
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4196,
+        "fair": 2.38,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 3.9
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2548,
+        "fair": 3.92,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.9
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Fulham",
+      "expected": 3.39,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.6583,
+        "fair": 1.52,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.0
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 3.4
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.4394,
+        "fair": 2.28,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 4.0
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 3.4
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.2539,
+        "fair": 3.94,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 4.0
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.4
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.1282,
+        "fair": 7.8,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 4.0
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.4
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "epl",
+   "league_name": "Premier League",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "23:00",
+   "home": "Sunderland",
+   "away": "Hull",
+   "markets": {
+    "shots": {
+     "alpha": 0.0235,
+     "home": {
+      "team": "Sunderland",
+      "expected": 15.25,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.906,
+        "fair": 1.1,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 11.0
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.8
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8546,
+        "fair": 1.17,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 11.0
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.8
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.7898,
+        "fair": 1.27,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.0
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 17.8
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.7135,
+        "fair": 1.4,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 11.0
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 17.8
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.629,
+        "fair": 1.59,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.0
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 17.8
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.5406,
+        "fair": 1.85,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 11.0
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 17.8
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Hull",
+      "expected": 9.74,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.4995,
+        "fair": 2.0,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 9.1
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.3873,
+        "fair": 2.58,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 9.1
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.2874,
+        "fair": 3.48,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 9.1
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.2044,
+        "fair": 4.89,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 9.1
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.1395,
+        "fair": 7.17,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 9.1
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.0915,
+        "fair": 10.93,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 9.1
+        },
+        "opp_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 14.7
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Sunderland",
+      "expected": 4.68,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8452,
+        "fair": 1.18,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 2.8
+        },
+        "opp_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 6.1
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6864,
+        "fair": 1.46,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 2.8
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 6.1
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.5009,
+        "fair": 2.0,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 2.8
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 6.1
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.3273,
+        "fair": 3.06,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 2.8
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 6.1
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Hull",
+      "expected": 3.44,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.6672,
+        "fair": 1.5,
+        "team_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 3.9
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.4496,
+        "fair": 2.22,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 3.9
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.2626,
+        "fair": 3.81,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 3.9
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.1341,
+        "fair": 7.46,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.9
+        },
+        "opp_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "league": "la_liga",
+   "league_name": "La Liga",
+   "date": "2027-01-02",
+   "date_label": "Sat 02 Jan",
+   "kickoff": "23:15",
+   "home": "Levante",
+   "away": "Valencia",
+   "markets": {
+    "shots": {
+     "alpha": 0.0387,
+     "home": {
+      "team": "Levante",
+      "expected": 15.38,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.8917,
+        "fair": 1.12,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.0
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.1
+        },
+        "strong": true
+       },
+       {
+        "line": 10.5,
+        "prob": 0.8394,
+        "fair": 1.19,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 13.0
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.1
+        },
+        "strong": true
+       },
+       {
+        "line": 11.5,
+        "prob": 0.7759,
+        "fair": 1.29,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 13.0
+        },
+        "opp_rec": {
+         "hits": 9,
+         "n": 10,
+         "avg": 16.1
+        },
+        "strong": true
+       },
+       {
+        "line": 12.5,
+        "prob": 0.7031,
+        "fair": 1.42,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 13.0
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 16.1
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.624,
+        "fair": 1.6,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 13.0
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 16.1
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.5421,
+        "fair": 1.84,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 13.0
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 16.1
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Valencia",
+      "expected": 10.87,
+      "ladder": [
+       {
+        "line": 9.5,
+        "prob": 0.6098,
+        "fair": 1.64,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 9.1
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 15.3
+        },
+        "strong": false
+       },
+       {
+        "line": 10.5,
+        "prob": 0.5063,
+        "fair": 1.98,
+        "team_rec": {
+         "hits": 4,
+         "n": 10,
+         "avg": 9.1
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 15.3
+        },
+        "strong": false
+       },
+       {
+        "line": 11.5,
+        "prob": 0.4065,
+        "fair": 2.46,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.1
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 15.3
+        },
+        "strong": false
+       },
+       {
+        "line": 12.5,
+        "prob": 0.3158,
+        "fair": 3.17,
+        "team_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 9.1
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 15.3
+        },
+        "strong": false
+       },
+       {
+        "line": 13.5,
+        "prob": 0.2375,
+        "fair": 4.21,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 9.1
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 15.3
+        },
+        "strong": false
+       },
+       {
+        "line": 14.5,
+        "prob": 0.1733,
+        "fair": 5.77,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 9.1
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 15.3
+        },
+        "strong": false
+       }
+      ]
+     }
+    },
+    "sot": {
+     "alpha": 0.0,
+     "home": {
+      "team": "Levante",
+      "expected": 4.41,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.8159,
+        "fair": 1.23,
+        "team_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 5.2
+        },
+        "strong": true
+       },
+       {
+        "line": 3.5,
+        "prob": 0.6421,
+        "fair": 1.56,
+        "team_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.2
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.4505,
+        "fair": 2.22,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 5.2
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.2815,
+        "fair": 3.55,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.3
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 5.2
+        },
+        "strong": false
+       }
+      ]
+     },
+     "away": {
+      "team": "Valencia",
+      "expected": 3.31,
+      "ladder": [
+       {
+        "line": 2.5,
+        "prob": 0.6432,
+        "fair": 1.55,
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 3.0
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.8
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.4226,
+        "fair": 2.37,
+        "team_rec": {
+         "hits": 2,
+         "n": 10,
+         "avg": 3.0
+        },
+        "opp_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 4.8
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.2398,
+        "fair": 4.17,
+        "team_rec": {
+         "hits": 1,
+         "n": 10,
+         "avg": 3.0
+        },
+        "opp_rec": {
+         "hits": 5,
+         "n": 10,
+         "avg": 4.8
+        },
+        "strong": false
+       },
+       {
+        "line": 5.5,
+        "prob": 0.1187,
+        "fair": 8.42,
+        "team_rec": {
+         "hits": 0,
+         "n": 10,
+         "avg": 3.0
+        },
+        "opp_rec": {
+         "hits": 3,
+         "n": 10,
+         "avg": 4.8
+        },
+        "strong": false
+       }
+      ]
+     }
+    }
+   }
+  }
+ ]
 }
