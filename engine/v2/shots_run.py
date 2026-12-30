@@ -145,11 +145,11 @@ def backtest(data_dir: str = "data/matches", from_season: int = 2025) -> dict:
 
 
 def _pick_shots_lines(mu: float) -> tuple:
-    """Two lines: main line (nearest integer to expected shots) and 2 below it.
-    Matches e.g. exp ~14 -> (11.5 [12+], 13.5 [14+]), exp ~16 -> (13.5 [14+], 15.5 [16+])."""
+    """Five lines centered on main line (nearest integer to expected shots):
+    2 below, main, and 2 over.
+    e.g. exp ~15 -> (12.5 [13+], 13.5 [14+], 14.5 [15+], 15.5 [16+], 16.5 [17+])."""
     main_int = max(8, int(round(mu)))
-    low_int = max(6, main_int - 2)
-    return (low_int - 0.5, main_int - 0.5)
+    return tuple(main_int + offset - 0.5 for offset in (-2, -1, 0, 1, 2))
 
 
 MIN_STRONG_FAIR = 1.30
@@ -157,10 +157,11 @@ MAX_STRONG_PROB = 1.0 / MIN_STRONG_FAIR  # ~0.769; exclude heavy chalk like 1.16
 
 
 def _pick_sot_lines(mu: float) -> tuple:
-    """Two lines: slightly below main and main line [main-1, main].
-    Matches e.g. exp ~4 -> (2.5 [3+], 3.5 [4+]), exp ~5 -> (3.5 [4+], 4.5 [5+])."""
+    """Five lines centered on main line (nearest integer to expected SOT):
+    2 below, main, and 2 over.
+    e.g. exp ~4 -> (1.5 [2+], 2.5 [3+], 3.5 [4+], 4.5 [5+], 5.5 [6+])."""
     main_int = max(3, int(round(mu)))
-    return (main_int - 1.5, main_int - 0.5)
+    return tuple(main_int + offset - 0.5 for offset in (-2, -1, 0, 1, 2))
 
 
 def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
@@ -208,8 +209,7 @@ def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
                 for idx_l, row in enumerate(f.over_ladder(mu, pick_lines)):
                     ln = row["line"]
                     plus_label = f"{int(round(ln + 0.5))}+"
-                    role_tag = ("alt" if idx_l == 0 else "main") if stat == "shots" else (
-                        "low" if idx_l == 0 else "main")
+                    role_tag = "main" if idx_l == 2 else ("low" if idx_l < 2 else "high")
                     t_rec = _recent_hits(book, fx.league, team, stat, ln, fx.date, 10, "for")
                     o_rec = _recent_hits(book, fx.league, opp, stat, ln, fx.date, 10, "against")
                     strong = (0.65 <= row["prob"] <= MAX_STRONG_PROB

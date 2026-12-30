@@ -58,10 +58,11 @@ class TestShotsModel(unittest.TestCase):
         self.assertIn("Walk-forward Backtest", html)
 
     def test_line_pickers_match_bookmaker_counts(self):
-        self.assertEqual(shots_run._pick_shots_lines(14.0), (11.5, 13.5))  # 12+, 14+
-        self.assertEqual(shots_run._pick_shots_lines(16.0), (13.5, 15.5))  # 14+, 16+
-        self.assertEqual(shots_run._pick_sot_lines(4.0), (2.5, 3.5))       # 3+, 4+
-        self.assertEqual(shots_run._pick_sot_lines(5.0), (3.5, 4.5))       # 4+, 5+
+        self.assertEqual(shots_run._pick_shots_lines(14.0), (11.5, 12.5, 13.5, 14.5, 15.5))  # 12+..16+
+        self.assertEqual(shots_run._pick_shots_lines(15.0), (12.5, 13.5, 14.5, 15.5, 16.5))  # 13+..17+
+        self.assertEqual(shots_run._pick_shots_lines(16.0), (13.5, 14.5, 15.5, 16.5, 17.5))  # 14+..18+
+        self.assertEqual(shots_run._pick_sot_lines(4.0), (1.5, 2.5, 3.5, 4.5, 5.5))          # 2+..6+
+        self.assertEqual(shots_run._pick_sot_lines(5.0), (2.5, 3.5, 4.5, 5.5, 6.5))          # 3+..7+
 
     def test_shots_ledger_upsert_grade_and_roi(self):
         from datetime import datetime, timezone
