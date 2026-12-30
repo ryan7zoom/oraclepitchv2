@@ -22,7 +22,7 @@ from typing import Dict, List
 import numpy as np
 
 from engine.trends.names import display
-from engine.v2 import shots_model
+from engine.v2 import dc_mle, shots_ledger, shots_model
 from engine.v2.features import LEAGUES, LEAGUE_NAMES, TeamBook
 from engine.v2.fixtures import Fixture, fetch as fetch_fixtures, from_json
 
@@ -60,12 +60,17 @@ def backtest(data_dir: str = "data/matches", from_season: int = 2025) -> dict:
     book = TeamBook.from_dir(data_dir)
     leagues = [lg for lg in LEAGUES if lg != "saudi"]
     summary = {}
+    dc_fits = {}
+    for lg in leagues:
+        for d in sorted({m.date for m in book.raw[lg] if m.season >= from_season and m.finished}):
+            dc_fits[(lg, d)] = dc_mle.fit(book.raw[lg], lg, d)
     for stat, lines in (("shots", (9.5, 11.5, 13.5)), ("sot", (2.5, 3.5, 4.5, 5.5))):
         fh, fa = shots_model.STATS[stat][0], shots_model.STATS[stat][1]
         fits = {}
         for lg in leagues:
             for d in sorted({m.date for m in book.raw[lg] if m.season >= from_season and m.finished}):
                 fits[(lg, d)] = shots_model.fit(book.raw[lg], lg, stat, d)
+        b_gap = shots_model.SOT_GOAL_GAP_B if stat == "sot" else 0.0
         rows = []
         for ln in lines:
             ps, ys = [], []
@@ -78,6 +83,11 @@ def backtest(data_dir: str = "data/matches", from_season: int = 2025) -> dict:
                         continue
                     f = fits[(lg, m.date)]
                     mh, ma = f.expected(m.home, m.away)
+                    if b_gap:
+                        gh, ga = dc_fits[(lg, m.date)].lambdas(m.home, m.away)
+                        gap = gh - ga
+                        mh *= float(np.exp(b_gap * gap))
+                        ma *= float(np.exp(-b_gap * gap))
                     ps.append(f.p_over(mh, ln)); ys.append(1.0 if yh > ln else 0.0)
                     ps.append(f.p_over(ma, ln)); ys.append(1.0 if ya > ln else 0.0)
             p = np.asarray(ps, dtype=float)
@@ -96,35 +106,63 @@ def backtest(data_dir: str = "data/matches", from_season: int = 2025) -> dict:
             "from_season": from_season, "leagues": leagues, "summary": summary}
 
 
+def _pick_shots_lines(mu: float) -> tuple:
+    """Two lines: main line (nearest integer to expected shots) and 2 below it.
+    Matches e.g. exp ~14 -> (11.5 [12+], 13.5 [14+]), exp ~16 -> (13.5 [14+], 15.5 [16+])."""
+    main_int = max(8, int(round(mu)))
+    low_int = max(6, main_int - 2)
+    return (low_int - 0.5, main_int - 0.5)
+
+
+def _pick_sot_lines(mu: float) -> tuple:
+    """Three lines around expected SOT: [main-1, main, main+1].
+    Matches e.g. exp ~4 -> (2.5 [3+], 3.5 [4+], 4.5 [5+]), exp ~5 -> (3.5 [4+], 4.5 [5+], 5.5 [6+])."""
+    main_int = max(3, int(round(mu)))
+    return (main_int - 1.5, main_int - 0.5, main_int + 0.5)
+
+
 def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
                    now: datetime = None) -> dict:
     now = now or datetime.now(timezone.utc)
     book = TeamBook.from_dir(data_dir)
     fits: Dict[tuple, shots_model.ShotModelFit] = {}
+    dc_fits = {}
     items = []
     for fx in fixtures:
         if fx.home not in book.teams(fx.league) or fx.away not in book.teams(fx.league):
             continue
+        dk = (fx.league, fx.date)
+        if dk not in dc_fits:
+            dc_fits[dk] = dc_mle.fit(book.raw[fx.league], fx.league, fx.date)
+        gh, ga = dc_fits[dk].lambdas(fx.home, fx.away)
+        gap = gh - ga
         teams_out = {}
-        for stat, pick_lines in (("shots", (9.5, 10.5, 11.5, 12.5, 13.5, 14.5)),
-                                 ("sot", (2.5, 3.5, 4.5, 5.5))):
+        for stat in ("shots", "sot"):
             k = (fx.league, fx.date, stat)
             if k not in fits:
                 fits[k] = shots_model.fit(book.raw[fx.league], fx.league, stat, fx.date)
             f = fits[k]
             mu_h, mu_a = f.expected(fx.home, fx.away)
+            if stat == "sot" and shots_model.SOT_GOAL_GAP_B:
+                mu_h *= float(np.exp(shots_model.SOT_GOAL_GAP_B * gap))
+                mu_a *= float(np.exp(-shots_model.SOT_GOAL_GAP_B * gap))
             sides = {}
             for side, team, opp, mu in (("home", fx.home, fx.away, mu_h),
                                         ("away", fx.away, fx.home, mu_a)):
+                pick_lines = _pick_shots_lines(mu) if stat == "shots" else _pick_sot_lines(mu)
                 ladder = []
-                for row in f.over_ladder(mu, pick_lines):
+                for idx_l, row in enumerate(f.over_ladder(mu, pick_lines)):
                     ln = row["line"]
+                    plus_label = f"{int(round(ln + 0.5))}+"
+                    role_tag = ("alt" if idx_l == 0 else "main") if stat == "shots" else (
+                        "low" if idx_l == 0 else "main" if idx_l == 1 else "high")
                     t_rec = _recent_hits(book, fx.league, team, stat, ln, fx.date, 10, "for")
                     o_rec = _recent_hits(book, fx.league, opp, stat, ln, fx.date, 10, "against")
                     strong = (row["prob"] >= 0.65 and t_rec["n"] >= 8 and o_rec["n"] >= 8
                               and t_rec["hits"] / t_rec["n"] >= 0.60
                               and o_rec["hits"] / o_rec["n"] >= 0.60)
-                    ladder.append({**row, "team_rec": t_rec, "opp_rec": o_rec, "strong": strong})
+                    ladder.append({**row, "plus": plus_label, "role": role_tag,
+                                   "team_rec": t_rec, "opp_rec": o_rec, "strong": strong})
                 sides[side] = {"team": display(team), "expected": round(mu, 2), "ladder": ladder}
             teams_out[stat] = {"alpha": round(f.alpha, 4), **sides}
         items.append({
@@ -365,6 +403,44 @@ tr.strong td:last-child { border-top-right-radius: 8px; border-bottom-right-radi
   font-size: 14px;
 }
 .hidden { display: none !important; }
+details.match-card { padding: 0; overflow: hidden; }
+details.match-card > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  user-select: none;
+  transition: background 0.15s ease;
+}
+details.match-card > summary::-webkit-details-marker { display: none; }
+details.match-card > summary:hover { background: var(--surface-2); }
+.sum-left { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sum-right { display: flex; align-items: center; gap: 10px; flex: none; }
+.chev {
+  width: 24px; height: 24px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface-2); border: 1px solid var(--border);
+  color: var(--muted); font-size: 12px;
+  transition: transform 0.2s ease;
+}
+details.match-card[open] .chev { transform: rotate(180deg); color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
+.match-body { padding: 0 22px 22px; border-top: 1px solid var(--border); padding-top: 16px; }
+.role-tag {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 2px 6px; border-radius: 6px; margin-left: 6px;
+  background: var(--accent-soft); color: var(--accent-ink);
+  vertical-align: middle;
+}
+.line-sub { font-size: 11px; color: var(--muted); margin-left: 4px; font-weight: 400; }
+.strong-count {
+  font-size: 12px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--good-bg); color: var(--good-ink);
+  white-space: nowrap;
+}
 footer {
   margin-top: 24px;
   text-align: center;
@@ -375,6 +451,8 @@ footer {
   .wrap { padding: 14px 12px 36px; }
   .appbar { padding: 14px 16px; border-radius: 18px; }
   .card { padding: 16px; border-radius: 18px; }
+  details.match-card > summary { padding: 14px 16px; }
+  .match-body { padding: 12px 16px 16px; }
   h1 { font-size: 19px; }
 }
 """
@@ -437,7 +515,7 @@ def render_html(payload: dict, bt: dict = None) -> str:
                             row["prob"], fx["league"], fx["league_name"],
                             fx["date_label"], fx["kickoff"],
                             f"{fx['home']} v {fx['away']}",
-                            f"{sd['team']} {label} Over {row['line']:g}",
+                            f"{sd['team']} {label} {row.get('plus') or ('Over %g' % row['line'])} (Over {row['line']:g})",
                             row["prob"], row["fair"], row["team_rec"], row["opp_rec"],
                         ))
     strong_rows.sort(key=lambda x: -x[0])
@@ -493,13 +571,19 @@ def render_html(payload: dict, bt: dict = None) -> str:
 
     cards = []
     for fx in fixtures:
+        n_strong = sum(
+            1 for st in ("shots", "sot") for sd in ("home", "away")
+            for r in fx["markets"][st][sd]["ladder"] if r.get("strong")
+        )
         blocks = []
-        for stat, title in (("shots", "Shots Over"), ("sot", "SOT Over")):
+        for stat, title in (("shots", "Shots (2 lines)"), ("sot", "SOT (3 lines)")):
             for side in ("home", "away"):
                 sd = fx["markets"][stat][side]
                 trs = "".join(
                     f"<tr class='{'strong' if r['strong'] else ''}'>"
-                    f"<td>Over {r['line']:g}</td>"
+                    f"<td><b>{escape(r.get('plus') or ('Over %g' % r['line']))}</b>"
+                    f"<span class='line-sub'>(Over {r['line']:g})</span>"
+                    f"{'<span class=role-tag>main</span>' if r.get('role') == 'main' else ''}</td>"
                     f"<td class='num'>{r['prob']*100:.1f}%</td>"
                     f"<td class='num'><b>{r['fair']:.2f}</b></td>"
                     f"<td class='num'>{r['team_rec']['hits']}/{r['team_rec']['n']}</td>"
@@ -515,14 +599,16 @@ def render_html(payload: dict, bt: dict = None) -> str:
                     f"<th class='num'>Fair</th><th class='num'>For</th><th class='num'>Opp</th></tr>"
                     f"{trs}</table></div></div>"
                 )
+        sc_badge = (f"<span class='strong-count'>{n_strong} strong</span>" if n_strong else "")
         cards.append(
-            f"<section class='card' data-match-league='{escape(fx['league'])}'>"
-            f"<div class='card-head'><div><h3>{escape(fx['home'])} vs {escape(fx['away'])}</h3>"
-            f"<div class='match-meta' style='margin-top:6px'>"
+            f"<details class='card match-card' data-match-league='{escape(fx['league'])}'>"
+            f"<summary><div class='sum-left'><h3>{escape(fx['home'])} vs {escape(fx['away'])}</h3>"
+            f"<div class='match-meta'>"
             f"<span class='badge'>{escape(fx['league_name'])}</span>"
             f"<span class='time-pill'>{escape(fx['date_label'])} &middot; {escape(fx['kickoff'])} GMT+8</span>"
-            f"</div></div></div>"
-            f"<div class='stat-grid'>{''.join(blocks)}</div></section>"
+            f"</div></div>"
+            f"<div class='sum-right'>{sc_badge}<span class='chev' aria-hidden='true'>&#9662;</span></div></summary>"
+            f"<div class='match-body'><div class='stat-grid'>{''.join(blocks)}</div></div></details>"
         )
 
     body = "".join(cards) if cards else (
@@ -585,6 +671,7 @@ def main():
     ap.add_argument("--json", default=DEFAULT_JSON)
     ap.add_argument("--html", default=DEFAULT_HTML)
     ap.add_argument("--bt-out", default=DEFAULT_BT)
+    ap.add_argument("--ledger", default=shots_ledger.PATH)
     ap.add_argument("--backtest-only", action="store_true")
     a = ap.parse_args()
 
@@ -594,16 +681,20 @@ def main():
         json.dump(bt, f, indent=1)
     print(f"wrote {a.bt_out}")
 
+    now = datetime.now(timezone.utc)
     if a.backtest_only:
-        payload = {"generated_at": datetime.now(timezone.utc).isoformat(), "fixtures": []}
+        payload = {"generated_at": now.isoformat(), "fixtures": []}
     else:
         today = datetime.now(GMT8).date()
-        if a.fixtures:
-            fixtures = from_json(a.fixtures)
-        else:
-            book = TeamBook.from_dir(a.data_dir)
-            fixtures, _ = fetch_fixtures(book, today, a.days)
-        payload = build_fixtures(fixtures, a.data_dir)
+        book = TeamBook.from_dir(a.data_dir)
+        fixtures = from_json(a.fixtures) if a.fixtures else fetch_fixtures(book, today, a.days)[0]
+        payload = build_fixtures(fixtures, a.data_dir, now=now)
+        # Update and grade the Shots & SOT live ledger
+        rows = shots_ledger.read(a.ledger)
+        added = shots_ledger.upsert_strong(rows, payload, now)
+        graded = shots_ledger.grade(rows, book.raw)
+        shots_ledger.write(a.ledger, rows)
+        print(f"ledger {a.ledger}: +{added} new, {graded} graded")
 
     os.makedirs(os.path.dirname(a.json) or ".", exist_ok=True)
     with open(a.json, "w", encoding="utf-8") as f:

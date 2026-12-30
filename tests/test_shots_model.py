@@ -57,6 +57,49 @@ class TestShotsModel(unittest.TestCase):
         self.assertIn("Shots &amp; SOT Over", html)
         self.assertIn("Walk-forward Backtest", html)
 
+    def test_line_pickers_match_bookmaker_counts(self):
+        self.assertEqual(shots_run._pick_shots_lines(14.0), (11.5, 13.5))  # 12+, 14+
+        self.assertEqual(shots_run._pick_shots_lines(16.0), (13.5, 15.5))  # 14+, 16+
+        self.assertEqual(shots_run._pick_sot_lines(4.0), (2.5, 3.5, 4.5))  # 3+, 4+, 5+
+        self.assertEqual(shots_run._pick_sot_lines(5.0), (3.5, 4.5, 5.5))  # 4+, 5+, 6+
+
+    def test_shots_ledger_upsert_grade_and_roi(self):
+        from datetime import datetime, timezone
+        from engine.v2 import shots_ledger
+        now = datetime(2026, 12, 30, 12, 0, tzinfo=timezone.utc)
+        payload = {"fixtures": [{
+            "league": "epl", "league_name": "Premier League",
+            "date": "2026-12-30", "date_label": "Wed 30 Dec", "kickoff": "20:00",
+            "home": "Coventry", "away": "Brentford",
+            "markets": {
+                "shots": {
+                    "home": {"team": "Coventry", "expected": 13.8, "ladder": [
+                        {"line": 11.5, "plus": "12+", "role": "alt", "prob": 0.70, "fair": 1.43,
+                         "strong": True, "team_rec": {"hits": 7, "n": 10}, "opp_rec": {"hits": 7, "n": 10}},
+                    ]},
+                    "away": {"team": "Brentford", "expected": 15.9, "ladder": []},
+                },
+                "sot": {
+                    "home": {"team": "Coventry", "expected": 4.0, "ladder": []},
+                    "away": {"team": "Brentford", "expected": 5.0, "ladder": []},
+                },
+            },
+        }]}
+        html = shots_run.render_html(payload)
+        self.assertIn("<details class='card match-card'", html)
+        self.assertIn("12+", html)
+        rows = []
+        self.assertEqual(shots_ledger.upsert_strong(rows, payload, now), 1)
+        rows[0]["book_odds"] = "1.50"
+        # Match date shifted -1 day to verify timezone-safe grading
+        ms = {"epl": [Match("epl", 2026, date(2026, 12, 29), "Coventry", "Brentford",
+                            ft_h=2, ft_a=1, sh_h=14, sh_a=12, sot_h=5, sot_a=4)]}
+        self.assertEqual(shots_ledger.grade(rows, ms), 1)
+        s = shots_ledger.summary(rows)
+        self.assertEqual(s["n"], 1)
+        self.assertAlmostEqual(s["hit_rate"], 1.0)
+        self.assertAlmostEqual(s["roi"], 0.50, places=4)
+
 
 if __name__ == "__main__":
     unittest.main()

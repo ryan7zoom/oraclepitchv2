@@ -24,7 +24,10 @@ STATS = {
 
 DEFAULT_HALF_LIFE = 240.0
 DEFAULT_RIDGE = 25.0
-DEFAULT_MAX_DAYS = 900
+DEFAULT_MAX_DAYS = 1200
+DEFAULT_RECENTER_DAYS = 120
+DEFAULT_RECENTER_MIN_MATCHES = 40
+SOT_GOAL_GAP_B = 0.03
 
 # Per-stat defaults validated on 2025+ walk-forward (5 European leagues)
 STAT_DEFAULTS = {
@@ -207,6 +210,21 @@ def fit(matches: list, league: str, stat: str, as_of: date,
     # E[(y - mu)^2 - mu] = alpha * mu^2
     lam_h = np.exp(np.clip(mu + hfa + att[ih] + allw[ia], -1.0, 3.8))
     lam_a = np.exp(np.clip(mu + att[ia] + allw[ih], -1.0, 3.8))
+
+    # Out-of-sample recentering of league baseline `mu` using the last
+    # DEFAULT_RECENTER_DAYS of finished matches to adapt to seasonal volume drift
+    # (e.g., 2026 shots jumping from 12.58 to 14.19 per team).
+    if DEFAULT_RECENTER_DAYS > 0:
+        rec_mask = np.array([d <= DEFAULT_RECENTER_DAYS for _, _, _, _, d in rows], dtype=bool)
+        if int(rec_mask.sum()) >= DEFAULT_RECENTER_MIN_MATCHES:
+            rec_act = float(np.mean(yh[rec_mask] + ya[rec_mask]))
+            rec_pred = float(np.mean(lam_h[rec_mask] + lam_a[rec_mask]))
+            if rec_pred > 1e-6:
+                scale = float(np.clip(rec_act / rec_pred, 0.90, 1.15))
+                mu += float(np.log(scale))
+                lam_h = np.exp(np.clip(mu + hfa + att[ih] + allw[ia], -1.0, 3.8))
+                lam_a = np.exp(np.clip(mu + att[ia] + allw[ih], -1.0, 3.8))
+
     num = float(np.sum(w * ((yh - lam_h) ** 2 - lam_h + (ya - lam_a) ** 2 - lam_a)))
     den = float(np.sum(w * (lam_h ** 2 + lam_a ** 2))) + 1e-9
     alpha = float(np.clip(num / den, 0.0, 0.35))
