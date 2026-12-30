@@ -136,6 +136,52 @@ class TestShotsModel(unittest.TestCase):
             self.assertEqual(len(rows2), 1)
             self.assertEqual(rows2[0]["book_odds"], "1.58")
 
+    def test_saves_ou_ladder_and_render_order(self):
+        self.assertEqual(shots_run._pick_saves_lines(3.0), (1.5, 2.5, 3.5))
+        self.assertEqual(shots_run._pick_saves_lines(1.8), (0.5, 1.5, 2.5))
+        lad = shots_model.saves_ou_ladder(3.0, (1.5, 2.5, 3.5))
+        self.assertEqual(len(lad), 3)
+        for row in lad:
+            self.assertAlmostEqual(row["over_prob"] + row["under_prob"], 1.0, places=3)
+            self.assertGreater(row["over_fair"], 1.0)
+            self.assertGreater(row["under_fair"], 1.0)
+        payload = {"fixtures": [{
+            "league": "epl", "league_name": "Premier League",
+            "date": "2026-12-30", "date_label": "Wed 30 Dec", "kickoff": "20:00",
+            "home": "Coventry", "away": "Brentford",
+            "last5": {"home": [], "away": []},
+            "markets": {
+                "saves": {
+                    "home": {"team": "Coventry", "expected": 3.1, "ladder": [
+                        {"line": 2.5, "role": "main", "over_prob": 0.56, "over_fair": 1.79,
+                         "under_prob": 0.44, "under_fair": 2.27,
+                         "rec": {"over_hits": 6, "under_hits": 4, "n": 10}},
+                    ]},
+                    "away": {"team": "Brentford", "expected": 2.8, "ladder": []},
+                },
+                "shots": {
+                    "home": {"team": "Coventry", "expected": 13.8, "ladder": []},
+                    "away": {"team": "Brentford", "expected": 15.9, "ladder": []},
+                },
+                "sot": {
+                    "home": {"team": "Coventry", "expected": 4.0, "ladder": []},
+                    "away": {"team": "Brentford", "expected": 5.0, "ladder": []},
+                },
+            },
+        }]}
+        html = shots_run.render_html(payload)
+        i_sv_h = html.index("Coventry &middot; GK Saves")
+        i_sv_a = html.index("Brentford &middot; GK Saves")
+        i_sh_h = html.index("Coventry &middot; Shots")
+        i_sh_a = html.index("Brentford &middot; Shots")
+        i_sot_h = html.index("Coventry &middot; Shots on Target")
+        i_sot_a = html.index("Brentford &middot; Shots on Target")
+        self.assertLess(i_sv_h, i_sv_a)
+        self.assertLess(i_sv_a, i_sh_h)
+        self.assertLess(i_sh_h, i_sh_a)
+        self.assertLess(i_sh_a, i_sot_h)
+        self.assertLess(i_sot_h, i_sot_a)
+
 
 if __name__ == "__main__":
     unittest.main()

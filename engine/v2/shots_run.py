@@ -56,6 +56,31 @@ def _recent_hits(book: TeamBook, league: str, team: str, stat: str, line: float,
     return {"hits": hits, "n": len(vals), "avg": round(sum(vals) / len(vals), 1)}
 
 
+def _recent_saves_hits(book: TeamBook, league: str, team: str, line: float,
+                       as_of: date, window: int = 10) -> Dict[str, object]:
+    """Recent hit rate for `team` goalkeeper saves proxy (opp_sot - opp_goals) > line."""
+    vals = []
+    for m in reversed(book._games(league, team, as_of)):
+        if not m.finished:
+            continue
+        if m.sot_h is None or m.sot_a is None or m.ft_h is None or m.ft_a is None:
+            continue
+        home = m.home == team
+        sv = max(0.0, float((m.sot_a - m.ft_a) if home else (m.sot_h - m.ft_h)))
+        vals.append(sv)
+        if len(vals) >= window:
+            break
+    if not vals:
+        return {"over_hits": 0, "under_hits": 0, "n": 0, "avg": None}
+    over_hits = sum(1 for v in vals if v > line)
+    return {
+        "over_hits": over_hits,
+        "under_hits": len(vals) - over_hits,
+        "n": len(vals),
+        "avg": round(sum(vals) / len(vals), 1),
+    }
+
+
 def _recent_venue_games(book: TeamBook, league: str, team: str, venue: str,
                         as_of: date, limit: int = 5) -> List[dict]:
     """Last `limit` finished matches at `venue` ('home' or 'away'), latest to oldest."""
@@ -140,6 +165,53 @@ def backtest(data_dir: str = "data/matches", from_season: int = 2025) -> dict:
                 "logloss": round(ll, 4),
             })
         summary[stat] = rows
+    # Goalkeeper saves proxy: max(0, opp_sot - opp_goals) via derived E[opp_SOT] - E[opp_Goals]
+    sot_fits = {}
+    for lg in leagues:
+        for d in sorted({m.date for m in book.raw[lg] if m.season >= from_season and m.finished}):
+            sot_fits[(lg, d)] = shots_model.fit(book.raw[lg], lg, "sot", d)
+    sv_rows = []
+    for ln in (1.5, 2.5, 3.5, 4.5):
+        ps, ys = [], []
+        for lg in leagues:
+            for m in book.raw[lg]:
+                if m.season < from_season or not m.finished:
+                    continue
+                if m.sot_h is None or m.sot_a is None or m.ft_h is None or m.ft_a is None:
+                    continue
+                f_sot = sot_fits[(lg, m.date)]
+                f_sh = sh_fits[(lg, m.date)]
+                sot_h, sot_a = f_sot.expected(m.home, m.away)
+                sh_h, sh_a = f_sh.expected(m.home, m.away)
+                w_sh = shots_model.SOT_SHOTS_BLEND_W
+                r_h = float(np.exp((f_sot.mu + f_sot.hfa) - (f_sh.mu + f_sh.hfa)))
+                r_a = float(np.exp(f_sot.mu - f_sh.mu))
+                sot_h = float((sot_h ** (1.0 - w_sh)) * ((sh_h * r_h) ** w_sh))
+                sot_a = float((sot_a ** (1.0 - w_sh)) * ((sh_a * r_a) ** w_sh))
+                gh, ga = dc_fits[(lg, m.date)].lambdas(m.home, m.away)
+                gap = gh - ga
+                sot_h *= float(np.exp(shots_model.SOT_GOAL_GAP_B * gap))
+                sot_a *= float(np.exp(-shots_model.SOT_GOAL_GAP_B * gap))
+                mu_sv_h = max(0.3, sot_a - ga)
+                mu_sv_a = max(0.3, sot_h - gh)
+                sv_h = max(0, m.sot_a - m.ft_a)
+                sv_a = max(0, m.sot_h - m.ft_h)
+                lh = shots_model.saves_ou_ladder(mu_sv_h, (ln,))[0]["over_prob"]
+                la = shots_model.saves_ou_ladder(mu_sv_a, (ln,))[0]["over_prob"]
+                ps.extend([lh, la])
+                ys.extend([1.0 if sv_h > ln else 0.0, 1.0 if sv_a > ln else 0.0])
+        p = np.asarray(ps, dtype=float)
+        y = np.asarray(ys, dtype=float)
+        ll = float(-np.mean(y * np.log(np.clip(p, 1e-6, 1 - 1e-6))
+                            + (1 - y) * np.log(np.clip(1 - p, 1e-6, 1 - 1e-6))))
+        sv_rows.append({
+            "line": ln, "n": int(len(y)),
+            "pred": round(float(p.mean()), 4),
+            "actual": round(float(y.mean()), 4),
+            "err": round(float(y.mean() - p.mean()), 4),
+            "logloss": round(ll, 4),
+        })
+    summary["saves"] = sv_rows
     return {"generated_at": datetime.now(timezone.utc).isoformat(),
             "from_season": from_season, "leagues": leagues, "summary": summary}
 
@@ -162,6 +234,13 @@ def _pick_sot_lines(mu: float) -> tuple:
     e.g. exp ~4 -> (1.5 [2+], 2.5 [3+], 3.5 [4+], 4.5 [5+], 5.5 [6+])."""
     main_int = max(3, int(round(mu)))
     return tuple(main_int + offset - 0.5 for offset in (-2, -1, 0, 1, 2))
+
+
+def _pick_saves_lines(mu: float) -> tuple:
+    """Three lines centered on main line (1 below, main, 1 over) for GK saves O/U.
+    e.g. exp ~3.0 -> (1.5, 2.5, 3.5)."""
+    main_int = max(2, int(round(mu)))
+    return (main_int - 1.5, main_int - 0.5, main_int + 0.5)
 
 
 def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
@@ -221,6 +300,21 @@ def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
                                    "team_rec": t_rec, "opp_rec": o_rec, "strong": strong})
                 sides[side] = {"team": display(team), "expected": round(mu, 2), "ladder": ladder}
             teams_out[stat] = {"alpha": round(f.alpha, 4), **sides}
+        # Goalkeeper saves (derived: E[opp_SOT] - E[opp_Goals], NB alpha=0.05)
+        sot_h_mu = teams_out["sot"]["home"]["expected"]
+        sot_a_mu = teams_out["sot"]["away"]["expected"]
+        sv_sides = {}
+        for side, team, mu_sv in (("home", fx.home, max(0.3, sot_a_mu - ga)),
+                                  ("away", fx.away, max(0.3, sot_h_mu - gh))):
+            sv_lines = _pick_saves_lines(mu_sv)
+            sv_ladder = []
+            for idx_l, row in enumerate(shots_model.saves_ou_ladder(mu_sv, sv_lines)):
+                ln = row["line"]
+                role_tag = "main" if idx_l == 1 else ("low" if idx_l == 0 else "high")
+                rec = _recent_saves_hits(book, fx.league, team, ln, fx.date, 10)
+                sv_ladder.append({**row, "role": role_tag, "rec": rec})
+            sv_sides[side] = {"team": display(team), "expected": round(mu_sv, 2), "ladder": sv_ladder}
+        teams_out["saves"] = {"alpha": shots_model.SAVES_NB_ALPHA, **sv_sides}
         items.append({
             "league": fx.league,
             "league_name": LEAGUE_NAMES.get(fx.league, fx.league),
@@ -1118,6 +1212,35 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) 
         best_prob = max(strong_probs) if strong_probs else None
         blocks = []
         last5_map = fx.get("last5") or {}
+        if fx["markets"].get("saves"):
+            for side, venue_label in (("home", "Home"), ("away", "Away")):
+                sv = fx["markets"]["saves"][side]
+                team_name = sv["team"]
+                sv_trs = "".join(
+                    f"<tr>"
+                    f"<td><b>{r['line']:g}</b>"
+                    f"{'<span class=role-tag>main</span>' if r.get('role') == 'main' else ''}</td>"
+                    f"<td class='num'>{r['over_prob']*100:.1f}%</td>"
+                    f"<td class='num'><b>{r['over_fair']:.2f}</b></td>"
+                    f"<td class='num'>{r['under_prob']*100:.1f}%</td>"
+                    f"<td class='num'><b>{r['under_fair']:.2f}</b></td>"
+                    f"<td class='num'>{r['rec']['over_hits']}/{r['rec']['n']} O</td>"
+                    f"</tr>"
+                    for r in sv["ladder"]
+                )
+                blocks.append(
+                    f"<div class='team-group'>"
+                    f"<div class='team-group-head'><span class='team-group-title'>{escape(team_name)} &middot; GK Saves</span>"
+                    f"<span class='venue-pill'>{venue_label}</span></div>"
+                    f"<div class='panel'>"
+                    f"<div class='panel-head'><div class='panel-title'>GK Saves (O/U)</div>"
+                    f"<span class='exp-pill'>exp {sv['expected']:.1f}</span></div>"
+                    f"<div class='table-wrap'><table><tr><th>Line</th>"
+                    f"<th class='num'>O%</th><th class='num'>O Fair</th>"
+                    f"<th class='num'>U%</th><th class='num'>U Fair</th>"
+                    f"<th class='num'>L10</th></tr>"
+                    f"{sv_trs}</table></div></div></div>"
+                )
         for stat, title in (("shots", "Shots"), ("sot", "Shots on Target")):
             for side, venue_label in (("home", "Home"), ("away", "Away")):
                 sd = fx["markets"][stat][side]
@@ -1191,7 +1314,11 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) 
     bt_html = ""
     if bt and bt.get("summary"):
         parts = []
-        for stat, title in (("shots", "Team Shots Over"), ("sot", "Team Shots on Target Over")):
+        for stat, title in (("saves", "GK Saves Over (proxy)"),
+                            ("shots", "Team Shots Over"),
+                            ("sot", "Team Shots on Target Over")):
+            if not bt["summary"].get(stat):
+                continue
             trs = "".join(
                 f"<tr><td>Over {r['line']:g}</td><td class='num'>{r['n']:,}</td>"
                 f"<td class='num'>{r['pred']*100:.1f}%</td><td class='num'>{r['actual']*100:.1f}%</td>"

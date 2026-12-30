@@ -106,6 +106,35 @@ class ShotModelFit:
         return out
 
 
+SAVES_NB_ALPHA = 0.05
+
+
+def saves_ou_ladder(mu: float, lines, alpha: float = SAVES_NB_ALPHA,
+                    max_val: int = 20) -> List[dict]:
+    """Return Over/Under probabilities and fair odds for goalkeeper saves lines."""
+    pmf = nb_pmf(mu, alpha, max_val)
+    out = []
+    for ln in lines:
+        k_min = int(np.floor(ln)) + 1
+        if k_min >= len(pmf):
+            p_over = 0.0
+        elif k_min <= 0:
+            p_over = 1.0
+        else:
+            p_over = float(pmf[k_min:].sum())
+        p_under = max(0.0, 1.0 - p_over)
+        over_fair = (1.0 / p_over) if p_over > 1e-6 else 999.0
+        under_fair = (1.0 / p_under) if p_under > 1e-6 else 999.0
+        out.append({
+            "line": ln,
+            "over_prob": round(p_over, 4),
+            "over_fair": round(over_fair, 2),
+            "under_prob": round(p_under, 4),
+            "under_fair": round(under_fair, 2),
+        })
+    return out
+
+
 def fit(matches: list, league: str, stat: str, as_of: date,
         half_life_days: float = None,
         ridge: float = None,
