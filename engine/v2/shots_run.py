@@ -82,9 +82,14 @@ def _recent_saves_hits(book: TeamBook, league: str, team: str, line: float,
 
 
 def _recent_venue_games(book: TeamBook, league: str, team: str, venue: str,
-                        as_of: date, limit: int = 5) -> List[dict]:
+                        as_of: date, limit: int = 10,
+                        sot_fit: shots_model.ShotModelFit = None) -> List[dict]:
     """Last `limit` finished matches at `venue` ('home' or 'away'), latest to oldest."""
     want_home = venue == "home"
+    tough_cut = soft_cut = None
+    if sot_fit is not None and len(sot_fit.allowed) >= 8:
+        tough_cut = float(np.percentile(sot_fit.allowed, 25))
+        soft_cut = float(np.percentile(sot_fit.allowed, 75))
     out = []
     for m in reversed(book._games(league, team, as_of)):
         if not m.finished:
@@ -94,14 +99,29 @@ def _recent_venue_games(book: TeamBook, league: str, team: str, venue: str,
             continue
         sh = m.sh_h if is_home else m.sh_a
         sot = m.sot_h if is_home else m.sot_a
+        opp_sot = m.sot_a if is_home else m.sot_h
+        opp_ft = m.ft_a if is_home else m.ft_h
         if sh is None and sot is None:
             continue
         opp = m.away if is_home else m.home
+        sv = None
+        if opp_sot is not None and opp_ft is not None:
+            sv = max(0, int(opp_sot - opp_ft))
+        def_tier = ""
+        if sot_fit is not None and opp in sot_fit.teams:
+            a_val = float(sot_fit.allowed[sot_fit.teams[opp]])
+            if tough_cut is not None and a_val <= tough_cut:
+                def_tier = "tough"
+            elif soft_cut is not None and a_val >= soft_cut:
+                def_tier = "soft"
         out.append({
             "date": m.date.isoformat(),
+            "date_short": m.date.strftime("%d %b"),
             "opp": display(opp),
             "shots": int(sh) if sh is not None else None,
             "sot": int(sot) if sot is not None else None,
+            "saves": sv,
+            "def_tier": def_tier,
         })
         if len(out) >= limit:
             break
@@ -330,8 +350,10 @@ def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
             "home": display(fx.home), "away": display(fx.away),
             "home_raw": fx.home, "away_raw": fx.away,
             "last5": {
-                "home": _recent_venue_games(book, fx.league, fx.home, "home", fx.date, 5),
-                "away": _recent_venue_games(book, fx.league, fx.away, "away", fx.date, 5),
+                "home": _recent_venue_games(book, fx.league, fx.home, "home", fx.date, 10,
+                                            fits.get((fx.league, fx.date, "sot"))),
+                "away": _recent_venue_games(book, fx.league, fx.away, "away", fx.date, 10,
+                                            fits.get((fx.league, fx.date, "sot"))),
             },
             "markets": teams_out,
         })
@@ -587,6 +609,17 @@ h4 { margin: 10px 0 6px; font-size: 13px; font-weight: 600; color: var(--muted);
 }
 .last5-val { font-weight: 700; min-width: 18px; display: inline-block; text-align: right; color: var(--ink); }
 .last5-opp { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.last5-date { color: var(--muted); font-size: 10.5px; white-space: nowrap; }
+.hit-ok { color: var(--good-ink); font-weight: 700; }
+.hit-no { color: #dc2626; font-weight: 700; }
+[data-theme="dark"] .hit-no { color: #f87171; }
+.def-tag {
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+  padding: 1px 4px; border-radius: 4px; margin-left: 4px; vertical-align: middle;
+}
+.def-tough { background: rgba(220, 38, 38, 0.12); color: #b91c1c; }
+.def-soft { background: var(--good-bg); color: var(--good-ink); }
+[data-theme="dark"] .def-tough { background: rgba(248, 113, 113, 0.16); color: #fca5a5; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
 th, td {
@@ -1275,27 +1308,53 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) 
                     f"<th class='num'>Book &middot; Edge</th></tr>"
                     f"{trs}</table></div></div></div>"
                 )
+        def _main_line(market_dict, side_key):
+            lad = (market_dict or {}).get(side_key, {}).get("ladder") or []
+            for row in lad:
+                if row.get("role") == "main":
+                    return row.get("line")
+            return lad[len(lad) // 2].get("line") if lad else None
+
         for side, venue_label in (("home", "Home"), ("away", "Away")):
             recent = last5_map.get(side) or []
             if recent:
                 team_name = fx["markets"]["shots"][side]["team"]
-                sh_li = "".join(
-                    f"<li><span class='last5-val'>{'—' if g.get('shots') is None else g['shots']}</span>"
-                    f"<span class='last5-opp'>vs {escape(g['opp'])}</span></li>"
-                    for g in recent
-                )
-                sot_li = "".join(
-                    f"<li><span class='last5-val'>{'—' if g.get('sot') is None else g['sot']}</span>"
-                    f"<span class='last5-opp'>vs {escape(g['opp'])}</span></li>"
-                    for g in recent
-                )
+                m_sh = _main_line(fx["markets"].get("shots"), side)
+                m_sot = _main_line(fx["markets"].get("sot"), side)
+                m_sv = _main_line(fx["markets"].get("saves"), side)
+
+                def _cell(val, line):
+                    if val is None:
+                        return "<td class='num'>—</td>"
+                    if line is None:
+                        return f"<td class='num'>{val}</td>"
+                    cls = "hit-ok" if val > line else "hit-no"
+                    return f"<td class='num {cls}'>{val}</td>"
+
+                log_rows = []
+                for g in recent:
+                    d_lbl = g.get("date_short") or (g.get("date", "")[5:] if g.get("date") else "")
+                    tier = g.get("def_tier") or ""
+                    tag = (
+                        "<span class='def-tag def-tough'>DEF+</span>" if tier == "tough"
+                        else "<span class='def-tag def-soft'>SOFT</span>" if tier == "soft"
+                        else ""
+                    )
+                    log_rows.append(
+                        f"<tr>"
+                        f"<td class='last5-date'>{escape(d_lbl)}</td>"
+                        f"<td class='last5-opp'>vs {escape(g['opp'])}{tag}</td>"
+                        f"{_cell(g.get('saves'), m_sv)}"
+                        f"{_cell(g.get('shots'), m_sh)}"
+                        f"{_cell(g.get('sot'), m_sot)}"
+                        f"</tr>"
+                    )
                 blocks.append(
                     f"<div class='last5-box'>"
-                    f"<div class='last5-title'>{escape(team_name)} &middot; Last {len(recent)} {venue_label} (latest &rarr; oldest)</div>"
-                    f"<div class='last5-grid'>"
-                    f"<div><div class='last5-col-head'>Shots</div><ul class='last5-list'>{sh_li}</ul></div>"
-                    f"<div><div class='last5-col-head'>SOT</div><ul class='last5-list'>{sot_li}</ul></div>"
-                    f"</div></div>"
+                    f"<div class='last5-title'>{escape(team_name)} &middot; Last {len(recent)} {venue_label} (green = hit main line)</div>"
+                    f"<div class='table-wrap'><table>"
+                    f"<tr><th>Date</th><th>Opp</th><th class='num'>Sv</th><th class='num'>Sh</th><th class='num'>SOT</th></tr>"
+                    f"{''.join(log_rows)}</table></div></div>"
                 )
         sc_badge = (
             f"<span class='strong-count'>Best {best_prob*100:.0f}% &middot; {n_strong} strong</span>"
