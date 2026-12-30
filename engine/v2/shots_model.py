@@ -1,0 +1,203 @@
+"""
+engine/v2/shots_model.py
+
+Dedicated, pure-NumPy, opponent-adjusted Negative Binomial model for
+Team Shots (Over) and Team Shots on Target (Over).
+
+Replaces naive rolling averages + hardcoded dispersion with a jointly fitted
+time-decayed Poisson MLE for (mu, hfa, attack, defense_allowed) plus a
+per-league fitted Negative Binomial overdispersion parameter `alpha`.
+
+Strictly walk-forward: only finished matches with date < as_of are used.
+"""
+
+from dataclasses import dataclass
+from datetime import date
+from typing import Dict, List, Tuple
+
+import numpy as np
+
+STATS = {
+    "shots": ("sh_h", "sh_a", 45, (8.5, 9.5, 10.5, 11.5, 12.5, 13.5, 14.5, 15.5, 16.5)),
+    "sot":   ("sot_h", "sot_a", 25, (1.5, 2.5, 3.5, 4.5, 5.5, 6.5, 7.5)),
+}
+
+DEFAULT_HALF_LIFE = 240.0
+DEFAULT_RIDGE = 15.0
+DEFAULT_MAX_DAYS = 900
+
+
+def nb_pmf(mu: float, alpha: float, upto: int) -> np.ndarray:
+    """Negative Binomial PMF with mean mu and Var = mu + alpha * mu^2."""
+    mu = max(float(mu), 1e-6)
+    alpha = max(float(alpha), 0.0)
+    if alpha < 1e-6:
+        out = np.empty(upto + 1, dtype=np.float64)
+        p = np.exp(-mu)
+        for k in range(upto + 1):
+            out[k] = p
+            p *= mu / (k + 1)
+        return out / max(out.sum(), 1e-12)
+    r = 1.0 / alpha
+    q = r / (r + mu)
+    out = np.empty(upto + 1, dtype=np.float64)
+    p = q ** r
+    for k in range(upto + 1):
+        out[k] = p
+        p *= (k + r) / (k + 1) * (1.0 - q)
+    return out / max(out.sum(), 1e-12)
+
+
+@dataclass
+class ShotModelFit:
+    league: str
+    stat: str
+    as_of: date
+    teams: Dict[str, int]
+    mu: float
+    hfa: float
+    attack: np.ndarray    # positive = takes more shots/SOT
+    allowed: np.ndarray   # positive = allows more shots/SOT
+    alpha: float          # fitted NB overdispersion (Var = mu + alpha * mu^2)
+    max_val: int
+    n_matches: int
+
+    def expected(self, home: str, away: str) -> Tuple[float, float]:
+        ih = self.teams.get(home)
+        ia = self.teams.get(away)
+        ah = float(self.attack[ih]) if ih is not None else 0.0
+        ch = float(self.allowed[ih]) if ih is not None else 0.0
+        aa = float(self.attack[ia]) if ia is not None else 0.0
+        ca = float(self.allowed[ia]) if ia is not None else 0.0
+        mu_h = float(np.exp(np.clip(self.mu + self.hfa + ah + ca, -1.0, 3.8)))
+        mu_a = float(np.exp(np.clip(self.mu + aa + ch, -1.0, 3.8)))
+        return mu_h, mu_a
+
+    def p_over(self, mu: float, line: float) -> float:
+        """Probability that count > line (e.g. line=3.5 -> P(X >= 4))."""
+        pmf = nb_pmf(mu, self.alpha, self.max_val)
+        k_min = int(np.floor(line)) + 1
+        if k_min >= len(pmf):
+            return 0.0
+        if k_min <= 0:
+            return 1.0
+        return float(pmf[k_min:].sum())
+
+    def over_ladder(self, mu: float, lines=None) -> List[dict]:
+        """Return list of {line, prob, fair} for every offered Over line."""
+        if lines is None:
+            lines = STATS[self.stat][3]
+        out = []
+        for ln in lines:
+            p = self.p_over(mu, ln)
+            fair = (1.0 / p) if p > 1e-6 else 999.0
+            out.append({"line": ln, "prob": round(p, 4), "fair": round(fair, 2)})
+        return out
+
+
+def fit(matches: list, league: str, stat: str, as_of: date,
+        half_life_days: float = DEFAULT_HALF_LIFE,
+        ridge: float = DEFAULT_RIDGE,
+        max_days: float = DEFAULT_MAX_DAYS) -> ShotModelFit:
+    """Fit time-decayed opponent-adjusted NB model strictly before as_of."""
+    fh, fa, max_val, _ = STATS[stat]
+    rows = []
+    for m in matches:
+        if not m.finished or m.date >= as_of:
+            continue
+        days = (as_of - m.date).days
+        if days > max_days:
+            continue
+        yh, ya = getattr(m, fh), getattr(m, fa)
+        if yh is None or ya is None:
+            continue
+        rows.append((m.home, m.away, float(yh), float(ya), days))
+
+    if len(rows) < 25:
+        default_mu = 2.45 if stat == "shots" else 1.40
+        return ShotModelFit(league, stat, as_of, {}, default_mu, 0.15,
+                            np.zeros(0), np.zeros(0), 0.08, max_val, len(rows))
+
+    teams: Dict[str, int] = {}
+    for h, a, _, _, _ in rows:
+        if h not in teams:
+            teams[h] = len(teams)
+        if a not in teams:
+            teams[a] = len(teams)
+    n_teams = len(teams)
+    n = len(rows)
+
+    ih = np.empty(n, dtype=np.int32)
+    ia = np.empty(n, dtype=np.int32)
+    yh = np.empty(n, dtype=np.float64)
+    ya = np.empty(n, dtype=np.float64)
+    w = np.empty(n, dtype=np.float64)
+
+    decay = np.log(2.0) / max(half_life_days, 1.0)
+    for k, (h, a, vh, va, days) in enumerate(rows):
+        ih[k] = teams[h]
+        ia[k] = teams[a]
+        yh[k] = vh
+        ya[k] = va
+        w[k] = np.exp(-decay * days)
+
+    w_sum = max(float(w.sum()), 1e-9)
+    mean_h = max(float(np.sum(w * yh) / w_sum), 0.5)
+    mean_a = max(float(np.sum(w * ya) / w_sum), 0.5)
+    mu = float(np.log(mean_a))
+    hfa = float(np.log(mean_h / mean_a))
+    att = np.zeros(n_teams, dtype=np.float64)
+    allw = np.zeros(n_teams, dtype=np.float64)
+
+    reg = float(ridge)
+    for _ in range(30):
+        lam_h = np.exp(np.clip(mu + hfa + att[ih] + allw[ia], -1.0, 3.8))
+        lam_a = np.exp(np.clip(mu + att[ia] + allw[ih], -1.0, 3.8))
+
+        g_att = (np.bincount(ih, weights=w * (yh - lam_h), minlength=n_teams)
+                 + np.bincount(ia, weights=w * (ya - lam_a), minlength=n_teams)
+                 - reg * att)
+        h_att = (np.bincount(ih, weights=w * lam_h, minlength=n_teams)
+                 + np.bincount(ia, weights=w * lam_a, minlength=n_teams)
+                 + reg)
+        step_att = g_att / h_att
+        att += 0.7 * step_att
+        att -= att.mean()
+
+        lam_h = np.exp(np.clip(mu + hfa + att[ih] + allw[ia], -1.0, 3.8))
+        lam_a = np.exp(np.clip(mu + att[ia] + allw[ih], -1.0, 3.8))
+
+        g_allw = (np.bincount(ia, weights=w * (yh - lam_h), minlength=n_teams)
+                  + np.bincount(ih, weights=w * (ya - lam_a), minlength=n_teams)
+                  - reg * allw)
+        h_allw = (np.bincount(ia, weights=w * lam_h, minlength=n_teams)
+                  + np.bincount(ih, weights=w * lam_a, minlength=n_teams)
+                  + reg)
+        step_allw = g_allw / h_allw
+        allw += 0.7 * step_allw
+        allw -= allw.mean()
+
+        lam_h = np.exp(np.clip(mu + hfa + att[ih] + allw[ia], -1.0, 3.8))
+        lam_a = np.exp(np.clip(mu + att[ia] + allw[ih], -1.0, 3.8))
+        g_mu = float(np.sum(w * ((yh - lam_h) + (ya - lam_a))))
+        h_mu = float(np.sum(w * (lam_h + lam_a))) + 1e-6
+        mu += g_mu / h_mu
+
+        lam_h = np.exp(np.clip(mu + hfa + att[ih] + allw[ia], -1.0, 3.8))
+        g_hfa = float(np.sum(w * (yh - lam_h)))
+        h_hfa = float(np.sum(w * lam_h)) + 1e-6
+        hfa += g_hfa / h_hfa
+
+        if max(float(np.abs(step_att).max()), float(np.abs(step_allw).max()),
+               abs(g_mu / h_mu), abs(g_hfa / h_hfa)) < 1e-4:
+            break
+
+    # Fit NB overdispersion alpha by weighted method-of-moments:
+    # E[(y - mu)^2 - mu] = alpha * mu^2
+    lam_h = np.exp(np.clip(mu + hfa + att[ih] + allw[ia], -1.0, 3.8))
+    lam_a = np.exp(np.clip(mu + att[ia] + allw[ih], -1.0, 3.8))
+    num = float(np.sum(w * ((yh - lam_h) ** 2 - lam_h + (ya - lam_a) ** 2 - lam_a)))
+    den = float(np.sum(w * (lam_h ** 2 + lam_a ** 2))) + 1e-9
+    alpha = float(np.clip(num / den, 0.0, 0.35))
+
+    return ShotModelFit(league, stat, as_of, teams, mu, hfa, att, allw, alpha, max_val, n)
