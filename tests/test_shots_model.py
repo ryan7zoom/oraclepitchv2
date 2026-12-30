@@ -60,8 +60,8 @@ class TestShotsModel(unittest.TestCase):
     def test_line_pickers_match_bookmaker_counts(self):
         self.assertEqual(shots_run._pick_shots_lines(14.0), (11.5, 13.5))  # 12+, 14+
         self.assertEqual(shots_run._pick_shots_lines(16.0), (13.5, 15.5))  # 14+, 16+
-        self.assertEqual(shots_run._pick_sot_lines(4.0), (2.5, 3.5, 4.5))  # 3+, 4+, 5+
-        self.assertEqual(shots_run._pick_sot_lines(5.0), (3.5, 4.5, 5.5))  # 4+, 5+, 6+
+        self.assertEqual(shots_run._pick_sot_lines(4.0), (2.5, 3.5))       # 3+, 4+
+        self.assertEqual(shots_run._pick_sot_lines(5.0), (3.5, 4.5))       # 4+, 5+
 
     def test_shots_ledger_upsert_grade_and_roi(self):
         from datetime import datetime, timezone
@@ -71,6 +71,10 @@ class TestShotsModel(unittest.TestCase):
             "league": "epl", "league_name": "Premier League",
             "date": "2026-12-30", "date_label": "Wed 30 Dec", "kickoff": "20:00",
             "home": "Coventry", "away": "Brentford",
+            "last5": {
+                "home": [{"date": "2026-12-27", "opp": "Chelsea", "shots": 11, "sot": 4}],
+                "away": [{"date": "2026-12-26", "opp": "Ipswich", "shots": 13, "sot": 1}],
+            },
             "markets": {
                 "shots": {
                     "home": {"team": "Coventry", "expected": 13.8, "ladder": [
@@ -87,11 +91,17 @@ class TestShotsModel(unittest.TestCase):
         }]}
         html = shots_run.render_html(payload)
         self.assertIn("<details class='card match-card'", html)
+        self.assertNotIn("Strong Over Candidates", html)
         self.assertIn("12+", html)
         self.assertIn("odds-in", html)
         self.assertIn("log-btn", html)
         self.assertIn("ghTokenIn", html)
         self.assertIn("loggedBetsBody", html)
+        self.assertIn("Best 70%", html)
+        self.assertIn("Last 1 Home", html)
+        self.assertIn("Last 1 Away", html)
+        self.assertIn("vs Chelsea", html)
+        self.assertIn("vs Ipswich", html)
         rows = []
         self.assertEqual(shots_ledger.upsert_strong(rows, payload, now), 1)
         rows[0]["book_odds"] = "1.50"

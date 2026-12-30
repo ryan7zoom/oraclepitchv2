@@ -56,21 +56,52 @@ def _recent_hits(book: TeamBook, league: str, team: str, stat: str, line: float,
     return {"hits": hits, "n": len(vals), "avg": round(sum(vals) / len(vals), 1)}
 
 
+def _recent_venue_games(book: TeamBook, league: str, team: str, venue: str,
+                        as_of: date, limit: int = 5) -> List[dict]:
+    """Last `limit` finished matches at `venue` ('home' or 'away'), latest to oldest."""
+    want_home = venue == "home"
+    out = []
+    for m in reversed(book._games(league, team, as_of)):
+        if not m.finished:
+            continue
+        is_home = m.home == team
+        if is_home != want_home:
+            continue
+        sh = m.sh_h if is_home else m.sh_a
+        sot = m.sot_h if is_home else m.sot_a
+        if sh is None and sot is None:
+            continue
+        opp = m.away if is_home else m.home
+        out.append({
+            "date": m.date.isoformat(),
+            "opp": display(opp),
+            "shots": int(sh) if sh is not None else None,
+            "sot": int(sot) if sot is not None else None,
+        })
+        if len(out) >= limit:
+            break
+    return out
+
+
 def backtest(data_dir: str = "data/matches", from_season: int = 2025) -> dict:
     book = TeamBook.from_dir(data_dir)
     leagues = [lg for lg in LEAGUES if lg != "saudi"]
     summary = {}
     dc_fits = {}
+    sh_fits = {}
     for lg in leagues:
         for d in sorted({m.date for m in book.raw[lg] if m.season >= from_season and m.finished}):
             dc_fits[(lg, d)] = dc_mle.fit(book.raw[lg], lg, d)
+            sh_fits[(lg, d)] = shots_model.fit(book.raw[lg], lg, "shots", d)
     for stat, lines in (("shots", (9.5, 11.5, 13.5)), ("sot", (2.5, 3.5, 4.5, 5.5))):
         fh, fa = shots_model.STATS[stat][0], shots_model.STATS[stat][1]
-        fits = {}
-        for lg in leagues:
-            for d in sorted({m.date for m in book.raw[lg] if m.season >= from_season and m.finished}):
-                fits[(lg, d)] = shots_model.fit(book.raw[lg], lg, stat, d)
-        b_gap = shots_model.SOT_GOAL_GAP_B if stat == "sot" else 0.0
+        fits = sh_fits if stat == "shots" else {}
+        if stat != "shots":
+            for lg in leagues:
+                for d in sorted({m.date for m in book.raw[lg] if m.season >= from_season and m.finished}):
+                    fits[(lg, d)] = shots_model.fit(book.raw[lg], lg, stat, d)
+        b_gap = shots_model.SHOTS_GOAL_GAP_B if stat == "shots" else shots_model.SOT_GOAL_GAP_B
+        w_sh = shots_model.SOT_SHOTS_BLEND_W if stat == "sot" else 0.0
         rows = []
         for ln in lines:
             ps, ys = [], []
@@ -83,6 +114,13 @@ def backtest(data_dir: str = "data/matches", from_season: int = 2025) -> dict:
                         continue
                     f = fits[(lg, m.date)]
                     mh, ma = f.expected(m.home, m.away)
+                    if w_sh:
+                        fs = sh_fits[(lg, m.date)]
+                        sh_h, sh_a = fs.expected(m.home, m.away)
+                        r_h = float(np.exp((f.mu + f.hfa) - (fs.mu + fs.hfa)))
+                        r_a = float(np.exp(f.mu - fs.mu))
+                        mh = float((mh ** (1.0 - w_sh)) * ((sh_h * r_h) ** w_sh))
+                        ma = float((ma ** (1.0 - w_sh)) * ((sh_a * r_a) ** w_sh))
                     if b_gap:
                         gh, ga = dc_fits[(lg, m.date)].lambdas(m.home, m.away)
                         gap = gh - ga
@@ -114,11 +152,15 @@ def _pick_shots_lines(mu: float) -> tuple:
     return (low_int - 0.5, main_int - 0.5)
 
 
+MIN_STRONG_FAIR = 1.30
+MAX_STRONG_PROB = 1.0 / MIN_STRONG_FAIR  # ~0.769; exclude heavy chalk like 1.16-1.29
+
+
 def _pick_sot_lines(mu: float) -> tuple:
-    """Three lines around expected SOT: [main-1, main, main+1].
-    Matches e.g. exp ~4 -> (2.5 [3+], 3.5 [4+], 4.5 [5+]), exp ~5 -> (3.5 [4+], 4.5 [5+], 5.5 [6+])."""
+    """Two lines: slightly below main and main line [main-1, main].
+    Matches e.g. exp ~4 -> (2.5 [3+], 3.5 [4+]), exp ~5 -> (3.5 [4+], 4.5 [5+])."""
     main_int = max(3, int(round(mu)))
-    return (main_int - 1.5, main_int - 0.5, main_int + 0.5)
+    return (main_int - 1.5, main_int - 0.5)
 
 
 def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
@@ -137,15 +179,27 @@ def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
         gh, ga = dc_fits[dk].lambdas(fx.home, fx.away)
         gap = gh - ga
         teams_out = {}
+        sh_pair = None
+        fs_ref = None
         for stat in ("shots", "sot"):
             k = (fx.league, fx.date, stat)
             if k not in fits:
                 fits[k] = shots_model.fit(book.raw[fx.league], fx.league, stat, fx.date)
             f = fits[k]
             mu_h, mu_a = f.expected(fx.home, fx.away)
-            if stat == "sot" and shots_model.SOT_GOAL_GAP_B:
-                mu_h *= float(np.exp(shots_model.SOT_GOAL_GAP_B * gap))
-                mu_a *= float(np.exp(-shots_model.SOT_GOAL_GAP_B * gap))
+            if stat == "shots":
+                sh_pair = (mu_h, mu_a)
+                fs_ref = f
+            elif shots_model.SOT_SHOTS_BLEND_W and sh_pair is not None and fs_ref is not None:
+                w_sh = shots_model.SOT_SHOTS_BLEND_W
+                r_h = float(np.exp((f.mu + f.hfa) - (fs_ref.mu + fs_ref.hfa)))
+                r_a = float(np.exp(f.mu - fs_ref.mu))
+                mu_h = float((mu_h ** (1.0 - w_sh)) * ((sh_pair[0] * r_h) ** w_sh))
+                mu_a = float((mu_a ** (1.0 - w_sh)) * ((sh_pair[1] * r_a) ** w_sh))
+            b_gap = shots_model.SHOTS_GOAL_GAP_B if stat == "shots" else shots_model.SOT_GOAL_GAP_B
+            if b_gap:
+                mu_h *= float(np.exp(b_gap * gap))
+                mu_a *= float(np.exp(-b_gap * gap))
             sides = {}
             for side, team, opp, mu in (("home", fx.home, fx.away, mu_h),
                                         ("away", fx.away, fx.home, mu_a)):
@@ -155,10 +209,12 @@ def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
                     ln = row["line"]
                     plus_label = f"{int(round(ln + 0.5))}+"
                     role_tag = ("alt" if idx_l == 0 else "main") if stat == "shots" else (
-                        "low" if idx_l == 0 else "main" if idx_l == 1 else "high")
+                        "low" if idx_l == 0 else "main")
                     t_rec = _recent_hits(book, fx.league, team, stat, ln, fx.date, 10, "for")
                     o_rec = _recent_hits(book, fx.league, opp, stat, ln, fx.date, 10, "against")
-                    strong = (row["prob"] >= 0.65 and t_rec["n"] >= 8 and o_rec["n"] >= 8
+                    strong = (0.65 <= row["prob"] <= MAX_STRONG_PROB
+                              and row["fair"] >= MIN_STRONG_FAIR
+                              and t_rec["n"] >= 8 and o_rec["n"] >= 8
                               and t_rec["hits"] / t_rec["n"] >= 0.60
                               and o_rec["hits"] / o_rec["n"] >= 0.60)
                     ladder.append({**row, "plus": plus_label, "role": role_tag,
@@ -173,6 +229,10 @@ def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
             "kickoff": fx.kickoff.astimezone(GMT8).strftime("%H:%M") if fx.kickoff else "TBC",
             "home": display(fx.home), "away": display(fx.away),
             "home_raw": fx.home, "away_raw": fx.away,
+            "last5": {
+                "home": _recent_venue_games(book, fx.league, fx.home, "home", fx.date, 5),
+                "away": _recent_venue_games(book, fx.league, fx.away, "away", fx.date, 5),
+            },
             "markets": teams_out,
         })
     return {"generated_at": now.isoformat(), "fixtures": items}
@@ -315,120 +375,172 @@ h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 22px;
-  padding: 22px;
-  margin-bottom: 18px;
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
   box-shadow: var(--shadow-md);
 }
 .card-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
-h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
-h3 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
-h4 { margin: 14px 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
-.sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+h3 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+h4 { margin: 10px 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.sub { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 4px 11px;
+  padding: 2px 9px;
   border-radius: 999px;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   background: var(--accent-soft);
   color: var(--accent-ink);
   white-space: nowrap;
 }
-.match-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.match-meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .time-pill {
-  font-size: 12px; font-weight: 600; color: var(--muted);
+  font-size: 11px; font-weight: 600; color: var(--muted);
   background: var(--surface-2); border: 1px solid var(--border);
-  padding: 4px 10px; border-radius: 999px;
+  padding: 2px 8px; border-radius: 999px;
 }
 .stat-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 10px;
 }
-.panel {
+.team-group {
   background: var(--surface-2);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 14px 16px;
+  border-radius: 12px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.team-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.team-group-title { font-size: 14px; font-weight: 700; }
+.venue-pill {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 2px 6px; border-radius: 6px;
+  background: var(--surface-3); color: var(--muted);
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 9px;
 }
 .panel-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  gap: 6px;
+  margin-bottom: 4px;
 }
-.panel-title { font-size: 14px; font-weight: 700; }
-.panel-sub { font-size: 12px; color: var(--muted); }
+.panel-title { font-size: 12px; font-weight: 700; }
+.panel-sub { font-size: 10.5px; color: var(--muted); }
 .exp-pill {
-  font-size: 12px; font-weight: 700;
-  padding: 3px 9px; border-radius: 999px;
+  font-size: 11px; font-weight: 700;
+  padding: 2px 7px; border-radius: 999px;
   background: var(--accent-soft); color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
 }
+.last5-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 9px;
+}
+.last5-title {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted); margin-bottom: 5px;
+}
+.last5-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.last5-col-head {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--accent-ink);
+  border-bottom: 1px solid var(--border); padding-bottom: 2px; margin-bottom: 3px;
+}
+.last5-list {
+  list-style: none; margin: 0; padding: 0;
+  font-size: 11.5px; line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.last5-list li {
+  display: flex; gap: 4px; align-items: baseline;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.last5-val { font-weight: 700; min-width: 18px; display: inline-block; text-align: right; color: var(--ink); }
+.last5-opp { color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
 .table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
 th, td {
-  padding: 9px 8px;
+  padding: 4px 5px;
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: middle;
 }
 tr:last-child td { border-bottom: none; }
 th {
-  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  font-size: 9.5px; font-weight: 600; text-transform: uppercase;
   letter-spacing: 0.04em; color: var(--muted);
 }
 .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 tr.strong td { background: var(--good-bg); color: var(--good-ink); font-weight: 600; }
-tr.strong td:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
-tr.strong td:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+tr.strong td:first-child { border-top-left-radius: 6px; border-bottom-left-radius: 6px; }
+tr.strong td:last-child { border-top-right-radius: 6px; border-bottom-right-radius: 6px; }
 .bt-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
 }
 .empty {
   text-align: center;
-  padding: 28px 16px;
+  padding: 18px 12px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 .hidden { display: none !important; }
 details.match-card { padding: 0; overflow: hidden; }
 details.match-card > summary {
   list-style: none;
   cursor: pointer;
-  padding: 18px 22px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   user-select: none;
   transition: background 0.15s ease;
 }
 details.match-card > summary::-webkit-details-marker { display: none; }
 details.match-card > summary:hover { background: var(--surface-2); }
-.sum-left { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.sum-right { display: flex; align-items: center; gap: 10px; flex: none; }
+.sum-left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.sum-right { display: flex; align-items: center; gap: 8px; flex: none; }
 .chev {
-  width: 24px; height: 24px; border-radius: 999px;
+  width: 22px; height: 22px; border-radius: 999px;
   display: inline-flex; align-items: center; justify-content: center;
   background: var(--surface-2); border: 1px solid var(--border);
-  color: var(--muted); font-size: 12px;
+  color: var(--muted); font-size: 11px;
   transition: transform 0.2s ease;
 }
 details.match-card[open] .chev { transform: rotate(180deg); color: var(--accent-ink); background: var(--accent-soft); border-color: transparent; }
-.match-body { padding: 0 22px 22px; border-top: 1px solid var(--border); padding-top: 16px; }
+.match-body { padding: 10px 12px 12px; border-top: 1px solid var(--border); }
 .role-tag {
   font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
   padding: 2px 6px; border-radius: 6px; margin-left: 6px;
@@ -445,19 +557,19 @@ details.match-card[open] .chev { transform: rotate(180deg); color: var(--accent-
 .bet-ctrl {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   justify-content: flex-end;
   flex-wrap: nowrap;
 }
 .odds-in {
-  width: 62px;
-  padding: 5px 7px;
-  border-radius: 10px;
+  width: 52px;
+  padding: 3px 5px;
+  border-radius: 8px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 12px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
   text-align: right;
   outline: none;
@@ -469,10 +581,10 @@ details.match-card[open] .chev { transform: rotate(180deg); color: var(--accent-
   background: var(--accent);
   color: #ffffff;
   font: inherit;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
-  padding: 6px 10px;
-  border-radius: 10px;
+  padding: 4px 8px;
+  border-radius: 8px;
   cursor: pointer;
   white-space: nowrap;
   transition: opacity 0.15s ease, background 0.15s ease;
@@ -482,13 +594,13 @@ details.match-card[open] .chev { transform: rotate(180deg); color: var(--accent-
 .log-btn:disabled { opacity: 0.5; cursor: wait; }
 .log-btn.saved { background: var(--good-ink); color: #ffffff; }
 .edge-pill {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 8px;
+  padding: 2px 4px;
+  border-radius: 6px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  min-width: 44px;
+  min-width: 38px;
   text-align: center;
 }
 .edge-pos { background: var(--good-bg); color: var(--good-ink); }
@@ -556,13 +668,13 @@ footer {
   color: var(--muted);
 }
 @media (max-width: 600px) {
-  .wrap { padding: 14px 12px 36px; }
-  .appbar { padding: 14px 16px; border-radius: 18px; }
-  .card { padding: 16px; border-radius: 18px; }
-  details.match-card > summary { padding: 14px 16px; }
-  .match-body { padding: 12px 16px 16px; }
-  h1 { font-size: 19px; }
-  .odds-in { width: 56px; }
+  .wrap { padding: 10px 8px 28px; }
+  .appbar { padding: 12px 14px; border-radius: 14px; }
+  .card { padding: 12px; border-radius: 14px; }
+  details.match-card > summary { padding: 11px 12px; }
+  .match-body { padding: 8px 10px 10px; }
+  h1 { font-size: 18px; }
+  .odds-in { width: 48px; }
 }
 """
 
@@ -927,7 +1039,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) 
         f"<div class='kpi'><div class='kpi-label'>Upcoming Matches</div>"
         f"<div class='kpi-val'>{len(fixtures)}</div><div class='kpi-sub'>Next 3 days</div></div>"
         f"<div class='kpi'><div class='kpi-label'>Strong Over Picks</div>"
-        f"<div class='kpi-val'>{len(strong_rows)}</div><div class='kpi-sub'>Model &ge;65% + form &ge;60%</div></div>"
+        f"<div class='kpi-val'>{len(strong_rows)}</div><div class='kpi-sub'>Fair &ge;{MIN_STRONG_FAIR:.2f} &middot; Prob &ge;65% &middot; form &ge;60%</div></div>"
         f"<div class='kpi'><div class='kpi-label'>Shots &gt;11.5 Bias</div>"
         f"<div class='kpi-val'>{sh_err_txt}</div><div class='kpi-sub'>Walk-forward (2025+)</div></div>"
         f"<div class='kpi'><div class='kpi-label'>SOT &gt;3.5 Bias</div>"
@@ -969,41 +1081,43 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) 
         chips_html = f"<nav class='chips' aria-label='Filter by league'>{''.join(btns)}</nav>"
 
     top_html = ""
-    if strong_rows:
-        trs = "".join(
-            f"<tr data-match-league='{escape(fx['league'])}'>"
-            f"<td><b>{escape(pick)}</b><div class='sub'>{escape(match)} &middot; {escape(fx['league_name'])} &middot; {escape(fx['date_label'])} {escape(fx['kickoff'])}</div></td>"
-            f"<td class='num'>{row['prob']*100:.1f}%</td>"
-            f"<td class='num'><b>{row['fair']:.2f}</b></td>"
-            f"<td class='num'>{row['team_rec']['hits']}/{row['team_rec']['n']} &middot; {row['opp_rec']['hits']}/{row['opp_rec']['n']}</td>"
-            f"<td class='num'>{_bet_ctrl(fx, side, team, stat, row)}</td></tr>"
-            for _, fx, side, team, stat, row, match, pick in strong_rows[:25]
-        )
-        top_html = (
-            "<section class='card'>"
-            "<div class='card-head'><div><h2>Strong Over Candidates</h2>"
-            "<p class='sub'>Model &ge;65% AND both team (for) and opponent (allowed) cleared the line in &ge;60% of last 10. "
-            "Type your bookmaker odds to see live Edge % and tap <b>Log</b> to record it.</p></div>"
-            "<span class='badge'>Over only</span></div>"
-            f"<div class='table-wrap'><table><tr><th>Pick</th><th class='num'>Prob</th>"
-            f"<th class='num'>Fair</th><th class='num'>For / Opp</th><th class='num'>Book odds &middot; Edge</th></tr>{trs}</table></div>"
-            "</section>"
-        )
+
+    def _fx_rank(fx: dict):
+        s_probs = [
+            r["prob"] for st in ("shots", "sot") for sd in ("home", "away")
+            for r in fx["markets"][st][sd]["ladder"] if r.get("strong")
+        ]
+        if s_probs:
+            return (0, -max(s_probs), -len(s_probs), fx.get("date", ""), fx.get("kickoff", ""), fx.get("home", ""))
+        all_probs = [
+            r["prob"] for st in ("shots", "sot") for sd in ("home", "away")
+            for r in fx["markets"][st][sd]["ladder"]
+            if r.get("fair", 0) >= MIN_STRONG_FAIR
+        ]
+        best_any = max(all_probs) if all_probs else 0.0
+        return (1, -best_any, 0, fx.get("date", ""), fx.get("kickoff", ""), fx.get("home", ""))
+
+    sorted_fixtures = sorted(fixtures, key=_fx_rank)
 
     cards = []
-    for fx in fixtures:
-        n_strong = sum(
-            1 for st in ("shots", "sot") for sd in ("home", "away")
+    for fx in sorted_fixtures:
+        strong_probs = [
+            r["prob"] for st in ("shots", "sot") for sd in ("home", "away")
             for r in fx["markets"][st][sd]["ladder"] if r.get("strong")
-        )
+        ]
+        n_strong = len(strong_probs)
+        best_prob = max(strong_probs) if strong_probs else None
         blocks = []
-        for stat, title in (("shots", "Shots (2 lines)"), ("sot", "SOT (3 lines)")):
-            for side in ("home", "away"):
+        last5_map = fx.get("last5") or {}
+        for side, venue_label in (("home", "Home"), ("away", "Away")):
+            team_name = fx["markets"]["shots"][side]["team"]
+            stat_panels = []
+            for stat, title in (("shots", "Shots"), ("sot", "SOT")):
                 sd = fx["markets"][stat][side]
                 trs = "".join(
                     f"<tr class='{'strong' if r['strong'] else ''}'>"
                     f"<td><b>{escape(r.get('plus') or ('Over %g' % r['line']))}</b>"
-                    f"<span class='line-sub'>(Over {r['line']:g})</span>"
+                    f"<span class='line-sub'>(O{r['line']:g})</span>"
                     f"{'<span class=role-tag>main</span>' if r.get('role') == 'main' else ''}</td>"
                     f"<td class='num'>{r['prob']*100:.1f}%</td>"
                     f"<td class='num'><b>{r['fair']:.2f}</b></td>"
@@ -1012,17 +1126,47 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) 
                     f"<td class='num'>{_bet_ctrl(fx, side, sd['team'], stat, r)}</td></tr>"
                     for r in sd["ladder"]
                 )
-                blocks.append(
+                stat_panels.append(
                     f"<div class='panel'>"
-                    f"<div class='panel-head'><div><div class='panel-title'>{escape(sd['team'])}</div>"
-                    f"<div class='panel-sub'>{title}</div></div>"
+                    f"<div class='panel-head'><div class='panel-title'>{title}</div>"
                     f"<span class='exp-pill'>exp {sd['expected']:.1f}</span></div>"
                     f"<div class='table-wrap'><table><tr><th>Line</th><th class='num'>Prob</th>"
                     f"<th class='num'>Fair</th><th class='num'>For</th><th class='num'>Opp</th>"
-                    f"<th class='num'>Book odds &middot; Edge</th></tr>"
+                    f"<th class='num'>Book &middot; Edge</th></tr>"
                     f"{trs}</table></div></div>"
                 )
-        sc_badge = (f"<span class='strong-count'>{n_strong} strong</span>" if n_strong else "")
+            recent = last5_map.get(side) or []
+            if recent:
+                sh_li = "".join(
+                    f"<li><span class='last5-val'>{'—' if g.get('shots') is None else g['shots']}</span>"
+                    f"<span class='last5-opp'>vs {escape(g['opp'])}</span></li>"
+                    for g in recent
+                )
+                sot_li = "".join(
+                    f"<li><span class='last5-val'>{'—' if g.get('sot') is None else g['sot']}</span>"
+                    f"<span class='last5-opp'>vs {escape(g['opp'])}</span></li>"
+                    for g in recent
+                )
+                last5_html = (
+                    f"<div class='last5-box'>"
+                    f"<div class='last5-title'>Last {len(recent)} {venue_label} (latest &rarr; oldest)</div>"
+                    f"<div class='last5-grid'>"
+                    f"<div><div class='last5-col-head'>Shots</div><ul class='last5-list'>{sh_li}</ul></div>"
+                    f"<div><div class='last5-col-head'>SOT</div><ul class='last5-list'>{sot_li}</ul></div>"
+                    f"</div></div>"
+                )
+            else:
+                last5_html = ""
+            blocks.append(
+                f"<div class='team-group'>"
+                f"<div class='team-group-head'><span class='team-group-title'>{escape(team_name)}</span>"
+                f"<span class='venue-pill'>{venue_label}</span></div>"
+                f"{''.join(stat_panels)}{last5_html}</div>"
+            )
+        sc_badge = (
+            f"<span class='strong-count'>Best {best_prob*100:.0f}% &middot; {n_strong} strong</span>"
+            if n_strong else ""
+        )
         cards.append(
             f"<details class='card match-card' data-match-league='{escape(fx['league'])}'>"
             f"<summary><div class='sum-left'><h3>{escape(fx['home'])} vs {escape(fx['away'])}</h3>"

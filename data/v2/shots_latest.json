@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T15:29:58.529045+00:00",
+ "generated_at": "2026-12-30T17:54:38.030922+00:00",
  "fixtures": [
   {
    "league": "epl",
@@ -11,17 +11,83 @@
    "away": "Brentford",
    "home_raw": "Coventry",
    "away_raw": "Brentford",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-27",
+      "opp": "Chelsea",
+      "shots": 11,
+      "sot": 4
+     },
+     {
+      "date": "2026-12-13",
+      "opp": "Aston Villa",
+      "shots": 14,
+      "sot": 0
+     },
+     {
+      "date": "2026-12-01",
+      "opp": "Ipswich",
+      "shots": 21,
+      "sot": 8
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "Crystal Palace",
+      "shots": 11,
+      "sot": 7
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Sunderland",
+      "shots": 12,
+      "sot": 4
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-26",
+      "opp": "Ipswich",
+      "shots": 13,
+      "sot": 1
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "Fulham",
+      "shots": 13,
+      "sot": 4
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "Man United",
+      "shots": 12,
+      "sot": 4
+     },
+     {
+      "date": "2026-11-08",
+      "opp": "Brighton",
+      "shots": 5,
+      "sot": 0
+     },
+     {
+      "date": "2026-10-25",
+      "opp": "Hull",
+      "shots": 14,
+      "sot": 6
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0226,
      "home": {
       "team": "Coventry",
-      "expected": 14.94,
+      "expected": 14.84,
       "ladder": [
        {
         "line": 12.5,
-        "prob": 0.6934,
-        "fair": 1.44,
+        "prob": 0.6846,
+        "fair": 1.46,
         "plus": "13+",
         "role": "alt",
         "team_rec": {
@@ -38,8 +104,8 @@
        },
        {
         "line": 14.5,
-        "prob": 0.5148,
-        "fair": 1.94,
+        "prob": 0.5057,
+        "fair": 1.98,
         "plus": "15+",
         "role": "main",
         "team_rec": {
@@ -58,12 +124,12 @@
      },
      "away": {
       "team": "Brentford",
-      "expected": 14.79,
+      "expected": 14.7,
       "ladder": [
        {
         "line": 12.5,
-        "prob": 0.6822,
-        "fair": 1.47,
+        "prob": 0.6732,
+        "fair": 1.49,
         "plus": "13+",
         "role": "alt",
         "team_rec": {
@@ -80,8 +146,8 @@
        },
        {
         "line": 14.5,
-        "prob": 0.5018,
-        "fair": 1.99,
+        "prob": 0.4926,
+        "fair": 2.03,
         "plus": "15+",
         "role": "main",
         "team_rec": {
@@ -103,12 +169,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Coventry",
-      "expected": 4.57,
+      "expected": 4.65,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.6686,
-        "fair": 1.5,
+        "prob": 0.6818,
+        "fair": 1.47,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -125,28 +191,10 @@
        },
        {
         "line": 4.5,
-        "prob": 0.4802,
-        "fair": 2.08,
+        "prob": 0.4955,
+        "fair": 2.02,
         "plus": "5+",
         "role": "main",
-        "team_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 4.1
-        },
-        "opp_rec": {
-         "hits": 6,
-         "n": 10,
-         "avg": 5.0
-        },
-        "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.3082,
-        "fair": 3.24,
-        "plus": "6+",
-        "role": "high",
         "team_rec": {
          "hits": 3,
          "n": 10,
@@ -163,32 +211,14 @@
      },
      "away": {
       "team": "Brentford",
-      "expected": 4.37,
+      "expected": 4.53,
       "ladder": [
        {
-        "line": 2.5,
-        "prob": 0.8109,
-        "fair": 1.23,
-        "plus": "3+",
-        "role": "low",
-        "team_rec": {
-         "hits": 7,
-         "n": 10,
-         "avg": 3.4
-        },
-        "opp_rec": {
-         "hits": 8,
-         "n": 10,
-         "avg": 5.5
-        },
-        "strong": true
-       },
-       {
         "line": 3.5,
-        "prob": 0.6347,
-        "fair": 1.58,
+        "prob": 0.6626,
+        "fair": 1.51,
         "plus": "4+",
-        "role": "main",
+        "role": "low",
         "team_rec": {
          "hits": 6,
          "n": 10,
@@ -199,14 +229,14 @@
          "n": 10,
          "avg": 5.5
         },
-        "strong": false
+        "strong": true
        },
        {
         "line": 4.5,
-        "prob": 0.4425,
-        "fair": 2.26,
+        "prob": 0.4734,
+        "fair": 2.11,
         "plus": "5+",
-        "role": "high",
+        "role": "main",
         "team_rec": {
          "hits": 2,
          "n": 10,
@@ -234,17 +264,83 @@
    "away": "Bournemouth",
    "home_raw": "Crystal Palace",
    "away_raw": "Bournemouth",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-27",
+      "opp": "Arsenal",
+      "shots": 6,
+      "sot": 1
+     },
+     {
+      "date": "2026-12-13",
+      "opp": "Man United",
+      "shots": 9,
+      "sot": 4
+     },
+     {
+      "date": "2026-11-29",
+      "opp": "Hull",
+      "shots": 9,
+      "sot": 4
+     },
+     {
+      "date": "2026-11-08",
+      "opp": "Liverpool",
+      "shots": 19,
+      "sot": 7
+     },
+     {
+      "date": "2026-10-25",
+      "opp": "Newcastle",
+      "shots": 17,
+      "sot": 4
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-26",
+      "opp": "Tottenham",
+      "shots": 11,
+      "sot": 3
+     },
+     {
+      "date": "2026-12-13",
+      "opp": "Arsenal",
+      "shots": 18,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-29",
+      "opp": "Fulham",
+      "shots": 11,
+      "sot": 6
+     },
+     {
+      "date": "2026-11-08",
+      "opp": "Ipswich",
+      "shots": 15,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-25",
+      "opp": "Man United",
+      "shots": 10,
+      "sot": 4
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0226,
      "home": {
       "team": "Crystal Palace",
-      "expected": 11.09,
+      "expected": 11.34,
       "ladder": [
        {
         "line": 8.5,
-        "prob": 0.7473,
-        "fair": 1.34,
+        "prob": 0.7655,
+        "fair": 1.31,
         "plus": "9+",
         "role": "alt",
         "team_rec": {
@@ -261,8 +357,8 @@
        },
        {
         "line": 10.5,
-        "prob": 0.5375,
-        "fair": 1.86,
+        "prob": 0.5625,
+        "fair": 1.78,
         "plus": "11+",
         "role": "main",
         "team_rec": {
@@ -281,12 +377,12 @@
      },
      "away": {
       "team": "Bournemouth",
-      "expected": 15.28,
+      "expected": 15.11,
       "ladder": [
        {
         "line": 12.5,
-        "prob": 0.719,
-        "fair": 1.39,
+        "prob": 0.705,
+        "fair": 1.42,
         "plus": "13+",
         "role": "alt",
         "team_rec": {
@@ -303,8 +399,8 @@
        },
        {
         "line": 14.5,
-        "prob": 0.5452,
-        "fair": 1.83,
+        "prob": 0.5296,
+        "fair": 1.89,
         "plus": "15+",
         "role": "main",
         "team_rec": {
@@ -326,12 +422,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Crystal Palace",
-      "expected": 4.01,
+      "expected": 3.87,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7636,
-        "fair": 1.31,
+        "prob": 0.7429,
+        "fair": 1.35,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -348,8 +444,8 @@
        },
        {
         "line": 3.5,
-        "prob": 0.5688,
-        "fair": 1.76,
+        "prob": 0.5416,
+        "fair": 1.85,
         "plus": "4+",
         "role": "main",
         "team_rec": {
@@ -363,35 +459,17 @@
          "avg": 3.4
         },
         "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.3734,
-        "fair": 2.68,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 3.6
-        },
-        "opp_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 3.4
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Bournemouth",
-      "expected": 5.24,
+      "expected": 5.17,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.7672,
-        "fair": 1.3,
+        "prob": 0.7576,
+        "fair": 1.32,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -408,8 +486,8 @@
        },
        {
         "line": 4.5,
-        "prob": 0.6007,
-        "fair": 1.66,
+        "prob": 0.5883,
+        "fair": 1.7,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -419,24 +497,6 @@
         },
         "opp_rec": {
          "hits": 9,
-         "n": 10,
-         "avg": 6.8
-        },
-        "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.4262,
-        "fair": 2.35,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 5.2
-        },
-        "opp_rec": {
-         "hits": 7,
          "n": 10,
          "avg": 6.8
         },
@@ -457,16 +517,82 @@
    "away": "Arsenal",
    "home_raw": "Fulham",
    "away_raw": "Arsenal",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-26",
+      "opp": "Brighton",
+      "shots": 4,
+      "sot": 3
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "Brentford",
+      "shots": 22,
+      "sot": 7
+     },
+     {
+      "date": "2026-11-29",
+      "opp": "Bournemouth",
+      "shots": 8,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-07",
+      "opp": "Newcastle",
+      "shots": 11,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-17",
+      "opp": "Hull",
+      "shots": 18,
+      "sot": 6
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-27",
+      "opp": "Crystal Palace",
+      "shots": 9,
+      "sot": 7
+     },
+     {
+      "date": "2026-12-06",
+      "opp": "Tottenham",
+      "shots": 10,
+      "sot": 4
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "Brentford",
+      "shots": 17,
+      "sot": 6
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "Newcastle",
+      "shots": 13,
+      "sot": 4
+     },
+     {
+      "date": "2026-11-01",
+      "opp": "Liverpool",
+      "shots": 10,
+      "sot": 3
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0226,
      "home": {
       "team": "Fulham",
-      "expected": 11.43,
+      "expected": 11.5,
       "ladder": [
        {
         "line": 8.5,
-        "prob": 0.774,
+        "prob": 0.7778,
         "fair": 1.29,
         "plus": "9+",
         "role": "alt",
@@ -480,12 +606,12 @@
          "n": 10,
          "avg": 12.5
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 10.5,
-        "prob": 0.5727,
-        "fair": 1.75,
+        "prob": 0.579,
+        "fair": 1.73,
         "plus": "11+",
         "role": "main",
         "team_rec": {
@@ -504,16 +630,16 @@
      },
      "away": {
       "team": "Arsenal",
-      "expected": 12.47,
+      "expected": 12.67,
       "ladder": [
        {
-        "line": 9.5,
-        "prob": 0.7642,
-        "fair": 1.31,
-        "plus": "10+",
+        "line": 10.5,
+        "prob": 0.6885,
+        "fair": 1.45,
+        "plus": "11+",
         "role": "alt",
         "team_rec": {
-         "hits": 9,
+         "hits": 7,
          "n": 10,
          "avg": 13.7
         },
@@ -525,10 +651,10 @@
         "strong": true
        },
        {
-        "line": 11.5,
-        "prob": 0.5724,
-        "fair": 1.75,
-        "plus": "12+",
+        "line": 12.5,
+        "prob": 0.491,
+        "fair": 2.04,
+        "plus": "13+",
         "role": "main",
         "team_rec": {
          "hits": 6,
@@ -536,7 +662,7 @@
          "avg": 13.7
         },
         "opp_rec": {
-         "hits": 8,
+         "hits": 7,
          "n": 10,
          "avg": 14.5
         },
@@ -549,12 +675,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Fulham",
-      "expected": 3.05,
+      "expected": 3.27,
       "ladder": [
        {
         "line": 1.5,
-        "prob": 0.8076,
-        "fair": 1.24,
+        "prob": 0.8379,
+        "fair": 1.19,
         "plus": "2+",
         "role": "low",
         "team_rec": {
@@ -567,12 +693,12 @@
          "n": 10,
          "avg": 3.1
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 2.5,
-        "prob": 0.587,
-        "fair": 1.7,
+        "prob": 0.6348,
+        "fair": 1.58,
         "plus": "3+",
         "role": "main",
         "team_rec": {
@@ -586,37 +712,37 @@
          "avg": 3.1
         },
         "strong": false
-       },
-       {
-        "line": 3.5,
-        "prob": 0.3631,
-        "fair": 2.75,
-        "plus": "4+",
-        "role": "high",
-        "team_rec": {
-         "hits": 5,
-         "n": 10,
-         "avg": 4.0
-        },
-        "opp_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 3.1
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Arsenal",
-      "expected": 4.53,
+      "expected": 4.4,
       "ladder": [
        {
-        "line": 3.5,
-        "prob": 0.6626,
-        "fair": 1.51,
-        "plus": "4+",
+        "line": 2.5,
+        "prob": 0.8145,
+        "fair": 1.23,
+        "plus": "3+",
         "role": "low",
+        "team_rec": {
+         "hits": 10,
+         "n": 10,
+         "avg": 5.7
+        },
+        "opp_rec": {
+         "hits": 8,
+         "n": 10,
+         "avg": 4.5
+        },
+        "strong": false
+       },
+       {
+        "line": 3.5,
+        "prob": 0.64,
+        "fair": 1.56,
+        "plus": "4+",
+        "role": "main",
         "team_rec": {
          "hits": 9,
          "n": 10,
@@ -624,42 +750,6 @@
         },
         "opp_rec": {
          "hits": 6,
-         "n": 10,
-         "avg": 4.5
-        },
-        "strong": true
-       },
-       {
-        "line": 4.5,
-        "prob": 0.4734,
-        "fair": 2.11,
-        "plus": "5+",
-        "role": "main",
-        "team_rec": {
-         "hits": 6,
-         "n": 10,
-         "avg": 5.7
-        },
-        "opp_rec": {
-         "hits": 5,
-         "n": 10,
-         "avg": 4.5
-        },
-        "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.3021,
-        "fair": 3.31,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 5,
-         "n": 10,
-         "avg": 5.7
-        },
-        "opp_rec": {
-         "hits": 4,
          "n": 10,
          "avg": 4.5
         },
@@ -680,17 +770,83 @@
    "away": "Sunderland",
    "home_raw": "Man United",
    "away_raw": "Sunderland",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-27",
+      "opp": "Nottingham Forest",
+      "shots": 16,
+      "sot": 3
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Coventry",
+      "shots": 25,
+      "sot": 10
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "Brentford",
+      "shots": 25,
+      "sot": 8
+     },
+     {
+      "date": "2026-11-08",
+      "opp": "Aston Villa",
+      "shots": 26,
+      "sot": 9
+     },
+     {
+      "date": "2026-10-25",
+      "opp": "Bournemouth",
+      "shots": 17,
+      "sot": 5
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-26",
+      "opp": "Everton",
+      "shots": 11,
+      "sot": 5
+     },
+     {
+      "date": "2026-12-06",
+      "opp": "Newcastle",
+      "shots": 5,
+      "sot": 3
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "Liverpool",
+      "shots": 10,
+      "sot": 2
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "Aston Villa",
+      "shots": 7,
+      "sot": 1
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Coventry",
+      "shots": 17,
+      "sot": 2
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0226,
      "home": {
       "team": "Man United",
-      "expected": 20.72,
+      "expected": 20.54,
       "ladder": [
        {
         "line": 18.5,
-        "prob": 0.6396,
-        "fair": 1.56,
+        "prob": 0.6255,
+        "fair": 1.6,
         "plus": "19+",
         "role": "alt",
         "team_rec": {
@@ -707,8 +863,8 @@
        },
        {
         "line": 20.5,
-        "prob": 0.4931,
-        "fair": 2.03,
+        "prob": 0.4791,
+        "fair": 2.09,
         "plus": "21+",
         "role": "main",
         "team_rec": {
@@ -727,12 +883,12 @@
      },
      "away": {
       "team": "Sunderland",
-      "expected": 9.78,
+      "expected": 9.86,
       "ladder": [
        {
         "line": 7.5,
-        "prob": 0.734,
-        "fair": 1.36,
+        "prob": 0.7399,
+        "fair": 1.35,
         "plus": "8+",
         "role": "alt",
         "team_rec": {
@@ -749,8 +905,8 @@
        },
        {
         "line": 9.5,
-        "prob": 0.5051,
-        "fair": 1.98,
+        "prob": 0.5138,
+        "fair": 1.95,
         "plus": "10+",
         "role": "main",
         "team_rec": {
@@ -772,12 +928,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Man United",
-      "expected": 5.81,
+      "expected": 6.05,
       "ladder": [
        {
         "line": 4.5,
-        "prob": 0.6885,
-        "fair": 1.45,
+        "prob": 0.7209,
+        "fair": 1.39,
         "plus": "5+",
         "role": "low",
         "team_rec": {
@@ -794,30 +950,12 @@
        },
        {
         "line": 5.5,
-        "prob": 0.5231,
-        "fair": 1.91,
+        "prob": 0.5615,
+        "fair": 1.78,
         "plus": "6+",
         "role": "main",
         "team_rec": {
          "hits": 5,
-         "n": 10,
-         "avg": 6.0
-        },
-        "opp_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 4.5
-        },
-        "strong": false
-       },
-       {
-        "line": 6.5,
-        "prob": 0.363,
-        "fair": 2.75,
-        "plus": "7+",
-        "role": "high",
-        "team_rec": {
-         "hits": 4,
          "n": 10,
          "avg": 6.0
         },
@@ -832,11 +970,11 @@
      },
      "away": {
       "team": "Sunderland",
-      "expected": 3.34,
+      "expected": 3.33,
       "ladder": [
        {
         "line": 1.5,
-        "prob": 0.8457,
+        "prob": 0.845,
         "fair": 1.18,
         "plus": "2+",
         "role": "low",
@@ -850,34 +988,16 @@
          "n": 10,
          "avg": 6.0
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 2.5,
-        "prob": 0.6477,
-        "fair": 1.54,
+        "prob": 0.6465,
+        "fair": 1.55,
         "plus": "3+",
         "role": "main",
         "team_rec": {
          "hits": 5,
-         "n": 10,
-         "avg": 2.8
-        },
-        "opp_rec": {
-         "hits": 10,
-         "n": 10,
-         "avg": 6.0
-        },
-        "strong": false
-       },
-       {
-        "line": 3.5,
-        "prob": 0.4276,
-        "fair": 2.34,
-        "plus": "4+",
-        "role": "high",
-        "team_rec": {
-         "hits": 3,
          "n": 10,
          "avg": 2.8
         },
@@ -903,17 +1023,83 @@
    "away": "Nottingham Forest",
    "home_raw": "Newcastle",
    "away_raw": "Nott'm Forest",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-26",
+      "opp": "Man City",
+      "shots": 12,
+      "sot": 5
+     },
+     {
+      "date": "2026-12-06",
+      "opp": "Sunderland",
+      "shots": 20,
+      "sot": 4
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "Man United",
+      "shots": 12,
+      "sot": 5
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "Arsenal",
+      "shots": 12,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-02",
+      "opp": "Everton",
+      "shots": 17,
+      "sot": 2
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-27",
+      "opp": "Man United",
+      "shots": 13,
+      "sot": 4
+     },
+     {
+      "date": "2026-12-13",
+      "opp": "Sunderland",
+      "shots": 13,
+      "sot": 5
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "Hull",
+      "shots": 12,
+      "sot": 4
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "Bournemouth",
+      "shots": 18,
+      "sot": 1
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Brentford",
+      "shots": 15,
+      "sot": 1
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0226,
      "home": {
       "team": "Newcastle",
-      "expected": 13.99,
+      "expected": 14.16,
       "ladder": [
        {
         "line": 11.5,
-        "prob": 0.7063,
-        "fair": 1.42,
+        "prob": 0.7177,
+        "fair": 1.39,
         "plus": "12+",
         "role": "alt",
         "team_rec": {
@@ -930,8 +1116,8 @@
        },
        {
         "line": 13.5,
-        "prob": 0.5211,
-        "fair": 1.92,
+        "prob": 0.5359,
+        "fair": 1.87,
         "plus": "14+",
         "role": "main",
         "team_rec": {
@@ -950,12 +1136,12 @@
      },
      "away": {
       "team": "Nottingham Forest",
-      "expected": 13.81,
+      "expected": 13.59,
       "ladder": [
        {
         "line": 11.5,
-        "prob": 0.6918,
-        "fair": 1.45,
+        "prob": 0.6723,
+        "fair": 1.49,
         "plus": "12+",
         "role": "alt",
         "team_rec": {
@@ -972,8 +1158,8 @@
        },
        {
         "line": 13.5,
-        "prob": 0.5039,
-        "fair": 1.98,
+        "prob": 0.4826,
+        "fair": 2.07,
         "plus": "14+",
         "role": "main",
         "team_rec": {
@@ -995,12 +1181,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Newcastle",
-      "expected": 4.46,
+      "expected": 4.47,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.822,
-        "fair": 1.22,
+        "prob": 0.8235,
+        "fair": 1.21,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -1013,12 +1199,12 @@
          "n": 10,
          "avg": 3.4
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 3.5,
-        "prob": 0.6512,
-        "fair": 1.54,
+        "prob": 0.6533,
+        "fair": 1.53,
         "plus": "4+",
         "role": "main",
         "team_rec": {
@@ -1032,35 +1218,17 @@
          "avg": 3.4
         },
         "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.4606,
-        "fair": 2.17,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 4.1
-        },
-        "opp_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 3.4
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Nottingham Forest",
-      "expected": 3.9,
+      "expected": 4.12,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7476,
-        "fair": 1.34,
+        "prob": 0.7794,
+        "fair": 1.28,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -1073,12 +1241,12 @@
          "n": 10,
          "avg": 4.3
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 3.5,
-        "prob": 0.5476,
-        "fair": 1.83,
+        "prob": 0.5903,
+        "fair": 1.69,
         "plus": "4+",
         "role": "main",
         "team_rec": {
@@ -1088,24 +1256,6 @@
         },
         "opp_rec": {
          "hits": 6,
-         "n": 10,
-         "avg": 4.3
-        },
-        "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.3525,
-        "fair": 2.84,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 5,
-         "n": 10,
-         "avg": 3.9
-        },
-        "opp_rec": {
-         "hits": 4,
          "n": 10,
          "avg": 4.3
         },
@@ -1126,17 +1276,83 @@
    "away": "Liverpool",
    "home_raw": "Aston Villa",
    "away_raw": "Liverpool",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-26",
+      "opp": "Leeds",
+      "shots": 19,
+      "sot": 6
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Crystal Palace",
+      "shots": 22,
+      "sot": 7
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "Everton",
+      "shots": 14,
+      "sot": 4
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "Sunderland",
+      "shots": 19,
+      "sot": 7
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Fulham",
+      "shots": 16,
+      "sot": 3
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-26",
+      "opp": "Hull",
+      "shots": 21,
+      "sot": 7
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Chelsea",
+      "shots": 9,
+      "sot": 2
+     },
+     {
+      "date": "2026-11-29",
+      "opp": "Everton",
+      "shots": 21,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-08",
+      "opp": "Crystal Palace",
+      "shots": 20,
+      "sot": 8
+     },
+     {
+      "date": "2026-10-17",
+      "opp": "Brentford",
+      "shots": 21,
+      "sot": 5
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0226,
      "home": {
       "team": "Aston Villa",
-      "expected": 15.2,
+      "expected": 15.12,
       "ladder": [
        {
         "line": 12.5,
-        "prob": 0.7128,
-        "fair": 1.4,
+        "prob": 0.7055,
+        "fair": 1.42,
         "plus": "13+",
         "role": "alt",
         "team_rec": {
@@ -1153,8 +1369,8 @@
        },
        {
         "line": 14.5,
-        "prob": 0.5378,
-        "fair": 1.86,
+        "prob": 0.5302,
+        "fair": 1.89,
         "plus": "15+",
         "role": "main",
         "team_rec": {
@@ -1173,12 +1389,12 @@
      },
      "away": {
       "team": "Liverpool",
-      "expected": 16.41,
+      "expected": 16.14,
       "ladder": [
        {
         "line": 13.5,
-        "prob": 0.7191,
-        "fair": 1.39,
+        "prob": 0.6987,
+        "fair": 1.43,
         "plus": "14+",
         "role": "alt",
         "team_rec": {
@@ -1195,8 +1411,8 @@
        },
        {
         "line": 15.5,
-        "prob": 0.5533,
-        "fair": 1.81,
+        "prob": 0.5302,
+        "fair": 1.89,
         "plus": "16+",
         "role": "main",
         "team_rec": {
@@ -1218,12 +1434,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Aston Villa",
-      "expected": 4.65,
+      "expected": 4.72,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.6817,
-        "fair": 1.47,
+        "prob": 0.6928,
+        "fair": 1.44,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -1240,28 +1456,10 @@
        },
        {
         "line": 4.5,
-        "prob": 0.4953,
-        "fair": 2.02,
+        "prob": 0.5083,
+        "fair": 1.97,
         "plus": "5+",
         "role": "main",
-        "team_rec": {
-         "hits": 6,
-         "n": 10,
-         "avg": 5.4
-        },
-        "opp_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 4.1
-        },
-        "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.3221,
-        "fair": 3.1,
-        "plus": "6+",
-        "role": "high",
         "team_rec": {
          "hits": 6,
          "n": 10,
@@ -1278,12 +1476,12 @@
      },
      "away": {
       "team": "Liverpool",
-      "expected": 4.88,
+      "expected": 5.04,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.7173,
-        "fair": 1.39,
+        "prob": 0.7411,
+        "fair": 1.35,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -1300,8 +1498,8 @@
        },
        {
         "line": 4.5,
-        "prob": 0.5377,
-        "fair": 1.86,
+        "prob": 0.5672,
+        "fair": 1.76,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -1311,24 +1509,6 @@
         },
         "opp_rec": {
          "hits": 5,
-         "n": 10,
-         "avg": 4.3
-        },
-        "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.3625,
-        "fair": 2.76,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 6,
-         "n": 10,
-         "avg": 5.6
-        },
-        "opp_rec": {
-         "hits": 2,
          "n": 10,
          "avg": 4.3
         },
@@ -1349,17 +1529,83 @@
    "away": "Chelsea",
    "home_raw": "Ipswich",
    "away_raw": "Chelsea",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-26",
+      "opp": "Brentford",
+      "shots": 11,
+      "sot": 1
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "Newcastle",
+      "shots": 13,
+      "sot": 2
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "Aston Villa",
+      "shots": 14,
+      "sot": 5
+     },
+     {
+      "date": "2026-11-08",
+      "opp": "Bournemouth",
+      "shots": 10,
+      "sot": 2
+     },
+     {
+      "date": "2026-10-23",
+      "opp": "Nottingham Forest",
+      "shots": 7,
+      "sot": 3
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-27",
+      "opp": "Coventry",
+      "shots": 13,
+      "sot": 4
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "Man City",
+      "shots": 7,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "Nottingham Forest",
+      "shots": 9,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-08",
+      "opp": "Sunderland",
+      "shots": 10,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-17",
+      "opp": "Everton",
+      "shots": 18,
+      "sot": 7
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0226,
      "home": {
       "team": "Ipswich",
-      "expected": 10.78,
+      "expected": 10.93,
       "ladder": [
        {
         "line": 8.5,
-        "prob": 0.7206,
-        "fair": 1.39,
+        "prob": 0.7324,
+        "fair": 1.37,
         "plus": "9+",
         "role": "alt",
         "team_rec": {
@@ -1376,8 +1622,8 @@
        },
        {
         "line": 10.5,
-        "prob": 0.5037,
-        "fair": 1.99,
+        "prob": 0.5195,
+        "fair": 1.92,
         "plus": "11+",
         "role": "main",
         "team_rec": {
@@ -1396,11 +1642,11 @@
      },
      "away": {
       "team": "Chelsea",
-      "expected": 15.44,
+      "expected": 15.47,
       "ladder": [
        {
         "line": 12.5,
-        "prob": 0.7302,
+        "prob": 0.7303,
         "fair": 1.37,
         "plus": "13+",
         "role": "alt",
@@ -1418,7 +1664,7 @@
        },
        {
         "line": 14.5,
-        "prob": 0.5589,
+        "prob": 0.5602,
         "fair": 1.79,
         "plus": "15+",
         "role": "main",
@@ -1441,12 +1687,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Ipswich",
-      "expected": 3.83,
+      "expected": 3.74,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7366,
-        "fair": 1.36,
+        "prob": 0.7208,
+        "fair": 1.39,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -1463,8 +1709,8 @@
        },
        {
         "line": 3.5,
-        "prob": 0.5336,
-        "fair": 1.87,
+        "prob": 0.5136,
+        "fair": 1.95,
         "plus": "4+",
         "role": "main",
         "team_rec": {
@@ -1478,37 +1724,37 @@
          "avg": 4.3
         },
         "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.3389,
-        "fair": 2.95,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 1,
-         "n": 10,
-         "avg": 2.6
-        },
-        "opp_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 4.3
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Chelsea",
-      "expected": 5.66,
+      "expected": 5.44,
       "ladder": [
        {
-        "line": 4.5,
-        "prob": 0.6669,
-        "fair": 1.5,
-        "plus": "5+",
+        "line": 3.5,
+        "prob": 0.7918,
+        "fair": 1.26,
+        "plus": "4+",
         "role": "low",
+        "team_rec": {
+         "hits": 7,
+         "n": 10,
+         "avg": 5.6
+        },
+        "opp_rec": {
+         "hits": 6,
+         "n": 10,
+         "avg": 5.3
+        },
+        "strong": false
+       },
+       {
+        "line": 4.5,
+        "prob": 0.6335,
+        "fair": 1.58,
+        "plus": "5+",
+        "role": "main",
         "team_rec": {
          "hits": 4,
          "n": 10,
@@ -1516,42 +1762,6 @@
         },
         "opp_rec": {
          "hits": 5,
-         "n": 10,
-         "avg": 5.3
-        },
-        "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.4983,
-        "fair": 2.01,
-        "plus": "6+",
-        "role": "main",
-        "team_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 5.6
-        },
-        "opp_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 5.3
-        },
-        "strong": false
-       },
-       {
-        "line": 6.5,
-        "prob": 0.3393,
-        "fair": 2.95,
-        "plus": "7+",
-        "role": "high",
-        "team_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 5.6
-        },
-        "opp_rec": {
-         "hits": 4,
          "n": 10,
          "avg": 5.3
         },
@@ -1572,17 +1782,83 @@
    "away": "Al Fayha",
    "home_raw": "Al Ettifaq",
    "away_raw": "Al Fayha",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-12",
+      "opp": "Al Hazem",
+      "shots": 10,
+      "sot": 7
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "Al Hilal",
+      "shots": 13,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-20",
+      "opp": "Al Ittihad",
+      "shots": 9,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-10",
+      "opp": "Al Khaleej",
+      "shots": 23,
+      "sot": 9
+     },
+     {
+      "date": "2026-09-08",
+      "opp": "Al Faisaly",
+      "shots": 15,
+      "sot": 5
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-10",
+      "opp": "Al Diriyah",
+      "shots": 0,
+      "sot": 0
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "Al Qadsiah",
+      "shots": 12,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-22",
+      "opp": "Al Hazem",
+      "shots": 10,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-15",
+      "opp": "Al Khaleej",
+      "shots": 10,
+      "sot": 0
+     },
+     {
+      "date": "2026-09-12",
+      "opp": "Al Shabab",
+      "shots": 5,
+      "sot": 3
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0513,
+     "alpha": 0.058,
      "home": {
       "team": "Al Ettifaq",
-      "expected": 14.26,
+      "expected": 14.1,
       "ladder": [
        {
         "line": 11.5,
-        "prob": 0.6911,
-        "fair": 1.45,
+        "prob": 0.6734,
+        "fair": 1.48,
         "plus": "12+",
         "role": "alt",
         "team_rec": {
@@ -1599,8 +1875,8 @@
        },
        {
         "line": 13.5,
-        "prob": 0.5286,
-        "fair": 1.89,
+        "prob": 0.5127,
+        "fair": 1.95,
         "plus": "14+",
         "role": "main",
         "team_rec": {
@@ -1619,12 +1895,12 @@
      },
      "away": {
       "team": "Al Fayha",
-      "expected": 11.79,
+      "expected": 11.57,
       "ladder": [
        {
         "line": 9.5,
-        "prob": 0.679,
-        "fair": 1.47,
+        "prob": 0.6558,
+        "fair": 1.52,
         "plus": "10+",
         "role": "alt",
         "team_rec": {
@@ -1641,8 +1917,8 @@
        },
        {
         "line": 11.5,
-        "prob": 0.4926,
-        "fair": 2.03,
+        "prob": 0.4706,
+        "fair": 2.12,
         "plus": "12+",
         "role": "main",
         "team_rec": {
@@ -1664,12 +1940,12 @@
      "alpha": 0.0381,
      "home": {
       "team": "Al Ettifaq",
-      "expected": 5.31,
+      "expected": 5.14,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.749,
-        "fair": 1.34,
+        "prob": 0.7279,
+        "fair": 1.37,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -1686,8 +1962,8 @@
        },
        {
         "line": 4.5,
-        "prob": 0.5922,
-        "fair": 1.69,
+        "prob": 0.5658,
+        "fair": 1.77,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -1701,35 +1977,17 @@
          "avg": 5.1
         },
         "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.4327,
-        "fair": 2.31,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 4.8
-        },
-        "opp_rec": {
-         "hits": 5,
-         "n": 10,
-         "avg": 5.1
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Al Fayha",
-      "expected": 3.93,
+      "expected": 3.97,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7305,
-        "fair": 1.37,
+        "prob": 0.737,
+        "fair": 1.36,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -1746,8 +2004,8 @@
        },
        {
         "line": 3.5,
-        "prob": 0.5395,
-        "fair": 1.85,
+        "prob": 0.5478,
+        "fair": 1.83,
         "plus": "4+",
         "role": "main",
         "team_rec": {
@@ -1757,24 +2015,6 @@
         },
         "opp_rec": {
          "hits": 7,
-         "n": 10,
-         "avg": 6.1
-        },
-        "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.3577,
-        "fair": 2.8,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 3.5
-        },
-        "opp_rec": {
-         "hits": 5,
          "n": 10,
          "avg": 6.1
         },
@@ -1795,17 +2035,83 @@
    "away": "Al Hazem",
    "home_raw": "Al Kholood",
    "away_raw": "Al Hazem",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-11",
+      "opp": "Al Hilal",
+      "shots": 7,
+      "sot": 2
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "Al Khaleej",
+      "shots": 17,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-24",
+      "opp": "Al Ettifaq",
+      "shots": 19,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-09",
+      "opp": "Al Qadsiah",
+      "shots": 14,
+      "sot": 4
+     },
+     {
+      "date": "2026-09-09",
+      "opp": "Al Shabab",
+      "shots": 14,
+      "sot": 5
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-12",
+      "opp": "Al Ettifaq",
+      "shots": 9,
+      "sot": 4
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Al Riyadh",
+      "shots": 8,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-29",
+      "opp": "Al Khaleej",
+      "shots": 12,
+      "sot": 2
+     },
+     {
+      "date": "2026-10-19",
+      "opp": "Al Hilal",
+      "shots": 5,
+      "sot": 2
+     },
+     {
+      "date": "2026-09-11",
+      "opp": "Al Ahli",
+      "shots": 18,
+      "sot": 3
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0513,
+     "alpha": 0.058,
      "home": {
       "team": "Al Kholood",
-      "expected": 12.73,
+      "expected": 12.66,
       "ladder": [
        {
         "line": 10.5,
-        "prob": 0.6632,
-        "fair": 1.51,
+        "prob": 0.6524,
+        "fair": 1.53,
         "plus": "11+",
         "role": "alt",
         "team_rec": {
@@ -1822,8 +2128,8 @@
        },
        {
         "line": 12.5,
-        "prob": 0.4861,
-        "fair": 2.06,
+        "prob": 0.4786,
+        "fair": 2.09,
         "plus": "13+",
         "role": "main",
         "team_rec": {
@@ -1842,12 +2148,12 @@
      },
      "away": {
       "team": "Al Hazem",
-      "expected": 10.66,
+      "expected": 10.62,
       "ladder": [
        {
         "line": 8.5,
-        "prob": 0.6805,
-        "fair": 1.47,
+        "prob": 0.672,
+        "fair": 1.49,
         "plus": "9+",
         "role": "alt",
         "team_rec": {
@@ -1864,8 +2170,8 @@
        },
        {
         "line": 10.5,
-        "prob": 0.4808,
-        "fair": 2.08,
+        "prob": 0.4756,
+        "fair": 2.1,
         "plus": "11+",
         "role": "main",
         "team_rec": {
@@ -1887,12 +2193,12 @@
      "alpha": 0.0381,
      "home": {
       "team": "Al Kholood",
-      "expected": 4.79,
+      "expected": 4.64,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.6817,
-        "fair": 1.47,
+        "prob": 0.6588,
+        "fair": 1.52,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -1909,8 +2215,8 @@
        },
        {
         "line": 4.5,
-        "prob": 0.5102,
-        "fair": 1.96,
+        "prob": 0.4839,
+        "fair": 2.07,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -1924,35 +2230,17 @@
          "avg": 6.2
         },
         "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.3501,
-        "fair": 2.86,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 1,
-         "n": 10,
-         "avg": 4.2
-        },
-        "opp_rec": {
-         "hits": 5,
-         "n": 10,
-         "avg": 6.2
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Al Hazem",
-      "expected": 3.81,
+      "expected": 3.77,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7133,
-        "fair": 1.4,
+        "prob": 0.7074,
+        "fair": 1.41,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -1969,30 +2257,12 @@
        },
        {
         "line": 3.5,
-        "prob": 0.5179,
-        "fair": 1.93,
+        "prob": 0.5107,
+        "fair": 1.96,
         "plus": "4+",
         "role": "main",
         "team_rec": {
          "hits": 4,
-         "n": 10,
-         "avg": 3.4
-        },
-        "opp_rec": {
-         "hits": 7,
-         "n": 10,
-         "avg": 5.8
-        },
-        "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.3367,
-        "fair": 2.97,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 3,
          "n": 10,
          "avg": 3.4
         },
@@ -2018,17 +2288,83 @@
    "away": "Al Taawoun",
    "home_raw": "Al Ittihad",
    "away_raw": "Al Taawoun",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-21",
+      "opp": "Al Shabab",
+      "shots": 17,
+      "sot": 10
+     },
+     {
+      "date": "2026-12-11",
+      "opp": "Al Ahli",
+      "shots": 19,
+      "sot": 5
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "Neom SC",
+      "shots": 17,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-23",
+      "opp": "Al Diriyah",
+      "shots": 0,
+      "sot": 0
+     },
+     {
+      "date": "2026-09-08",
+      "opp": "Al Fayha",
+      "shots": 21,
+      "sot": 7
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-12",
+      "opp": "Neom SC",
+      "shots": 5,
+      "sot": 1
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "Al Ahli",
+      "shots": 12,
+      "sot": 3
+     },
+     {
+      "date": "2026-10-24",
+      "opp": "Al Riyadh",
+      "shots": 10,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-17",
+      "opp": "Al Diriyah",
+      "shots": 0,
+      "sot": 0
+     },
+     {
+      "date": "2026-10-11",
+      "opp": "Al Shabab",
+      "shots": 15,
+      "sot": 3
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0513,
+     "alpha": 0.058,
      "home": {
       "team": "Al Ittihad",
-      "expected": 15.32,
+      "expected": 15.1,
       "ladder": [
        {
         "line": 12.5,
-        "prob": 0.6846,
-        "fair": 1.46,
+        "prob": 0.6635,
+        "fair": 1.51,
         "plus": "13+",
         "role": "alt",
         "team_rec": {
@@ -2045,8 +2381,8 @@
        },
        {
         "line": 14.5,
-        "prob": 0.53,
-        "fair": 1.89,
+        "prob": 0.5104,
+        "fair": 1.96,
         "plus": "15+",
         "role": "main",
         "team_rec": {
@@ -2065,12 +2401,12 @@
      },
      "away": {
       "team": "Al Taawoun",
-      "expected": 10.97,
+      "expected": 10.77,
       "ladder": [
        {
         "line": 8.5,
-        "prob": 0.7059,
-        "fair": 1.42,
+        "prob": 0.684,
+        "fair": 1.46,
         "plus": "9+",
         "role": "alt",
         "team_rec": {
@@ -2087,8 +2423,8 @@
        },
        {
         "line": 10.5,
-        "prob": 0.511,
-        "fair": 1.96,
+        "prob": 0.4896,
+        "fair": 2.04,
         "plus": "11+",
         "role": "main",
         "team_rec": {
@@ -2110,12 +2446,12 @@
      "alpha": 0.0381,
      "home": {
       "team": "Al Ittihad",
-      "expected": 5.42,
+      "expected": 5.32,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.7618,
-        "fair": 1.31,
+        "prob": 0.7509,
+        "fair": 1.33,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -2132,8 +2468,8 @@
        },
        {
         "line": 4.5,
-        "prob": 0.6086,
-        "fair": 1.64,
+        "prob": 0.5947,
+        "fair": 1.68,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -2147,55 +2483,19 @@
          "avg": 5.2
         },
         "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.4501,
-        "fair": 2.22,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 5.0
-        },
-        "opp_rec": {
-         "hits": 5,
-         "n": 10,
-         "avg": 5.2
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Al Taawoun",
-      "expected": 3.38,
+      "expected": 3.52,
       "ladder": [
        {
-        "line": 1.5,
-        "prob": 0.8337,
-        "fair": 1.2,
-        "plus": "2+",
-        "role": "low",
-        "team_rec": {
-         "hits": 8,
-         "n": 10,
-         "avg": 2.9
-        },
-        "opp_rec": {
-         "hits": 9,
-         "n": 10,
-         "avg": 3.7
-        },
-        "strong": true
-       },
-       {
         "line": 2.5,
-        "prob": 0.6401,
-        "fair": 1.56,
+        "prob": 0.6649,
+        "fair": 1.5,
         "plus": "3+",
-        "role": "main",
+        "role": "low",
         "team_rec": {
          "hits": 6,
          "n": 10,
@@ -2206,14 +2506,14 @@
          "n": 10,
          "avg": 3.7
         },
-        "strong": false
+        "strong": true
        },
        {
         "line": 3.5,
-        "prob": 0.4321,
-        "fair": 2.31,
+        "prob": 0.4601,
+        "fair": 2.17,
         "plus": "4+",
-        "role": "high",
+        "role": "main",
         "team_rec": {
          "hits": 3,
          "n": 10,
@@ -2241,16 +2541,82 @@
    "away": "Al Fateh",
    "home_raw": "Abha",
    "away_raw": "Al Fateh",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-10",
+      "opp": "Al Riyadh",
+      "shots": 21,
+      "sot": 4
+     },
+     {
+      "date": "2026-12-07",
+      "opp": "Al Kholood",
+      "shots": 9,
+      "sot": 2
+     },
+     {
+      "date": "2026-11-26",
+      "opp": "Al Shabab",
+      "shots": 11,
+      "sot": 1
+     },
+     {
+      "date": "2026-10-30",
+      "opp": "Al Ittihad",
+      "shots": 7,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-27",
+      "opp": "Al Faisaly",
+      "shots": 15,
+      "sot": 4
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-11",
+      "opp": "Al Qadsiah",
+      "shots": 5,
+      "sot": 2
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Al Fayha",
+      "shots": 12,
+      "sot": 6
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Al Hilal",
+      "shots": 4,
+      "sot": 0
+     },
+     {
+      "date": "2026-10-15",
+      "opp": "Al Hazem",
+      "shots": 15,
+      "sot": 6
+     },
+     {
+      "date": "2026-09-13",
+      "opp": "Neom SC",
+      "shots": 13,
+      "sot": 7
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0513,
+     "alpha": 0.058,
      "home": {
       "team": "Abha",
-      "expected": 12.32,
+      "expected": 12.39,
       "ladder": [
        {
         "line": 9.5,
-        "prob": 0.7186,
+        "prob": 0.7172,
         "fair": 1.39,
         "plus": "10+",
         "role": "alt",
@@ -2268,8 +2634,8 @@
        },
        {
         "line": 11.5,
-        "prob": 0.5398,
-        "fair": 1.85,
+        "prob": 0.5428,
+        "fair": 1.84,
         "plus": "12+",
         "role": "main",
         "team_rec": {
@@ -2288,12 +2654,12 @@
      },
      "away": {
       "team": "Al Fateh",
-      "expected": 9.67,
+      "expected": 9.83,
       "ladder": [
        {
         "line": 7.5,
-        "prob": 0.6957,
-        "fair": 1.44,
+        "prob": 0.7031,
+        "fair": 1.42,
         "plus": "8+",
         "role": "alt",
         "team_rec": {
@@ -2310,8 +2676,8 @@
        },
        {
         "line": 9.5,
-        "prob": 0.4829,
-        "fair": 2.07,
+        "prob": 0.4966,
+        "fair": 2.01,
         "plus": "10+",
         "role": "main",
         "team_rec": {
@@ -2333,12 +2699,12 @@
      "alpha": 0.0381,
      "home": {
       "team": "Abha",
-      "expected": 3.78,
+      "expected": 3.95,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7079,
-        "fair": 1.41,
+        "prob": 0.7339,
+        "fair": 1.36,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -2355,8 +2721,8 @@
        },
        {
         "line": 3.5,
-        "prob": 0.5112,
-        "fair": 1.96,
+        "prob": 0.5438,
+        "fair": 1.84,
         "plus": "4+",
         "role": "main",
         "team_rec": {
@@ -2370,35 +2736,17 @@
          "avg": 6.6
         },
         "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.3304,
-        "fair": 3.03,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 1,
-         "n": 10,
-         "avg": 2.2
-        },
-        "opp_rec": {
-         "hits": 8,
-         "n": 10,
-         "avg": 6.6
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Al Fateh",
-      "expected": 3.49,
+      "expected": 3.46,
       "ladder": [
        {
         "line": 1.5,
-        "prob": 0.8463,
-        "fair": 1.18,
+        "prob": 0.8429,
+        "fair": 1.19,
         "plus": "2+",
         "role": "low",
         "team_rec": {
@@ -2411,12 +2759,12 @@
          "n": 10,
          "avg": 3.5
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 2.5,
-        "prob": 0.6606,
-        "fair": 1.51,
+        "prob": 0.6551,
+        "fair": 1.53,
         "plus": "3+",
         "role": "main",
         "team_rec": {
@@ -2430,24 +2778,6 @@
          "avg": 3.5
         },
         "strong": true
-       },
-       {
-        "line": 3.5,
-        "prob": 0.4552,
-        "fair": 2.2,
-        "plus": "4+",
-        "role": "high",
-        "team_rec": {
-         "hits": 5,
-         "n": 10,
-         "avg": 3.7
-        },
-        "opp_rec": {
-         "hits": 5,
-         "n": 10,
-         "avg": 3.5
-        },
-        "strong": false
        }
       ]
      }
@@ -2464,17 +2794,83 @@
    "away": "Al Ahli",
    "home_raw": "Neom SC",
    "away_raw": "Al Ahli",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-12",
+      "opp": "Al Taawoun",
+      "shots": 8,
+      "sot": 2
+     },
+     {
+      "date": "2026-12-04",
+      "opp": "Al Kholood",
+      "shots": 18,
+      "sot": 6
+     },
+     {
+      "date": "2026-10-24",
+      "opp": "Abha",
+      "shots": 13,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-17",
+      "opp": "Al Ettifaq",
+      "shots": 12,
+      "sot": 3
+     },
+     {
+      "date": "2026-09-13",
+      "opp": "Al Fateh",
+      "shots": 21,
+      "sot": 6
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-11",
+      "opp": "Al Ittihad",
+      "shots": 13,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-30",
+      "opp": "Al Shabab",
+      "shots": 9,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-19",
+      "opp": "Al Fayha",
+      "shots": 15,
+      "sot": 8
+     },
+     {
+      "date": "2026-10-09",
+      "opp": "Al Fateh",
+      "shots": 17,
+      "sot": 10
+     },
+     {
+      "date": "2026-09-08",
+      "opp": "Al Qadsiah",
+      "shots": 8,
+      "sot": 5
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0513,
+     "alpha": 0.058,
      "home": {
       "team": "Neom SC",
-      "expected": 10.79,
+      "expected": 10.68,
       "ladder": [
        {
         "line": 8.5,
-        "prob": 0.6919,
-        "fair": 1.45,
+        "prob": 0.6767,
+        "fair": 1.48,
         "plus": "9+",
         "role": "alt",
         "team_rec": {
@@ -2491,8 +2887,8 @@
        },
        {
         "line": 10.5,
-        "prob": 0.4942,
-        "fair": 2.02,
+        "prob": 0.481,
+        "fair": 2.08,
         "plus": "11+",
         "role": "main",
         "team_rec": {
@@ -2511,11 +2907,11 @@
      },
      "away": {
       "team": "Al Ahli",
-      "expected": 12.52,
+      "expected": 12.56,
       "ladder": [
        {
         "line": 10.5,
-        "prob": 0.6469,
+        "prob": 0.6445,
         "fair": 1.55,
         "plus": "11+",
         "role": "alt",
@@ -2533,8 +2929,8 @@
        },
        {
         "line": 12.5,
-        "prob": 0.4678,
-        "fair": 2.14,
+        "prob": 0.4698,
+        "fair": 2.13,
         "plus": "13+",
         "role": "main",
         "team_rec": {
@@ -2556,12 +2952,12 @@
      "alpha": 0.0381,
      "home": {
       "team": "Neom SC",
-      "expected": 3.09,
+      "expected": 3.31,
       "ladder": [
        {
         "line": 1.5,
-        "prob": 0.7974,
-        "fair": 1.25,
+        "prob": 0.8251,
+        "fair": 1.21,
         "plus": "2+",
         "role": "low",
         "team_rec": {
@@ -2574,12 +2970,12 @@
          "n": 10,
          "avg": 3.2
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 2.5,
-        "prob": 0.5838,
-        "fair": 1.71,
+        "prob": 0.6263,
+        "fair": 1.6,
         "plus": "3+",
         "role": "main",
         "team_rec": {
@@ -2593,35 +2989,17 @@
          "avg": 3.2
         },
         "strong": false
-       },
-       {
-        "line": 3.5,
-        "prob": 0.3719,
-        "fair": 2.69,
-        "plus": "4+",
-        "role": "high",
-        "team_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 3.3
-        },
-        "opp_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 3.2
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Al Ahli",
-      "expected": 4.98,
+      "expected": 4.73,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.7079,
-        "fair": 1.41,
+        "prob": 0.6731,
+        "fair": 1.49,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -2638,30 +3016,12 @@
        },
        {
         "line": 4.5,
-        "prob": 0.5413,
-        "fair": 1.85,
+        "prob": 0.5002,
+        "fair": 2.0,
         "plus": "5+",
         "role": "main",
         "team_rec": {
          "hits": 8,
-         "n": 10,
-         "avg": 7.7
-        },
-        "opp_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 3.8
-        },
-        "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.3806,
-        "fair": 2.63,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 7,
          "n": 10,
          "avg": 7.7
         },
@@ -2687,16 +3047,82 @@
    "away": "Al Hilal",
    "home_raw": "Al Nassr",
    "away_raw": "Al Hilal",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-12",
+      "opp": "Al Shabab",
+      "shots": 11,
+      "sot": 3
+     },
+     {
+      "date": "2026-12-04",
+      "opp": "Al Qadsiah",
+      "shots": 31,
+      "sot": 10
+     },
+     {
+      "date": "2026-10-29",
+      "opp": "Al Kholood",
+      "shots": 16,
+      "sot": 9
+     },
+     {
+      "date": "2026-10-20",
+      "opp": "Neom SC",
+      "shots": 17,
+      "sot": 2
+     },
+     {
+      "date": "2026-10-09",
+      "opp": "Al Diriyah",
+      "shots": 0,
+      "sot": 0
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-21",
+      "opp": "Al Riyadh",
+      "shots": 30,
+      "sot": 13
+     },
+     {
+      "date": "2026-12-11",
+      "opp": "Al Kholood",
+      "shots": 24,
+      "sot": 9
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "Al Ettifaq",
+      "shots": 19,
+      "sot": 7
+     },
+     {
+      "date": "2026-10-23",
+      "opp": "Al Qadsiah",
+      "shots": 19,
+      "sot": 9
+     },
+     {
+      "date": "2026-09-12",
+      "opp": "Al Taawoun",
+      "shots": 20,
+      "sot": 10
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0504,
+     "alpha": 0.0568,
      "home": {
       "team": "Al Nassr",
-      "expected": 12.11,
+      "expected": 12.17,
       "ladder": [
        {
         "line": 9.5,
-        "prob": 0.7043,
+        "prob": 0.7027,
         "fair": 1.42,
         "plus": "10+",
         "role": "alt",
@@ -2714,8 +3140,8 @@
        },
        {
         "line": 11.5,
-        "prob": 0.5218,
-        "fair": 1.92,
+        "prob": 0.5244,
+        "fair": 1.91,
         "plus": "12+",
         "role": "main",
         "team_rec": {
@@ -2734,12 +3160,12 @@
      },
      "away": {
       "team": "Al Hilal",
-      "expected": 11.08,
+      "expected": 11.29,
       "ladder": [
        {
         "line": 8.5,
-        "prob": 0.7155,
-        "fair": 1.4,
+        "prob": 0.725,
+        "fair": 1.38,
         "plus": "9+",
         "role": "alt",
         "team_rec": {
@@ -2756,8 +3182,8 @@
        },
        {
         "line": 10.5,
-        "prob": 0.522,
-        "fair": 1.92,
+        "prob": 0.5384,
+        "fair": 1.86,
         "plus": "11+",
         "role": "main",
         "team_rec": {
@@ -2783,7 +3209,7 @@
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7704,
+        "prob": 0.7714,
         "fair": 1.3,
         "plus": "3+",
         "role": "low",
@@ -2801,7 +3227,7 @@
        },
        {
         "line": 3.5,
-        "prob": 0.5905,
+        "prob": 0.5919,
         "fair": 1.69,
         "plus": "4+",
         "role": "main",
@@ -2816,35 +3242,17 @@
          "avg": 2.7
         },
         "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.4084,
-        "fair": 2.45,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 4.8
-        },
-        "opp_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 2.7
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Al Hilal",
-      "expected": 4.14,
+      "expected": 4.07,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7625,
-        "fair": 1.31,
+        "prob": 0.7522,
+        "fair": 1.33,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -2861,30 +3269,12 @@
        },
        {
         "line": 3.5,
-        "prob": 0.5799,
-        "fair": 1.72,
+        "prob": 0.5664,
+        "fair": 1.77,
         "plus": "4+",
         "role": "main",
         "team_rec": {
          "hits": 9,
-         "n": 10,
-         "avg": 7.0
-        },
-        "opp_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 2.5
-        },
-        "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.3973,
-        "fair": 2.52,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 8,
          "n": 10,
          "avg": 7.0
         },
@@ -2910,17 +3300,83 @@
    "away": "Everton",
    "home_raw": "Leeds",
    "away_raw": "Everton",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-19",
+      "opp": "Fulham",
+      "shots": 15,
+      "sot": 7
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Ipswich",
+      "shots": 10,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "Coventry",
+      "shots": 22,
+      "sot": 6
+     },
+     {
+      "date": "2026-11-07",
+      "opp": "Tottenham",
+      "shots": 16,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-18",
+      "opp": "Man United",
+      "shots": 12,
+      "sot": 5
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-20",
+      "opp": "Nottingham Forest",
+      "shots": 8,
+      "sot": 3
+     },
+     {
+      "date": "2026-12-13",
+      "opp": "Brighton",
+      "shots": 13,
+      "sot": 3
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "Aston Villa",
+      "shots": 14,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-23",
+      "opp": "Brentford",
+      "shots": 4,
+      "sot": 2
+     },
+     {
+      "date": "2026-11-02",
+      "opp": "Newcastle",
+      "shots": 16,
+      "sot": 5
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0227,
      "home": {
       "team": "Leeds",
-      "expected": 16.12,
+      "expected": 16.23,
       "ladder": [
        {
         "line": 13.5,
-        "prob": 0.6989,
-        "fair": 1.43,
+        "prob": 0.7048,
+        "fair": 1.42,
         "plus": "14+",
         "role": "alt",
         "team_rec": {
@@ -2937,8 +3393,8 @@
        },
        {
         "line": 15.5,
-        "prob": 0.5294,
-        "fair": 1.89,
+        "prob": 0.5374,
+        "fair": 1.86,
         "plus": "16+",
         "role": "main",
         "team_rec": {
@@ -2957,11 +3413,11 @@
      },
      "away": {
       "team": "Everton",
-      "expected": 10.31,
+      "expected": 10.35,
       "ladder": [
        {
         "line": 7.5,
-        "prob": 0.7793,
+        "prob": 0.7809,
         "fair": 1.28,
         "plus": "8+",
         "role": "alt",
@@ -2975,12 +3431,12 @@
          "n": 10,
          "avg": 10.1
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 9.5,
-        "prob": 0.5651,
-        "fair": 1.77,
+        "prob": 0.5685,
+        "fair": 1.76,
         "plus": "10+",
         "role": "main",
         "team_rec": {
@@ -3002,12 +3458,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Leeds",
-      "expected": 4.51,
+      "expected": 4.72,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.6597,
-        "fair": 1.52,
+        "prob": 0.6938,
+        "fair": 1.44,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -3024,8 +3480,8 @@
        },
        {
         "line": 4.5,
-        "prob": 0.4702,
-        "fair": 2.13,
+        "prob": 0.5095,
+        "fair": 1.96,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -3039,24 +3495,6 @@
          "avg": 4.3
         },
         "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.2991,
-        "fair": 3.34,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 4.1
-        },
-        "opp_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 4.3
-        },
-        "strong": false
        }
       ]
      },
@@ -3066,7 +3504,7 @@
       "ladder": [
        {
         "line": 1.5,
-        "prob": 0.8616,
+        "prob": 0.862,
         "fair": 1.16,
         "plus": "2+",
         "role": "low",
@@ -3080,11 +3518,11 @@
          "n": 10,
          "avg": 3.6
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 2.5,
-        "prob": 0.6748,
+        "prob": 0.6754,
         "fair": 1.48,
         "plus": "3+",
         "role": "main",
@@ -3099,24 +3537,6 @@
          "avg": 3.6
         },
         "strong": true
-       },
-       {
-        "line": 3.5,
-        "prob": 0.4583,
-        "fair": 2.18,
-        "plus": "4+",
-        "role": "high",
-        "team_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 3.8
-        },
-        "opp_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 3.6
-        },
-        "strong": false
        }
       ]
      }
@@ -3133,17 +3553,83 @@
    "away": "Genoa",
    "home_raw": "Cagliari",
    "away_raw": "Genoa",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-12",
+      "opp": "Venezia",
+      "shots": 16,
+      "sot": 4
+     },
+     {
+      "date": "2026-11-30",
+      "opp": "AC Milan",
+      "shots": 13,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-07",
+      "opp": "Frosinone",
+      "shots": 14,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-24",
+      "opp": "Bologna",
+      "shots": 4,
+      "sot": 1
+     },
+     {
+      "date": "2026-10-11",
+      "opp": "Juventus",
+      "shots": 4,
+      "sot": 2
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-14",
+      "opp": "Atalanta",
+      "shots": 12,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "Inter",
+      "shots": 11,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-22",
+      "opp": "Sassuolo",
+      "shots": 11,
+      "sot": 5
+     },
+     {
+      "date": "2026-11-01",
+      "opp": "Lecce",
+      "shots": 13,
+      "sot": 3
+     },
+     {
+      "date": "2026-10-17",
+      "opp": "Roma",
+      "shots": 9,
+      "sot": 1
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0402,
+     "alpha": 0.041,
      "home": {
       "team": "Cagliari",
-      "expected": 13.82,
+      "expected": 13.99,
       "ladder": [
        {
         "line": 11.5,
-        "prob": 0.6711,
-        "fair": 1.49,
+        "prob": 0.683,
+        "fair": 1.46,
         "plus": "12+",
         "role": "alt",
         "team_rec": {
@@ -3160,8 +3646,8 @@
        },
        {
         "line": 13.5,
-        "prob": 0.497,
-        "fair": 2.01,
+        "prob": 0.5114,
+        "fair": 1.96,
         "plus": "14+",
         "role": "main",
         "team_rec": {
@@ -3180,12 +3666,12 @@
      },
      "away": {
       "team": "Genoa",
-      "expected": 12.15,
+      "expected": 12.26,
       "ladder": [
        {
         "line": 9.5,
-        "prob": 0.7176,
-        "fair": 1.39,
+        "prob": 0.7255,
+        "fair": 1.38,
         "plus": "10+",
         "role": "alt",
         "team_rec": {
@@ -3202,8 +3688,8 @@
        },
        {
         "line": 11.5,
-        "prob": 0.5301,
-        "fair": 1.89,
+        "prob": 0.5405,
+        "fair": 1.85,
         "plus": "12+",
         "role": "main",
         "team_rec": {
@@ -3225,12 +3711,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Cagliari",
-      "expected": 4.53,
+      "expected": 4.61,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.6624,
-        "fair": 1.51,
+        "prob": 0.6764,
+        "fair": 1.48,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -3247,8 +3733,8 @@
        },
        {
         "line": 4.5,
-        "prob": 0.4732,
-        "fair": 2.11,
+        "prob": 0.4891,
+        "fair": 2.04,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -3262,35 +3748,17 @@
          "avg": 5.4
         },
         "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.3018,
-        "fair": 3.31,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 1,
-         "n": 10,
-         "avg": 3.7
-        },
-        "opp_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 5.4
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Genoa",
-      "expected": 3.9,
+      "expected": 4.02,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7466,
-        "fair": 1.34,
+        "prob": 0.7649,
+        "fair": 1.31,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -3307,8 +3775,8 @@
        },
        {
         "line": 3.5,
-        "prob": 0.5464,
-        "fair": 1.83,
+        "prob": 0.5705,
+        "fair": 1.75,
         "plus": "4+",
         "role": "main",
         "team_rec": {
@@ -3318,24 +3786,6 @@
         },
         "opp_rec": {
          "hits": 9,
-         "n": 10,
-         "avg": 5.9
-        },
-        "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.3513,
-        "fair": 2.85,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 3.1
-        },
-        "opp_rec": {
-         "hits": 7,
          "n": 10,
          "avg": 5.9
         },
@@ -3356,17 +3806,83 @@
    "away": "Man United",
    "home_raw": "Brighton",
    "away_raw": "Man United",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-20",
+      "opp": "Ipswich",
+      "shots": 26,
+      "sot": 9
+     },
+     {
+      "date": "2026-12-13",
+      "opp": "Everton",
+      "shots": 18,
+      "sot": 6
+     },
+     {
+      "date": "2026-11-29",
+      "opp": "Newcastle",
+      "shots": 26,
+      "sot": 8
+     },
+     {
+      "date": "2026-11-08",
+      "opp": "Brentford",
+      "shots": 20,
+      "sot": 6
+     },
+     {
+      "date": "2026-10-18",
+      "opp": "Crystal Palace",
+      "shots": 17,
+      "sot": 9
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-20",
+      "opp": "Arsenal",
+      "shots": 16,
+      "sot": 6
+     },
+     {
+      "date": "2026-12-13",
+      "opp": "Crystal Palace",
+      "shots": 25,
+      "sot": 8
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "Newcastle",
+      "shots": 13,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-22",
+      "opp": "Liverpool",
+      "shots": 10,
+      "sot": 3
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Chelsea",
+      "shots": 12,
+      "sot": 5
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0227,
      "home": {
       "team": "Brighton",
-      "expected": 16.83,
+      "expected": 16.91,
       "ladder": [
        {
         "line": 14.5,
-        "prob": 0.6699,
-        "fair": 1.49,
+        "prob": 0.6742,
+        "fair": 1.48,
         "plus": "15+",
         "role": "alt",
         "team_rec": {
@@ -3383,8 +3899,8 @@
        },
        {
         "line": 16.5,
-        "prob": 0.5032,
-        "fair": 1.99,
+        "prob": 0.5092,
+        "fair": 1.96,
         "plus": "17+",
         "role": "main",
         "team_rec": {
@@ -3403,12 +3919,12 @@
      },
      "away": {
       "team": "Man United",
-      "expected": 13.04,
+      "expected": 12.91,
       "ladder": [
        {
         "line": 10.5,
-        "prob": 0.7202,
-        "fair": 1.39,
+        "prob": 0.7084,
+        "fair": 1.41,
         "plus": "11+",
         "role": "alt",
         "team_rec": {
@@ -3425,8 +3941,8 @@
        },
        {
         "line": 12.5,
-        "prob": 0.5278,
-        "fair": 1.89,
+        "prob": 0.5147,
+        "fair": 1.94,
         "plus": "13+",
         "role": "main",
         "team_rec": {
@@ -3448,12 +3964,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Brighton",
-      "expected": 5.79,
+      "expected": 5.63,
       "ladder": [
        {
         "line": 4.5,
-        "prob": 0.6861,
-        "fair": 1.46,
+        "prob": 0.6631,
+        "fair": 1.51,
         "plus": "5+",
         "role": "low",
         "team_rec": {
@@ -3470,8 +3986,8 @@
        },
        {
         "line": 5.5,
-        "prob": 0.5203,
-        "fair": 1.92,
+        "prob": 0.4941,
+        "fair": 2.02,
         "plus": "6+",
         "role": "main",
         "team_rec": {
@@ -3485,35 +4001,17 @@
          "avg": 6.0
         },
         "strong": false
-       },
-       {
-        "line": 6.5,
-        "prob": 0.3603,
-        "fair": 2.78,
-        "plus": "7+",
-        "role": "high",
-        "team_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 5.7
-        },
-        "opp_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 6.0
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Man United",
-      "expected": 4.22,
+      "expected": 4.26,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7922,
-        "fair": 1.26,
+        "prob": 0.798,
+        "fair": 1.25,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -3526,12 +4024,12 @@
          "n": 10,
          "avg": 3.2
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 3.5,
-        "prob": 0.608,
-        "fair": 1.64,
+        "prob": 0.6162,
+        "fair": 1.62,
         "plus": "4+",
         "role": "main",
         "team_rec": {
@@ -3541,24 +4039,6 @@
         },
         "opp_rec": {
          "hits": 4,
-         "n": 10,
-         "avg": 3.2
-        },
-        "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.4137,
-        "fair": 2.42,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 7,
-         "n": 10,
-         "avg": 6.0
-        },
-        "opp_rec": {
-         "hits": 2,
          "n": 10,
          "avg": 3.2
         },
@@ -3579,17 +4059,83 @@
    "away": "Atl\u00e9tico Madrid",
    "home_raw": "Vallecano",
    "away_raw": "Ath Madrid",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-20",
+      "opp": "Malaga",
+      "shots": 17,
+      "sot": 8
+     },
+     {
+      "date": "2026-12-09",
+      "opp": "Athletic Club",
+      "shots": 15,
+      "sot": 6
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Levante",
+      "shots": 24,
+      "sot": 7
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "Valencia",
+      "shots": 21,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Celta Vigo",
+      "shots": 14,
+      "sot": 8
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-20",
+      "opp": "Celta Vigo",
+      "shots": 17,
+      "sot": 6
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "Barcelona",
+      "shots": 10,
+      "sot": 5
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "Elche",
+      "shots": 14,
+      "sot": 4
+     },
+     {
+      "date": "2026-11-22",
+      "opp": "Getafe",
+      "shots": 20,
+      "sot": 10
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Levante",
+      "shots": 11,
+      "sot": 5
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0346,
+     "alpha": 0.0354,
      "home": {
       "team": "Rayo Vallecano",
-      "expected": 15.33,
+      "expected": 15.22,
       "ladder": [
        {
         "line": 12.5,
-        "prob": 0.7047,
-        "fair": 1.42,
+        "prob": 0.696,
+        "fair": 1.44,
         "plus": "13+",
         "role": "alt",
         "team_rec": {
@@ -3606,8 +4152,8 @@
        },
        {
         "line": 14.5,
-        "prob": 0.5406,
-        "fair": 1.85,
+        "prob": 0.531,
+        "fair": 1.88,
         "plus": "15+",
         "role": "main",
         "team_rec": {
@@ -3626,12 +4172,12 @@
      },
      "away": {
       "team": "Atl\u00e9tico Madrid",
-      "expected": 14.3,
+      "expected": 14.25,
       "ladder": [
        {
         "line": 11.5,
-        "prob": 0.7122,
-        "fair": 1.4,
+        "prob": 0.7081,
+        "fair": 1.41,
         "plus": "12+",
         "role": "alt",
         "team_rec": {
@@ -3648,8 +4194,8 @@
        },
        {
         "line": 13.5,
-        "prob": 0.5405,
-        "fair": 1.85,
+        "prob": 0.5363,
+        "fair": 1.86,
         "plus": "14+",
         "role": "main",
         "team_rec": {
@@ -3671,12 +4217,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Rayo Vallecano",
-      "expected": 4.88,
+      "expected": 4.98,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.7176,
-        "fair": 1.39,
+        "prob": 0.7325,
+        "fair": 1.37,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -3693,8 +4239,8 @@
        },
        {
         "line": 4.5,
-        "prob": 0.5381,
-        "fair": 1.86,
+        "prob": 0.5564,
+        "fair": 1.8,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -3708,35 +4254,17 @@
          "avg": 4.3
         },
         "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.3629,
-        "fair": 2.76,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 5.3
-        },
-        "opp_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 4.3
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Atl\u00e9tico Madrid",
-      "expected": 4.95,
+      "expected": 4.88,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.7279,
-        "fair": 1.37,
+        "prob": 0.7182,
+        "fair": 1.39,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -3753,8 +4281,8 @@
        },
        {
         "line": 4.5,
-        "prob": 0.5507,
-        "fair": 1.82,
+        "prob": 0.5388,
+        "fair": 1.86,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -3764,24 +4292,6 @@
         },
         "opp_rec": {
          "hits": 4,
-         "n": 10,
-         "avg": 4.4
-        },
-        "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.3752,
-        "fair": 2.66,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 5.3
-        },
-        "opp_rec": {
-         "hits": 3,
          "n": 10,
          "avg": 4.4
         },
@@ -3802,17 +4312,83 @@
    "away": "Al Riyadh",
    "home_raw": "Al Faisaly",
    "away_raw": "Al Riyadh",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-10",
+      "opp": "Al Khaleej",
+      "shots": 11,
+      "sot": 5
+     },
+     {
+      "date": "2026-11-26",
+      "opp": "Al Diriyah",
+      "shots": 0,
+      "sot": 0
+     },
+     {
+      "date": "2026-10-23",
+      "opp": "Al Nassr",
+      "shots": 12,
+      "sot": 2
+     },
+     {
+      "date": "2026-10-15",
+      "opp": "Al Kholood",
+      "shots": 16,
+      "sot": 6
+     },
+     {
+      "date": "2026-09-11",
+      "opp": "Al Ittihad",
+      "shots": 10,
+      "sot": 2
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-10",
+      "opp": "Abha",
+      "shots": 6,
+      "sot": 1
+     },
+     {
+      "date": "2026-11-26",
+      "opp": "Al Fateh",
+      "shots": 14,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-20",
+      "opp": "Al Diriyah",
+      "shots": 0,
+      "sot": 0
+     },
+     {
+      "date": "2026-10-11",
+      "opp": "Al Fayha",
+      "shots": 17,
+      "sot": 2
+     },
+     {
+      "date": "2026-09-07",
+      "opp": "Al Khaleej",
+      "shots": 8,
+      "sot": 1
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0504,
+     "alpha": 0.0568,
      "home": {
       "team": "Al Faisaly",
-      "expected": 13.41,
+      "expected": 13.42,
       "ladder": [
        {
         "line": 10.5,
-        "prob": 0.7134,
-        "fair": 1.4,
+        "prob": 0.7075,
+        "fair": 1.41,
         "plus": "11+",
         "role": "alt",
         "team_rec": {
@@ -3829,8 +4405,8 @@
        },
        {
         "line": 12.5,
-        "prob": 0.5443,
-        "fair": 1.84,
+        "prob": 0.5418,
+        "fair": 1.85,
         "plus": "13+",
         "role": "main",
         "team_rec": {
@@ -3849,12 +4425,12 @@
      },
      "away": {
       "team": "Al Riyadh",
-      "expected": 12.18,
+      "expected": 11.78,
       "ladder": [
        {
         "line": 9.5,
-        "prob": 0.7092,
-        "fair": 1.41,
+        "prob": 0.6737,
+        "fair": 1.48,
         "plus": "10+",
         "role": "alt",
         "team_rec": {
@@ -3871,8 +4447,8 @@
        },
        {
         "line": 11.5,
-        "prob": 0.5277,
-        "fair": 1.9,
+        "prob": 0.4903,
+        "fair": 2.04,
         "plus": "12+",
         "role": "main",
         "team_rec": {
@@ -3894,12 +4470,12 @@
      "alpha": 0.0347,
      "home": {
       "team": "Al Faisaly",
-      "expected": 4.43,
+      "expected": 4.49,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7982,
-        "fair": 1.25,
+        "prob": 0.8046,
+        "fair": 1.24,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -3912,12 +4488,12 @@
          "n": 10,
          "avg": 5.7
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 3.5,
-        "prob": 0.6289,
-        "fair": 1.59,
+        "prob": 0.6381,
+        "fair": 1.57,
         "plus": "4+",
         "role": "main",
         "team_rec": {
@@ -3931,35 +4507,17 @@
          "avg": 5.7
         },
         "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.4494,
-        "fair": 2.23,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 3.3
-        },
-        "opp_rec": {
-         "hits": 5,
-         "n": 10,
-         "avg": 5.7
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Al Riyadh",
-      "expected": 3.65,
+      "expected": 3.82,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.6895,
-        "fair": 1.45,
+        "prob": 0.7166,
+        "fair": 1.4,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -3976,8 +4534,8 @@
        },
        {
         "line": 3.5,
-        "prob": 0.4879,
-        "fair": 2.05,
+        "prob": 0.5209,
+        "fair": 1.92,
         "plus": "4+",
         "role": "main",
         "team_rec": {
@@ -3987,24 +4545,6 @@
         },
         "opp_rec": {
          "hits": 8,
-         "n": 10,
-         "avg": 4.7
-        },
-        "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.3074,
-        "fair": 3.25,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 3.3
-        },
-        "opp_rec": {
-         "hits": 4,
          "n": 10,
          "avg": 4.7
         },
@@ -4025,17 +4565,83 @@
    "away": "Lazio",
    "home_raw": "Fiorentina",
    "away_raw": "Lazio",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-20",
+      "opp": "Bologna",
+      "shots": 13,
+      "sot": 7
+     },
+     {
+      "date": "2026-12-07",
+      "opp": "Cagliari",
+      "shots": 27,
+      "sot": 11
+     },
+     {
+      "date": "2026-11-08",
+      "opp": "Juventus",
+      "shots": 22,
+      "sot": 6
+     },
+     {
+      "date": "2026-10-29",
+      "opp": "Atalanta",
+      "shots": 14,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-18",
+      "opp": "Como",
+      "shots": 19,
+      "sot": 7
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-18",
+      "opp": "Frosinone",
+      "shots": 17,
+      "sot": 9
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "Torino",
+      "shots": 20,
+      "sot": 4
+     },
+     {
+      "date": "2026-11-08",
+      "opp": "Napoli",
+      "shots": 15,
+      "sot": 6
+     },
+     {
+      "date": "2026-10-27",
+      "opp": "Sassuolo",
+      "shots": 16,
+      "sot": 8
+     },
+     {
+      "date": "2026-10-18",
+      "opp": "Juventus",
+      "shots": 9,
+      "sot": 3
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0402,
+     "alpha": 0.041,
      "home": {
       "team": "Fiorentina",
-      "expected": 15.74,
+      "expected": 15.73,
       "ladder": [
        {
         "line": 13.5,
-        "prob": 0.6488,
-        "fair": 1.54,
+        "prob": 0.6467,
+        "fair": 1.55,
         "plus": "14+",
         "role": "alt",
         "team_rec": {
@@ -4052,8 +4658,8 @@
        },
        {
         "line": 15.5,
-        "prob": 0.4893,
-        "fair": 2.04,
+        "prob": 0.4876,
+        "fair": 2.05,
         "plus": "16+",
         "role": "main",
         "team_rec": {
@@ -4072,12 +4678,12 @@
      },
      "away": {
       "team": "Lazio",
-      "expected": 11.61,
+      "expected": 11.77,
       "ladder": [
        {
         "line": 9.5,
-        "prob": 0.6745,
-        "fair": 1.48,
+        "prob": 0.6873,
+        "fair": 1.45,
         "plus": "10+",
         "role": "alt",
         "team_rec": {
@@ -4094,8 +4700,8 @@
        },
        {
         "line": 11.5,
-        "prob": 0.4789,
-        "fair": 2.09,
+        "prob": 0.4945,
+        "fair": 2.02,
         "plus": "12+",
         "role": "main",
         "team_rec": {
@@ -4117,12 +4723,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Fiorentina",
-      "expected": 5.16,
+      "expected": 5.24,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.7569,
-        "fair": 1.32,
+        "prob": 0.7666,
+        "fair": 1.3,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -4139,28 +4745,10 @@
        },
        {
         "line": 4.5,
-        "prob": 0.5874,
-        "fair": 1.7,
+        "prob": 0.6,
+        "fair": 1.67,
         "plus": "5+",
         "role": "main",
-        "team_rec": {
-         "hits": 6,
-         "n": 10,
-         "avg": 5.7
-        },
-        "opp_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 4.3
-        },
-        "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.4124,
-        "fair": 2.42,
-        "plus": "6+",
-        "role": "high",
         "team_rec": {
          "hits": 6,
          "n": 10,
@@ -4177,12 +4765,12 @@
      },
      "away": {
       "team": "Lazio",
-      "expected": 4.89,
+      "expected": 4.59,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.7199,
-        "fair": 1.39,
+        "prob": 0.6729,
+        "fair": 1.49,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -4199,8 +4787,8 @@
        },
        {
         "line": 4.5,
-        "prob": 0.5409,
-        "fair": 1.85,
+        "prob": 0.4852,
+        "fair": 2.06,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -4210,24 +4798,6 @@
         },
         "opp_rec": {
          "hits": 6,
-         "n": 10,
-         "avg": 5.3
-        },
-        "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.3656,
-        "fair": 2.74,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 5.2
-        },
-        "opp_rec": {
-         "hits": 4,
          "n": 10,
          "avg": 5.3
         },
@@ -4248,17 +4818,83 @@
    "away": "Venezia",
    "home_raw": "Torino",
    "away_raw": "Venezia",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-20",
+      "opp": "Cagliari",
+      "shots": 13,
+      "sot": 5
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "Lazio",
+      "shots": 12,
+      "sot": 7
+     },
+     {
+      "date": "2026-11-07",
+      "opp": "Lecce",
+      "shots": 9,
+      "sot": 2
+     },
+     {
+      "date": "2026-10-27",
+      "opp": "Como",
+      "shots": 11,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-23",
+      "opp": "Monza",
+      "shots": 17,
+      "sot": 7
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-12",
+      "opp": "Cagliari",
+      "shots": 11,
+      "sot": 1
+     },
+     {
+      "date": "2026-11-22",
+      "opp": "Juventus",
+      "shots": 13,
+      "sot": 1
+     },
+     {
+      "date": "2026-11-01",
+      "opp": "Como",
+      "shots": 7,
+      "sot": 1
+     },
+     {
+      "date": "2026-10-25",
+      "opp": "Genoa",
+      "shots": 19,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-12",
+      "opp": "Atalanta",
+      "shots": 19,
+      "sot": 4
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0402,
+     "alpha": 0.041,
      "home": {
       "team": "Torino",
-      "expected": 14.79,
+      "expected": 14.98,
       "ladder": [
        {
         "line": 12.5,
-        "prob": 0.6599,
-        "fair": 1.52,
+        "prob": 0.673,
+        "fair": 1.49,
         "plus": "13+",
         "role": "alt",
         "team_rec": {
@@ -4275,8 +4911,8 @@
        },
        {
         "line": 14.5,
-        "prob": 0.4935,
-        "fair": 2.03,
+        "prob": 0.509,
+        "fair": 1.96,
         "plus": "15+",
         "role": "main",
         "team_rec": {
@@ -4295,12 +4931,12 @@
      },
      "away": {
       "team": "Venezia",
-      "expected": 14.42,
+      "expected": 14.2,
       "ladder": [
        {
         "line": 11.5,
-        "prob": 0.7142,
-        "fair": 1.4,
+        "prob": 0.6982,
+        "fair": 1.43,
         "plus": "12+",
         "role": "alt",
         "team_rec": {
@@ -4317,8 +4953,8 @@
        },
        {
         "line": 13.5,
-        "prob": 0.5476,
-        "fair": 1.83,
+        "prob": 0.5292,
+        "fair": 1.89,
         "plus": "14+",
         "role": "main",
         "team_rec": {
@@ -4340,12 +4976,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Torino",
-      "expected": 5.42,
+      "expected": 5.3,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.7894,
-        "fair": 1.27,
+        "prob": 0.7744,
+        "fair": 1.29,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -4358,12 +4994,12 @@
          "n": 10,
          "avg": 5.0
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 4.5,
-        "prob": 0.6304,
-        "fair": 1.59,
+        "prob": 0.6103,
+        "fair": 1.64,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -4377,35 +5013,17 @@
          "avg": 5.0
         },
         "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.4578,
-        "fair": 2.18,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 4.3
-        },
-        "opp_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 5.0
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Venezia",
-      "expected": 4.11,
+      "expected": 4.39,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7775,
-        "fair": 1.29,
+        "prob": 0.8138,
+        "fair": 1.23,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -4418,12 +5036,12 @@
          "n": 10,
          "avg": 5.4
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 3.5,
-        "prob": 0.5877,
-        "fair": 1.7,
+        "prob": 0.639,
+        "fair": 1.56,
         "plus": "4+",
         "role": "main",
         "team_rec": {
@@ -4433,24 +5051,6 @@
         },
         "opp_rec": {
          "hits": 7,
-         "n": 10,
-         "avg": 5.4
-        },
-        "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.3926,
-        "fair": 2.55,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 3.6
-        },
-        "opp_rec": {
-         "hits": 6,
          "n": 10,
          "avg": 5.4
         },
@@ -4471,17 +5071,83 @@
    "away": "Al Shabab",
    "home_raw": "Al Diriyah",
    "away_raw": "Al Shabab",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-10",
+      "opp": "Al Fayha",
+      "shots": 0,
+      "sot": 0
+     },
+     {
+      "date": "2026-10-30",
+      "opp": "Neom SC",
+      "shots": 0,
+      "sot": 0
+     },
+     {
+      "date": "2026-10-20",
+      "opp": "Al Riyadh",
+      "shots": 0,
+      "sot": 0
+     },
+     {
+      "date": "2026-10-17",
+      "opp": "Al Taawoun",
+      "shots": 0,
+      "sot": 0
+     },
+     {
+      "date": "2026-09-13",
+      "opp": "Abha",
+      "shots": 0,
+      "sot": 0
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-21",
+      "opp": "Al Ittihad",
+      "shots": 17,
+      "sot": 5
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "Al Nassr",
+      "shots": 4,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-26",
+      "opp": "Abha",
+      "shots": 12,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-22",
+      "opp": "Al Fateh",
+      "shots": 25,
+      "sot": 10
+     },
+     {
+      "date": "2026-09-09",
+      "opp": "Al Kholood",
+      "shots": 8,
+      "sot": 3
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0504,
+     "alpha": 0.0568,
      "home": {
       "team": "Al Diriyah",
-      "expected": 4.79,
+      "expected": 5.93,
       "ladder": [
        {
         "line": 5.5,
-        "prob": 0.3501,
-        "fair": 2.86,
+        "prob": 0.5208,
+        "fair": 1.92,
         "plus": "6+",
         "role": "alt",
         "team_rec": {
@@ -4498,8 +5164,8 @@
        },
        {
         "line": 7.5,
-        "prob": 0.1343,
-        "fair": 7.45,
+        "prob": 0.2647,
+        "fair": 3.78,
         "plus": "8+",
         "role": "main",
         "team_rec": {
@@ -4518,12 +5184,12 @@
      },
      "away": {
       "team": "Al Shabab",
-      "expected": 4.82,
+      "expected": 6.02,
       "ladder": [
        {
         "line": 5.5,
-        "prob": 0.355,
-        "fair": 2.82,
+        "prob": 0.5343,
+        "fair": 1.87,
         "plus": "6+",
         "role": "alt",
         "team_rec": {
@@ -4540,8 +5206,8 @@
        },
        {
         "line": 7.5,
-        "prob": 0.1373,
-        "fair": 7.28,
+        "prob": 0.2767,
+        "fair": 3.61,
         "plus": "8+",
         "role": "main",
         "team_rec": {
@@ -4563,12 +5229,12 @@
      "alpha": 0.0347,
      "home": {
       "team": "Al Diriyah",
-      "expected": 2.1,
+      "expected": 2.08,
       "ladder": [
        {
         "line": 1.5,
-        "prob": 0.6101,
-        "fair": 1.64,
+        "prob": 0.606,
+        "fair": 1.65,
         "plus": "2+",
         "role": "low",
         "team_rec": {
@@ -4585,8 +5251,8 @@
        },
        {
         "line": 2.5,
-        "prob": 0.349,
-        "fair": 2.87,
+        "prob": 0.3448,
+        "fair": 2.9,
         "plus": "3+",
         "role": "main",
         "team_rec": {
@@ -4600,35 +5266,17 @@
          "avg": 3.7
         },
         "strong": false
-       },
-       {
-        "line": 3.5,
-        "prob": 0.1669,
-        "fair": 5.99,
-        "plus": "4+",
-        "role": "high",
-        "team_rec": {
-         "hits": 0,
-         "n": 10,
-         "avg": 0.0
-        },
-        "opp_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 3.7
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Al Shabab",
-      "expected": 2.53,
+      "expected": 2.37,
       "ladder": [
        {
         "line": 1.5,
-        "prob": 0.706,
-        "fair": 1.42,
+        "prob": 0.6735,
+        "fair": 1.48,
         "plus": "2+",
         "role": "low",
         "team_rec": {
@@ -4645,30 +5293,12 @@
        },
        {
         "line": 2.5,
-        "prob": 0.4584,
-        "fair": 2.18,
+        "prob": 0.4192,
+        "fair": 2.39,
         "plus": "3+",
         "role": "main",
         "team_rec": {
          "hits": 10,
-         "n": 10,
-         "avg": 6.9
-        },
-        "opp_rec": {
-         "hits": 0,
-         "n": 10,
-         "avg": 0.0
-        },
-        "strong": false
-       },
-       {
-        "line": 3.5,
-        "prob": 0.2531,
-        "fair": 3.95,
-        "plus": "4+",
-        "role": "high",
-        "team_rec": {
-         "hits": 8,
          "n": 10,
          "avg": 6.9
         },
@@ -4694,17 +5324,83 @@
    "away": "Ipswich",
    "home_raw": "Arsenal",
    "away_raw": "Ipswich",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-20",
+      "opp": "Man United",
+      "shots": 11,
+      "sot": 6
+     },
+     {
+      "date": "2026-12-13",
+      "opp": "Bournemouth",
+      "shots": 13,
+      "sot": 8
+     },
+     {
+      "date": "2026-11-29",
+      "opp": "Man City",
+      "shots": 13,
+      "sot": 5
+     },
+     {
+      "date": "2026-11-07",
+      "opp": "Hull",
+      "shots": 21,
+      "sot": 10
+     },
+     {
+      "date": "2026-10-24",
+      "opp": "Everton",
+      "shots": 20,
+      "sot": 4
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-20",
+      "opp": "Brighton",
+      "shots": 6,
+      "sot": 4
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Leeds",
+      "shots": 6,
+      "sot": 1
+     },
+     {
+      "date": "2026-12-01",
+      "opp": "Coventry",
+      "shots": 13,
+      "sot": 2
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "Tottenham",
+      "shots": 11,
+      "sot": 3
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Hull",
+      "shots": 15,
+      "sot": 3
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0227,
      "home": {
       "team": "Arsenal",
-      "expected": 18.62,
+      "expected": 19.13,
       "ladder": [
        {
         "line": 16.5,
-        "prob": 0.6425,
-        "fair": 1.56,
+        "prob": 0.6764,
+        "fair": 1.48,
         "plus": "17+",
         "role": "alt",
         "team_rec": {
@@ -4721,8 +5417,8 @@
        },
        {
         "line": 18.5,
-        "prob": 0.4855,
-        "fair": 2.06,
+        "prob": 0.5245,
+        "fair": 1.91,
         "plus": "19+",
         "role": "main",
         "team_rec": {
@@ -4741,11 +5437,11 @@
      },
      "away": {
       "team": "Ipswich",
-      "expected": 8.04,
+      "expected": 8.03,
       "ladder": [
        {
         "line": 5.5,
-        "prob": 0.7905,
+        "prob": 0.7878,
         "fair": 1.27,
         "plus": "6+",
         "role": "alt",
@@ -4759,12 +5455,12 @@
          "n": 10,
          "avg": 12.5
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 7.5,
-        "prob": 0.5416,
-        "fair": 1.85,
+        "prob": 0.5388,
+        "fair": 1.86,
         "plus": "8+",
         "role": "main",
         "team_rec": {
@@ -4786,12 +5482,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Arsenal",
-      "expected": 6.93,
+      "expected": 6.53,
       "ladder": [
        {
         "line": 5.5,
-        "prob": 0.6899,
-        "fair": 1.45,
+        "prob": 0.636,
+        "fair": 1.57,
         "plus": "6+",
         "role": "low",
         "team_rec": {
@@ -4808,30 +5504,12 @@
        },
        {
         "line": 6.5,
-        "prob": 0.5394,
-        "fair": 1.85,
+        "prob": 0.4789,
+        "fair": 2.09,
         "plus": "7+",
         "role": "main",
         "team_rec": {
          "hits": 3,
-         "n": 10,
-         "avg": 5.7
-        },
-        "opp_rec": {
-         "hits": 4,
-         "n": 10,
-         "avg": 5.3
-        },
-        "strong": false
-       },
-       {
-        "line": 7.5,
-        "prob": 0.3904,
-        "fair": 2.56,
-        "plus": "8+",
-        "role": "high",
-        "team_rec": {
-         "hits": 2,
          "n": 10,
          "avg": 5.7
         },
@@ -4846,12 +5524,12 @@
      },
      "away": {
       "team": "Ipswich",
-      "expected": 2.12,
+      "expected": 2.34,
       "ladder": [
        {
         "line": 1.5,
-        "prob": 0.6261,
-        "fair": 1.6,
+        "prob": 0.6775,
+        "fair": 1.48,
         "plus": "2+",
         "role": "low",
         "team_rec": {
@@ -4864,12 +5542,12 @@
          "n": 10,
          "avg": 3.1
         },
-        "strong": false
+        "strong": true
        },
        {
         "line": 2.5,
-        "prob": 0.3564,
-        "fair": 2.81,
+        "prob": 0.4136,
+        "fair": 2.42,
         "plus": "3+",
         "role": "main",
         "team_rec": {
@@ -4879,24 +5557,6 @@
         },
         "opp_rec": {
          "hits": 7,
-         "n": 10,
-         "avg": 3.1
-        },
-        "strong": false
-       },
-       {
-        "line": 3.5,
-        "prob": 0.1656,
-        "fair": 6.04,
-        "plus": "4+",
-        "role": "high",
-        "team_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 2.6
-        },
-        "opp_rec": {
-         "hits": 4,
          "n": 10,
          "avg": 3.1
         },
@@ -4917,17 +5577,83 @@
    "away": "Crystal Palace",
    "home_raw": "Brentford",
    "away_raw": "Crystal Palace",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-19",
+      "opp": "Newcastle",
+      "shots": 16,
+      "sot": 3
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Man City",
+      "shots": 14,
+      "sot": 4
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "Arsenal",
+      "shots": 13,
+      "sot": 4
+     },
+     {
+      "date": "2026-11-23",
+      "opp": "Everton",
+      "shots": 21,
+      "sot": 7
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Nottingham Forest",
+      "shots": 7,
+      "sot": 1
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-20",
+      "opp": "Sunderland",
+      "shots": 7,
+      "sot": 4
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Aston Villa",
+      "shots": 5,
+      "sot": 4
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "Chelsea",
+      "shots": 9,
+      "sot": 2
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "Coventry",
+      "shots": 14,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Tottenham",
+      "shots": 2,
+      "sot": 1
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0227,
      "home": {
       "team": "Brentford",
-      "expected": 16.39,
+      "expected": 16.5,
       "ladder": [
        {
         "line": 13.5,
-        "prob": 0.7179,
-        "fair": 1.39,
+        "prob": 0.7234,
+        "fair": 1.38,
         "plus": "14+",
         "role": "alt",
         "team_rec": {
@@ -4944,8 +5670,8 @@
        },
        {
         "line": 15.5,
-        "prob": 0.5518,
-        "fair": 1.81,
+        "prob": 0.5597,
+        "fair": 1.79,
         "plus": "16+",
         "role": "main",
         "team_rec": {
@@ -4964,12 +5690,12 @@
      },
      "away": {
       "team": "Crystal Palace",
-      "expected": 11.3,
+      "expected": 11.26,
       "ladder": [
        {
         "line": 8.5,
-        "prob": 0.7643,
-        "fair": 1.31,
+        "prob": 0.7597,
+        "fair": 1.32,
         "plus": "9+",
         "role": "alt",
         "team_rec": {
@@ -4986,8 +5712,8 @@
        },
        {
         "line": 10.5,
-        "prob": 0.5597,
-        "fair": 1.79,
+        "prob": 0.5547,
+        "fair": 1.8,
         "plus": "11+",
         "role": "main",
         "team_rec": {
@@ -5046,35 +5772,17 @@
          "avg": 6.8
         },
         "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.4211,
-        "fair": 2.37,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 3.4
-        },
-        "opp_rec": {
-         "hits": 7,
-         "n": 10,
-         "avg": 6.8
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Crystal Palace",
-      "expected": 3.89,
+      "expected": 3.86,
       "ladder": [
        {
         "line": 2.5,
-        "prob": 0.7461,
-        "fair": 1.34,
+        "prob": 0.741,
+        "fair": 1.35,
         "plus": "3+",
         "role": "low",
         "team_rec": {
@@ -5091,30 +5799,12 @@
        },
        {
         "line": 3.5,
-        "prob": 0.5457,
-        "fair": 1.83,
+        "prob": 0.5391,
+        "fair": 1.85,
         "plus": "4+",
         "role": "main",
         "team_rec": {
          "hits": 7,
-         "n": 10,
-         "avg": 3.6
-        },
-        "opp_rec": {
-         "hits": 6,
-         "n": 10,
-         "avg": 5.0
-        },
-        "strong": false
-       },
-       {
-        "line": 4.5,
-        "prob": 0.3506,
-        "fair": 2.85,
-        "plus": "5+",
-        "role": "high",
-        "team_rec": {
-         "hits": 2,
          "n": 10,
          "avg": 3.6
         },
@@ -5140,17 +5830,83 @@
    "away": "Coventry",
    "home_raw": "Liverpool",
    "away_raw": "Coventry",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-19",
+      "opp": "Tottenham",
+      "shots": 21,
+      "sot": 7
+     },
+     {
+      "date": "2026-12-12",
+      "opp": "Leeds",
+      "shots": 18,
+      "sot": 7
+     },
+     {
+      "date": "2026-12-02",
+      "opp": "Sunderland",
+      "shots": 27,
+      "sot": 7
+     },
+     {
+      "date": "2026-11-22",
+      "opp": "Man United",
+      "shots": 28,
+      "sot": 11
+     },
+     {
+      "date": "2026-11-01",
+      "opp": "Arsenal",
+      "shots": 17,
+      "sot": 0
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-19",
+      "opp": "Bournemouth",
+      "shots": 7,
+      "sot": 3
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Man United",
+      "shots": 10,
+      "sot": 6
+     },
+     {
+      "date": "2026-11-28",
+      "opp": "Leeds",
+      "shots": 8,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-06",
+      "opp": "Everton",
+      "shots": 15,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-19",
+      "opp": "Tottenham",
+      "shots": 12,
+      "sot": 1
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0227,
      "home": {
       "team": "Liverpool",
-      "expected": 24.66,
+      "expected": 24.56,
       "ladder": [
        {
         "line": 22.5,
-        "prob": 0.6182,
-        "fair": 1.62,
+        "prob": 0.6107,
+        "fair": 1.64,
         "plus": "23+",
         "role": "alt",
         "team_rec": {
@@ -5167,8 +5923,8 @@
        },
        {
         "line": 24.5,
-        "prob": 0.4873,
-        "fair": 2.05,
+        "prob": 0.4805,
+        "fair": 2.08,
         "plus": "25+",
         "role": "main",
         "team_rec": {
@@ -5187,12 +5943,12 @@
      },
      "away": {
       "team": "Coventry",
-      "expected": 10.44,
+      "expected": 10.25,
       "ladder": [
        {
         "line": 7.5,
-        "prob": 0.7891,
-        "fair": 1.27,
+        "prob": 0.7725,
+        "fair": 1.29,
         "plus": "8+",
         "role": "alt",
         "team_rec": {
@@ -5205,12 +5961,12 @@
          "n": 10,
          "avg": 14.4
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 9.5,
-        "prob": 0.5788,
-        "fair": 1.73,
+        "prob": 0.5569,
+        "fair": 1.8,
         "plus": "10+",
         "role": "main",
         "team_rec": {
@@ -5232,12 +5988,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Liverpool",
-      "expected": 6.88,
+      "expected": 7.13,
       "ladder": [
        {
         "line": 5.5,
-        "prob": 0.6836,
-        "fair": 1.46,
+        "prob": 0.7151,
+        "fair": 1.4,
         "plus": "6+",
         "role": "low",
         "team_rec": {
@@ -5254,8 +6010,8 @@
        },
        {
         "line": 6.5,
-        "prob": 0.5321,
-        "fair": 1.88,
+        "prob": 0.5689,
+        "fair": 1.76,
         "plus": "7+",
         "role": "main",
         "team_rec": {
@@ -5269,35 +6025,17 @@
          "avg": 5.5
         },
         "strong": false
-       },
-       {
-        "line": 7.5,
-        "prob": 0.3833,
-        "fair": 2.61,
-        "plus": "8+",
-        "role": "high",
-        "team_rec": {
-         "hits": 2,
-         "n": 10,
-         "avg": 5.6
-        },
-        "opp_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 5.5
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Coventry",
-      "expected": 3.22,
+      "expected": 3.33,
       "ladder": [
        {
         "line": 1.5,
-        "prob": 0.832,
-        "fair": 1.2,
+        "prob": 0.8448,
+        "fair": 1.18,
         "plus": "2+",
         "role": "low",
         "team_rec": {
@@ -5310,12 +6048,12 @@
          "n": 10,
          "avg": 4.1
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 2.5,
-        "prob": 0.6252,
-        "fair": 1.6,
+        "prob": 0.6462,
+        "fair": 1.55,
         "plus": "3+",
         "role": "main",
         "team_rec": {
@@ -5325,24 +6063,6 @@
         },
         "opp_rec": {
          "hits": 7,
-         "n": 10,
-         "avg": 4.1
-        },
-        "strong": false
-       },
-       {
-        "line": 3.5,
-        "prob": 0.403,
-        "fair": 2.48,
-        "plus": "4+",
-        "role": "high",
-        "team_rec": {
-         "hits": 6,
-         "n": 10,
-         "avg": 4.1
-        },
-        "opp_rec": {
-         "hits": 4,
          "n": 10,
          "avg": 4.1
         },
@@ -5363,16 +6083,82 @@
    "away": "Fulham",
    "home_raw": "Nott'm Forest",
    "away_raw": "Fulham",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-20",
+      "opp": "Everton",
+      "shots": 18,
+      "sot": 5
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Brighton",
+      "shots": 14,
+      "sot": 2
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "Chelsea",
+      "shots": 10,
+      "sot": 7
+     },
+     {
+      "date": "2026-11-07",
+      "opp": "Man City",
+      "shots": 11,
+      "sot": 5
+     },
+     {
+      "date": "2026-10-18",
+      "opp": "Arsenal",
+      "shots": 14,
+      "sot": 2
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-19",
+      "opp": "Leeds",
+      "shots": 5,
+      "sot": 2
+     },
+     {
+      "date": "2026-12-06",
+      "opp": "Everton",
+      "shots": 15,
+      "sot": 6
+     },
+     {
+      "date": "2026-12-03",
+      "opp": "Tottenham",
+      "shots": 9,
+      "sot": 2
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "Man City",
+      "shots": 5,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Aston Villa",
+      "shots": 14,
+      "sot": 5
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0227,
      "home": {
       "team": "Nottingham Forest",
-      "expected": 15.93,
+      "expected": 15.98,
       "ladder": [
        {
         "line": 13.5,
-        "prob": 0.6848,
+        "prob": 0.687,
         "fair": 1.46,
         "plus": "14+",
         "role": "alt",
@@ -5390,8 +6176,8 @@
        },
        {
         "line": 15.5,
-        "prob": 0.5129,
-        "fair": 1.95,
+        "prob": 0.5166,
+        "fair": 1.94,
         "plus": "16+",
         "role": "main",
         "team_rec": {
@@ -5410,11 +6196,11 @@
      },
      "away": {
       "team": "Fulham",
-      "expected": 10.86,
+      "expected": 10.88,
       "ladder": [
        {
         "line": 8.5,
-        "prob": 0.7278,
+        "prob": 0.728,
         "fair": 1.37,
         "plus": "9+",
         "role": "alt",
@@ -5432,7 +6218,7 @@
        },
        {
         "line": 10.5,
-        "prob": 0.5127,
+        "prob": 0.5139,
         "fair": 1.95,
         "plus": "11+",
         "role": "main",
@@ -5455,32 +6241,14 @@
      "alpha": 0.0,
      "home": {
       "team": "Nottingham Forest",
-      "expected": 4.36,
+      "expected": 4.6,
       "ladder": [
        {
-        "line": 2.5,
-        "prob": 0.8104,
-        "fair": 1.23,
-        "plus": "3+",
-        "role": "low",
-        "team_rec": {
-         "hits": 7,
-         "n": 10,
-         "avg": 3.9
-        },
-        "opp_rec": {
-         "hits": 8,
-         "n": 10,
-         "avg": 4.5
-        },
-        "strong": true
-       },
-       {
         "line": 3.5,
-        "prob": 0.634,
-        "fair": 1.58,
+        "prob": 0.6741,
+        "fair": 1.48,
         "plus": "4+",
-        "role": "main",
+        "role": "low",
         "team_rec": {
          "hits": 7,
          "n": 10,
@@ -5491,14 +6259,14 @@
          "n": 10,
          "avg": 4.5
         },
-        "strong": false
+        "strong": true
        },
        {
         "line": 4.5,
-        "prob": 0.4416,
-        "fair": 2.26,
+        "prob": 0.4865,
+        "fair": 2.06,
         "plus": "5+",
-        "role": "high",
+        "role": "main",
         "team_rec": {
          "hits": 5,
          "n": 10,
@@ -5515,12 +6283,12 @@
      },
      "away": {
       "team": "Fulham",
-      "expected": 3.41,
+      "expected": 3.5,
       "ladder": [
        {
         "line": 1.5,
-        "prob": 0.8546,
-        "fair": 1.17,
+        "prob": 0.8637,
+        "fair": 1.16,
         "plus": "2+",
         "role": "low",
         "team_rec": {
@@ -5533,12 +6301,12 @@
          "n": 10,
          "avg": 3.4
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 2.5,
-        "prob": 0.6627,
-        "fair": 1.51,
+        "prob": 0.6784,
+        "fair": 1.47,
         "plus": "3+",
         "role": "main",
         "team_rec": {
@@ -5552,24 +6320,6 @@
          "avg": 3.4
         },
         "strong": true
-       },
-       {
-        "line": 3.5,
-        "prob": 0.4444,
-        "fair": 2.25,
-        "plus": "4+",
-        "role": "high",
-        "team_rec": {
-         "hits": 5,
-         "n": 10,
-         "avg": 4.0
-        },
-        "opp_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 3.4
-        },
-        "strong": false
        }
       ]
      }
@@ -5586,17 +6336,83 @@
    "away": "Hull",
    "home_raw": "Sunderland",
    "away_raw": "Hull",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-20",
+      "opp": "Crystal Palace",
+      "shots": 16,
+      "sot": 5
+     },
+     {
+      "date": "2026-12-13",
+      "opp": "Nottingham Forest",
+      "shots": 13,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-29",
+      "opp": "Tottenham",
+      "shots": 7,
+      "sot": 1
+     },
+     {
+      "date": "2026-11-08",
+      "opp": "Chelsea",
+      "shots": 9,
+      "sot": 2
+     },
+     {
+      "date": "2026-10-25",
+      "opp": "Leeds",
+      "shots": 15,
+      "sot": 4
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-19",
+      "opp": "Man City",
+      "shots": 6,
+      "sot": 4
+     },
+     {
+      "date": "2026-12-05",
+      "opp": "Bournemouth",
+      "shots": 6,
+      "sot": 4
+     },
+     {
+      "date": "2026-11-29",
+      "opp": "Crystal Palace",
+      "shots": 11,
+      "sot": 5
+     },
+     {
+      "date": "2026-11-07",
+      "opp": "Arsenal",
+      "shots": 7,
+      "sot": 2
+     },
+     {
+      "date": "2026-10-17",
+      "opp": "Fulham",
+      "shots": 5,
+      "sot": 0
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0215,
+     "alpha": 0.0227,
      "home": {
       "team": "Sunderland",
-      "expected": 15.66,
+      "expected": 15.69,
       "ladder": [
        {
         "line": 13.5,
-        "prob": 0.6644,
-        "fair": 1.51,
+        "prob": 0.6653,
+        "fair": 1.5,
         "plus": "14+",
         "role": "alt",
         "team_rec": {
@@ -5613,8 +6429,8 @@
        },
        {
         "line": 15.5,
-        "prob": 0.4897,
-        "fair": 2.04,
+        "prob": 0.4918,
+        "fair": 2.03,
         "plus": "16+",
         "role": "main",
         "team_rec": {
@@ -5633,12 +6449,12 @@
      },
      "away": {
       "team": "Hull",
-      "expected": 10.0,
+      "expected": 10.24,
       "ladder": [
        {
         "line": 7.5,
-        "prob": 0.7534,
-        "fair": 1.33,
+        "prob": 0.7719,
+        "fair": 1.3,
         "plus": "8+",
         "role": "alt",
         "team_rec": {
@@ -5651,12 +6467,12 @@
          "n": 10,
          "avg": 14.7
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 9.5,
-        "prob": 0.5302,
-        "fair": 1.89,
+        "prob": 0.5561,
+        "fair": 1.8,
         "plus": "10+",
         "role": "main",
         "team_rec": {
@@ -5678,12 +6494,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Sunderland",
-      "expected": 4.76,
+      "expected": 4.84,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.6997,
-        "fair": 1.43,
+        "prob": 0.7118,
+        "fair": 1.4,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -5700,8 +6516,8 @@
        },
        {
         "line": 4.5,
-        "prob": 0.5165,
-        "fair": 1.94,
+        "prob": 0.531,
+        "fair": 1.88,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -5715,34 +6531,16 @@
          "avg": 6.1
         },
         "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.3421,
-        "fair": 2.92,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 0,
-         "n": 10,
-         "avg": 2.8
-        },
-        "opp_rec": {
-         "hits": 6,
-         "n": 10,
-         "avg": 6.1
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Hull",
-      "expected": 3.44,
+      "expected": 3.43,
       "ladder": [
        {
         "line": 1.5,
-        "prob": 0.8571,
+        "prob": 0.857,
         "fair": 1.17,
         "plus": "2+",
         "role": "low",
@@ -5756,11 +6554,11 @@
          "n": 10,
          "avg": 4.5
         },
-        "strong": true
+        "strong": false
        },
        {
         "line": 2.5,
-        "prob": 0.667,
+        "prob": 0.6668,
         "fair": 1.5,
         "plus": "3+",
         "role": "main",
@@ -5775,24 +6573,6 @@
          "avg": 4.5
         },
         "strong": true
-       },
-       {
-        "line": 3.5,
-        "prob": 0.4493,
-        "fair": 2.23,
-        "plus": "4+",
-        "role": "high",
-        "team_rec": {
-         "hits": 6,
-         "n": 10,
-         "avg": 3.9
-        },
-        "opp_rec": {
-         "hits": 9,
-         "n": 10,
-         "avg": 4.5
-        },
-        "strong": false
        }
       ]
      }
@@ -5809,17 +6589,83 @@
    "away": "Valencia",
    "home_raw": "Levante",
    "away_raw": "Valencia",
+   "last5": {
+    "home": [
+     {
+      "date": "2026-12-12",
+      "opp": "Alav\u00e9s",
+      "shots": 15,
+      "sot": 5
+     },
+     {
+      "date": "2026-11-27",
+      "opp": "Santander",
+      "shots": 23,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-23",
+      "opp": "Elche",
+      "shots": 18,
+      "sot": 2
+     },
+     {
+      "date": "2026-10-31",
+      "opp": "Atl\u00e9tico Madrid",
+      "shots": 20,
+      "sot": 4
+     },
+     {
+      "date": "2026-10-21",
+      "opp": "Athletic Club",
+      "shots": 12,
+      "sot": 7
+     }
+    ],
+    "away": [
+     {
+      "date": "2026-12-13",
+      "opp": "Atl\u00e9tico Madrid",
+      "shots": 4,
+      "sot": 3
+     },
+     {
+      "date": "2026-12-06",
+      "opp": "Getafe",
+      "shots": 5,
+      "sot": 3
+     },
+     {
+      "date": "2026-11-21",
+      "opp": "Rayo Vallecano",
+      "shots": 11,
+      "sot": 2
+     },
+     {
+      "date": "2026-11-01",
+      "opp": "Elche",
+      "shots": 5,
+      "sot": 3
+     },
+     {
+      "date": "2026-10-11",
+      "opp": "Santander",
+      "shots": 10,
+      "sot": 2
+     }
+    ]
+   },
    "markets": {
     "shots": {
-     "alpha": 0.0346,
+     "alpha": 0.0354,
      "home": {
       "team": "Levante",
-      "expected": 16.0,
+      "expected": 16.05,
       "ladder": [
        {
         "line": 13.5,
-        "prob": 0.6731,
-        "fair": 1.49,
+        "prob": 0.6753,
+        "fair": 1.48,
         "plus": "14+",
         "role": "alt",
         "team_rec": {
@@ -5836,8 +6682,8 @@
        },
        {
         "line": 15.5,
-        "prob": 0.512,
-        "fair": 1.95,
+        "prob": 0.5151,
+        "fair": 1.94,
         "plus": "16+",
         "role": "main",
         "team_rec": {
@@ -5856,11 +6702,11 @@
      },
      "away": {
       "team": "Valencia",
-      "expected": 11.32,
+      "expected": 11.34,
       "ladder": [
        {
         "line": 8.5,
-        "prob": 0.7499,
+        "prob": 0.7506,
         "fair": 1.33,
         "plus": "9+",
         "role": "alt",
@@ -5878,8 +6724,8 @@
        },
        {
         "line": 10.5,
-        "prob": 0.5528,
-        "fair": 1.81,
+        "prob": 0.5544,
+        "fair": 1.8,
         "plus": "11+",
         "role": "main",
         "team_rec": {
@@ -5901,12 +6747,12 @@
      "alpha": 0.0,
      "home": {
       "team": "Levante",
-      "expected": 4.64,
+      "expected": 4.89,
       "ladder": [
        {
         "line": 3.5,
-        "prob": 0.6808,
-        "fair": 1.47,
+        "prob": 0.7192,
+        "fair": 1.39,
         "plus": "4+",
         "role": "low",
         "team_rec": {
@@ -5923,8 +6769,8 @@
        },
        {
         "line": 4.5,
-        "prob": 0.4943,
-        "fair": 2.02,
+        "prob": 0.54,
+        "fair": 1.85,
         "plus": "5+",
         "role": "main",
         "team_rec": {
@@ -5938,55 +6784,19 @@
          "avg": 5.2
         },
         "strong": false
-       },
-       {
-        "line": 5.5,
-        "prob": 0.3212,
-        "fair": 3.11,
-        "plus": "6+",
-        "role": "high",
-        "team_rec": {
-         "hits": 1,
-         "n": 10,
-         "avg": 3.3
-        },
-        "opp_rec": {
-         "hits": 3,
-         "n": 10,
-         "avg": 5.2
-        },
-        "strong": false
        }
       ]
      },
      "away": {
       "team": "Valencia",
-      "expected": 3.44,
+      "expected": 3.58,
       "ladder": [
        {
-        "line": 1.5,
-        "prob": 0.858,
-        "fair": 1.17,
-        "plus": "2+",
-        "role": "low",
-        "team_rec": {
-         "hits": 10,
-         "n": 10,
-         "avg": 3.0
-        },
-        "opp_rec": {
-         "hits": 10,
-         "n": 10,
-         "avg": 4.8
-        },
-        "strong": true
-       },
-       {
         "line": 2.5,
-        "prob": 0.6686,
-        "fair": 1.5,
+        "prob": 0.6931,
+        "fair": 1.44,
         "plus": "3+",
-        "role": "main",
+        "role": "low",
         "team_rec": {
          "hits": 7,
          "n": 10,
@@ -6001,10 +6811,10 @@
        },
        {
         "line": 3.5,
-        "prob": 0.4512,
-        "fair": 2.22,
+        "prob": 0.4798,
+        "fair": 2.08,
         "plus": "4+",
-        "role": "high",
+        "role": "main",
         "team_rec": {
          "hits": 2,
          "n": 10,

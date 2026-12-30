@@ -27,11 +27,13 @@ DEFAULT_RIDGE = 25.0
 DEFAULT_MAX_DAYS = 1200
 DEFAULT_RECENTER_DAYS = 120
 DEFAULT_RECENTER_MIN_MATCHES = 40
-SOT_GOAL_GAP_B = 0.03
+SHOTS_GOAL_GAP_B = 0.02
+SOT_GOAL_GAP_B = 0.02
+SOT_SHOTS_BLEND_W = 0.35
 
 # Per-stat defaults validated on 2025+ walk-forward (5 European leagues)
 STAT_DEFAULTS = {
-    "shots": (150.0, 25.0),
+    "shots": (150.0, 50.0),
     "sot":   (240.0, 25.0),
 }
 
