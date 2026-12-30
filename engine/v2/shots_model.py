@@ -107,6 +107,37 @@ class ShotModelFit:
 
 
 SAVES_NB_ALPHA = 0.05
+SAVES_SR_SHRINK = 0.75
+
+
+def league_save_rate(matches: list, as_of: date, half_life_days: float = 240.0,
+                     max_days: float = DEFAULT_MAX_DAYS) -> float:
+    """Walk-forward time-decayed league average save rate proxy: (opp_sot - opp_goals) / opp_sot."""
+    decay = np.log(2.0) / max(half_life_days, 1.0)
+    num = 0.0
+    den = 0.0
+    for m in matches:
+        if not m.finished or m.date >= as_of:
+            continue
+        days = (as_of - m.date).days
+        if days > max_days:
+            continue
+        if m.sot_h is None or m.sot_a is None or m.ft_h is None or m.ft_a is None:
+            continue
+        w = float(np.exp(-decay * days))
+        num += w * (max(0.0, m.sot_a - m.ft_a) + max(0.0, m.sot_h - m.ft_h))
+        den += w * (m.sot_a + m.sot_h)
+    if den < 20.0:
+        return 0.68
+    return float(np.clip(num / den, 0.55, 0.80))
+
+
+def expected_saves(opp_sot: float, opp_goals: float, lg_save_rate: float,
+                   shrink: float = SAVES_SR_SHRINK) -> float:
+    """Expected GK saves via Binomial thinning with shrunk matchup save rate."""
+    raw_sr = float(np.clip(1.0 - opp_goals / max(opp_sot, 0.5), 0.35, 0.90))
+    sr = shrink * lg_save_rate + (1.0 - shrink) * raw_sr
+    return max(0.3, opp_sot * sr)
 
 
 def saves_ou_ladder(mu: float, lines, alpha: float = SAVES_NB_ALPHA,

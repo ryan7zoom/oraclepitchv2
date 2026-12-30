@@ -167,9 +167,11 @@ def backtest(data_dir: str = "data/matches", from_season: int = 2025) -> dict:
         summary[stat] = rows
     # Goalkeeper saves proxy: max(0, opp_sot - opp_goals) via derived E[opp_SOT] - E[opp_Goals]
     sot_fits = {}
+    sv_rates = {}
     for lg in leagues:
         for d in sorted({m.date for m in book.raw[lg] if m.season >= from_season and m.finished}):
             sot_fits[(lg, d)] = shots_model.fit(book.raw[lg], lg, "sot", d)
+            sv_rates[(lg, d)] = shots_model.league_save_rate(book.raw[lg], d)
     sv_rows = []
     for ln in (1.5, 2.5, 3.5, 4.5):
         ps, ys = [], []
@@ -192,8 +194,9 @@ def backtest(data_dir: str = "data/matches", from_season: int = 2025) -> dict:
                 gap = gh - ga
                 sot_h *= float(np.exp(shots_model.SOT_GOAL_GAP_B * gap))
                 sot_a *= float(np.exp(-shots_model.SOT_GOAL_GAP_B * gap))
-                mu_sv_h = max(0.3, sot_a - ga)
-                mu_sv_a = max(0.3, sot_h - gh)
+                lg_sr = sv_rates[(lg, m.date)]
+                mu_sv_h = shots_model.expected_saves(sot_a, ga, lg_sr)
+                mu_sv_a = shots_model.expected_saves(sot_h, gh, lg_sr)
                 sv_h = max(0, m.sot_a - m.ft_a)
                 sv_a = max(0, m.sot_h - m.ft_h)
                 lh = shots_model.saves_ou_ladder(mu_sv_h, (ln,))[0]["over_prob"]
@@ -300,12 +303,15 @@ def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
                                    "team_rec": t_rec, "opp_rec": o_rec, "strong": strong})
                 sides[side] = {"team": display(team), "expected": round(mu, 2), "ladder": ladder}
             teams_out[stat] = {"alpha": round(f.alpha, 4), **sides}
-        # Goalkeeper saves (derived: E[opp_SOT] - E[opp_Goals], NB alpha=0.05)
+        # Goalkeeper saves (Binomial thinning: E[opp_SOT] * shrunk_save_rate, NB alpha=0.05)
         sot_h_mu = teams_out["sot"]["home"]["expected"]
         sot_a_mu = teams_out["sot"]["away"]["expected"]
+        lg_sr = shots_model.league_save_rate(book.raw[fx.league], fx.date)
         sv_sides = {}
-        for side, team, mu_sv in (("home", fx.home, max(0.3, sot_a_mu - ga)),
-                                  ("away", fx.away, max(0.3, sot_h_mu - gh))):
+        for side, team, mu_sv in (
+            ("home", fx.home, shots_model.expected_saves(sot_a_mu, ga, lg_sr)),
+            ("away", fx.away, shots_model.expected_saves(sot_h_mu, gh, lg_sr)),
+        ):
             sv_lines = _pick_saves_lines(mu_sv)
             sv_ladder = []
             for idx_l, row in enumerate(shots_model.saves_ou_ladder(mu_sv, sv_lines)):
