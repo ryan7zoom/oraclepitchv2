@@ -703,20 +703,33 @@ JS = """
     });
   }
 
-  var chips = document.querySelectorAll('.chip[data-league]');
+  var leagueChips = document.querySelectorAll('.chip[data-league]');
+  var dateChips = document.querySelectorAll('.chip[data-date]');
   var items = document.querySelectorAll('[data-match-league]');
-  chips.forEach(function(chip) {
+  var activeLeague = 'all';
+  var activeDate = 'all';
+  function applyFilters() {
+    items.forEach(function(el) {
+      var okL = (activeLeague === 'all' || el.getAttribute('data-match-league') === activeLeague);
+      var okD = (activeDate === 'all' || el.getAttribute('data-match-date') === activeDate);
+      if (okL && okD) el.classList.remove('hidden');
+      else el.classList.add('hidden');
+    });
+  }
+  leagueChips.forEach(function(chip) {
     chip.addEventListener('click', function() {
-      chips.forEach(function(c) { c.classList.remove('active'); });
+      leagueChips.forEach(function(c) { c.classList.remove('active'); });
       chip.classList.add('active');
-      var lg = chip.getAttribute('data-league');
-      items.forEach(function(el) {
-        if (lg === 'all' || el.getAttribute('data-match-league') === lg) {
-          el.classList.remove('hidden');
-        } else {
-          el.classList.add('hidden');
-        }
-      });
+      activeLeague = chip.getAttribute('data-league');
+      applyFilters();
+    });
+  });
+  dateChips.forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      dateChips.forEach(function(c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      activeDate = chip.getAttribute('data-date');
+      applyFilters();
     });
   });
 
@@ -1073,29 +1086,25 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) 
         "<tbody id='loggedBetsBody'></tbody></table></div></section>"
     )
 
-    chips_html = ""
+    date_map = {fx["date"]: fx.get("date_label", fx["date"]) for fx in fixtures if fx.get("date")}
+    date_chips_html = ""
+    if date_map:
+        d_btns = ["<button class='chip active' data-date='all'>All dates</button>"]
+        for dt in sorted(date_map):
+            d_btns.append(f"<button class='chip' data-date='{escape(dt)}'>{escape(date_map[dt])}</button>")
+        date_chips_html = f"<nav class='chips' aria-label='Filter by date'>{''.join(d_btns)}</nav>"
+
+    chips_html = date_chips_html
     if league_map:
         btns = ["<button class='chip active' data-league='all'>All leagues</button>"]
         for lg in sorted(league_map):
             btns.append(f"<button class='chip' data-league='{escape(lg)}'>{escape(league_map[lg])}</button>")
-        chips_html = f"<nav class='chips' aria-label='Filter by league'>{''.join(btns)}</nav>"
+        chips_html += f"<nav class='chips' aria-label='Filter by league'>{''.join(btns)}</nav>"
 
     top_html = ""
 
     def _fx_rank(fx: dict):
-        s_probs = [
-            r["prob"] for st in ("shots", "sot") for sd in ("home", "away")
-            for r in fx["markets"][st][sd]["ladder"] if r.get("strong")
-        ]
-        if s_probs:
-            return (0, -max(s_probs), -len(s_probs), fx.get("date", ""), fx.get("kickoff", ""), fx.get("home", ""))
-        all_probs = [
-            r["prob"] for st in ("shots", "sot") for sd in ("home", "away")
-            for r in fx["markets"][st][sd]["ladder"]
-            if r.get("fair", 0) >= MIN_STRONG_FAIR
-        ]
-        best_any = max(all_probs) if all_probs else 0.0
-        return (1, -best_any, 0, fx.get("date", ""), fx.get("kickoff", ""), fx.get("home", ""))
+        return (fx.get("date", ""), fx.get("league", ""), fx.get("kickoff", ""), fx.get("home", ""))
 
     sorted_fixtures = sorted(fixtures, key=_fx_rank)
 
@@ -1164,7 +1173,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) 
             if n_strong else ""
         )
         cards.append(
-            f"<details class='card match-card' data-match-league='{escape(fx['league'])}'>"
+            f"<details class='card match-card' data-match-league='{escape(fx['league'])}' data-match-date='{escape(fx['date'])}'>"
             f"<summary><div class='sum-left'><h3>{escape(fx['home'])} vs {escape(fx['away'])}</h3>"
             f"<div class='match-meta'>"
             f"<span class='badge'>{escape(fx['league_name'])}</span>"
