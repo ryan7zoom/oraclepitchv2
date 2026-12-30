@@ -172,6 +172,7 @@ def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
             "date_label": fx.date.strftime("%a %d %b"),
             "kickoff": fx.kickoff.astimezone(GMT8).strftime("%H:%M") if fx.kickoff else "TBC",
             "home": display(fx.home), "away": display(fx.away),
+            "home_raw": fx.home, "away_raw": fx.away,
             "markets": teams_out,
         })
     return {"generated_at": now.isoformat(), "fixtures": items}
@@ -441,6 +442,113 @@ details.match-card[open] .chev { transform: rotate(180deg); color: var(--accent-
   background: var(--good-bg); color: var(--good-ink);
   white-space: nowrap;
 }
+.bet-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+}
+.odds-in {
+  width: 62px;
+  padding: 5px 7px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.odds-in:focus { border-color: var(--accent); }
+.log-btn {
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+[data-theme="dark"] .log-btn { color: #0b1615; }
+.log-btn:hover { opacity: 0.9; }
+.log-btn:disabled { opacity: 0.5; cursor: wait; }
+.log-btn.saved { background: var(--good-ink); color: #ffffff; }
+.edge-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-width: 44px;
+  text-align: center;
+}
+.edge-pos { background: var(--good-bg); color: var(--good-ink); }
+.edge-neg { background: rgba(239, 68, 68, 0.12); color: #dc2626; }
+[data-theme="dark"] .edge-neg { color: #fca5a5; }
+.edge-empty { color: var(--muted); }
+.sync-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.sync-in {
+  flex: 1 1 220px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+.sync-btn {
+  border: 1px solid var(--border);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+[data-theme="dark"] .sync-btn { color: #0b1615; }
+.sync-btn.secondary {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--ink);
+}
+.sync-status { font-size: 12px; color: var(--muted); }
+.sync-status.ok { color: var(--good-ink); font-weight: 600; }
+.pill-won { background: var(--good-bg); color: var(--good-ink); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.pill-lost { background: rgba(239, 68, 68, 0.12); color: #dc2626; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+[data-theme="dark"] .pill-lost { color: #fca5a5; }
+.pill-pend { background: var(--surface-3); color: var(--muted); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%) translateY(120%);
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  z-index: 999;
+  opacity: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  max-width: 92vw;
+  text-align: center;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 footer {
   margin-top: 24px;
   text-align: center;
@@ -454,11 +562,16 @@ footer {
   details.match-card > summary { padding: 14px 16px; }
   .match-body { padding: 12px 16px 16px; }
   h1 { font-size: 19px; }
+  .odds-in { width: 56px; }
 }
 """
 
 JS = """
 (function() {
+  var REPO = 'ryan7zoom/oraclepitchv2';
+  var WF = 'log_bet.yml';
+  var TOKEN_KEY = 'op-gh-token';
+  var BETS_KEY = 'op-logged-bets';
   var root = document.documentElement;
   var btn = document.getElementById('themeBtn');
   var saved = null;
@@ -477,6 +590,7 @@ JS = """
       label();
     });
   }
+
   var chips = document.querySelectorAll('.chip[data-league]');
   var items = document.querySelectorAll('[data-match-league]');
   chips.forEach(function(chip) {
@@ -493,13 +607,296 @@ JS = """
       });
     });
   });
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() { toastEl.classList.remove('show'); }, 3200);
+  }
+
+  function getToken() {
+    try { return (localStorage.getItem(TOKEN_KEY) || '').trim(); } catch (e) { return ''; }
+  }
+  function setToken(v) {
+    try {
+      if (v) localStorage.setItem(TOKEN_KEY, v.trim());
+      else localStorage.removeItem(TOKEN_KEY);
+    } catch (e) {}
+  }
+  function getLocalBets() {
+    try { return JSON.parse(localStorage.getItem(BETS_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveLocalBets(map) {
+    try { localStorage.setItem(BETS_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+  function betKey(b) {
+    return [b.date, b.league, b.home, b.away, b.side, b.stat, b.line].join('|');
+  }
+
+  var repoBets = [];
+  var repoDataEl = document.getElementById('repoBetsData');
+  if (repoDataEl) {
+    try { repoBets = JSON.parse(repoDataEl.textContent || '[]') || []; } catch (e) {}
+  }
+
+  var tokenIn = document.getElementById('ghTokenIn');
+  var saveTokBtn = document.getElementById('saveTokBtn');
+  var clearTokBtn = document.getElementById('clearTokBtn');
+  var syncStatus = document.getElementById('syncStatus');
+  var syncBadge = document.getElementById('syncBadge');
+  function updateSyncUI() {
+    var has = !!getToken();
+    if (syncStatus) {
+      syncStatus.textContent = has
+        ? 'Connected — logging a bet saves it locally and pushes to data/v2/shots_ledger.csv on GitHub.'
+        : 'Local only — paste a fine-grained GitHub token to auto-save bets into your repository.';
+      syncStatus.className = 'sync-status' + (has ? ' ok' : '');
+    }
+    if (syncBadge) {
+      syncBadge.textContent = has ? 'GitHub synced' : 'Local only';
+    }
+    if (tokenIn) tokenIn.value = has ? '••••••••••••••••' : '';
+  }
+  updateSyncUI();
+  if (saveTokBtn) {
+    saveTokBtn.addEventListener('click', function() {
+      var val = (tokenIn.value || '').trim();
+      if (!val || val.indexOf('•') !== -1) { toast('Paste your GitHub token first.'); return; }
+      setToken(val);
+      updateSyncUI();
+      toast('GitHub token saved on this device.');
+    });
+  }
+  if (clearTokBtn) {
+    clearTokBtn.addEventListener('click', function() {
+      setToken('');
+      updateSyncUI();
+      toast('GitHub token removed from this device.');
+    });
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function renderLoggedBets() {
+    var body = document.getElementById('loggedBetsBody');
+    var sum = document.getElementById('loggedBetsSummary');
+    if (!body) return;
+    var merged = {};
+    repoBets.forEach(function(b) { merged[betKey(b)] = Object.assign({}, b); });
+    var local = getLocalBets();
+    Object.keys(local).forEach(function(k) {
+      var lb = local[k];
+      if (merged[k]) {
+        // Keep repo grade/pnl if available; keep newer local book_odds if not yet graded
+        if (merged[k].graded !== '1' && lb.book_odds) merged[k].book_odds = lb.book_odds;
+      } else {
+        merged[k] = Object.assign({}, lb);
+      }
+    });
+    var list = Object.keys(merged).map(function(k) { return merged[k]; });
+    list.sort(function(a, b) { return (b.date || '').localeCompare(a.date || ''); });
+
+    var graded = list.filter(function(b) { return b.graded === '1' && b.pnl !== '' && b.pnl != null; });
+    var roiTxt = '';
+    if (graded.length) {
+      var pnl = graded.reduce(function(acc, b) { return acc + parseFloat(b.pnl || 0); }, 0);
+      var wins = graded.filter(function(b) { return b.hit === '1'; }).length;
+      roiTxt = graded.length + ' graded · ' + wins + '/' + graded.length + ' won · PnL ' +
+        (pnl >= 0 ? '+' : '') + pnl.toFixed(2) + 'u · ROI ' + (pnl / graded.length * 100).toFixed(1) + '%';
+    } else if (list.length) {
+      roiTxt = list.length + ' logged · waiting for results';
+    } else {
+      roiTxt = 'No bets logged yet — enter bookmaker odds on any line and tap Log.';
+    }
+    if (sum) sum.textContent = roiTxt;
+
+    if (!list.length) {
+      body.innerHTML = '<tr><td colspan="5" class="empty">No bets logged yet.</td></tr>';
+      return;
+    }
+    body.innerHTML = list.map(function(b) {
+      var plus = (Math.round(parseFloat(b.line) + 0.5)) + '+';
+      var st = b.stat === 'shots' ? 'Shots' : 'SOT';
+      var pill = '<span class="pill-pend">Pending</span>';
+      var pnlCell = '—';
+      if (b.graded === '1') {
+        pill = b.hit === '1' ? '<span class="pill-won">Won (' + esc(b.actual) + ')</span>'
+                             : '<span class="pill-lost">Lost (' + esc(b.actual) + ')</span>';
+        if (b.pnl !== '' && b.pnl != null) {
+          var pv = parseFloat(b.pnl);
+          pnlCell = (pv >= 0 ? '+' : '') + pv.toFixed(2) + 'u';
+        }
+      }
+      var team = b.team || (b.side === 'home' ? b.home : b.away);
+      return '<tr><td><b>' + esc(team) + ' ' + st + ' ' + plus + '</b>' +
+        '<div class="sub">' + esc(b.date) + ' · ' + esc(b.home) + ' vs ' + esc(b.away) + '</div></td>' +
+        '<td class="num">' + esc(b.fair_odds || '—') + '</td>' +
+        '<td class="num"><b>' + esc(b.book_odds || '—') + '</b></td>' +
+        '<td class="num">' + pill + '</td>' +
+        '<td class="num">' + pnlCell + '</td></tr>';
+    }).join('');
+  }
+
+  function updateEdge(input) {
+    var prob = parseFloat(input.getAttribute('data-prob'));
+    var odds = parseFloat(input.value);
+    var wrap = input.closest('.bet-ctrl');
+    var edgeEl = wrap ? wrap.querySelector('.edge-pill') : null;
+    if (!edgeEl) return;
+    if (!odds || odds <= 1.0 || !prob) {
+      edgeEl.textContent = '—';
+      edgeEl.className = 'edge-pill edge-empty';
+      return;
+    }
+    var edge = (prob * odds - 1.0) * 100.0;
+    edgeEl.textContent = (edge >= 0 ? '+' : '') + edge.toFixed(1) + '%';
+    edgeEl.className = 'edge-pill ' + (edge >= 0 ? 'edge-pos' : 'edge-neg');
+  }
+
+  function prefillInputs() {
+    var local = getLocalBets();
+    repoBets.forEach(function(b) {
+      var k = betKey(b);
+      if (!local[k]) local[k] = b;
+    });
+    document.querySelectorAll('.odds-in').forEach(function(inp) {
+      var k = [inp.getAttribute('data-date'), inp.getAttribute('data-league'),
+               inp.getAttribute('data-home'), inp.getAttribute('data-away'),
+               inp.getAttribute('data-side'), inp.getAttribute('data-stat'),
+               inp.getAttribute('data-line')].join('|');
+      if (local[k] && local[k].book_odds) {
+        inp.value = local[k].book_odds;
+        updateEdge(inp);
+        var b = inp.closest('.bet-ctrl').querySelector('.log-btn');
+        if (b) { b.textContent = 'Saved'; b.classList.add('saved'); }
+      }
+    });
+  }
+
+  document.addEventListener('input', function(e) {
+    if (e.target && e.target.classList && e.target.classList.contains('odds-in')) {
+      updateEdge(e.target);
+      var b = e.target.closest('.bet-ctrl').querySelector('.log-btn');
+      if (b) { b.textContent = 'Log'; b.classList.remove('saved'); }
+    }
+  });
+
+  document.addEventListener('click', function(e) {
+    var button = e.target && e.target.closest ? e.target.closest('.log-btn') : null;
+    if (!button) return;
+    var wrap = button.closest('.bet-ctrl');
+    var inp = wrap ? wrap.querySelector('.odds-in') : null;
+    if (!inp) return;
+    var odds = parseFloat(inp.value);
+    if (!odds || odds <= 1.0) {
+      toast('Enter valid decimal odds (e.g. 1.52).');
+      inp.focus();
+      return;
+    }
+    var bet = {
+      date: inp.getAttribute('data-date'),
+      league: inp.getAttribute('data-league'),
+      home: inp.getAttribute('data-home'),
+      away: inp.getAttribute('data-away'),
+      side: inp.getAttribute('data-side'),
+      team: inp.getAttribute('data-team'),
+      stat: inp.getAttribute('data-stat'),
+      line: inp.getAttribute('data-line'),
+      model_prob: inp.getAttribute('data-prob'),
+      fair_odds: inp.getAttribute('data-fair'),
+      book_odds: odds.toFixed(2),
+      graded: '0',
+      pnl: ''
+    };
+    var map = getLocalBets();
+    map[betKey(bet)] = bet;
+    saveLocalBets(map);
+    renderLoggedBets();
+
+    var tok = getToken();
+    if (!tok) {
+      button.textContent = 'Saved';
+      button.classList.add('saved');
+      toast('Saved locally. Add GitHub token to sync to repo.');
+      return;
+    }
+    button.disabled = true;
+    button.textContent = '...';
+    fetch('https://api.github.com/repos/' + REPO + '/actions/workflows/' + WF + '/dispatches', {
+      method: 'POST',
+      headers: {
+        'Accept': 'application/vnd.github+json',
+        'Authorization': 'Bearer ' + tok,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        ref: 'main',
+        inputs: {
+          date: bet.date,
+          league: bet.league,
+          home: bet.home,
+          away: bet.away,
+          side: bet.side,
+          stat: bet.stat,
+          line: bet.line,
+          book_odds: bet.book_odds,
+          model_prob: bet.model_prob,
+          fair_odds: bet.fair_odds
+        }
+      })
+    }).then(function(res) {
+      button.disabled = false;
+      if (res.status === 204 || res.ok) {
+        button.textContent = 'Saved';
+        button.classList.add('saved');
+        toast('Sent to GitHub Actions — saving to shots_ledger.csv!');
+      } else {
+        button.textContent = 'Retry';
+        toast('GitHub error ' + res.status + ' — saved locally. Check token permissions.');
+      }
+    }).catch(function() {
+      button.disabled = false;
+      button.textContent = 'Retry';
+      toast('Network error — saved locally.');
+    });
+  });
+
+  prefillInputs();
+  renderLoggedBets();
 })();
 """
 
 
-def render_html(payload: dict, bt: dict = None) -> str:
+def _bet_ctrl(fx: dict, side: str, team: str, stat: str, r: dict) -> str:
+    h_raw = escape(fx.get("home_raw") or fx["home"])
+    a_raw = escape(fx.get("away_raw") or fx["away"])
+    ln = f"{r['line']:g}"
+    return (
+        f"<div class='bet-ctrl'>"
+        f"<input class='odds-in' type='number' step='0.01' min='1.01' inputmode='decimal' placeholder='odds' "
+        f"data-date='{escape(fx['date'])}' data-league='{escape(fx['league'])}' "
+        f"data-home='{h_raw}' data-away='{a_raw}' data-side='{escape(side)}' "
+        f"data-team='{escape(team)}' data-stat='{escape(stat)}' data-line='{ln}' "
+        f"data-prob='{r['prob']:.4f}' data-fair='{r['fair']:.2f}'>"
+        f"<span class='edge-pill edge-empty'>—</span>"
+        f"<button type='button' class='log-btn'>Log</button>"
+        f"</div>"
+    )
+
+
+def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) -> str:
     now_str = datetime.now(GMT8).strftime("%a %d %b, %H:%M GMT+8")
     fixtures = payload.get("fixtures", [])
+    priced_rows = [r for r in (ledger_rows or []) if r.get("book_odds") not in ("", None)]
+    repo_bets_json = json.dumps(priced_rows, separators=(",", ":")).replace("</", "<\\/")
 
     strong_rows = []
     league_map = {}
@@ -512,15 +909,12 @@ def render_html(payload: dict, bt: dict = None) -> str:
                 for row in sd["ladder"]:
                     if row.get("strong"):
                         strong_rows.append((
-                            row["prob"], fx["league"], fx["league_name"],
-                            fx["date_label"], fx["kickoff"],
+                            row["prob"], fx, side, sd["team"], stat, row,
                             f"{fx['home']} v {fx['away']}",
                             f"{sd['team']} {label} {row.get('plus') or ('Over %g' % row['line'])} (Over {row['line']:g})",
-                            row["prob"], row["fair"], row["team_rec"], row["opp_rec"],
                         ))
     strong_rows.sort(key=lambda x: -x[0])
 
-    # KPI summary values
     shots_bt = (bt or {}).get("summary", {}).get("shots", [])
     sot_bt = (bt or {}).get("summary", {}).get("sot", [])
     sh_err = next((r["err"] for r in shots_bt if r["line"] == 11.5), None)
@@ -541,6 +935,32 @@ def render_html(payload: dict, bt: dict = None) -> str:
         f"</section>"
     )
 
+    sync_html = (
+        "<details class='card match-card'>"
+        "<summary><div class='sum-left'><h3>GitHub Sync (one-time phone setup)</h3>"
+        "<div class='sub'>Paste a fine-grained token once to auto-save logged bets to <code>data/v2/shots_ledger.csv</code>.</div></div>"
+        "<div class='sum-right'><span id='syncBadge' class='badge'>Local only</span>"
+        "<span class='chev' aria-hidden='true'>&#9662;</span></div></summary>"
+        "<div class='match-body'>"
+        "<div class='sync-row'>"
+        "<input id='ghTokenIn' class='sync-in' type='password' placeholder='github_pat_...' autocomplete='off'>"
+        "<button id='saveTokBtn' class='sync-btn' type='button'>Save token</button>"
+        "<button id='clearTokBtn' class='sync-btn secondary' type='button'>Clear</button>"
+        "</div>"
+        "<p id='syncStatus' class='sync-status' style='margin:10px 0 0'></p>"
+        "</div></details>"
+    )
+
+    logged_html = (
+        "<section class='card'>"
+        "<div class='card-head'><div><h2>My Logged Bets</h2>"
+        "<p id='loggedBetsSummary' class='sub'>No bets logged yet.</p></div>"
+        "<span class='badge'>ROI tracker</span></div>"
+        "<div class='table-wrap'><table><tr><th>Bet</th><th class='num'>Fair</th>"
+        "<th class='num'>Book</th><th class='num'>Status</th><th class='num'>PnL</th></tr>"
+        "<tbody id='loggedBetsBody'></tbody></table></div></section>"
+    )
+
     chips_html = ""
     if league_map:
         btns = ["<button class='chip active' data-league='all'>All leagues</button>"]
@@ -551,21 +971,22 @@ def render_html(payload: dict, bt: dict = None) -> str:
     top_html = ""
     if strong_rows:
         trs = "".join(
-            f"<tr data-match-league='{escape(lg)}'>"
-            f"<td><b>{escape(pick)}</b><div class='sub'>{escape(match)} &middot; {escape(lg_name)} &middot; {escape(dt)} {escape(ko)}</div></td>"
-            f"<td class='num'>{p*100:.1f}%</td>"
-            f"<td class='num'><b>{fair:.2f}</b></td>"
-            f"<td class='num'>{tr['hits']}/{tr['n']} &middot; {orr['hits']}/{orr['n']}</td></tr>"
-            for _, lg, lg_name, dt, ko, match, pick, p, fair, tr, orr in strong_rows[:25]
+            f"<tr data-match-league='{escape(fx['league'])}'>"
+            f"<td><b>{escape(pick)}</b><div class='sub'>{escape(match)} &middot; {escape(fx['league_name'])} &middot; {escape(fx['date_label'])} {escape(fx['kickoff'])}</div></td>"
+            f"<td class='num'>{row['prob']*100:.1f}%</td>"
+            f"<td class='num'><b>{row['fair']:.2f}</b></td>"
+            f"<td class='num'>{row['team_rec']['hits']}/{row['team_rec']['n']} &middot; {row['opp_rec']['hits']}/{row['opp_rec']['n']}</td>"
+            f"<td class='num'>{_bet_ctrl(fx, side, team, stat, row)}</td></tr>"
+            for _, fx, side, team, stat, row, match, pick in strong_rows[:25]
         )
         top_html = (
             "<section class='card'>"
             "<div class='card-head'><div><h2>Strong Over Candidates</h2>"
             "<p class='sub'>Model &ge;65% AND both team (for) and opponent (allowed) cleared the line in &ge;60% of last 10. "
-            "Compare with your bookmaker price &mdash; skip if lower than Fair.</p></div>"
+            "Type your bookmaker odds to see live Edge % and tap <b>Log</b> to record it.</p></div>"
             "<span class='badge'>Over only</span></div>"
             f"<div class='table-wrap'><table><tr><th>Pick</th><th class='num'>Prob</th>"
-            f"<th class='num'>Fair</th><th class='num'>For / Opp</th></tr>{trs}</table></div>"
+            f"<th class='num'>Fair</th><th class='num'>For / Opp</th><th class='num'>Book odds &middot; Edge</th></tr>{trs}</table></div>"
             "</section>"
         )
 
@@ -587,7 +1008,8 @@ def render_html(payload: dict, bt: dict = None) -> str:
                     f"<td class='num'>{r['prob']*100:.1f}%</td>"
                     f"<td class='num'><b>{r['fair']:.2f}</b></td>"
                     f"<td class='num'>{r['team_rec']['hits']}/{r['team_rec']['n']}</td>"
-                    f"<td class='num'>{r['opp_rec']['hits']}/{r['opp_rec']['n']}</td></tr>"
+                    f"<td class='num'>{r['opp_rec']['hits']}/{r['opp_rec']['n']}</td>"
+                    f"<td class='num'>{_bet_ctrl(fx, side, sd['team'], stat, r)}</td></tr>"
                     for r in sd["ladder"]
                 )
                 blocks.append(
@@ -596,7 +1018,8 @@ def render_html(payload: dict, bt: dict = None) -> str:
                     f"<div class='panel-sub'>{title}</div></div>"
                     f"<span class='exp-pill'>exp {sd['expected']:.1f}</span></div>"
                     f"<div class='table-wrap'><table><tr><th>Line</th><th class='num'>Prob</th>"
-                    f"<th class='num'>Fair</th><th class='num'>For</th><th class='num'>Opp</th></tr>"
+                    f"<th class='num'>Fair</th><th class='num'>For</th><th class='num'>Opp</th>"
+                    f"<th class='num'>Book odds &middot; Edge</th></tr>"
                     f"{trs}</table></div></div>"
                 )
         sc_badge = (f"<span class='strong-count'>{n_strong} strong</span>" if n_strong else "")
@@ -655,12 +1078,17 @@ def render_html(payload: dict, bt: dict = None) -> str:
   <button id="themeBtn" class="theme-btn" type="button">Dark mode</button>
 </header>
 {kpis_html}
+{sync_html}
+{logged_html}
 {chips_html}
 {top_html}
 {body}
 {bt_html}
 <footer>Opponent-adjusted Negative Binomial MLE &middot; Fair odds = 1 / Probability &middot; Never risk money you cannot afford to lose.</footer>
-</div><script>{JS}</script></body></html>"""
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script id="repoBetsData" type="application/json">{repo_bets_json}</script>
+<script>{JS}</script></body></html>"""
 
 
 def main():
@@ -682,6 +1110,7 @@ def main():
     print(f"wrote {a.bt_out}")
 
     now = datetime.now(timezone.utc)
+    rows = shots_ledger.read(a.ledger)
     if a.backtest_only:
         payload = {"generated_at": now.isoformat(), "fixtures": []}
     else:
@@ -689,8 +1118,6 @@ def main():
         book = TeamBook.from_dir(a.data_dir)
         fixtures = from_json(a.fixtures) if a.fixtures else fetch_fixtures(book, today, a.days)[0]
         payload = build_fixtures(fixtures, a.data_dir, now=now)
-        # Update and grade the Shots & SOT live ledger
-        rows = shots_ledger.read(a.ledger)
         added = shots_ledger.upsert_strong(rows, payload, now)
         graded = shots_ledger.grade(rows, book.raw)
         shots_ledger.write(a.ledger, rows)
@@ -701,7 +1128,7 @@ def main():
         json.dump(payload, f, indent=1)
     os.makedirs(os.path.dirname(a.html) or ".", exist_ok=True)
     with open(a.html, "w", encoding="utf-8") as f:
-        f.write(render_html(payload, bt))
+        f.write(render_html(payload, bt, ledger_rows=rows))
     print(f"wrote {a.json} and {a.html}: {len(payload['fixtures'])} fixtures")
 
 

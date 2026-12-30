@@ -88,6 +88,10 @@ class TestShotsModel(unittest.TestCase):
         html = shots_run.render_html(payload)
         self.assertIn("<details class='card match-card'", html)
         self.assertIn("12+", html)
+        self.assertIn("odds-in", html)
+        self.assertIn("log-btn", html)
+        self.assertIn("ghTokenIn", html)
+        self.assertIn("loggedBetsBody", html)
         rows = []
         self.assertEqual(shots_ledger.upsert_strong(rows, payload, now), 1)
         rows[0]["book_odds"] = "1.50"
@@ -99,6 +103,27 @@ class TestShotsModel(unittest.TestCase):
         self.assertEqual(s["n"], 1)
         self.assertAlmostEqual(s["hit_rate"], 1.0)
         self.assertAlmostEqual(s["roi"], 0.50, places=4)
+
+    def test_log_bet_creates_and_updates_csv_row(self):
+        import tempfile
+        from engine.v2 import shots_ledger
+        with tempfile.TemporaryDirectory() as td:
+            p = os.path.join(td, "shots_ledger.csv")
+            shots_ledger.log_bet(
+                p, match_date="2026-12-30", league="epl", home="Coventry", away="Brentford",
+                side="home", stat="shots", line="11.5", book_odds="1.52",
+                model_prob="0.70", fair_odds="1.43",
+            )
+            rows = shots_ledger.read(p)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["book_odds"], "1.52")
+            shots_ledger.log_bet(
+                p, match_date="2026-12-30", league="epl", home="Coventry", away="Brentford",
+                side="home", stat="shots", line="11.5", book_odds="1.58",
+            )
+            rows2 = shots_ledger.read(p)
+            self.assertEqual(len(rows2), 1)
+            self.assertEqual(rows2[0]["book_odds"], "1.58")
 
 
 if __name__ == "__main__":

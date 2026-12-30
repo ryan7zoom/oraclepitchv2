@@ -1,0 +1,91 @@
+name: Log bet
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Match date (YYYY-MM-DD)'
+        required: true
+      league:
+        description: 'League key (e.g. epl)'
+        required: true
+      home:
+        description: 'Home team name'
+        required: true
+      away:
+        description: 'Away team name'
+        required: true
+      side:
+        description: 'home or away'
+        required: true
+      stat:
+        description: 'shots or sot'
+        required: true
+      line:
+        description: 'Half line (e.g. 11.5 or 3.5)'
+        required: true
+      book_odds:
+        description: 'Decimal bookmaker odds (e.g. 1.52)'
+        required: true
+      model_prob:
+        description: 'Model probability (0..1)'
+        required: false
+        default: ''
+      fair_odds:
+        description: 'Model fair decimal odds'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Record bet in shots_ledger.csv
+        env:
+          IN_DATE: ${{ inputs.date }}
+          IN_LEAGUE: ${{ inputs.league }}
+          IN_HOME: ${{ inputs.home }}
+          IN_AWAY: ${{ inputs.away }}
+          IN_SIDE: ${{ inputs.side }}
+          IN_STAT: ${{ inputs.stat }}
+          IN_LINE: ${{ inputs.line }}
+          IN_ODDS: ${{ inputs.book_odds }}
+          IN_PROB: ${{ inputs.model_prob }}
+          IN_FAIR: ${{ inputs.fair_odds }}
+        run: |
+          python -m engine.v2.shots_ledger \
+            --date "$IN_DATE" \
+            --league "$IN_LEAGUE" \
+            --home "$IN_HOME" \
+            --away "$IN_AWAY" \
+            --side "$IN_SIDE" \
+            --stat "$IN_STAT" \
+            --line "$IN_LINE" \
+            --book-odds "$IN_ODDS" \
+            --model-prob "$IN_PROB" \
+            --fair-odds "$IN_FAIR"
+
+      - name: Save to repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/v2/shots_ledger.csv
+          if ! git diff --staged --quiet; then
+            git commit -m "Log bet [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          fi

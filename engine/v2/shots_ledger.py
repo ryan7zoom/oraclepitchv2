@@ -12,7 +12,7 @@ your real Sportsbet.io decimal price into `book_odds` to track true ROI.
 import csv
 import math
 import os
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from typing import Dict, List
 
 PATH = "data/v2/shots_ledger.csv"
@@ -50,8 +50,10 @@ def upsert_strong(rows: List[dict], payload: dict, now: datetime) -> int:
                 for row in sd["ladder"]:
                     if not row.get("strong"):
                         continue
+                    h_raw = fx.get("home_raw") or fx["home"]
+                    a_raw = fx.get("away_raw") or fx["away"]
                     ln = f"{row['line']:g}"
-                    key = (fx["date"], fx["league"], fx["home"], fx["away"], side, stat, ln)
+                    key = (fx["date"], fx["league"], h_raw, a_raw, side, stat, ln)
                     if key in idx:
                         r = idx[key]
                         if r.get("graded") == "1":
@@ -63,8 +65,8 @@ def upsert_strong(rows: List[dict], payload: dict, now: datetime) -> int:
                         r = {
                             "date": fx["date"],
                             "league": fx["league"],
-                            "home": fx["home"],
-                            "away": fx["away"],
+                            "home": h_raw,
+                            "away": a_raw,
                             "side": side,
                             "team": sd["team"],
                             "stat": stat,
@@ -134,6 +136,59 @@ def grade(rows: List[dict], matches_by_league: Dict[str, list]) -> int:
     return n
 
 
+def log_bet(path: str, *, match_date: str, league: str, home: str, away: str,
+            side: str, stat: str, line: str, book_odds: str,
+            model_prob: str = "", fair_odds: str = "",
+            now: datetime = None) -> dict:
+    """Upsert one user-logged bet with book_odds into the CSV ledger."""
+    now = now or datetime.now(timezone.utc)
+    try:
+        bo = float(book_odds)
+        if bo <= 1.0:
+            raise ValueError("book_odds must be > 1.0")
+        ln = f"{float(line):g}"
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Invalid line or book_odds: {exc}") from exc
+
+    rows = read(path)
+    idx = {(r["date"], r["league"], r["home"], r["away"], r["side"], r["stat"], r["line"]): r for r in rows}
+    key = (match_date, league, home, away, side, stat, ln)
+    if key in idx:
+        r = idx[key]
+        r["book_odds"] = f"{bo:.2f}"
+        if model_prob:
+            r["model_prob"] = f"{float(model_prob):.4f}"
+        if fair_odds:
+            r["fair_odds"] = f"{float(fair_odds):.2f}"
+        if r.get("graded") == "1" and r.get("hit") in ("0", "1"):
+            hit = int(r["hit"])
+            r["pnl"] = f"{(bo - 1.0) if hit else -1.0:.4f}"
+        r["made_on"] = now.isoformat(timespec="seconds")
+    else:
+        team = home if side == "home" else away
+        r = {
+            "date": match_date,
+            "league": league,
+            "home": home,
+            "away": away,
+            "side": side,
+            "team": team,
+            "stat": stat,
+            "line": ln,
+            "model_prob": f"{float(model_prob):.4f}" if model_prob else "",
+            "fair_odds": f"{float(fair_odds):.2f}" if fair_odds else "",
+            "book_odds": f"{bo:.2f}",
+            "made_on": now.isoformat(timespec="seconds"),
+            "actual": "",
+            "hit": "",
+            "graded": "0",
+            "pnl": "",
+        }
+        rows.append(r)
+    write(path, rows)
+    return r
+
+
 def summary(rows: List[dict]) -> dict:
     g = [r for r in rows if r.get("graded") == "1"]
     if not g:
@@ -141,8 +196,8 @@ def summary(rows: List[dict]) -> dict:
     hits = sum(1 for r in g if r.get("hit") == "1")
     ll = sum(
         -math.log(max(1e-6, float(r["model_prob"]) if r["hit"] == "1" else 1.0 - float(r["model_prob"])))
-        for r in g
-    ) / len(g)
+        for r in g if r.get("model_prob") not in ("", None)
+    ) / max(1, sum(1 for r in g if r.get("model_prob") not in ("", None)))
     priced = [r for r in g if r.get("pnl") not in ("", None)]
     roi = (sum(float(r["pnl"]) for r in priced) / len(priced)) if priced else None
     return {
@@ -152,3 +207,31 @@ def summary(rows: List[dict]) -> dict:
         "priced_n": len(priced),
         "roi": roi,
     }
+
+
+def main():
+    import argparse
+    ap = argparse.ArgumentParser(description="Log a Shots/SOT bet into data/v2/shots_ledger.csv")
+    ap.add_argument("--path", default=PATH)
+    ap.add_argument("--date", required=True)
+    ap.add_argument("--league", required=True)
+    ap.add_argument("--home", required=True)
+    ap.add_argument("--away", required=True)
+    ap.add_argument("--side", required=True, choices=("home", "away"))
+    ap.add_argument("--stat", required=True, choices=("shots", "sot"))
+    ap.add_argument("--line", required=True)
+    ap.add_argument("--book-odds", required=True)
+    ap.add_argument("--model-prob", default="")
+    ap.add_argument("--fair-odds", default="")
+    a = ap.parse_args()
+    r = log_bet(
+        a.path,
+        match_date=a.date, league=a.league, home=a.home, away=a.away,
+        side=a.side, stat=a.stat, line=a.line, book_odds=a.book_odds,
+        model_prob=a.model_prob, fair_odds=a.fair_odds,
+    )
+    print(f"logged {r['date']} {r['team']} {r['stat']} >{r['line']} @ {r['book_odds']}")
+
+
+if __name__ == "__main__":
+    main()

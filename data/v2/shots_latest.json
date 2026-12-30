@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T15:11:27.276850+00:00",
+ "generated_at": "2026-12-30T15:23:14.550474+00:00",
  "fixtures": [
   {
    "league": "epl",
@@ -9,6 +9,8 @@
    "kickoff": "03:30",
    "home": "Coventry",
    "away": "Brentford",
+   "home_raw": "Coventry",
+   "away_raw": "Brentford",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -230,6 +232,8 @@
    "kickoff": "03:30",
    "home": "Crystal Palace",
    "away": "Bournemouth",
+   "home_raw": "Crystal Palace",
+   "away_raw": "Bournemouth",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -451,6 +455,8 @@
    "kickoff": "03:30",
    "home": "Fulham",
    "away": "Arsenal",
+   "home_raw": "Fulham",
+   "away_raw": "Arsenal",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -672,6 +678,8 @@
    "kickoff": "03:30",
    "home": "Man United",
    "away": "Sunderland",
+   "home_raw": "Man United",
+   "away_raw": "Sunderland",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -893,6 +901,8 @@
    "kickoff": "03:30",
    "home": "Newcastle",
    "away": "Nottingham Forest",
+   "home_raw": "Newcastle",
+   "away_raw": "Nott'm Forest",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -1114,6 +1124,8 @@
    "kickoff": "04:15",
    "home": "Aston Villa",
    "away": "Liverpool",
+   "home_raw": "Aston Villa",
+   "away_raw": "Liverpool",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -1335,6 +1347,8 @@
    "kickoff": "04:15",
    "home": "Ipswich",
    "away": "Chelsea",
+   "home_raw": "Ipswich",
+   "away_raw": "Chelsea",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -1556,6 +1570,8 @@
    "kickoff": "21:10",
    "home": "Al Ettifaq",
    "away": "Al Fayha",
+   "home_raw": "Al Ettifaq",
+   "away_raw": "Al Fayha",
    "markets": {
     "shots": {
      "alpha": 0.0513,
@@ -1777,6 +1793,8 @@
    "kickoff": "23:10",
    "home": "Al Kholood",
    "away": "Al Hazem",
+   "home_raw": "Al Kholood",
+   "away_raw": "Al Hazem",
    "markets": {
     "shots": {
      "alpha": 0.0513,
@@ -1998,6 +2016,8 @@
    "kickoff": "01:00",
    "home": "Al Ittihad",
    "away": "Al Taawoun",
+   "home_raw": "Al Ittihad",
+   "away_raw": "Al Taawoun",
    "markets": {
     "shots": {
      "alpha": 0.0513,
@@ -2219,6 +2239,8 @@
    "kickoff": "20:50",
    "home": "Abha",
    "away": "Al Fateh",
+   "home_raw": "Abha",
+   "away_raw": "Al Fateh",
    "markets": {
     "shots": {
      "alpha": 0.0513,
@@ -2440,6 +2462,8 @@
    "kickoff": "22:00",
    "home": "Neom SC",
    "away": "Al Ahli",
+   "home_raw": "Neom SC",
+   "away_raw": "Al Ahli",
    "markets": {
     "shots": {
      "alpha": 0.0513,
@@ -2661,6 +2685,8 @@
    "kickoff": "00:30",
    "home": "Al Nassr",
    "away": "Al Hilal",
+   "home_raw": "Al Nassr",
+   "away_raw": "Al Hilal",
    "markets": {
     "shots": {
      "alpha": 0.0504,
@@ -2882,6 +2908,8 @@
    "kickoff": "04:00",
    "home": "Leeds",
    "away": "Everton",
+   "home_raw": "Leeds",
+   "away_raw": "Everton",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -3103,6 +3131,8 @@
    "kickoff": "19:30",
    "home": "Cagliari",
    "away": "Genoa",
+   "home_raw": "Cagliari",
+   "away_raw": "Genoa",
    "markets": {
     "shots": {
      "alpha": 0.0402,
@@ -3324,6 +3354,8 @@
    "kickoff": "20:30",
    "home": "Brighton",
    "away": "Man United",
+   "home_raw": "Brighton",
+   "away_raw": "Man United",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -3545,6 +3577,8 @@
    "kickoff": "21:00",
    "home": "Rayo Vallecano",
    "away": "Atl\u00e9tico Madrid",
+   "home_raw": "Vallecano",
+   "away_raw": "Ath Madrid",
    "markets": {
     "shots": {
      "alpha": 0.0346,
@@ -3766,6 +3800,8 @@
    "kickoff": "21:30",
    "home": "Al Faisaly",
    "away": "Al Riyadh",
+   "home_raw": "Al Faisaly",
+   "away_raw": "Al Riyadh",
    "markets": {
     "shots": {
      "alpha": 0.0504,
@@ -3987,6 +4023,8 @@
    "kickoff": "22:00",
    "home": "Fiorentina",
    "away": "Lazio",
+   "home_raw": "Fiorentina",
+   "away_raw": "Lazio",
    "markets": {
     "shots": {
      "alpha": 0.0402,
@@ -4208,6 +4246,8 @@
    "kickoff": "22:00",
    "home": "Torino",
    "away": "Venezia",
+   "home_raw": "Torino",
+   "away_raw": "Venezia",
    "markets": {
     "shots": {
      "alpha": 0.0402,
@@ -4429,6 +4469,8 @@
    "kickoff": "22:55",
    "home": "Al Diriyah",
    "away": "Al Shabab",
+   "home_raw": "Al Diriyah",
+   "away_raw": "Al Shabab",
    "markets": {
     "shots": {
      "alpha": 0.0504,
@@ -4650,6 +4692,8 @@
    "kickoff": "23:00",
    "home": "Arsenal",
    "away": "Ipswich",
+   "home_raw": "Arsenal",
+   "away_raw": "Ipswich",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -4871,6 +4915,8 @@
    "kickoff": "23:00",
    "home": "Brentford",
    "away": "Crystal Palace",
+   "home_raw": "Brentford",
+   "away_raw": "Crystal Palace",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -5092,6 +5138,8 @@
    "kickoff": "23:00",
    "home": "Liverpool",
    "away": "Coventry",
+   "home_raw": "Liverpool",
+   "away_raw": "Coventry",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -5313,6 +5361,8 @@
    "kickoff": "23:00",
    "home": "Nottingham Forest",
    "away": "Fulham",
+   "home_raw": "Nott'm Forest",
+   "away_raw": "Fulham",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -5534,6 +5584,8 @@
    "kickoff": "23:00",
    "home": "Sunderland",
    "away": "Hull",
+   "home_raw": "Sunderland",
+   "away_raw": "Hull",
    "markets": {
     "shots": {
      "alpha": 0.0215,
@@ -5755,6 +5807,8 @@
    "kickoff": "23:15",
    "home": "Levante",
    "away": "Valencia",
+   "home_raw": "Levante",
+   "away_raw": "Valencia",
    "markets": {
     "shots": {
      "alpha": 0.0346,
