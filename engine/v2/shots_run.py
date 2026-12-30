@@ -2,9 +2,10 @@
 engine/v2/shots_run.py
 
 Focused daily runner for Team Shots (Over) and Team Shots on Target (Over).
-Outputs:
+Outputs directly to:
+  * docs/index.html             (Material Design carded UI for GitHub Pages)
   * data/v2/shots_latest.json   (ladders, fair prices, recent hit rates)
-  * docs/shots.html             (clean, mobile-first Over-only dashboard)
+  * data/v2/shots_backtest.json (2025+ walk-forward calibration & log loss)
 
 Usage:
   python -m engine.v2.shots_run --days 3
@@ -27,7 +28,7 @@ from engine.v2.fixtures import Fixture, fetch as fetch_fixtures, from_json
 
 GMT8 = timezone(timedelta(hours=8))
 DEFAULT_JSON = "data/v2/shots_latest.json"
-DEFAULT_HTML = "docs/shots.html"
+DEFAULT_HTML = "docs/index.html"
 DEFAULT_BT = "data/v2/shots_backtest.json"
 
 
@@ -120,7 +121,6 @@ def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
                     ln = row["line"]
                     t_rec = _recent_hits(book, fx.league, team, stat, ln, fx.date, 10, "for")
                     o_rec = _recent_hits(book, fx.league, opp, stat, ln, fx.date, 10, "against")
-                    # Signal flag: model >= 65% AND both team/opp cleared line >= 6/10
                     strong = (row["prob"] >= 0.65 and t_rec["n"] >= 8 and o_rec["n"] >= 8
                               and t_rec["hits"] / t_rec["n"] >= 0.60
                               and o_rec["hits"] / o_rec["n"] >= 0.60)
@@ -139,41 +139,362 @@ def build_fixtures(fixtures: List[Fixture], data_dir: str = "data/matches",
     return {"generated_at": now.isoformat(), "fixtures": items}
 
 
+CSS = """
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f5;
+  --ink: #0f172a;
+  --muted: #526071;
+  --border: #e2e8f0;
+  --accent: #0d9488;
+  --accent-strong: #0f766e;
+  --accent-soft: #e6f7f5;
+  --accent-ink: #0b5d56;
+  --good-bg: #e7f8ef;
+  --good-ink: #0a6e3e;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+[data-theme="dark"] {
+  --bg: #0e1318;
+  --surface: #161d24;
+  --surface-2: #1c252e;
+  --surface-3: #222d38;
+  --ink: #edf2f7;
+  --muted: #93a4b6;
+  --border: #25313d;
+  --accent: #2dd4bf;
+  --accent-strong: #14b8a6;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --accent-ink: #5eead4;
+  --good-bg: rgba(16, 185, 129, 0.14);
+  --good-ink: #6ee7b7;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Inter", "Roboto", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.45;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+.appbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow-sm);
+}
+.brand { display: flex; flex-direction: column; gap: 3px; }
+.brand-row { display: flex; align-items: center; gap: 10px; }
+.dot {
+  width: 12px; height: 12px; border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.stamp { font-size: 13px; color: var(--muted); }
+.theme-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+.theme-btn:hover { background: var(--surface-3); }
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+.kpi-label {
+  font-size: 12px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted);
+}
+.kpi-val {
+  margin-top: 6px;
+  font-size: 26px; font-weight: 700; letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.kpi-sub { margin-top: 2px; font-size: 12px; color: var(--muted); }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.15s ease;
+}
+.chip:hover { color: var(--ink); background: var(--surface-2); }
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+[data-theme="dark"] .chip.active { color: #0b1615; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-md);
+}
+.card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+h2 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+h3 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+h4 { margin: 14px 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.sub { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  white-space: nowrap;
+}
+.match-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.time-pill {
+  font-size: 12px; font-weight: 600; color: var(--muted);
+  background: var(--surface-2); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 999px;
+}
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+.panel {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.panel-title { font-size: 14px; font-weight: 700; }
+.panel-sub { font-size: 12px; color: var(--muted); }
+.exp-pill {
+  font-size: 12px; font-weight: 700;
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-ink);
+  font-variant-numeric: tabular-nums;
+}
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td {
+  padding: 9px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+tr:last-child td { border-bottom: none; }
+th {
+  font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted);
+}
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.strong td { background: var(--good-bg); color: var(--good-ink); font-weight: 600; }
+tr.strong td:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+tr.strong td:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+.bt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+.empty {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.hidden { display: none !important; }
+footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  .wrap { padding: 14px 12px 36px; }
+  .appbar { padding: 14px 16px; border-radius: 18px; }
+  .card { padding: 16px; border-radius: 18px; }
+  h1 { font-size: 19px; }
+}
+"""
+
+JS = """
+(function() {
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var saved = null;
+  try { saved = localStorage.getItem('op-theme'); } catch (e) {}
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  function label() {
+    if (!btn) return;
+    btn.textContent = root.getAttribute('data-theme') === 'dark' ? 'Light mode' : 'Dark mode';
+  }
+  label();
+  if (btn) {
+    btn.addEventListener('click', function() {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('op-theme', next); } catch (e) {}
+      label();
+    });
+  }
+  var chips = document.querySelectorAll('.chip[data-league]');
+  var items = document.querySelectorAll('[data-match-league]');
+  chips.forEach(function(chip) {
+    chip.addEventListener('click', function() {
+      chips.forEach(function(c) { c.classList.remove('active'); });
+      chip.classList.add('active');
+      var lg = chip.getAttribute('data-league');
+      items.forEach(function(el) {
+        if (lg === 'all' || el.getAttribute('data-match-league') === lg) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    });
+  });
+})();
+"""
+
+
 def render_html(payload: dict, bt: dict = None) -> str:
     now_str = datetime.now(GMT8).strftime("%a %d %b, %H:%M GMT+8")
-    cards = []
-    # Collect top strong picks across all fixtures
+    fixtures = payload.get("fixtures", [])
+
     strong_rows = []
-    for fx in payload.get("fixtures", []):
+    league_map = {}
+    for fx in fixtures:
+        league_map[fx["league"]] = fx["league_name"]
         for stat in ("shots", "sot"):
             label = "Shots" if stat == "shots" else "SOT"
             for side in ("home", "away"):
                 sd = fx["markets"][stat][side]
                 for row in sd["ladder"]:
                     if row.get("strong"):
-                        strong_rows.append((row["prob"], fx["date_label"], fx["kickoff"],
-                                            fx["league_name"], f"{fx['home']} v {fx['away']}",
-                                            f"{sd['team']} {label} Over {row['line']:g}",
-                                            row["prob"], row["fair"], row["team_rec"], row["opp_rec"]))
+                        strong_rows.append((
+                            row["prob"], fx["league"], fx["league_name"],
+                            fx["date_label"], fx["kickoff"],
+                            f"{fx['home']} v {fx['away']}",
+                            f"{sd['team']} {label} Over {row['line']:g}",
+                            row["prob"], row["fair"], row["team_rec"], row["opp_rec"],
+                        ))
     strong_rows.sort(key=lambda x: -x[0])
+
+    # KPI summary values
+    shots_bt = (bt or {}).get("summary", {}).get("shots", [])
+    sot_bt = (bt or {}).get("summary", {}).get("sot", [])
+    sh_err = next((r["err"] for r in shots_bt if r["line"] == 11.5), None)
+    sot_err = next((r["err"] for r in sot_bt if r["line"] == 3.5), None)
+    sh_err_txt = f"{sh_err*100:+.1f}%" if sh_err is not None else "—"
+    sot_err_txt = f"{sot_err*100:+.1f}%" if sot_err is not None else "—"
+
+    kpis_html = (
+        f"<section class='kpis'>"
+        f"<div class='kpi'><div class='kpi-label'>Upcoming Matches</div>"
+        f"<div class='kpi-val'>{len(fixtures)}</div><div class='kpi-sub'>Next 3 days</div></div>"
+        f"<div class='kpi'><div class='kpi-label'>Strong Over Picks</div>"
+        f"<div class='kpi-val'>{len(strong_rows)}</div><div class='kpi-sub'>Model &ge;65% + form &ge;60%</div></div>"
+        f"<div class='kpi'><div class='kpi-label'>Shots &gt;11.5 Bias</div>"
+        f"<div class='kpi-val'>{sh_err_txt}</div><div class='kpi-sub'>Walk-forward (2025+)</div></div>"
+        f"<div class='kpi'><div class='kpi-label'>SOT &gt;3.5 Bias</div>"
+        f"<div class='kpi-val'>{sot_err_txt}</div><div class='kpi-sub'>Walk-forward (2025+)</div></div>"
+        f"</section>"
+    )
+
+    chips_html = ""
+    if league_map:
+        btns = ["<button class='chip active' data-league='all'>All leagues</button>"]
+        for lg in sorted(league_map):
+            btns.append(f"<button class='chip' data-league='{escape(lg)}'>{escape(league_map[lg])}</button>")
+        chips_html = f"<nav class='chips' aria-label='Filter by league'>{''.join(btns)}</nav>"
 
     top_html = ""
     if strong_rows:
         trs = "".join(
-            f"<tr><td><b>{escape(pick)}</b><br><small>{escape(match)} &middot; {escape(dt)} {escape(ko)}</small></td>"
-            f"<td class='num'>{p*100:.0f}%</td><td class='num'>{fair:.2f}</td>"
+            f"<tr data-match-league='{escape(lg)}'>"
+            f"<td><b>{escape(pick)}</b><div class='sub'>{escape(match)} &middot; {escape(lg_name)} &middot; {escape(dt)} {escape(ko)}</div></td>"
+            f"<td class='num'>{p*100:.1f}%</td>"
+            f"<td class='num'><b>{fair:.2f}</b></td>"
             f"<td class='num'>{tr['hits']}/{tr['n']} &middot; {orr['hits']}/{orr['n']}</td></tr>"
-            for _, dt, ko, _, match, pick, p, fair, tr, orr in strong_rows[:20]
+            for _, lg, lg_name, dt, ko, match, pick, p, fair, tr, orr in strong_rows[:25]
         )
-        top_html = (f"<section class='card'><h2>Strong Over Candidates</h2>"
-                    f"<p class='sub'>Model &ge;65% AND both team/opponent &ge;60% in last 10. "
-                    f"Always compare against your bookmaker price &mdash; skip if below Fair.</p>"
-                    f"<table><tr><th>Pick</th><th class='num'>Prob</th><th class='num'>Fair</th>"
-                    f"<th class='num'>For / Opp</th></tr>{trs}</table></section>")
+        top_html = (
+            "<section class='card'>"
+            "<div class='card-head'><div><h2>Strong Over Candidates</h2>"
+            "<p class='sub'>Model &ge;65% AND both team (for) and opponent (allowed) cleared the line in &ge;60% of last 10. "
+            "Compare with your bookmaker price &mdash; skip if lower than Fair.</p></div>"
+            "<span class='badge'>Over only</span></div>"
+            f"<div class='table-wrap'><table><tr><th>Pick</th><th class='num'>Prob</th>"
+            f"<th class='num'>Fair</th><th class='num'>For / Opp</th></tr>{trs}</table></div>"
+            "</section>"
+        )
 
-    for fx in payload.get("fixtures", []):
+    cards = []
+    for fx in fixtures:
         blocks = []
-        for stat, title in (("shots", "Team Shots (Over)"), ("sot", "Team Shots on Target (Over)")):
+        for stat, title in (("shots", "Shots Over"), ("sot", "SOT Over")):
             for side in ("home", "away"):
                 sd = fx["markets"][stat][side]
                 trs = "".join(
@@ -186,56 +507,74 @@ def render_html(payload: dict, bt: dict = None) -> str:
                     for r in sd["ladder"]
                 )
                 blocks.append(
-                    f"<div class='blk'><div class='blk-h'>{escape(sd['team'])} &middot; {title} "
-                    f"<span>exp {sd['expected']:.1f}</span></div>"
-                    f"<table><tr><th>Line</th><th class='num'>Prob</th><th class='num'>Fair</th>"
-                    f"<th class='num'>For</th><th class='num'>Opp</th></tr>{trs}</table></div>"
+                    f"<div class='panel'>"
+                    f"<div class='panel-head'><div><div class='panel-title'>{escape(sd['team'])}</div>"
+                    f"<div class='panel-sub'>{title}</div></div>"
+                    f"<span class='exp-pill'>exp {sd['expected']:.1f}</span></div>"
+                    f"<div class='table-wrap'><table><tr><th>Line</th><th class='num'>Prob</th>"
+                    f"<th class='num'>Fair</th><th class='num'>For</th><th class='num'>Opp</th></tr>"
+                    f"{trs}</table></div></div>"
                 )
         cards.append(
-            f"<section class='card'><h3>{escape(fx['home'])} v {escape(fx['away'])}</h3>"
-            f"<p class='sub'>{escape(fx['league_name'])} &middot; {escape(fx['date_label'])} {escape(fx['kickoff'])} GMT+8</p>"
-            f"<div class='grid'>{''.join(blocks)}</div></section>"
+            f"<section class='card' data-match-league='{escape(fx['league'])}'>"
+            f"<div class='card-head'><div><h3>{escape(fx['home'])} vs {escape(fx['away'])}</h3>"
+            f"<div class='match-meta' style='margin-top:6px'>"
+            f"<span class='badge'>{escape(fx['league_name'])}</span>"
+            f"<span class='time-pill'>{escape(fx['date_label'])} &middot; {escape(fx['kickoff'])} GMT+8</span>"
+            f"</div></div></div>"
+            f"<div class='stat-grid'>{''.join(blocks)}</div></section>"
         )
+
+    body = "".join(cards) if cards else (
+        "<section class='card'><div class='empty'>No upcoming fixtures loaded for the next 3 days. "
+        "The daily GitHub Action refreshes this page automatically at 04:00 UTC.</div></section>"
+    )
 
     bt_html = ""
     if bt and bt.get("summary"):
         parts = []
-        for stat, title in (("shots", "Team Shots Over"), ("sot", "Team SOT Over")):
+        for stat, title in (("shots", "Team Shots Over"), ("sot", "Team Shots on Target Over")):
             trs = "".join(
                 f"<tr><td>Over {r['line']:g}</td><td class='num'>{r['n']:,}</td>"
                 f"<td class='num'>{r['pred']*100:.1f}%</td><td class='num'>{r['actual']*100:.1f}%</td>"
                 f"<td class='num'>{r['err']*100:+.1f}%</td><td class='num'>{r['logloss']:.4f}</td></tr>"
                 for r in bt["summary"].get(stat, [])
             )
-            parts.append(f"<h4>{title}</h4><table><tr><th>Line</th><th class='num'>N</th>"
-                         f"<th class='num'>Pred</th><th class='num'>Actual</th>"
-                         f"<th class='num'>Err</th><th class='num'>Log loss</th></tr>{trs}</table>")
-        bt_html = f"<section class='card'><h2>Walk-forward Backtest (2025+, 5 Euro Leagues)</h2>{''.join(parts)}</section>"
+            parts.append(
+                f"<div class='panel'><div class='panel-head'><div class='panel-title'>{title}</div>"
+                f"<span class='exp-pill'>2025+</span></div>"
+                f"<div class='table-wrap'><table><tr><th>Line</th><th class='num'>N</th>"
+                f"<th class='num'>Pred</th><th class='num'>Actual</th>"
+                f"<th class='num'>Err</th><th class='num'>Log loss</th></tr>{trs}</table></div></div>"
+            )
+        bt_html = (
+            "<section class='card'>"
+            "<div class='card-head'><div><h2>Walk-forward Backtest</h2>"
+            "<p class='sub'>5 European leagues, strictly out-of-sample (only past matches used before each fixture).</p></div></div>"
+            f"<div class='bt-grid'>{''.join(parts)}</div></section>"
+        )
 
-    body = "".join(cards) if cards else "<section class='card'><p class='sub'>No upcoming fixtures loaded.</p></section>"
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OraclePitch — Shots & SOT Over</title>
-<style>
-body{{font-family:system-ui,-apple-system,sans-serif;background:#0f1419;color:#e7eef5;margin:0;padding:16px}}
-.wrap{{max-width:960px;margin:0 auto}}
-h1{{margin:0 0 4px;font-size:24px}} h2,h3,h4{{margin:0 0 8px}}
-.sub{{color:#8fa3b5;font-size:13px;margin:0 0 12px}}
-.card{{background:#182028;border:1px solid #26323e;border-radius:12px;padding:16px;margin-bottom:14px}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}}
-.blk{{background:#12181f;border-radius:8px;padding:10px}}
-.blk-h{{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}}
-.blk-h span{{color:#38bdf8}}
-table{{width:100%;border-collapse:collapse;font-size:13px}}
-th,td{{padding:5px 6px;border-bottom:1px solid #222d38;text-align:left}}
-th{{color:#8fa3b5;font-weight:500}} .num{{text-align:right;font-variant-numeric:tabular-nums}}
-tr.strong td{{background:#132a1e;color:#86efac}}
-small{{color:#8fa3b5}}
-</style></head><body><div class="wrap">
-<h1>OraclePitch &mdash; Shots &amp; SOT Over</h1>
-<p class="sub">Opponent-adjusted Negative Binomial MLE &middot; Updated {escape(now_str)}</p>
-{top_html}{bt_html}{body}
-</div></body></html>"""
+<title>OraclePitch — Shots &amp; SOT Over</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body><div class="wrap">
+<header class="appbar">
+  <div class="brand">
+    <div class="brand-row"><span class="dot"></span><h1>OraclePitch</h1></div>
+    <span class="stamp">Shots &amp; SOT Over &middot; Updated {escape(now_str)}</span>
+  </div>
+  <button id="themeBtn" class="theme-btn" type="button">Dark mode</button>
+</header>
+{kpis_html}
+{chips_html}
+{top_html}
+{body}
+{bt_html}
+<footer>Opponent-adjusted Negative Binomial MLE &middot; Fair odds = 1 / Probability &middot; Never risk money you cannot afford to lose.</footer>
+</div><script>{JS}</script></body></html>"""
 
 
 def main():

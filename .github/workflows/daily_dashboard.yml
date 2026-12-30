@@ -40,8 +40,8 @@ jobs:
           python -m engine.data.update --espn-budget 150
           python -m engine.v2.injuries_fpl
 
-      - name: 2. Build the v2 predictions, builder and page
-        run: python -m engine.v2.run --days 3
+      - name: 2. Build the Shots & SOT Over dashboard (docs/index.html)
+        run: python -m engine.v2.shots_run --days 3
 
       - name: Save to repo
         run: |

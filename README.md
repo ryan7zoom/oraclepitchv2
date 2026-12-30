@@ -1,87 +1,70 @@
 # OraclePitch
 
-OraclePitch is a Python application that generates daily football match predictions for six major leagues. It combines historical match data, team strength, xG, injuries, and Monte Carlo simulations into an interactive dashboard and machine-readable JSON output.
+OraclePitch is a focused daily football analytics dashboard built specifically for **Team Shots (Over)** and **Team Shots on Target (Over)** across six leagues. It replaces broad, noisy multi-market betting guesses with a single, properly calibrated, opponent-adjusted Negative Binomial MLE model backed by **10,184+ historical matches** (~100% shots & SOT coverage).
 
-The generated dashboard is [`docs/index.html`](docs/index.html), and the latest predictions are available in [`data/v2/latest.json`](data/v2/latest.json).
+- **Live dashboard (GitHub Pages):** https://ryan7zoom.github.io/oraclepitchv2/ (built to [`docs/index.html`](docs/index.html))
+- **Latest predictions JSON:** [`data/v2/shots_latest.json`](data/v2/shots_latest.json)
+- **Backtest evidence:** [`data/v2/shots_backtest.json`](data/v2/shots_backtest.json)
 
-> Predictions are estimates for research and entertainment, not guarantees. Never risk money you cannot afford to lose.
+> Predictions are probability estimates for research and comparison, not guarantees. Always compare **Fair** decimal odds (`1 / probability`) against your bookmaker's price and skip bets priced below fair value.
 
-## Features
+---
 
-- Win, draw, and away-win probabilities
-- Goal, both-teams-to-score, and double-chance markets
-- First-half and second-half markets
-- Corner, shot, and shot-on-target simulations
-- Correlated match-builder combinations
-- Cross-match parlay suggestions
-- Historical trend detection
-- Pre-match prediction ledger and post-match grading
-- Historical backtesting
-- Optional bookmaker-consensus comparisons through The Odds API
-- Daily GitHub Actions automation
+## Why Shots & SOT Over?
 
-## Supported leagues
+Walk-forward testing across 5 European leagues (2025+, n = 5,014 team performances) showed:
 
-- English Premier League
-- Spanish La Liga
-- German Bundesliga
-- Italian Serie A
-- French Ligue 1
-- Saudi Pro League
+- **Main 1X2 / O/U 2.5 / AH -0.5 markets** are too sharp to beat against Pinnacle closing odds.
+- **Team Shots** carries **more than 2x the predictive signal** of Corners over a naive baseline (`-0.0818` vs `-0.0386` log loss gain), and **Team Shots on Target** is a strong #2 (`-0.0590`).
+- **Over-only workflow:** Because many soft books (such as Sportsbet.io) only offer Overs on team shots/SOT, the dashboard focuses strictly on calibrated Over ladders and highlights **Strong Over Candidates** where:
+  - Model probability is **>= 65%**, AND
+  - The team cleared the line in **>= 60%** of its last 10 matches, AND
+  - The opponent allowed over the line in **>= 60%** of its last 10 matches.
 
-Champions League fixtures and continental competitions are not currently included.
+---
 
-## How it works
+## Current Model
 
-The active `v2` pipeline is implemented primarily under [`engine/v2/`](engine/v2/):
+### Primary: Team Shots & SOT Over ([`engine/v2/shots_model.py`](engine/v2/shots_model.py))
+- **Pure-NumPy opponent-adjusted Poisson MLE** jointly fitting:
+  - League scoring/volume baseline (`mu`)
+  - Home advantage (`hfa`)
+  - Team shooting rate (`attack`) and opponent volume allowed (`allowed`)
+  - Exponential time decay and ridge regularization
+- **Per-league fitted Negative Binomial dispersion** (`alpha`), replacing the old hardcoded values (`0.10` / `0.06` were 2x–10x too high; true values are ~`0.029–0.048` for Shots and ~`0.000–0.015` for SOT).
+- **Walk-forward tuned defaults:**
+  - Shots: `half_life_days = 150`, `ridge = 25.0`
+  - SOT: `half_life_days = 240`, `ridge = 25.0`
 
-1. [`engine/data/update.py`](engine/data/update.py) collects match results and upcoming fixtures.
-2. [`engine/v2/power.py`](engine/v2/power.py) builds time-weighted team ratings with home/away and opponent-strength adjustments.
-3. [`engine/v2/goals.py`](engine/v2/goals.py) combines recent xG, recent goals, ClubElo, local ratings, and injuries to estimate expected goals.
-4. [`engine/v2/sim.py`](engine/v2/sim.py) runs 12,000 correlated simulated matches by default to estimate match and statistical markets.
-5. [`engine/v2/builder.py`](engine/v2/builder.py) and [`engine/v2/parlays.py`](engine/v2/parlays.py) construct valid match combinations and cross-match parlays.
-6. [`engine/v2/trends.py`](engine/v2/trends.py) validates repeatable patterns against pre-match historical data.
-7. [`engine/v2/ledger.py`](engine/v2/ledger.py) records predictions before kickoff and grades them after full-time.
-8. [`engine/v2/render.py`](engine/v2/render.py) generates the dashboard in `docs/index.html`.
+### Secondary: Goals Dixon-Coles MLE ([`engine/v2/dc_mle.py`](engine/v2/dc_mle.py) & [`engine/v2/goals.py`](engine/v2/goals.py))
+Retained for reference, tests, and match context. Switching from the old ad-hoc goals/Elo/stretch blend to a jointly fitted Dixon-Coles MLE improved 1X2 log loss across all 6 leagues (`0.9815` -> `0.9744` overall; EPL gap to closing market cut by 68%, from `+0.0095` to `+0.0030`).
 
-The orchestration entry point is [`engine/v2/run.py`](engine/v2/run.py).
+---
 
-## Project structure
+## Supported Leagues
 
-```text
-engine/
-├── v2/                 Active prediction, simulation, ledger, and rendering engine
-├── data/               Fixture, match, odds, and data-store collectors
-├── sources/            Football-data and OpenFootball source adapters
-├── trends/             Standalone single-match trend analysis
-├── model/              Legacy model retained for reference and tests
-└── output/             Output helpers
+- English Premier League (`epl`)
+- Spanish La Liga (`la_liga`)
+- German Bundesliga (`bundesliga`)
+- Italian Serie A (`serie_a`)
+- French Ligue 1 (`ligue_1`)
+- Saudi Pro League (`saudi`)
 
-data/
-├── matches/            Historical match data
-├── odds/               Historical bookmaker odds used for comparison
-├── power/              ClubElo and xG snapshots
-├── v2/                 Latest predictions, ledger, calibration, and backtests
-├── trends/             Generated trend data
-└── injuries.csv        Injury snapshots
+---
 
-docs/
-└── index.html          Generated web dashboard
+## Dashboard (`docs/index.html`)
 
-tests/                  Data, model, trend, parlay, and v2 test suites
-scripts/                Data-source and maintenance tools
-.github/workflows/      Scheduled and manual GitHub Actions workflows
-config.py               Shared league and data-layer settings
-requirements.txt        Python dependencies
-```
+Generated daily by [`engine/v2/shots_run.py`](engine/v2/shots_run.py) using a clean **Material Design carded UI** with:
+- Light / dark mode toggle
+- KPI summary cards (upcoming matches, strong Over picks, walk-forward bias)
+- Interactive league filter chips
+- **Strong Over Candidates** table at the top
+- Per-match rounded cards with Home/Away Shots & SOT Over ladders (`Prob`, `Fair`, `For`, `Opp`)
+- **Walk-forward Backtest** card showing out-of-sample calibration and log loss
 
-## Requirements
+---
 
-- Python 3.12 or newer
-- `requests >= 2.31`
-- `numpy >= 1.24`
-
-## Quick start
+## Quick Start
 
 ```bash
 git clone https://github.com/ryan7zoom/oraclepitchv2.git
@@ -89,103 +72,37 @@ cd oraclepitchv2
 
 python -m pip install -r requirements.txt
 python -m engine.data.update
-python -m engine.v2.injuries_fpl
-python -m engine.v2.run --days 3
+python -m engine.v2.shots_run --days 3
 ```
 
-Open `docs/index.html` in a browser to view the dashboard.
+Open `docs/index.html` in a browser.
 
-## Common commands
+## Common Commands
 
-Refresh ClubElo and xG ratings:
-
+Run the Shots & SOT backtest only:
 ```bash
-python -m engine.v2.refresh
+python -m engine.v2.shots_run --backtest-only
 ```
 
-Pull injuries for supported non-Premier-League leagues:
-
-```bash
-python -m engine.v2.absences
-```
-
-Run a historical backtest:
-
+Run the goals model backtest:
 ```bash
 python -m engine.v2.backtest --from-season 2025
 ```
 
-Run the tests:
-
+Run tests:
 ```bash
-python -m unittest discover -s tests
-```
-
-Run the focused v2 tests:
-
-```bash
+python tests/test_shots_model.py
 python tests/test_v2.py
+python tests/test_model.py
+python tests/test_trends.py
+python tests/test_football_data_co_uk_source.py
 ```
 
-## Optional APIs
-
-Set `ODDS_API_KEY` as a GitHub repository secret to display margin-adjusted bookmaker consensus beside model probabilities. Without the key, bookmaker comparison features are disabled.
-
-Set `API_FOOTBALL_KEY` as a GitHub secret to enable API-Football absence data outside the Premier League. API-Football absence data is optional; the model remains neutral when the key or service data is unavailable.
-
-## Key output files
-
-| File | Purpose |
-|---|---|
-| [`docs/index.html`](docs/index.html) | Interactive browser dashboard |
-| [`data/v2/latest.json`](data/v2/latest.json) | Latest machine-readable predictions |
-| [`data/v2/ledger.csv`](data/v2/ledger.csv) | Pre-kickoff predictions and graded outcomes |
-| [`data/v2/backtest.json`](data/v2/backtest.json) | Historical backtest results |
-| [`data/injuries.csv`](data/injuries.csv) | Recorded Premier League injury snapshots |
-| [`data/power/clubelo.csv`](data/power/clubelo.csv) | ClubElo strength snapshot |
-| [`data/power/xg.csv`](data/power/xg.csv) | Expected-goals rating snapshot |
+---
 
 ## Automation
 
-| Workflow | Schedule or trigger | Purpose |
-|---|---|---|
-| Daily dashboard | 04:00 UTC every day | Refresh match data and injuries, predict the next three days, and publish outputs |
-| Weekly ratings refresh | Monday | Download fresh ClubElo and xG snapshots |
-| Tests | Push and daily schedule | Run automated test suites |
-| Update match data | Manual | Update or backfill historical match data |
-| Trend preview | Manual | Inspect trends for a selected match |
-| Source check | Manual | Verify external data sources |
-
-Automated writes use a shared GitHub Actions concurrency group so repository updates do not overwrite one another.
-
-## Evaluation and limitations
-
-OraclePitch keeps pre-match predictions in a ledger and uses log loss to compare probability quality. Backtest results are saved in [`data/v2/backtest.json`](data/v2/backtest.json). Closing bookmaker prices may still outperform the model because they incorporate live information unavailable to the engine.
-
-The system does not currently cover:
-
-- Champions League or continental competitions
-- Confirmed starting lineups
-- Referee or foul data
-- Goal timing and late-goal models
-- Player-level props
-- Breaking team news
-- Guaranteed bookmaker value
-
-A bookmaker or model price gap often reflects missing information such as lineups, rotation, injuries, or differences in market rules.
-
-## Data sources
-
-- **football-data.co.uk** — historical results, match statistics, xG for selected seasons, and odds
-- **ClubElo** — public club strength ratings
-- **ESPN** — upcoming fixtures and match statistics
-- **Fantasy Premier League** — Premier League injury and availability data
-- **FotMob** — selected Saudi league information
-- **API-Football** — optional injury and absence data
-- **The Odds API** — optional bookmaker consensus
-
-### Licensing notice
-
-The raw football-data.co.uk dataset is intended for private individual use and is not licensed for commercial products or AI training. It should not be published with a public fork or repository unless the applicable terms are satisfied.
-
-Keep the repository private if raw match or odds files are included. When publishing a public version, publish only generated dashboard and JSON outputs unless you have separate permission for the raw data.
+`.github/workflows/daily_dashboard.yml` runs every day at **04:00 UTC**:
+1. Updates match data via `engine.data.update`
+2. Runs `python -m engine.v2.shots_run --days 3`
+3. Commits updated `data/` and `docs/index.html` to `main` (auto-publishing to GitHub Pages)

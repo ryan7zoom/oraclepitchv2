@@ -23,8 +23,14 @@ STATS = {
 }
 
 DEFAULT_HALF_LIFE = 240.0
-DEFAULT_RIDGE = 15.0
+DEFAULT_RIDGE = 25.0
 DEFAULT_MAX_DAYS = 900
+
+# Per-stat defaults validated on 2025+ walk-forward (5 European leagues)
+STAT_DEFAULTS = {
+    "shots": (150.0, 25.0),
+    "sot":   (240.0, 25.0),
+}
 
 
 def nb_pmf(mu: float, alpha: float, upto: int) -> np.ndarray:
@@ -96,10 +102,15 @@ class ShotModelFit:
 
 
 def fit(matches: list, league: str, stat: str, as_of: date,
-        half_life_days: float = DEFAULT_HALF_LIFE,
-        ridge: float = DEFAULT_RIDGE,
+        half_life_days: float = None,
+        ridge: float = None,
         max_days: float = DEFAULT_MAX_DAYS) -> ShotModelFit:
     """Fit time-decayed opponent-adjusted NB model strictly before as_of."""
+    def_hl, def_reg = STAT_DEFAULTS.get(stat, (DEFAULT_HALF_LIFE, DEFAULT_RIDGE))
+    if half_life_days is None:
+        half_life_days = def_hl
+    if ridge is None:
+        ridge = def_reg
     fh, fa, max_val, _ = STATS[stat]
     rows = []
     for m in matches:
