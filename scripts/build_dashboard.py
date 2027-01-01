@@ -1,15 +1,12 @@
-"""Build a clean, simplified, bookmaker-ready HTML dashboard (docs/index.html).
+"""Build a clean, light-theme, bookmaker-ready HTML dashboard (docs/index.html).
 
-Designed around what a bettor actually needs on matchday:
-1. TODAY'S MATCH spotlight (automatically selects today's/next upcoming fixture)
-   with exact Fair Odds for 1X2 and O/U 1.5, 2.5, 3.0 (Asian push), 3.5, 4.5.
-2. Live Bookie Odds Checker (supports 0% Bookmaker margin or 5% Betfair comm)
-   — plug in whatever odds your bookie offers to immediately see Edge (EV%) and
-   a clear PLAY / PASS verdict with zero chalk (< 1.25) spotlights.
-3. All Upcoming Matches board with Fair Odds for every game and one-tap
-   "Check Odds" loading into the calculator.
-
-No old settled games pretending to be live picks. No 1.02 chalk. No gibberish.
+Integrates live A-League Women main-line odds from data/live_odds.json (fetched
+via OddsPapi in just 2 API calls) directly alongside our calibrated models:
+- Computes sharp market-calibrated Fair Odds & Edge (EV%) automatically for every
+  match with live 1X2 moneyline and main O/U goals line (half, whole, or quarter).
+- Highlights TODAY'S MATCH right at the top with live odds vs Fair Odds & Edge.
+- Pre-fills the "Compare Your Bookie Odds" checker with Today's live odds so the
+  user can tweak any sportsbet.io price in 1 second.
 """
 
 from __future__ import annotations
@@ -18,9 +15,10 @@ import json
 import math
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
+from scipy.optimize import minimize_scalar
 
 
 def poisson_pmf(lam: float, k: int) -> float:
@@ -42,24 +40,127 @@ def fair_odds(prob: float) -> float:
     return round(1.0 / p, 2)
 
 
+def power_devig_2way(oa: float, ob: float) -> float:
+    q1, q2 = 1.0 / oa, 1.0 / ob
+    if q1 + q2 <= 1.0001:
+        return q1 / (q1 + q2)
+    res = minimize_scalar(
+        lambda k: (q1 ** k + q2 ** k - 1.0) ** 2,
+        bounds=(0.5, 3.0),
+        method="bounded",
+    )
+    return float(q1 ** float(res.x))
+
+
+def power_devig_3way(bh: float, bd: float, ba: float) -> np.ndarray:
+    qs = np.array([1.0 / bh, 1.0 / bd, 1.0 / ba], dtype=float)
+    if qs.sum() <= 1.0001:
+        return qs / qs.sum()
+    res = minimize_scalar(
+        lambda k: float((np.sum(qs ** k) - 1.0) ** 2),
+        bounds=(0.5, 3.0),
+        method="bounded",
+    )
+    return qs ** float(res.x)
+
+
+def _softmax(z: np.ndarray) -> np.ndarray:
+    z = z - np.max(z)
+    e = np.exp(z)
+    return e / np.sum(e)
+
+
+def asian_total_probs(lam: float, line: float) -> Tuple[float, float]:
+    """Effective (p_over_eff, p_under_eff) for half, whole, or quarter total line."""
+    frac = round(line - math.floor(line), 2)
+    if frac == 0.5:
+        po = poisson_p_over(lam, line)
+        return po, 1.0 - po
+    if frac == 0.0:
+        n = int(round(line))
+        pu = poisson_cdf(lam, n - 1)
+        pp = poisson_pmf(lam, n)
+        po = max(0.0, 1.0 - pu - pp)
+        denom = max(po + pu, 1e-6)
+        return po / denom, pu / denom
+    # Quarter line: split 50/50 between (line - 0.25) and (line + 0.25)
+    po1, pu1 = asian_total_probs(lam, line - 0.25)
+    po2, pu2 = asian_total_probs(lam, line + 0.25)
+    # Use exact EV-equivalent break-even win prob at even-money weighting
+    p_o = 0.5 * (po1 + po2)
+    p_u = 0.5 * (pu1 + pu2)
+    return p_o, p_u
+
+
+def asian_total_ev(lam: float, line: float, odds_over: float, odds_under: float) -> Tuple[float, float]:
+    """Exact expected value (%) for Over & Under at 0% commission for any line (.0, .25, .5, .75)."""
+    frac = round(line - math.floor(line), 2)
+    if frac in (0.25, 0.75):
+        eo1, eu1 = asian_total_ev(lam, line - 0.25, odds_over, odds_under)
+        eo2, eu2 = asian_total_ev(lam, line + 0.25, odds_over, odds_under)
+        return 0.5 * (eo1 + eo2), 0.5 * (eu1 + eu2)
+    po, pu = asian_total_probs(lam, line)
+    if frac == 0.0:
+        n = int(round(line))
+        p_u_raw = poisson_cdf(lam, n - 1)
+        p_push = poisson_pmf(lam, n)
+        p_o_raw = max(0.0, 1.0 - p_u_raw - p_push)
+        ev_o = (p_o_raw * (odds_over - 1.0) - p_u_raw) * 100.0
+        ev_u = (p_u_raw * (odds_under - 1.0) - p_o_raw) * 100.0
+        return ev_o, ev_u
+    return (po * odds_over - 1.0) * 100.0, (pu * odds_under - 1.0) * 100.0
+
+
+def invert_lambda_single(line: float, p_over_target: float) -> float:
+    res = minimize_scalar(
+        lambda lam: (asian_total_probs(lam, line)[0] - p_over_target) ** 2,
+        bounds=(0.8, 7.0),
+        method="bounded",
+    )
+    return float(res.x)
+
+
 def asian_whole_line_odds(lam: float, n: int) -> Dict[str, float]:
-    """Exact push-refund probabilities and fair odds for whole-number total (e.g. 3.0)."""
     p_under = poisson_cdf(lam, n - 1)
     p_push = poisson_pmf(lam, n)
     p_over = max(0.0, 1.0 - p_under - p_push)
-    # Effective non-push win probability (used for fair decimal odds with stake refund on push)
     denom = max(p_over + p_under, 1e-6)
-    p_over_eff = p_over / denom
-    p_under_eff = p_under / denom
+    po_e, pu_e = p_over / denom, p_under / denom
     return {
         "p_over": round(p_over * 100.0, 1),
         "p_push": round(p_push * 100.0, 1),
         "p_under": round(p_under * 100.0, 1),
-        "p_over_eff": round(p_over_eff * 100.0, 1),
-        "p_under_eff": round(p_under_eff * 100.0, 1),
-        "fair_over": fair_odds(p_over_eff),
-        "fair_under": fair_odds(p_under_eff),
+        "p_over_eff": round(po_e * 100.0, 1),
+        "p_under_eff": round(pu_e * 100.0, 1),
+        "fair_over": fair_odds(po_e),
+        "fair_under": fair_odds(pu_e),
     }
+
+
+def merge_fixtures(static_fixtures: List[Dict], live_data: Optional[Dict]) -> List[Dict]:
+    merged: Dict[Tuple[str, str, str], Dict] = {}
+    for fx in static_fixtures:
+        key = (fx["date"], fx["home_team"], fx["away_team"])
+        merged[key] = dict(fx)
+
+    if live_data and isinstance(live_data.get("matches"), list):
+        for lm in live_data["matches"]:
+            key = (lm["date"], lm["home_team"], lm["away_team"])
+            if key in merged:
+                merged[key]["live"] = lm
+            else:
+                merged[key] = {
+                    "date": lm["date"],
+                    "time_aedt": lm.get("start_time_utc", "")[11:16] + " UTC",
+                    "round": "LIVE",
+                    "home_team": lm["home_team"],
+                    "away_team": lm["away_team"],
+                    "live": lm,
+                }
+
+    out = list(merged.values())
+    out.sort(key=lambda x: (x["date"], x.get("home_team", "")))
+    return out
 
 
 def build_upcoming_predictions(
@@ -73,10 +174,13 @@ def build_upcoming_predictions(
 
     rh_map = totals_state.get("r_home", {})
     ra_map = totals_state.get("r_away", {})
+    delta_tot = float(totals_state.get("delta_hat", 0.0))
     team_blend = float(totals_state.get("team_blend", 0.35))
 
     elo_map = ml_state.get("elo", {})
     home_adv = float(ml_state.get("home_adv", 50.0))
+    elo_blend = float(ml_state.get("elo_blend", 0.20))
+    ml_delta = np.array(ml_state.get("delta", [0.0, 0.0, 0.0]), dtype=float)
     prior = ml_state.get("league_prior", [0.44, 0.20, 0.36])
 
     out = []
@@ -85,12 +189,81 @@ def build_upcoming_predictions(
         at = fx["away_team"]
         rh = float(rh_map.get(ht, 0.0))
         ra = float(ra_map.get(at, 0.0))
-
-        # Unbiased pre-match expected total goals (NOTE: delta_hat is ONLY applied to
-        # live market-implied lambda_mkt, never double-counted on historical exp(mu)).
         lam_base = float(np.exp(mu))
         lam_team = float(np.exp(np.clip(mu + rh + ra, 0.3, 2.0)))
         lam_proj = (1.0 - team_blend) * lam_base + team_blend * lam_team
+
+        eh = float(elo_map.get(ht, 1500.0))
+        ea = float(elo_map.get(at, 1500.0))
+        diff = (eh + home_adv) - ea
+        p_win = 1.0 / (1.0 + 10.0 ** (-diff / 400.0))
+        p_d_base = float(np.clip(prior[1], 0.14, 0.28))
+        p_h, p_d, p_a = (1.0 - p_d_base) * p_win, p_d_base, (1.0 - p_d_base) * (1.0 - p_win)
+
+        # If live OddsPapi lines exist, calibrate BOTH models against live market odds!
+        live = fx.get("live")
+        live_comp = None
+        if live:
+            live_comp = {"bookmaker": live.get("bookmaker", "pinnacle"), "moneyline": None, "main_total": None, "best_bet": None}
+            edge_candidates = []
+
+            ml_live = live.get("moneyline_1x2")
+            if ml_live and ml_live.get("H") and ml_live.get("D") and ml_live.get("A"):
+                bh, bd, ba = float(ml_live["H"]), float(ml_live["D"]), float(ml_live["A"])
+                p_mkt = power_devig_3way(bh, bd, ba)
+                p_cal = _softmax(np.log(np.clip(p_mkt, 1e-6, 1.0)) + ml_delta)
+                p_d_e = float(np.clip(p_cal[1], 0.08, 0.35))
+                p_elo = np.array([(1.0 - p_d_e) * p_win, p_d_e, (1.0 - p_d_e) * (1.0 - p_win)])
+                p_mod = (1.0 - elo_blend) * p_cal + elo_blend * p_elo
+                p_h, p_d, p_a = float(p_mod[0]), float(p_mod[1]), float(p_mod[2])
+                ev_h = (p_h * bh - 1.0) * 100.0
+                ev_d = (p_d * bd - 1.0) * 100.0
+                ev_a = (p_a * ba - 1.0) * 100.0
+                live_comp["moneyline"] = {
+                    "odds": {"H": round(bh, 2), "D": round(bd, 2), "A": round(ba, 2)},
+                    "ev": {"H": round(ev_h, 1), "D": round(ev_d, 1), "A": round(ev_a, 1)},
+                }
+                for lbl, o_val, f_val, p_val, e_val in [
+                    (f"{ht} Win", bh, fair_odds(p_h), p_h * 100.0, ev_h),
+                    ("Draw", bd, fair_odds(p_d), p_d * 100.0, ev_d),
+                    (f"{at} Win", ba, fair_odds(p_a), p_a * 100.0, ev_a),
+                ]:
+                    edge_candidates.append(
+                        {"market": "1X2", "pick": lbl, "odds": round(o_val, 2), "fair": f_val, "prob": round(p_val, 1), "ev": round(e_val, 1)}
+                    )
+
+            mt_live = live.get("main_total")
+            if mt_live and mt_live.get("over") and mt_live.get("under"):
+                line = float(mt_live["line"])
+                ob, ub = float(mt_live["over"]), float(mt_live["under"])
+                p_over_mkt = power_devig_2way(ob, ub)
+                lam_mkt = invert_lambda_single(line, p_over_mkt)
+                lam_cal = lam_mkt * float(np.exp(delta_tot))
+                lam_proj = (1.0 - team_blend) * lam_cal + team_blend * lam_team
+                po_m, pu_m = asian_total_probs(lam_proj, line)
+                ev_o, ev_u = asian_total_ev(lam_proj, line, ob, ub)
+                live_comp["main_total"] = {
+                    "line": line,
+                    "over": round(ob, 2),
+                    "under": round(ub, 2),
+                    "fair_over": fair_odds(po_m),
+                    "fair_under": fair_odds(pu_m),
+                    "p_over": round(po_m * 100.0, 1),
+                    "p_under": round(pu_m * 100.0, 1),
+                    "ev_over": round(ev_o, 1),
+                    "ev_under": round(ev_u, 1),
+                }
+                for lbl, o_val, f_val, p_val, e_val in [
+                    (f"OVER {line:g}", ob, fair_odds(po_m), po_m * 100.0, ev_o),
+                    (f"UNDER {line:g}", ub, fair_odds(pu_m), pu_m * 100.0, ev_u),
+                ]:
+                    edge_candidates.append(
+                        {"market": f"O/U {line:g}", "pick": lbl, "odds": round(o_val, 2), "fair": f_val, "prob": round(p_val, 1), "ev": round(e_val, 1)}
+                    )
+
+            playable = [c for c in edge_candidates if c["ev"] >= 2.0 and c["odds"] >= 1.25]
+            if playable:
+                live_comp["best_bet"] = max(playable, key=lambda x: x["ev"])
 
         lines: Dict[str, Dict[str, float]] = {}
         for ln in (1.5, 2.5, 3.5, 4.5):
@@ -102,19 +275,8 @@ def build_upcoming_predictions(
                 "fair_over": fair_odds(po),
                 "fair_under": fair_odds(pu),
             }
-        # Whole-number Asian total 3.0 (push refunded)
         lines["3.0"] = asian_whole_line_odds(lam_proj, 3)
 
-        # Elo 1X2 baseline before live odds are entered
-        eh = float(elo_map.get(ht, 1500.0))
-        ea = float(elo_map.get(at, 1500.0))
-        diff = (eh + home_adv) - ea
-        p_win = 1.0 / (1.0 + 10.0 ** (-diff / 400.0))
-        p_d = float(np.clip(prior[1], 0.14, 0.28))
-        p_h = (1.0 - p_d) * p_win
-        p_a = (1.0 - p_d) * (1.0 - p_win)
-
-        # Pick the single cleanest balanced pre-match target (closest to even money / playable 1.50-3.20 odds)
         candidates = [
             {"market": "O/U 2.5", "pick": "OVER 2.5", "prob": lines["2.5"]["p_over"], "fair": lines["2.5"]["fair_over"]},
             {"market": "O/U 2.5", "pick": "UNDER 2.5", "prob": lines["2.5"]["p_under"], "fair": lines["2.5"]["fair_under"]},
@@ -124,9 +286,8 @@ def build_upcoming_predictions(
             {"market": "1X2", "pick": f"{ht} Win", "prob": round(p_h * 100.0, 1), "fair": fair_odds(p_h)},
             {"market": "1X2", "pick": f"{at} Win", "prob": round(p_a * 100.0, 1), "fair": fair_odds(p_a)},
         ]
-        # Prefer realistic playable odds (no chalk < 1.35, no longshots > 4.50)
-        playable = [c for c in candidates if 1.35 <= c["fair"] <= 4.50]
-        key_lean = max(playable, key=lambda x: x["prob"]) if playable else candidates[0]
+        playable_pre = [c for c in candidates if 1.35 <= c["fair"] <= 4.50]
+        key_lean = max(playable_pre, key=lambda x: x["prob"]) if playable_pre else candidates[0]
 
         out.append(
             {
@@ -149,6 +310,7 @@ def build_upcoming_predictions(
                     "A": fair_odds(p_a),
                 },
                 "key_lean": key_lean,
+                "live": live_comp,
             }
         )
     return out
@@ -216,15 +378,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     padding: 18px;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.03);
   }
-  .hero {
-    border-top: 4px solid var(--accent);
-    background: var(--surface);
-  }
+  .hero { border-top: 4px solid var(--accent); background: var(--surface); }
   .hero-tag {
     display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em;
     text-transform: uppercase; background: var(--accent-soft); color: var(--accent);
     padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
   }
+  .hero-tag.live { background: var(--green-bg); color: var(--green); margin-left: 6px; }
   .hero-meta { color: var(--muted); font-size: 0.82rem; font-weight: 500; margin-bottom: 5px; }
   .hero-teams { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; color: var(--text); }
   .hero-proj { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
@@ -237,12 +397,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .odds-box .lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .odds-box .val { font-size: 1.25rem; font-weight: 800; color: var(--accent); margin: 3px 0 1px; font-variant-numeric: tabular-nums; }
   .odds-box .sub { font-size: 0.7rem; color: var(--muted); }
+  .odds-box .ev-pos { color: var(--green); font-weight: 700; }
   .note-bar {
     background: var(--green-bg); border: 1px solid var(--green-border);
     color: #14532d;
     border-radius: 10px; padding: 11px 13px; font-size: 0.84rem; line-height: 1.45;
     margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
   }
+  .note-bar.neutral { background: var(--surface-2); border-color: var(--border); color: var(--text); }
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
   th {
@@ -305,6 +467,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .fx-1x2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
   .fx-pill { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px; text-align: center; font-size: 0.7rem; color: var(--muted); }
   .fx-pill b { display: block; color: var(--accent); font-size: 0.92rem; margin-top: 2px; }
+  .fx-pill .mkt-sub { display: block; font-size: 0.66rem; color: var(--muted); margin-top: 1px; }
   .fx-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; font-size: 0.72rem; }
   .fx-tbox { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 4px; text-align: center; }
   .fx-tbox .tl { color: var(--muted); font-size: 0.66rem; font-weight: 600; }
@@ -325,7 +488,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <header>
     <div>
       <h1>A-League Women</h1>
-      <div class="subtitle">Fair odds &amp; bookmaker edge checker for upcoming matches</div>
+      <div class="subtitle">Fair odds &amp; live main-line edge vs OddsPapi (Pinnacle)</div>
     </div>
     <div class="badge" id="updated-badge">Updated: —</div>
   </header>
@@ -335,7 +498,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
   <!-- LIVE BOOKIE ODDS CHECKER -->
   <div class="section-title" id="checker-section">
-    <span>Compare Your Bookie Odds</span>
+    <span>Compare Your Bookie Odds (sportsbet.io)</span>
     <div class="mode-toggle">
       <button class="mode-btn active" id="mode-bookie" type="button">Bookmaker (0% comm)</button>
       <button class="mode-btn" id="mode-betfair" type="button">Betfair (5% comm)</button>
@@ -356,38 +519,35 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
     <div class="calc-row">
       <div class="field">
-        <label>O/U 2.5 (Over / Under)</label>
+        <label id="c-main-lbl">Main Line O/U (Over / Under)</label>
         <div class="pair">
-          <input id="c-o25" type="number" step="0.01" placeholder="Over" />
-          <input id="c-u25" type="number" step="0.01" placeholder="Under" />
+          <input id="c-omain" type="number" step="0.01" placeholder="Over" />
+          <input id="c-umain" type="number" step="0.01" placeholder="Under" />
         </div>
       </div>
       <div class="field">
-        <label>O/U 3.0 Asian (Over / Under)</label>
+        <label>Line Number</label>
+        <input id="c-mline" type="number" step="0.25" value="3.0" />
+      </div>
+      <div class="field">
+        <label>O/U 2.5 (Optional)</label>
         <div class="pair">
-          <input id="c-o30" type="number" step="0.01" placeholder="Over" />
-          <input id="c-u30" type="number" step="0.01" placeholder="Under" />
+          <input id="c-o25" type="number" step="0.01" placeholder="O 2.5" />
+          <input id="c-u25" type="number" step="0.01" placeholder="U 2.5" />
         </div>
       </div>
       <div class="field">
-        <label>O/U 3.5 (Over / Under)</label>
+        <label>O/U 3.5 (Optional)</label>
         <div class="pair">
-          <input id="c-o35" type="number" step="0.01" placeholder="Over" />
-          <input id="c-u35" type="number" step="0.01" placeholder="Under" />
-        </div>
-      </div>
-      <div class="field">
-        <label>O/U 1.5 / 4.5 (Optional)</label>
-        <div class="pair">
-          <input id="c-o15" type="number" step="0.01" placeholder="O 1.5" />
-          <input id="c-u15" type="number" step="0.01" placeholder="U 1.5" />
+          <input id="c-o35" type="number" step="0.01" placeholder="O 3.5" />
+          <input id="c-u35" type="number" step="0.01" placeholder="U 3.5" />
         </div>
       </div>
     </div>
     <div class="calc-actions">
       <button class="btn" id="c-btn" type="button">Find Best Bet</button>
       <button class="btn-ghost" id="c-clear" type="button">Clear Odds</button>
-      <span class="help" style="margin:0;">Enter just 1X2, or any goals pair (e.g. Over 3 / Under 3). If your bookie pays <b>above</b> our Fair Odds, you have edge.</span>
+      <span class="help" style="margin:0;">Pre-filled with live OddsPapi main lines. Change any number to match <b>sportsbet.io</b>.</span>
     </div>
     <div class="calc-results" id="calc-results"></div>
   </div>
@@ -395,23 +555,20 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <!-- ALL UPCOMING MATCHES -->
   <div class="section-title">
     <span>Upcoming Matches &amp; Fair Odds</span>
-    <span class="section-sub">Tap “Check Odds” to compare any match against your bookie</span>
+    <span class="section-sub">Tap “Check Odds” to load a match into the calculator</span>
   </div>
   <div class="fixtures-grid" id="fixtures-grid"></div>
 </div>
 
 <script>
 const DATA = __PAYLOAD__;
-let commRate = 0.0; // Default: standard bookmaker (0% commission)
+let commRate = 0.0;
 
+const liveBadge = DATA.live_fetched_utc ? ` · Live odds ${DATA.live_fetched_utc}` : "";
 document.getElementById("updated-badge").textContent =
-  `Model data through ${DATA.as_of_date} · Built ${DATA.generated_utc}`;
+  `Model data ${DATA.as_of_date}${liveBadge}`;
 
-function fact(n) {
-  let r = 1;
-  for (let i = 2; i <= n; i++) r *= i;
-  return r;
-}
+function fact(n) { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }
 function poissonPmf(lam, k) {
   const l = Math.max(Math.min(lam, 20), 1e-4);
   return Math.exp(-l) * Math.pow(l, k) / fact(k);
@@ -421,12 +578,42 @@ function poissonCdf(lam, k) {
   for (let j = 0; j <= k; j++) s += poissonPmf(lam, j);
   return Math.max(0, Math.min(1, s));
 }
-function poissonPOver(lam, line) {
-  return Math.max(0, Math.min(1, 1 - poissonCdf(lam, Math.floor(line))));
+function asianProbs(lam, line) {
+  const frac = Math.round((line - Math.floor(line)) * 100) / 100;
+  if (Math.abs(frac - 0.5) < 0.01) {
+    const po = Math.max(0, Math.min(1, 1 - poissonCdf(lam, Math.floor(line))));
+    return [po, 1 - po];
+  }
+  if (frac < 0.01) {
+    const n = Math.round(line);
+    const pu = poissonCdf(lam, n - 1);
+    const pp = poissonPmf(lam, n);
+    const po = Math.max(0, 1 - pu - pp);
+    const d = Math.max(po + pu, 1e-6);
+    return [po / d, pu / d];
+  }
+  const [po1, pu1] = asianProbs(lam, line - 0.25);
+  const [po2, pu2] = asianProbs(lam, line + 0.25);
+  return [0.5 * (po1 + po2), 0.5 * (pu1 + pu2)];
 }
-function fairOdds(p) {
-  return 1 / Math.max(Math.min(p, 0.999), 1e-4);
+function asianEv(lam, line, ob, ub, comm) {
+  const frac = Math.round((line - Math.floor(line)) * 100) / 100;
+  if (Math.abs(frac - 0.25) < 0.01 || Math.abs(frac - 0.75) < 0.01) {
+    const [o1, u1] = asianEv(lam, line - 0.25, ob, ub, comm);
+    const [o2, u2] = asianEv(lam, line + 0.25, ob, ub, comm);
+    return [0.5 * (o1 + o2), 0.5 * (u1 + u2)];
+  }
+  if (frac < 0.01) {
+    const n = Math.round(line);
+    const pu = poissonCdf(lam, n - 1);
+    const pp = poissonPmf(lam, n);
+    const po = Math.max(0, 1 - pu - pp);
+    return [(po * (ob - 1) * (1 - comm) - pu) * 100, (pu * (ub - 1) * (1 - comm) - po) * 100];
+  }
+  const [po, pu] = asianProbs(lam, line);
+  return [(po * (ob - 1) * (1 - comm) - pu) * 100, (pu * (ub - 1) * (1 - comm) - po) * 100];
 }
+function fairOdds(p) { return 1 / Math.max(Math.min(p, 0.999), 1e-4); }
 function powerDevig2(oa, ob) {
   const q1 = 1 / oa, q2 = 1 / ob;
   if (q1 + q2 <= 1.0001) return q1 / (q1 + q2);
@@ -444,8 +631,7 @@ function powerDevig3(bh, bd, ba) {
   let lo = 0.5, hi = 3.0;
   for (let i = 0; i < 40; i++) {
     const mid = (lo + hi) / 2;
-    const s = qs.reduce((acc, q) => acc + Math.pow(q, mid), 0);
-    if (s > 1) lo = mid; else hi = mid;
+    if (qs.reduce((acc, q) => acc + Math.pow(q, mid), 0) > 1) lo = mid; else hi = mid;
   }
   const k = (lo + hi) / 2;
   return qs.map(q => Math.pow(q, k));
@@ -453,12 +639,7 @@ function powerDevig3(bh, bd, ba) {
 function invertLam(pairs) {
   let a = 0.8, b = 7.0;
   const phi = 0.6180339887;
-  const mse = (lam) => pairs.reduce((s, p) => {
-    const pred = p.isWhole
-      ? (1 - poissonCdf(lam, p.line)) / Math.max(1 - poissonPmf(lam, p.line), 1e-6)
-      : poissonPOver(lam, p.line);
-    return s + Math.pow(pred - p.pOver, 2);
-  }, 0) / pairs.length;
+  const mse = (lam) => pairs.reduce((s, p) => s + Math.pow(asianProbs(lam, p.line)[0] - p.pOver, 2), 0) / pairs.length;
   for (let i = 0; i < 40; i++) {
     const c = b - phi * (b - a), d = a + phi * (b - a);
     if (mse(c) < mse(d)) b = d; else a = c;
@@ -478,80 +659,152 @@ function getOrderedUpcoming() {
   return future.length ? future : DATA.upcoming;
 }
 
+function fmtEv(ev) {
+  return `${ev >= 0 ? "+" : ""}${ev.toFixed(1)}%`;
+}
+
 function renderHero() {
   const list = getOrderedUpcoming();
   const slot = document.getElementById("hero-slot");
-  if (!list.length) {
-    slot.innerHTML = "";
-    return;
-  }
+  if (!list.length) { slot.innerHTML = ""; return; }
   const f = list[0];
   const today = new Date().toISOString().slice(0, 10);
   const label = f.date === today ? "TODAY'S MATCH" : "NEXT MATCH";
-
-  const totalRows = ["1.5", "2.5", "3.0", "3.5", "4.5"].map(k => {
-    const ln = f.lines[k];
-    const isWhole = k === "3.0";
-    const oProb = isWhole ? ln.p_over_eff : ln.p_over;
-    const uProb = isWhole ? ln.p_under_eff : ln.p_under;
-    return `
-      <tr>
-        <td><b>O/U ${k}</b>${isWhole ? ' <span style="color:var(--muted);font-size:0.7rem;">(push)</span>' : ""}</td>
-        <td class="num fair-val">${ln.fair_over.toFixed(2)}</td>
-        <td class="num">${oProb.toFixed(1)}%</td>
-        <td class="num fair-val">${ln.fair_under.toFixed(2)}</td>
-        <td class="num">${uProb.toFixed(1)}%</td>
-      </tr>
-    `;
-  }).join("");
-
+  const lv = f.live;
+  const hasLive = Boolean(lv && (lv.moneyline || lv.main_total));
   const idx = DATA.upcoming.findIndex(x => x.date === f.date && x.home_team === f.home_team && x.away_team === f.away_team);
+
+  const mlSub = (side) => {
+    if (lv && lv.moneyline) {
+      const mkt = lv.moneyline.odds[side];
+      const ev = lv.moneyline.ev[side];
+      const evCls = ev >= 2 ? "ev-pos" : "";
+      return `Mkt ${mkt.toFixed(2)} · <span class="${evCls}">${fmtEv(ev)}</span>`;
+    }
+    return `${f.p_1x2[side].toFixed(1)}% · Fair`;
+  };
+
+  let mainLineHtml = "";
+  if (lv && lv.main_total) {
+    const mt = lv.main_total;
+    const oCls = mt.ev_over >= 2 && mt.over >= 1.25 ? "color:var(--green);font-weight:700;" : "color:var(--muted);";
+    const uCls = mt.ev_under >= 2 && mt.under >= 1.25 ? "color:var(--green);font-weight:700;" : "color:var(--muted);";
+    mainLineHtml = `
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Main Line</th>
+              <th class="num">Bookie</th>
+              <th class="num">Fair</th>
+              <th class="num">Win %</th>
+              <th class="num">Edge</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>OVER ${mt.line}</b></td>
+              <td class="num">${mt.over.toFixed(2)}</td>
+              <td class="num fair-val">${mt.fair_over.toFixed(2)}</td>
+              <td class="num">${mt.p_over.toFixed(1)}%</td>
+              <td class="num" style="${oCls}">${fmtEv(mt.ev_over)}</td>
+            </tr>
+            <tr>
+              <td><b>UNDER ${mt.line}</b></td>
+              <td class="num">${mt.under.toFixed(2)}</td>
+              <td class="num fair-val">${mt.fair_under.toFixed(2)}</td>
+              <td class="num">${mt.p_under.toFixed(1)}%</td>
+              <td class="num" style="${uCls}">${fmtEv(mt.ev_under)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  } else {
+    const totalRows = ["1.5", "2.5", "3.0", "3.5", "4.5"].map(k => {
+      const ln = f.lines[k];
+      const isWhole = k === "3.0";
+      const oProb = isWhole ? ln.p_over_eff : ln.p_over;
+      const uProb = isWhole ? ln.p_under_eff : ln.p_under;
+      return `
+        <tr>
+          <td><b>O/U ${k}</b></td>
+          <td class="num fair-val">${ln.fair_over.toFixed(2)}</td>
+          <td class="num">${oProb.toFixed(1)}%</td>
+          <td class="num fair-val">${ln.fair_under.toFixed(2)}</td>
+          <td class="num">${uProb.toFixed(1)}%</td>
+        </tr>
+      `;
+    }).join("");
+    mainLineHtml = `
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Line</th><th class="num">Over</th><th class="num">O%</th><th class="num">Under</th><th class="num">U%</th></tr></thead>
+          <tbody>${totalRows}</tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  let calloutHtml = "";
+  if (hasLive && lv.best_bet) {
+    const b = lv.best_bet;
+    calloutHtml = `
+      <div class="note-bar">
+        <div>
+          <b>BEST BET: ${b.pick} @ ${b.odds.toFixed(2)}</b> — Fair odds <b>${b.fair.toFixed(2)}</b> (${b.prob.toFixed(1)}%, edge <b>${fmtEv(b.ev)}</b>)
+        </div>
+        <button class="btn" type="button" onclick="loadFixture(${idx})">Compare My Odds</button>
+      </div>
+    `;
+  } else if (hasLive) {
+    calloutHtml = `
+      <div class="note-bar neutral">
+        <div>No +2% edge on current <b>${lv.bookmaker}</b> main lines — compare with your <b>sportsbet.io</b> price below.</div>
+        <button class="btn" type="button" onclick="loadFixture(${idx})">Compare My Odds</button>
+      </div>
+    `;
+  } else {
+    calloutHtml = `
+      <div class="note-bar">
+        <div>
+          Balanced target: <b>${f.key_lean.pick}</b> — fair odds <b>${f.key_lean.fair.toFixed(2)}</b> (${f.key_lean.prob.toFixed(1)}%). Take it if your bookie pays higher.
+        </div>
+        <button class="btn" type="button" onclick="loadFixture(${idx})">Compare My Odds</button>
+      </div>
+    `;
+  }
+
   slot.innerHTML = `
     <div class="card hero">
-      <div class="hero-tag">${label}</div>
+      <div>
+        <span class="hero-tag">${label}</span>
+        ${hasLive ? `<span class="hero-tag live">LIVE · ${lv.bookmaker.toUpperCase()}</span>` : ""}
+      </div>
       <div class="hero-meta">${f.round} · ${f.date} · ${f.time}</div>
       <div class="hero-teams">${f.home_team} <span style="color:var(--muted);font-weight:500;">vs</span> ${f.away_team}</div>
-      <div class="hero-proj">Projected total goals: <b>${f.lam_proj.toFixed(2)}</b> · Best rule: back any outcome priced <b>above</b> its Fair Odds</div>
+      <div class="hero-proj">Projected total goals: <b>${f.lam_proj.toFixed(2)}</b> · Back any outcome priced <b>above</b> our Fair Odds</div>
 
       <div class="odds-3">
         <div class="odds-box">
           <div class="lbl">${f.home_team}</div>
           <div class="val">${f.fair_1x2.H.toFixed(2)}</div>
-          <div class="sub">${f.p_1x2.H.toFixed(1)}% · Fair</div>
+          <div class="sub">${mlSub("H")}</div>
         </div>
         <div class="odds-box">
           <div class="lbl">Draw</div>
           <div class="val">${f.fair_1x2.D.toFixed(2)}</div>
-          <div class="sub">${f.p_1x2.D.toFixed(1)}% · Fair</div>
+          <div class="sub">${mlSub("D")}</div>
         </div>
         <div class="odds-box">
           <div class="lbl">${f.away_team}</div>
           <div class="val">${f.fair_1x2.A.toFixed(2)}</div>
-          <div class="sub">${f.p_1x2.A.toFixed(1)}% · Fair</div>
+          <div class="sub">${mlSub("A")}</div>
         </div>
       </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Line</th>
-              <th class="num">Over</th>
-              <th class="num">O%</th>
-              <th class="num">Under</th>
-              <th class="num">U%</th>
-            </tr>
-          </thead>
-          <tbody>${totalRows}</tbody>
-        </table>
-      </div>
-
-      <div class="note-bar">
-        <div>
-          Balanced target: <b>${f.key_lean.pick}</b> — fair odds <b>${f.key_lean.fair.toFixed(2)}</b> (${f.key_lean.prob.toFixed(1)}%). Take it if your bookie pays higher.
-        </div>
-        <button class="btn" type="button" onclick="loadFixture(${idx})">Check My Bookie Odds</button>
-      </div>
+      ${mainLineHtml}
+      ${calloutHtml}
     </div>
   `;
 }
@@ -561,6 +814,26 @@ function renderFixtures() {
   const grid = document.getElementById("fixtures-grid");
   grid.innerHTML = list.map(f => {
     const idx = DATA.upcoming.findIndex(x => x.date === f.date && x.home_team === f.home_team && x.away_team === f.away_team);
+    const lv = f.live;
+    const mlTag = (s) => lv && lv.moneyline ? `<span class="mkt-sub">Mkt ${lv.moneyline.odds[s].toFixed(2)} (${fmtEv(lv.moneyline.ev[s])})</span>` : `<span class="mkt-sub">${f.p_1x2[s]}%</span>`;
+    let footText = `Target: <b style="color:var(--text);">${f.key_lean.pick}</b> ≥ ${f.key_lean.fair.toFixed(2)}`;
+    if (lv && lv.best_bet) {
+      footText = `<span class="tag tag-play">${lv.best_bet.pick} ${fmtEv(lv.best_bet.ev)}</span>`;
+    } else if (lv && lv.main_total) {
+      footText = `Main O/U ${lv.main_total.line}: <b>${lv.main_total.over.toFixed(2)} / ${lv.main_total.under.toFixed(2)}</b>`;
+    }
+    const totBoxes = lv && lv.main_total
+      ? `
+        <div class="fx-tbox"><div class="tl">Main O/U ${lv.main_total.line}</div><div class="tv">${lv.main_total.over.toFixed(2)} / ${lv.main_total.under.toFixed(2)}</div></div>
+        <div class="fx-tbox"><div class="tl">Fair ${lv.main_total.line}</div><div class="tv" style="color:var(--accent);">${lv.main_total.fair_over.toFixed(2)} / ${lv.main_total.fair_under.toFixed(2)}</div></div>
+        <div class="fx-tbox"><div class="tl">Edge O/U</div><div class="tv">${fmtEv(lv.main_total.ev_over)} / ${fmtEv(lv.main_total.ev_under)}</div></div>
+      `
+      : `
+        <div class="fx-tbox"><div class="tl">O/U 2.5</div><div class="tv">${f.lines["2.5"].fair_over.toFixed(2)} / ${f.lines["2.5"].fair_under.toFixed(2)}</div></div>
+        <div class="fx-tbox"><div class="tl">O/U 3.0</div><div class="tv">${f.lines["3.0"].fair_over.toFixed(2)} / ${f.lines["3.0"].fair_under.toFixed(2)}</div></div>
+        <div class="fx-tbox"><div class="tl">O/U 3.5</div><div class="tv">${f.lines["3.5"].fair_over.toFixed(2)} / ${f.lines["3.5"].fair_under.toFixed(2)}</div></div>
+      `;
+
     return `
       <div class="card">
         <div class="fx-head">
@@ -569,22 +842,38 @@ function renderFixtures() {
         </div>
         <div class="fx-teams">${f.home_team} <span style="color:var(--muted);font-weight:500;">vs</span> ${f.away_team}</div>
         <div class="fx-1x2">
-          <div class="fx-pill">Home<b>${f.fair_1x2.H.toFixed(2)}</b><span>${f.p_1x2.H}%</span></div>
-          <div class="fx-pill">Draw<b>${f.fair_1x2.D.toFixed(2)}</b><span>${f.p_1x2.D}%</span></div>
-          <div class="fx-pill">Away<b>${f.fair_1x2.A.toFixed(2)}</b><span>${f.p_1x2.A}%</span></div>
+          <div class="fx-pill">Home<b>${f.fair_1x2.H.toFixed(2)}</b>${mlTag("H")}</div>
+          <div class="fx-pill">Draw<b>${f.fair_1x2.D.toFixed(2)}</b>${mlTag("D")}</div>
+          <div class="fx-pill">Away<b>${f.fair_1x2.A.toFixed(2)}</b>${mlTag("A")}</div>
         </div>
-        <div class="fx-totals">
-          <div class="fx-tbox"><div class="tl">O/U 2.5</div><div class="tv">${f.lines["2.5"].fair_over.toFixed(2)} / ${f.lines["2.5"].fair_under.toFixed(2)}</div></div>
-          <div class="fx-tbox"><div class="tl">O/U 3.0</div><div class="tv">${f.lines["3.0"].fair_over.toFixed(2)} / ${f.lines["3.0"].fair_under.toFixed(2)}</div></div>
-          <div class="fx-tbox"><div class="tl">O/U 3.5</div><div class="tv">${f.lines["3.5"].fair_over.toFixed(2)} / ${f.lines["3.5"].fair_under.toFixed(2)}</div></div>
-        </div>
+        <div class="fx-totals">${totBoxes}</div>
         <div class="fx-foot">
-          <span>Target: <b style="color:var(--text);">${f.key_lean.pick}</b> ≥ ${f.key_lean.fair.toFixed(2)}</span>
+          <span>${footText}</span>
           <button class="btn-ghost" type="button" onclick="loadFixture(${idx})">Check Odds</button>
         </div>
       </div>
     `;
   }).join("");
+}
+
+function prefillFromFixture(f) {
+  if (!f) return;
+  document.getElementById("c-home").value = f.home_team;
+  document.getElementById("c-away").value = f.away_team;
+  document.getElementById("c-h").value = f.live && f.live.moneyline ? f.live.moneyline.odds.H : "";
+  document.getElementById("c-d").value = f.live && f.live.moneyline ? f.live.moneyline.odds.D : "";
+  document.getElementById("c-a").value = f.live && f.live.moneyline ? f.live.moneyline.odds.A : "";
+  if (f.live && f.live.main_total) {
+    document.getElementById("c-mline").value = f.live.main_total.line;
+    document.getElementById("c-omain").value = f.live.main_total.over;
+    document.getElementById("c-umain").value = f.live.main_total.under;
+    document.getElementById("c-main-lbl").textContent = `Main Line O/U ${f.live.main_total.line}`;
+  } else {
+    document.getElementById("c-mline").value = 3.0;
+    document.getElementById("c-omain").value = "";
+    document.getElementById("c-umain").value = "";
+    document.getElementById("c-main-lbl").textContent = "Main Line O/U (Over / Under)";
+  }
 }
 
 function populateTeams() {
@@ -594,19 +883,15 @@ function populateTeams() {
   hSel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join("");
   aSel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join("");
   const list = getOrderedUpcoming();
-  if (list.length) {
-    hSel.value = list[0].home_team;
-    aSel.value = list[0].away_team;
-  } else if (teams.length > 1) {
-    aSel.selectedIndex = 1;
-  }
+  if (list.length) prefillFromFixture(list[0]);
+  else if (teams.length > 1) aSel.selectedIndex = 1;
 }
 
 window.loadFixture = function(idx) {
   const f = DATA.upcoming[idx];
   if (!f) return;
-  document.getElementById("c-home").value = f.home_team;
-  document.getElementById("c-away").value = f.away_team;
+  prefillFromFixture(f);
+  evaluateOdds();
   document.getElementById("checker-section").scrollIntoView({ behavior: "smooth", block: "start" });
 };
 
@@ -619,20 +904,15 @@ function evaluateOdds() {
   const ms = DATA.moneyline_state;
   const results = [];
 
-  // Totals evaluation (O/U 1.5, 2.5, 3.0 Asian push, 3.5)
+  const mainLine = parseFloat(document.getElementById("c-mline").value) || 3.0;
   const rawLines = [
-    { line: 1.5, isWhole: false, ob: parseFloat(document.getElementById("c-o15").value), ub: parseFloat(document.getElementById("c-u15").value) },
-    { line: 2.5, isWhole: false, ob: parseFloat(document.getElementById("c-o25").value), ub: parseFloat(document.getElementById("c-u25").value) },
-    { line: 3.0, isWhole: true,  ob: parseFloat(document.getElementById("c-o30").value), ub: parseFloat(document.getElementById("c-u30").value) },
-    { line: 3.5, isWhole: false, ob: parseFloat(document.getElementById("c-o35").value), ub: parseFloat(document.getElementById("c-u35").value) },
+    { line: mainLine, ob: parseFloat(document.getElementById("c-omain").value), ub: parseFloat(document.getElementById("c-umain").value) },
+    { line: 2.5, ob: parseFloat(document.getElementById("c-o25").value), ub: parseFloat(document.getElementById("c-u25").value) },
+    { line: 3.5, ob: parseFloat(document.getElementById("c-o35").value), ub: parseFloat(document.getElementById("c-u35").value) },
   ].filter(x => x.ob > 1.01 && x.ub > 1.01);
 
   if (rawLines.length > 0) {
-    const pairs = rawLines.map(x => ({
-      line: x.line,
-      isWhole: x.isWhole,
-      pOver: powerDevig2(x.ob, x.ub),
-    }));
+    const pairs = rawLines.map(x => ({ line: x.line, pOver: powerDevig2(x.ob, x.ub) }));
     const lamMkt = invertLam(pairs);
     const lamCal = lamMkt * Math.exp(ts.delta_hat);
     const rh = ts.r_home[ht] || 0;
@@ -641,40 +921,13 @@ function evaluateOdds() {
     const lamFinal = (1 - ts.team_blend) * lamCal + ts.team_blend * lamTeam;
 
     for (const x of rawLines) {
-      let pOver, pUnder;
-      if (x.isWhole) {
-        const pU = poissonCdf(lamFinal, x.line - 1);
-        const pPush = poissonPmf(lamFinal, x.line);
-        const pO = Math.max(0, 1 - pU - pPush);
-        const denom = Math.max(pO + pU, 1e-6);
-        pOver = pO / denom;
-        pUnder = pU / denom;
-      } else {
-        pOver = poissonPOver(lamFinal, x.line);
-        pUnder = 1 - pOver;
-      }
-      const evO = (pOver * (x.ob - 1) * (1 - commRate) - (1 - pOver)) * 100;
-      const evU = (pUnder * (x.ub - 1) * (1 - commRate) - (1 - pUnder)) * 100;
-      results.push({
-        market: `O/U ${x.line.toFixed(1)}`,
-        pick: `OVER ${x.line.toFixed(1)}`,
-        odds: x.ob,
-        fair: fairOdds(pOver),
-        prob: pOver * 100,
-        ev: evO,
-      });
-      results.push({
-        market: `O/U ${x.line.toFixed(1)}`,
-        pick: `UNDER ${x.line.toFixed(1)}`,
-        odds: x.ub,
-        fair: fairOdds(pUnder),
-        prob: pUnder * 100,
-        ev: evU,
-      });
+      const [po, pu] = asianProbs(lamFinal, x.line);
+      const [evO, evU] = asianEv(lamFinal, x.line, x.ob, x.ub, commRate);
+      results.push({ market: `O/U ${x.line}`, pick: `OVER ${x.line}`, odds: x.ob, fair: fairOdds(po), prob: po * 100, ev: evO });
+      results.push({ market: `O/U ${x.line}`, pick: `UNDER ${x.line}`, odds: x.ub, fair: fairOdds(pu), prob: pu * 100, ev: evU });
     }
   }
 
-  // 1X2 evaluation
   const bh = parseFloat(document.getElementById("c-h").value);
   const bd = parseFloat(document.getElementById("c-d").value);
   const ba = parseFloat(document.getElementById("c-a").value);
@@ -691,14 +944,7 @@ function evaluateOdds() {
     const names = [`${ht} Win`, "Draw", `${at} Win`];
     for (let j = 0; j < 3; j++) {
       const ev = (pMod[j] * (oddsArr[j] - 1) * (1 - commRate) - (1 - pMod[j])) * 100;
-      results.push({
-        market: "1X2",
-        pick: names[j],
-        odds: oddsArr[j],
-        fair: fairOdds(pMod[j]),
-        prob: pMod[j] * 100,
-        ev,
-      });
+      results.push({ market: "1X2", pick: names[j], odds: oddsArr[j], fair: fairOdds(pMod[j]), prob: pMod[j] * 100, ev });
     }
   }
 
@@ -710,18 +956,17 @@ function evaluateOdds() {
   }
 
   results.sort((a, b) => b.ev - a.ev);
-  // Best playable bet: EV >= +2% AND odds >= 1.25 (never recommend heavy chalk)
   const bestPlay = results.find(r => r.ev >= 2.0 && r.odds >= 1.25);
 
   const banner = bestPlay
     ? `<div class="best-bet">
          <div class="bb-lbl">Best Bet Found</div>
-         <div class="bb-main">${bestPlay.pick} @ ${bestPlay.odds.toFixed(2)} <span style="color:var(--green);">(${bestPlay.ev >= 0 ? "+" : ""}${bestPlay.ev.toFixed(1)}% edge)</span></div>
+         <div class="bb-main">${bestPlay.pick} @ ${bestPlay.odds.toFixed(2)} <span style="color:var(--green);">(${fmtEv(bestPlay.ev)} edge)</span></div>
          <div class="bb-sub">Fair odds: <b>${bestPlay.fair.toFixed(2)}</b> · Win probability: <b>${bestPlay.prob.toFixed(1)}%</b></div>
        </div>`
     : `<div class="best-bet pass">
          <div class="bb-lbl">No Playable Edge</div>
-         <div class="bb-main">PASS — Bookie odds are below our fair odds</div>
+         <div class="bb-main">PASS — Odds are below our fair odds</div>
          <div class="bb-sub">Wait for a better price above Fair Odds listed below.</div>
        </div>`;
 
@@ -729,15 +974,7 @@ function evaluateOdds() {
     <div class="table-wrap">
       <table>
         <thead>
-          <tr>
-            <th>Market</th>
-            <th>Pick</th>
-            <th class="num">Bookie</th>
-            <th class="num">Fair Odds</th>
-            <th class="num">Win %</th>
-            <th class="num">Edge</th>
-            <th>Call</th>
-          </tr>
+          <tr><th>Market</th><th>Pick</th><th class="num">Bookie</th><th class="num">Fair</th><th class="num">Win%</th><th class="num">Edge</th><th>Call</th></tr>
         </thead>
         <tbody>
           ${results.map(r => {
@@ -745,9 +982,7 @@ function evaluateOdds() {
             const isPlay = r.ev >= 2.0 && !isChalk;
             const tag = isChalk
               ? `<span class="tag tag-chalk">CHALK</span>`
-              : isPlay
-                ? `<span class="tag tag-play">PLAY</span>`
-                : `<span class="tag tag-pass">PASS</span>`;
+              : isPlay ? `<span class="tag tag-play">PLAY</span>` : `<span class="tag tag-pass">PASS</span>`;
             const evColor = isPlay ? "var(--green)" : "var(--muted)";
             return `
               <tr>
@@ -756,7 +991,7 @@ function evaluateOdds() {
                 <td class="num">${r.odds.toFixed(2)}</td>
                 <td class="num fair-val">${r.fair.toFixed(2)}</td>
                 <td class="num">${r.prob.toFixed(1)}%</td>
-                <td class="num" style="color:${evColor};font-weight:700;">${r.ev >= 0 ? "+" : ""}${r.ev.toFixed(1)}%</td>
+                <td class="num" style="color:${evColor};font-weight:700;">${fmtEv(r.ev)}</td>
                 <td>${tag}</td>
               </tr>
             `;
@@ -781,7 +1016,7 @@ document.getElementById("mode-betfair").addEventListener("click", () => {
 });
 document.getElementById("c-btn").addEventListener("click", evaluateOdds);
 document.getElementById("c-clear").addEventListener("click", () => {
-  ["c-h","c-d","c-a","c-o15","c-u15","c-o25","c-u25","c-o30","c-u30","c-o35","c-u35"].forEach(id => {
+  ["c-h","c-d","c-a","c-omain","c-umain","c-o25","c-u25","c-o35","c-u35"].forEach(id => {
     document.getElementById(id).value = "";
   });
   document.getElementById("calc-results").style.display = "none";
@@ -803,13 +1038,19 @@ def main() -> None:
         ml_state = json.load(fh)
 
     fixtures_path = Path("data/upcoming_fixtures.json")
-    fixtures = json.loads(fixtures_path.read_text(encoding="utf-8")) if fixtures_path.exists() else []
+    static_fixtures = json.loads(fixtures_path.read_text(encoding="utf-8")) if fixtures_path.exists() else []
 
+    live_path = Path("data/live_odds.json")
+    live_data = json.loads(live_path.read_text(encoding="utf-8")) if live_path.exists() else None
+
+    fixtures = merge_fixtures(static_fixtures, live_data)
     teams = sorted(set(totals_state.get("r_home", {}).keys()) | set(ml_state.get("elo", {}).keys()))
     upcoming = build_upcoming_predictions(fixtures, totals_state, ml_state)
 
     payload = {
         "as_of_date": totals_state.get("as_of_date", ""),
+        "live_fetched_utc": live_data.get("fetched_utc", "") if live_data else "",
+        "live_bookmaker": live_data.get("bookmaker", "") if live_data else "",
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "teams": teams,
         "totals_state": totals_state,
@@ -825,10 +1066,8 @@ def main() -> None:
     with open("docs/index.html", "w", encoding="utf-8") as fh:
         fh.write(html)
 
-    print(f"Built simplified docs/index.html ({len(html):,} bytes) | {len(upcoming)} upcoming games | {len(teams)} teams.")
-    if upcoming:
-        u = upcoming[0]
-        print(f"  Next match: {u['date']} {u['home_team']} vs {u['away_team']} | lam={u['lam_proj']} | 1X2 fair={u['fair_1x2']} | O/U 2.5={u['lines']['2.5']['fair_over']}/{u['lines']['2.5']['fair_under']} | O/U 3.0={u['lines']['3.0']['fair_over']}/{u['lines']['3.0']['fair_under']}")
+    n_live = sum(1 for u in upcoming if u.get("live"))
+    print(f"Built docs/index.html ({len(html):,} bytes) | {len(upcoming)} upcoming games ({n_live} with live OddsPapi odds) | {len(teams)} teams.")
 
 
 if __name__ == "__main__":
