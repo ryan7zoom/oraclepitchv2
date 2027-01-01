@@ -10,35 +10,27 @@
   "commission": 0.05,
   "ev_threshold": 0.02,
   "delta": [
-    0.0,
-    0.0,
+    -9.642527308738312e-05,
+    -0.08108613391511837,
     0.0
   ],
   "elo": {
-    "Adelaide United": 1442.608843555515,
-    "Brisbane Roar": 1479.1559208782046,
-    "Brisbane Roar FC (W": 1498.9494831808775,
-    "Canberra United": 1490.6080270613513,
-    "Central Coast": 1524.627173148744,
-    "Central Coast Mariners": 1505.3684565513925,
-    "Central Coast Mariners (W": 1507.0520287284198,
-    "Melbourne City": 1558.7464389130282,
-    "Melbourne Victory": 1539.5055607893853,
-    "Melbourne Victory (": 1494.2459302330424,
-    "Newcastle Jets": 1481.2793406572,
-    "Perth Glory": 1472.075407818788,
-    "Sydney FC": 1526.3801575765021,
-    "Wellington": 1487.8678183717243,
-    "Wellington Phoenix": 1498.5868503946456,
-    "Western Sydney Wan.": 1495.5785295060728,
-    "Western Sydney Wanderers": 1479.534846362025,
-    "Western Sydney Wanderers (": 1503.2635895027079,
-    "Western United": 1514.7109489576853,
-    "Western sydney": 1499.8546478126882
+    "Adelaide United": 1478.4808443347579,
+    "Brisbane Roar": 1488.593865784306,
+    "Canberra United": 1512.4509580720476,
+    "Central Coast Mariners": 1516.9979093659647,
+    "Melbourne City": 1557.8406708856637,
+    "Melbourne Victory": 1536.6265782595901,
+    "Newcastle Jets": 1468.801389464781,
+    "Perth Glory": 1496.0624835146843,
+    "Sydney FC": 1474.5973722237795,
+    "Wellington Phoenix": 1508.4503787633778,
+    "Western Sydney Wanderers": 1456.798887268289,
+    "Western United": 1504.2986620627582
   },
   "league_prior": [
-    0.44891640866873067,
-    0.19814241486068113,
-    0.35294117647058826
+    0.4452887537993921,
+    0.2006079027355623,
+    0.3541033434650456
   ]
 }

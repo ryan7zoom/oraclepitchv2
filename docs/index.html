@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>A-League Women — Picks &amp; Edge Board</title>
+<title>A-League Women — Fair Odds &amp; Matchday Picks</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -20,9 +20,8 @@
     --green-bg: rgba(34, 197, 94, 0.14);
     --amber: #f59e0b;
     --amber-bg: rgba(245, 158, 11, 0.14);
-    --violet: #a78bfa;
-    --violet-bg: rgba(167, 139, 250, 0.15);
     --red: #f87171;
+    --red-bg: rgba(248, 113, 113, 0.12);
   }
   * { box-sizing: border-box; }
   body {
@@ -31,247 +30,247 @@
     background: radial-gradient(circle at top right, #172554 0%, var(--bg) 48%);
     color: var(--text);
     min-height: 100vh;
-    padding: 24px 16px 64px;
+    padding: 20px 14px 64px;
   }
-  .container { max-width: 1220px; margin: 0 auto; }
+  .container { max-width: 1080px; margin: 0 auto; }
   header {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-    gap: 12px; margin-bottom: 22px;
+    gap: 10px; margin-bottom: 18px;
   }
-  h1 { margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
-  .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  h1 { margin: 0; font-size: 1.55rem; font-weight: 800; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
   .badge {
-    display: inline-flex; align-items: center; gap: 6px;
     background: var(--surface-2); border: 1px solid var(--border);
-    padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; color: var(--muted);
+    padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; color: var(--muted);
   }
   .section-title {
-    font-size: 1.05rem; font-weight: 700; margin: 28px 0 12px;
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: 1.02rem; font-weight: 700; margin: 26px 0 10px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px;
   }
-  .spotlight-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px;
-  }
+  .section-sub { font-size: 0.76rem; color: var(--muted); font-weight: 500; }
   .card {
-    background: rgba(18, 26, 48, 0.92);
+    background: rgba(18, 26, 48, 0.94);
     border: 1px solid var(--border);
     border-radius: 16px;
     padding: 18px;
     box-shadow: 0 10px 28px rgba(2, 6, 23, 0.35);
   }
-  .spot-label {
-    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-    display: inline-block; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+  .hero {
+    border-color: rgba(56, 189, 248, 0.38);
+    background: linear-gradient(145deg, rgba(23, 37, 84, 0.75) 0%, rgba(18, 26, 48, 0.96) 65%);
   }
-  .spot-combo { background: var(--violet-bg); color: var(--violet); }
-  .spot-edge { background: var(--green-bg); color: var(--green); }
-  .spot-prob { background: var(--amber-bg); color: var(--amber); }
-  .spot-pick { font-size: 1.25rem; font-weight: 800; margin: 2px 0 4px; }
-  .spot-match { color: var(--muted); font-size: 0.86rem; margin-bottom: 12px; }
-  .spot-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .metric-box { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
-  .metric-k { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .metric-v { font-size: 0.98rem; font-weight: 700; margin-top: 2px; }
-
-  .controls {
-    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
-    margin-bottom: 12px;
+  .hero-tag {
+    display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em;
+    text-transform: uppercase; background: rgba(56, 189, 248, 0.16); color: var(--accent);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
   }
-  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
-  .pill {
-    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-    padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-    cursor: pointer; transition: all 0.15s ease;
+  .hero-meta { color: var(--muted); font-size: 0.82rem; margin-bottom: 6px; }
+  .hero-teams { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 4px; }
+  .hero-proj { font-size: 0.88rem; color: var(--muted); margin-bottom: 14px; }
+  .hero-proj b { color: var(--text); }
+  .odds-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .odds-box {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 8px; text-align: center;
   }
-  .pill:hover { color: var(--text); border-color: var(--accent); }
-  .pill.active { background: var(--accent); color: #0b1020; border-color: var(--accent); }
-  input[type="text"], input[type="number"], select {
-    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-    padding: 7px 11px; border-radius: 10px; font-size: 0.84rem; font-family: inherit;
-  }
-  input[type="number"] { width: 84px; }
-  button.btn {
-    background: var(--accent); color: #0b1020; border: none; padding: 8px 14px;
-    border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
-  }
-  button.btn:hover { filter: brightness(1.08); }
-  button.btn-ghost {
-    background: transparent; color: var(--muted); border: 1px solid var(--border);
-    padding: 5px 10px; border-radius: 8px; font-size: 0.76rem; cursor: pointer;
-  }
-
-  .calc-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end;
-  }
-  .field label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
-  .field select, .field input { width: 100%; }
-  .calc-results { margin-top: 14px; display: none; }
-
-  .fixtures-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px;
-  }
-  .fx-head { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; }
-  .fx-teams { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
-  .fx-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
-  .fx-pill {
-    background: var(--surface-2); border-radius: 8px; padding: 6px; text-align: center;
-    font-size: 0.74rem;
-  }
-  .fx-pill b { display: block; font-size: 0.86rem; margin-top: 2px; }
-  .fx-lean {
-    display: flex; justify-content: space-between; align-items: center;
-    background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28);
-    border-radius: 10px; padding: 8px 10px; font-size: 0.8rem;
+  .odds-box .lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .odds-box .val { font-size: 1.2rem; font-weight: 800; color: var(--accent); margin: 3px 0 1px; font-variant-numeric: tabular-nums; }
+  .odds-box .sub { font-size: 0.7rem; color: var(--muted); }
+  .note-bar {
+    background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.25);
+    border-radius: 10px; padding: 10px 12px; font-size: 0.82rem; line-height: 1.45;
+    margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
   }
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
   th {
-    text-align: left; color: var(--muted); font-weight: 600; font-size: 0.72rem;
+    text-align: left; color: var(--muted); font-weight: 600; font-size: 0.7rem;
     text-transform: uppercase; letter-spacing: 0.04em;
-    padding: 10px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    padding: 8px 8px; border-bottom: 1px solid var(--border); white-space: nowrap;
   }
-  td { padding: 10px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.08); white-space: nowrap; }
-  tr:hover td { background: rgba(255, 255, 255, 0.025); }
+  td { padding: 9px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.08); white-space: nowrap; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
-  .rank { font-weight: 800; color: var(--muted); }
-  .rank-top { color: var(--accent); }
+  .fair-val { font-weight: 700; color: var(--accent); }
+  .btn {
+    background: var(--accent); color: #0b1020; border: none; padding: 9px 15px;
+    border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    font-family: inherit;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn-ghost {
+    background: transparent; color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 6px 11px; border-radius: 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-ghost:hover { background: rgba(56, 189, 248, 0.1); }
+  .mode-toggle { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 3px; }
+  .mode-btn {
+    background: transparent; border: none; color: var(--muted); padding: 5px 11px; border-radius: 999px;
+    font-size: 0.75rem; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .mode-btn.active { background: var(--accent); color: #0b1020; }
+  .calc-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .field label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .field select, .field input {
+    width: 100%; background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 10px; border-radius: 10px; font-size: 0.86rem; font-family: inherit;
+  }
+  .pair { display: flex; gap: 6px; }
+  .triple { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .calc-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 8px; }
+  .calc-results { margin-top: 14px; display: none; }
+  .best-bet {
+    background: var(--green-bg); border: 1px solid rgba(34, 197, 94, 0.35);
+    border-radius: 12px; padding: 12px 14px; margin-bottom: 12px;
+  }
+  .best-bet.pass { background: var(--surface-2); border-color: var(--border); }
+  .best-bet .bb-lbl { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--green); }
+  .best-bet.pass .bb-lbl { color: var(--muted); }
+  .best-bet .bb-main { font-size: 1.1rem; font-weight: 800; margin-top: 3px; }
+  .best-bet .bb-sub { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
   .tag {
     display: inline-block; padding: 3px 8px; border-radius: 999px;
-    font-size: 0.72rem; font-weight: 700;
+    font-size: 0.7rem; font-weight: 700;
   }
-  .tag-green { background: var(--green-bg); color: var(--green); }
-  .tag-blue { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
-  .tag-violet { background: var(--violet-bg); color: var(--violet); }
-  .tag-amber { background: var(--amber-bg); color: var(--amber); }
-  .tag-red { background: rgba(248, 113, 113, 0.14); color: var(--red); }
-  .empty { text-align: center; color: var(--muted); padding: 26px; }
+  .tag-play { background: var(--green-bg); color: var(--green); }
+  .tag-pass { background: var(--red-bg); color: var(--red); }
+  .tag-chalk { background: var(--amber-bg); color: var(--amber); }
+  .fixtures-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 12px; }
+  .fx-head { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--muted); margin-bottom: 5px; }
+  .fx-teams { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+  .fx-1x2 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+  .fx-pill { background: var(--surface-2); border-radius: 8px; padding: 6px; text-align: center; font-size: 0.7rem; color: var(--muted); }
+  .fx-pill b { display: block; color: var(--accent); font-size: 0.9rem; margin-top: 2px; }
+  .fx-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; font-size: 0.72rem; }
+  .fx-tbox { background: rgba(25, 35, 64, 0.65); border: 1px solid var(--border); border-radius: 8px; padding: 5px 6px; text-align: center; }
+  .fx-tbox .tl { color: var(--muted); font-size: 0.66rem; font-weight: 600; }
+  .fx-tbox .tv { font-weight: 700; margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .fx-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--muted); }
+  .help { font-size: 0.75rem; color: var(--muted); margin-top: 8px; line-height: 1.4; }
+  @media (max-width: 600px) {
+    .hero-teams { font-size: 1.25rem; }
+    .odds-box .val { font-size: 1.05rem; }
+    .card { padding: 14px; }
+  }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
     <div>
-      <h1>A-League Women — Picks &amp; Edge Board</h1>
-      <div class="subtitle">Ranked predictions &amp; live +EV edge checker across O/U 1.5–4.5 and 1X2</div>
+      <h1>A-League Women</h1>
+      <div class="subtitle">Fair odds &amp; bookmaker edge checker for upcoming matches</div>
     </div>
     <div class="badge" id="updated-badge">Updated: —</div>
   </header>
 
-  <!-- Spotlight Cards -->
-  <div class="spotlight-grid" id="spotlight-grid"></div>
+  <!-- TODAY'S MATCH HERO -->
+  <div id="hero-slot"></div>
 
-  <!-- Live Odds & Edge Calculator -->
-  <div class="section-title">
-    <span>⚡ Live Odds Edge Checker (Any Upcoming Game)</span>
-    <span style="font-size:0.78rem; color:var(--muted); font-weight:500;">Enter live Betfair decimal odds (5% commission baked in)</span>
+  <!-- LIVE BOOKIE ODDS CHECKER -->
+  <div class="section-title" id="checker-section">
+    <span>Compare Your Bookie Odds</span>
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="mode-bookie" type="button">Bookmaker (0% comm)</button>
+      <button class="mode-btn" id="mode-betfair" type="button">Betfair (5% comm)</button>
+    </div>
   </div>
   <div class="card">
-    <div class="calc-grid">
+    <div class="calc-row">
       <div class="field"><label>Home Team</label><select id="c-home"></select></div>
       <div class="field"><label>Away Team</label><select id="c-away"></select></div>
-      <div class="field"><label>O/U 1.5 (Over / Under)</label><div style="display:flex;gap:4px;"><input id="c-o15" type="number" step="0.01" placeholder="O" /><input id="c-u15" type="number" step="0.01" placeholder="U" /></div></div>
-      <div class="field"><label>O/U 2.5 (Over / Under)</label><div style="display:flex;gap:4px;"><input id="c-o25" type="number" step="0.01" placeholder="O" /><input id="c-u25" type="number" step="0.01" placeholder="U" /></div></div>
-      <div class="field"><label>O/U 3.5 (Over / Under)</label><div style="display:flex;gap:4px;"><input id="c-o35" type="number" step="0.01" placeholder="O" /><input id="c-u35" type="number" step="0.01" placeholder="U" /></div></div>
-      <div class="field"><label>O/U 4.5 (Over / Under)</label><div style="display:flex;gap:4px;"><input id="c-o45" type="number" step="0.01" placeholder="O" /><input id="c-u45" type="number" step="0.01" placeholder="U" /></div></div>
-      <div class="field"><label>1X2 Back (H / D / A)</label><div style="display:flex;gap:4px;"><input id="c-h" type="number" step="0.01" placeholder="H" /><input id="c-d" type="number" step="0.01" placeholder="D" /><input id="c-a" type="number" step="0.01" placeholder="A" /></div></div>
-      <div><button class="btn" id="c-btn" style="width:100%;">Rank Picks</button></div>
+      <div class="field">
+        <label>1X2 Odds (Home / Draw / Away)</label>
+        <div class="triple">
+          <input id="c-h" type="number" step="0.01" placeholder="H" />
+          <input id="c-d" type="number" step="0.01" placeholder="D" />
+          <input id="c-a" type="number" step="0.01" placeholder="A" />
+        </div>
+      </div>
+    </div>
+    <div class="calc-row">
+      <div class="field">
+        <label>O/U 2.5 (Over / Under)</label>
+        <div class="pair">
+          <input id="c-o25" type="number" step="0.01" placeholder="Over" />
+          <input id="c-u25" type="number" step="0.01" placeholder="Under" />
+        </div>
+      </div>
+      <div class="field">
+        <label>O/U 3.0 Asian (Over / Under)</label>
+        <div class="pair">
+          <input id="c-o30" type="number" step="0.01" placeholder="Over" />
+          <input id="c-u30" type="number" step="0.01" placeholder="Under" />
+        </div>
+      </div>
+      <div class="field">
+        <label>O/U 3.5 (Over / Under)</label>
+        <div class="pair">
+          <input id="c-o35" type="number" step="0.01" placeholder="Over" />
+          <input id="c-u35" type="number" step="0.01" placeholder="Under" />
+        </div>
+      </div>
+      <div class="field">
+        <label>O/U 1.5 / 4.5 (Optional)</label>
+        <div class="pair">
+          <input id="c-o15" type="number" step="0.01" placeholder="O 1.5" />
+          <input id="c-u15" type="number" step="0.01" placeholder="U 1.5" />
+        </div>
+      </div>
+    </div>
+    <div class="calc-actions">
+      <button class="btn" id="c-btn" type="button">Find Best Bet</button>
+      <button class="btn-ghost" id="c-clear" type="button">Clear Odds</button>
+      <span class="help" style="margin:0;">Enter just 1X2, or any goals pair (e.g. Over 3 / Under 3). If your bookie pays <b>above</b> our Fair Odds, you have edge.</span>
     </div>
     <div class="calc-results" id="calc-results"></div>
   </div>
 
-  <!-- Upcoming Games -->
+  <!-- ALL UPCOMING MATCHES -->
   <div class="section-title">
-    <span>📅 Next Games &amp; Fair-Odds Thresholds</span>
-    <span style="font-size:0.78rem; color:var(--muted); font-weight:500;">Click “Load into Checker” on any match to enter live odds</span>
+    <span>Upcoming Matches &amp; Fair Odds</span>
+    <span class="section-sub">Tap “Check Odds” to compare any match against your bookie</span>
   </div>
   <div class="fixtures-grid" id="fixtures-grid"></div>
-
-  <!-- All Positive-Edge Picks Ranked Best -> Worst -->
-  <div class="section-title">
-    <span>🔥 All Picks With Edge (Ranked Best → Worst)</span>
-    <span id="picks-count" style="font-size:0.8rem; color:var(--muted); font-weight:500;"></span>
-  </div>
-  <div class="card">
-    <div class="controls">
-      <div class="pill-group" id="sort-pills">
-        <button class="pill active" data-sort="combo">Best Combo</button>
-        <button class="pill" data-sort="edge">Highest Edge (EV%)</button>
-        <button class="pill" data-sort="prob">Highest Win Prob</button>
-        <button class="pill" data-sort="date">Newest First</button>
-      </div>
-      <div class="pill-group" id="market-pills">
-        <button class="pill active" data-mkt="ALL">All</button>
-        <button class="pill" data-mkt="O/U 1.5">O/U 1.5</button>
-        <button class="pill" data-mkt="O/U 2.5">O/U 2.5</button>
-        <button class="pill" data-mkt="O/U 3.5">O/U 3.5</button>
-        <button class="pill" data-mkt="O/U 4.5">O/U 4.5</button>
-        <button class="pill" data-mkt="1X2">1X2</button>
-      </div>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <select id="min-edge">
-          <option value="2">Edge ≥ 2%</option>
-          <option value="5">Edge ≥ 5%</option>
-          <option value="10">Edge ≥ 10%</option>
-          <option value="15">Edge ≥ 15%</option>
-        </select>
-        <input type="text" id="search-box" placeholder="Search team or pick..." />
-      </div>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Date</th>
-            <th>Match</th>
-            <th>Market</th>
-            <th>Pick</th>
-            <th class="num">Odds</th>
-            <th class="num">Win Prob</th>
-            <th class="num">Edge (EV)</th>
-            <th class="num">Combo</th>
-            <th>Type</th>
-          </tr>
-        </thead>
-        <tbody id="picks-tbody"></tbody>
-      </table>
-    </div>
-  </div>
 </div>
 
 <script>
-const DATA = {"as_of_date": "2026-12-20", "generated_utc": "2027-01-01 04:18 UTC", "teams": ["Adelaide United", "Brisbane Roar", "Brisbane Roar FC (W", "Canberra United", "Central Coast", "Central Coast Marin", "Central Coast Mariners", "Central Coast Mariners (", "Central Coast Mariners (W", "Melbourne City", "Melbourne Victory", "Melbourne Victory (", "Newcastle Jets", "Perth Glory", "Sydney FC", "Wellington", "Wellington Phoenix", "Western Sydney Wan.", "Western Sydney Wander", "Western Sydney Wanderers", "Western Sydney Wanderers (", "Western Sydney Wanderers (W", "Western United", "Western sydney"], "totals_state": {"as_of_date": "2026-12-20", "snapshot": "30_MIN_PRIOR", "devig": "power", "venue_split": true, "team_blend": 0.35, "commission": 0.05, "ev_threshold": 0.02, "delta_hat": 0.0, "mu": NaN, "r_home": {"Adelaide United": 0.0, "Brisbane Roar": 0.0, "Brisbane Roar FC (W": 0.0, "Canberra United": 0.0, "Central Coast": 0.0, "Central Coast Marin": 0.0, "Central Coast Mariners": 0.0, "Central Coast Mariners (": 0.0, "Central Coast Mariners (W": 0.0, "Melbourne City": 0.0, "Melbourne Victory": 0.0, "Melbourne Victory (": 0.0, "Newcastle Jets": 0.0, "Perth Glory": 0.0, "Sydney FC": 0.0, "Wellington": 0.0, "Wellington Phoenix": 0.0, "Western Sydney Wan.": 0.0, "Western Sydney Wander": 0.0, "Western Sydney Wanderers": 0.0, "Western Sydney Wanderers (": 0.0, "Western Sydney Wanderers (W": 0.0, "Western United": 0.0, "Western sydney": 0.0}, "r_away": {"Adelaide United": 0.0, "Brisbane Roar": 0.0, "Brisbane Roar FC (W": 0.0, "Canberra United": 0.0, "Central Coast": 0.0, "Central Coast Marin": 0.0, "Central Coast Mariners": 0.0, "Central Coast Mariners (": 0.0, "Central Coast Mariners (W": 0.0, "Melbourne City": 0.0, "Melbourne Victory": 0.0, "Melbourne Victory (": 0.0, "Newcastle Jets": 0.0, "Perth Glory": 0.0, "Sydney FC": 0.0, "Wellington": 0.0, "Wellington Phoenix": 0.0, "Western Sydney Wan.": 0.0, "Western Sydney Wander": 0.0, "Western Sydney Wanderers": 0.0, "Western Sydney Wanderers (": 0.0, "Western Sydney Wanderers (W": 0.0, "Western United": 0.0, "Western sydney": 0.0}}, "moneyline_state": {"as_of_date": "2026-12-20", "snapshot": "30_MIN_PRIOR", "devig": "power", "elo_blend": 0.2, "k_factor": 12.0, "home_adv": 50.0, "season_regress": 0.35, "draw_mode": "mkt_cal", "commission": 0.05, "ev_threshold": 0.02, "delta": [0.0, 0.0, 0.0], "elo": {"Adelaide United": 1442.608843555515, "Brisbane Roar": 1479.1559208782046, "Brisbane Roar FC (W": 1498.9494831808775, "Canberra United": 1490.6080270613513, "Central Coast": 1524.627173148744, "Central Coast Mariners": 1505.3684565513925, "Central Coast Mariners (W": 1507.0520287284198, "Melbourne City": 1558.7464389130282, "Melbourne Victory": 1539.5055607893853, "Melbourne Victory (": 1494.2459302330424, "Newcastle Jets": 1481.2793406572, "Perth Glory": 1472.075407818788, "Sydney FC": 1526.3801575765021, "Wellington": 1487.8678183717243, "Wellington Phoenix": 1498.5868503946456, "Western Sydney Wan.": 1495.5785295060728, "Western Sydney Wanderers": 1479.534846362025, "Western Sydney Wanderers (": 1503.2635895027079, "Western United": 1514.7109489576853, "Western sydney": 1499.8546478126882}, "league_prior": [0.44891640866873067, 0.19814241486068113, 0.35294117647058826]}, "upcoming": [{"date": "2027-01-01", "time": "17:00 AEDT", "round": "MW10", "home_team": "Newcastle Jets", "away_team": "Wellington Phoenix", "lam_proj": NaN, "elo_diff": 33.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 43.9, "D": 19.8, "A": 36.3}, "min_odds_1x2": {"H": 2.4, "D": 5.37, "A": 2.9}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-02", "time": "16:50 AEDT", "round": "MW10", "home_team": "Sydney FC", "away_team": "Brisbane Roar", "lam_proj": NaN, "elo_diff": 97.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 51.0, "D": 19.8, "A": 29.2}, "min_odds_1x2": {"H": 2.05, "D": 5.37, "A": 3.63}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-06", "time": "19:00 AEDT", "round": "MW11", "home_team": "Melbourne City", "away_team": "Western Sydney Wanderers", "lam_proj": NaN, "elo_diff": 129.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 54.4, "D": 19.8, "A": 25.8}, "min_odds_1x2": {"H": 1.92, "D": 5.37, "A": 4.1}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-10", "time": "17:00 AEDT", "round": "MW11", "home_team": "Newcastle Jets", "away_team": "Melbourne City", "lam_proj": NaN, "elo_diff": -27.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 36.9, "D": 19.8, "A": 43.3}, "min_odds_1x2": {"H": 2.85, "D": 5.37, "A": 2.43}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-10", "time": "20:00 AEDT", "round": "MW11", "home_team": "Perth Glory", "away_team": "Sydney FC", "lam_proj": NaN, "elo_diff": -4.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 39.6, "D": 19.8, "A": 40.6}, "min_odds_1x2": {"H": 2.66, "D": 5.37, "A": 2.59}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-15", "time": "16:50 AEDT", "round": "MW12", "home_team": "Melbourne Victory", "away_team": "Central Coast Mariners", "lam_proj": NaN, "elo_diff": 84.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 49.6, "D": 19.8, "A": 30.6}, "min_odds_1x2": {"H": 2.11, "D": 5.37, "A": 3.46}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-16", "time": "15:05 AEDT", "round": "MW12", "home_team": "Wellington Phoenix", "away_team": "Perth Glory", "lam_proj": NaN, "elo_diff": 77.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 48.8, "D": 19.8, "A": 31.4}, "min_odds_1x2": {"H": 2.15, "D": 5.37, "A": 3.37}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-16", "time": "16:50 AEDT", "round": "MW12", "home_team": "Sydney FC", "away_team": "Newcastle Jets", "lam_proj": NaN, "elo_diff": 95.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 50.8, "D": 19.8, "A": 29.4}, "min_odds_1x2": {"H": 2.06, "D": 5.37, "A": 3.6}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-16", "time": "19:45 AEDT", "round": "MW12", "home_team": "Melbourne City", "away_team": "Canberra United", "lam_proj": NaN, "elo_diff": 118.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 53.2, "D": 19.8, "A": 27.0}, "min_odds_1x2": {"H": 1.96, "D": 5.37, "A": 3.93}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-17", "time": "17:00 AEDT", "round": "MW12", "home_team": "Brisbane Roar", "away_team": "Adelaide United", "lam_proj": NaN, "elo_diff": 87.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 49.9, "D": 19.8, "A": 30.3}, "min_odds_1x2": {"H": 2.1, "D": 5.37, "A": 3.49}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-23", "time": "18:00 AEDT", "round": "MW13", "home_team": "Sydney FC", "away_team": "Melbourne Victory", "lam_proj": NaN, "elo_diff": 37.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 44.3, "D": 19.8, "A": 35.9}, "min_odds_1x2": {"H": 2.37, "D": 5.37, "A": 2.94}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-23", "time": "20:00 AEDT", "round": "MW13", "home_team": "Perth Glory", "away_team": "Adelaide United", "lam_proj": NaN, "elo_diff": 79.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 49.1, "D": 19.8, "A": 31.1}, "min_odds_1x2": {"H": 2.13, "D": 5.37, "A": 3.4}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-24", "time": "17:00 AEDT", "round": "MW13", "home_team": "Melbourne City", "away_team": "Wellington Phoenix", "lam_proj": NaN, "elo_diff": 110.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 52.4, "D": 19.8, "A": 27.8}, "min_odds_1x2": {"H": 2.0, "D": 5.37, "A": 3.81}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}, {"date": "2027-01-24", "time": "17:00 AEDT", "round": "MW13", "home_team": "Newcastle Jets", "away_team": "Brisbane Roar", "lam_proj": NaN, "elo_diff": 52.0, "lines": {"1.5": {"p_over": 100.0, "p_under": 0.0}, "2.5": {"p_over": 100.0, "p_under": 0.0}, "3.5": {"p_over": 100.0, "p_under": 0.0}, "4.5": {"p_over": 100.0, "p_under": 0.0}}, "p_1x2": {"H": 46.1, "D": 19.8, "A": 34.1}, "min_odds_1x2": {"H": 2.28, "D": 5.37, "A": 3.09}, "top_lean": {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": 100.0, "min_odds": 1.02}}], "recent_picks": [{"date": "2026-10-25", "match": "Sydney FC vs Melbourne City", "home_team": "Sydney FC", "away_team": "Melbourne City", "market": "1X2", "pick": "BACK Sydney FC", "odds": 65.0, "prob_pct": 9.6, "edge_pct": 492.8, "combo": 152.69, "source": "Recent"}, {"date": "2026-10-25", "match": "Sydney FC vs Melbourne City", "home_team": "Sydney FC", "away_team": "Melbourne City", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 11.0, "prob_pct": 27.0, "edge_pct": 183.1, "combo": 95.14, "source": "Recent"}, {"date": "2026-11-15", "match": "Wellington Phoenix vs Sydney FC", "home_team": "Wellington Phoenix", "away_team": "Sydney FC", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 6.4, "prob_pct": 26.9, "edge_pct": 64.9, "combo": 33.66, "source": "Recent"}, {"date": "2026-11-15", "match": "Wellington Phoenix vs Sydney FC", "home_team": "Wellington Phoenix", "away_team": "Sydney FC", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.74, "prob_pct": 52.1, "edge_pct": 38.1, "combo": 27.5, "source": "Recent"}, {"date": "2026-12-11", "match": "Adelaide United vs Sydney FC", "home_team": "Adelaide United", "away_team": "Sydney FC", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.8, "prob_pct": 29.6, "edge_pct": 36.6, "combo": 19.91, "source": "Recent"}, {"date": "2026-11-15", "match": "Wellington Phoenix vs Sydney FC", "home_team": "Wellington Phoenix", "away_team": "Sydney FC", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.69, "prob_pct": 73.8, "edge_pct": 22.2, "combo": 19.07, "source": "Recent"}, {"date": "2026-12-11", "match": "Adelaide United vs Sydney FC", "home_team": "Adelaide United", "away_team": "Sydney FC", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.32, "prob_pct": 55.5, "edge_pct": 25.1, "combo": 18.7, "source": "Recent"}, {"date": "2026-10-25", "match": "Sydney FC vs Melbourne City", "home_team": "Sydney FC", "away_team": "Melbourne City", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 2.76, "prob_pct": 47.4, "edge_pct": 26.8, "combo": 18.45, "source": "Recent"}, {"date": "2026-12-19", "match": "Perth Glory vs Western Sydney Wanderers", "home_team": "Perth Glory", "away_team": "Western Sydney Wanderers", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 3.8, "prob_pct": 34.8, "edge_pct": 27.4, "combo": 16.16, "source": "Recent"}, {"date": "2026-11-21", "match": "Brisbane Roar vs Melbourne City", "home_team": "Brisbane Roar", "away_team": "Melbourne City", "market": "1X2", "pick": "BACK Brisbane Roar", "odds": 8.8, "prob_pct": 16.5, "edge_pct": 38.5, "combo": 15.64, "source": "Recent"}, {"date": "2026-12-19", "match": "Perth Glory vs Western Sydney Wanderers", "home_team": "Perth Glory", "away_team": "Western Sydney Wanderers", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 1.95, "prob_pct": 61.6, "edge_pct": 17.1, "combo": 13.42, "source": "Recent"}, {"date": "2026-12-11", "match": "Adelaide United vs Sydney FC", "home_team": "Adelaide United", "away_team": "Sydney FC", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.53, "prob_pct": 76.7, "edge_pct": 15.3, "combo": 13.4, "source": "Recent"}, {"date": "2026-11-20", "match": "Western Sydney Wan. vs Wellington Phoenix", "home_team": "Western Sydney Wan.", "away_team": "Wellington Phoenix", "market": "1X2", "pick": "BACK Western Sydney Wan.", "odds": 6.0, "prob_pct": 22.2, "edge_pct": 27.6, "combo": 13.0, "source": "Recent"}, {"date": "2026-12-20", "match": "Wellington Phoenix vs Brisbane Roar", "home_team": "Wellington Phoenix", "away_team": "Brisbane Roar", "market": "1X2", "pick": "BACK Brisbane Roar", "odds": 8.4, "prob_pct": 16.1, "edge_pct": 29.2, "combo": 11.72, "source": "Recent"}, {"date": "2026-10-25", "match": "Sydney FC vs Melbourne City", "home_team": "Sydney FC", "away_team": "Melbourne City", "market": "O/U 4.5", "pick": "UNDER 4.5", "odds": 1.74, "prob_pct": 66.9, "edge_pct": 13.9, "combo": 11.37, "source": "Recent"}, {"date": "2026-11-15", "match": "Wellington Phoenix vs Sydney FC", "home_team": "Wellington Phoenix", "away_team": "Sydney FC", "market": "O/U 4.5", "pick": "UNDER 4.5", "odds": 1.29, "prob_pct": 87.9, "edge_pct": 12.1, "combo": 11.34, "source": "Recent"}, {"date": "2026-11-14", "match": "Melbourne Victory vs Adelaide United", "home_team": "Melbourne Victory", "away_team": "Adelaide United", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.0, "prob_pct": 31.2, "edge_pct": 20.1, "combo": 11.23, "source": "Recent"}, {"date": "2026-12-20", "match": "Sydney FC vs Central Coast Mariners", "home_team": "Sydney FC", "away_team": "Central Coast Mariners", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.8, "prob_pct": 25.9, "edge_pct": 19.5, "combo": 9.92, "source": "Recent"}, {"date": "2026-11-14", "match": "Melbourne Victory vs Adelaide United", "home_team": "Melbourne Victory", "away_team": "Adelaide United", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.02, "prob_pct": 57.4, "edge_pct": 13.0, "combo": 9.85, "source": "Recent"}, {"date": "2026-12-20", "match": "Sydney FC vs Central Coast Mariners", "home_team": "Sydney FC", "away_team": "Central Coast Mariners", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.3, "prob_pct": 50.8, "edge_pct": 13.5, "combo": 9.62, "source": "Recent"}, {"date": "2026-10-31", "match": "Brisbane Roar vs Sydney FC", "home_team": "Brisbane Roar", "away_team": "Sydney FC", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.76, "prob_pct": 42.8, "edge_pct": 14.3, "combo": 9.36, "source": "Recent"}, {"date": "2026-11-14", "match": "Melbourne City vs Newcastle Jets", "home_team": "Melbourne City", "away_team": "Newcastle Jets", "market": "1X2", "pick": "BACK Newcastle Jets", "odds": 12.5, "prob_pct": 10.7, "edge_pct": 28.2, "combo": 9.22, "source": "Recent"}, {"date": "2026-11-22", "match": "Melbourne Victory vs Perth Glory", "home_team": "Melbourne Victory", "away_team": "Perth Glory", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 3.25, "prob_pct": 36.7, "edge_pct": 15.0, "combo": 9.09, "source": "Recent"}, {"date": "2026-12-12", "match": "Canberra United vs Wellington Phoenix", "home_team": "Canberra United", "away_team": "Wellington Phoenix", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.5, "prob_pct": 27.1, "edge_pct": 17.4, "combo": 9.06, "source": "Recent"}, {"date": "2026-10-31", "match": "Brisbane Roar vs Sydney FC", "home_team": "Brisbane Roar", "away_team": "Sydney FC", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 6.2, "prob_pct": 20.2, "edge_pct": 20.1, "combo": 9.03, "source": "Recent"}, {"date": "2026-11-01", "match": "Perth Glory vs Wellington Phoenix", "home_team": "Perth Glory", "away_team": "Wellington Phoenix", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 3.95, "prob_pct": 30.5, "edge_pct": 16.1, "combo": 8.89, "source": "Recent"}, {"date": "2026-10-17", "match": "Brisbane Roar vs Central Coast Mariners", "home_team": "Brisbane Roar", "away_team": "Central Coast Mariners", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.5, "prob_pct": 27.0, "edge_pct": 16.9, "combo": 8.78, "source": "Recent"}, {"date": "2026-10-17", "match": "Brisbane Roar vs Central Coast Mariners", "home_team": "Brisbane Roar", "away_team": "Central Coast Mariners", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.2, "prob_pct": 52.2, "edge_pct": 11.7, "combo": 8.45, "source": "Recent"}, {"date": "2026-12-19", "match": "Perth Glory vs Western Sydney Wanderers", "home_team": "Perth Glory", "away_team": "Western Sydney Wanderers", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.36, "prob_pct": 81.4, "edge_pct": 9.3, "combo": 8.39, "source": "Recent"}, {"date": "2026-11-07", "match": "Brisbane Roar vs Melbourne Victory", "home_team": "Brisbane Roar", "away_team": "Melbourne Victory", "market": "1X2", "pick": "BACK Brisbane Roar", "odds": 5.4, "prob_pct": 22.6, "edge_pct": 17.3, "combo": 8.22, "source": "Recent"}, {"date": "2026-11-01", "match": "Perth Glory vs Wellington Phoenix", "home_team": "Perth Glory", "away_team": "Wellington Phoenix", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.0, "prob_pct": 56.6, "edge_pct": 10.4, "combo": 7.82, "source": "Recent"}, {"date": "2026-11-15", "match": "Wellington Phoenix vs Sydney FC", "home_team": "Wellington Phoenix", "away_team": "Sydney FC", "market": "1X2", "pick": "BACK Sydney FC", "odds": 7.0, "prob_pct": 17.6, "edge_pct": 18.1, "combo": 7.59, "source": "Recent"}, {"date": "2026-12-12", "match": "Perth Glory vs Melbourne City", "home_team": "Perth Glory", "away_team": "Melbourne City", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 3.45, "prob_pct": 33.9, "edge_pct": 12.8, "combo": 7.45, "source": "Recent"}, {"date": "2026-10-31", "match": "Brisbane Roar vs Sydney FC", "home_team": "Brisbane Roar", "away_team": "Sydney FC", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.71, "prob_pct": 65.2, "edge_pct": 9.1, "combo": 7.35, "source": "Recent"}, {"date": "2026-12-12", "match": "Canberra United vs Wellington Phoenix", "home_team": "Canberra United", "away_team": "Wellington Phoenix", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.16, "prob_pct": 52.4, "edge_pct": 10.1, "combo": 7.31, "source": "Recent"}, {"date": "2026-12-11", "match": "Adelaide United vs Sydney FC", "home_team": "Adelaide United", "away_team": "Sydney FC", "market": "O/U 4.5", "pick": "UNDER 4.5", "odds": 1.21, "prob_pct": 89.7, "edge_pct": 7.6, "combo": 7.2, "source": "Recent"}, {"date": "2026-12-12", "match": "Perth Glory vs Melbourne City", "home_team": "Perth Glory", "away_team": "Melbourne City", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 1.84, "prob_pct": 60.5, "edge_pct": 8.8, "combo": 6.84, "source": "Recent"}, {"date": "2026-10-25", "match": "Wellington Phoenix vs Melbourne Victory", "home_team": "Wellington Phoenix", "away_team": "Melbourne Victory", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.02, "prob_pct": 55.4, "edge_pct": 9.1, "combo": 6.77, "source": "Recent"}, {"date": "2026-12-20", "match": "Sydney FC vs Central Coast Mariners", "home_team": "Sydney FC", "away_team": "Central Coast Mariners", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.51, "prob_pct": 72.7, "edge_pct": 7.9, "combo": 6.74, "source": "Recent"}, {"date": "2026-10-25", "match": "Wellington Phoenix vs Melbourne Victory", "home_team": "Wellington Phoenix", "away_team": "Melbourne Victory", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 3.95, "prob_pct": 29.5, "edge_pct": 12.3, "combo": 6.68, "source": "Recent"}, {"date": "2026-11-14", "match": "Melbourne Victory vs Adelaide United", "home_team": "Melbourne Victory", "away_team": "Adelaide United", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.39, "prob_pct": 78.2, "edge_pct": 7.2, "combo": 6.37, "source": "Recent"}, {"date": "2026-11-01", "match": "Perth Glory vs Wellington Phoenix", "home_team": "Perth Glory", "away_team": "Wellington Phoenix", "market": "1X2", "pick": "BACK Perth Glory", "odds": 4.1, "prob_pct": 28.3, "edge_pct": 11.5, "combo": 6.12, "source": "Recent"}, {"date": "2026-10-18", "match": "Wellington Phoenix vs Melbourne City", "home_team": "Wellington Phoenix", "away_team": "Melbourne City", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.2, "prob_pct": 50.7, "edge_pct": 8.6, "combo": 6.12, "source": "Recent"}, {"date": "2026-10-18", "match": "Wellington Phoenix vs Melbourne City", "home_team": "Wellington Phoenix", "away_team": "Melbourne City", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.5, "prob_pct": 25.9, "edge_pct": 12.0, "combo": 6.11, "source": "Recent"}, {"date": "2026-11-07", "match": "Perth Glory vs Canberra United", "home_team": "Perth Glory", "away_team": "Canberra United", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.0, "prob_pct": 28.8, "edge_pct": 10.8, "combo": 5.8, "source": "Recent"}, {"date": "2026-12-19", "match": "Canberra United vs Newcastle Jets", "home_team": "Canberra United", "away_team": "Newcastle Jets", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 5.5, "prob_pct": 21.3, "edge_pct": 12.3, "combo": 5.68, "source": "Recent"}, {"date": "2026-11-22", "match": "Melbourne Victory vs Perth Glory", "home_team": "Melbourne Victory", "away_team": "Perth Glory", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 1.72, "prob_pct": 63.6, "edge_pct": 7.1, "combo": 5.66, "source": "Recent"}, {"date": "2026-11-01", "match": "Perth Glory vs Wellington Phoenix", "home_team": "Perth Glory", "away_team": "Wellington Phoenix", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.39, "prob_pct": 77.6, "edge_pct": 6.3, "combo": 5.55, "source": "Recent"}, {"date": "2026-12-12", "match": "Canberra United vs Wellington Phoenix", "home_team": "Canberra United", "away_team": "Wellington Phoenix", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.46, "prob_pct": 74.0, "edge_pct": 6.4, "combo": 5.51, "source": "Recent"}, {"date": "2026-11-06", "match": "Adelaide United vs Wellington Phoenix", "home_team": "Adelaide United", "away_team": "Wellington Phoenix", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.0, "prob_pct": 28.6, "edge_pct": 10.1, "combo": 5.4, "source": "Recent"}, {"date": "2026-10-17", "match": "Brisbane Roar vs Central Coast Mariners", "home_team": "Brisbane Roar", "away_team": "Central Coast Mariners", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.46, "prob_pct": 73.9, "edge_pct": 6.2, "combo": 5.33, "source": "Recent"}, {"date": "2026-11-01", "match": "Canberra United vs Western Sydney Wanderers", "home_team": "Canberra United", "away_team": "Western Sydney Wanderers", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.2, "prob_pct": 50.2, "edge_pct": 7.4, "combo": 5.24, "source": "Recent"}, {"date": "2026-11-01", "match": "Canberra United vs Western Sydney Wanderers", "home_team": "Canberra United", "away_team": "Western Sydney Wanderers", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.5, "prob_pct": 25.5, "edge_pct": 10.2, "combo": 5.15, "source": "Recent"}, {"date": "2026-10-17", "match": "Newcastle Jets vs Perth Glory", "home_team": "Newcastle Jets", "away_team": "Perth Glory", "market": "O/U 4.5", "pick": "OVER 4.5", "odds": 5.6, "prob_pct": 20.7, "edge_pct": 11.3, "combo": 5.14, "source": "Recent"}, {"date": "2026-12-20", "match": "Wellington Phoenix vs Brisbane Roar", "home_team": "Wellington Phoenix", "away_team": "Brisbane Roar", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.9, "prob_pct": 38.6, "edge_pct": 8.2, "combo": 5.09, "source": "Recent"}, {"date": "2026-12-13", "match": "Central Coast Mariners vs Brisbane Roar", "home_team": "Central Coast Mariners", "away_team": "Brisbane Roar", "market": "1X2", "pick": "BACK Brisbane Roar", "odds": 6.0, "prob_pct": 19.4, "edge_pct": 11.3, "combo": 4.98, "source": "Recent"}, {"date": "2026-11-06", "match": "Adelaide United vs Wellington Phoenix", "home_team": "Adelaide United", "away_team": "Wellington Phoenix", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.02, "prob_pct": 54.2, "edge_pct": 6.7, "combo": 4.93, "source": "Recent"}, {"date": "2026-10-18", "match": "Sydney FC vs Adelaide United", "home_team": "Sydney FC", "away_team": "Adelaide United", "market": "1X2", "pick": "BACK Sydney FC", "odds": 3.8, "prob_pct": 29.8, "edge_pct": 9.0, "combo": 4.91, "source": "Recent"}, {"date": "2026-11-20", "match": "Western Sydney Wan. vs Wellington Phoenix", "home_team": "Western Sydney Wan.", "away_team": "Wellington Phoenix", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.7, "prob_pct": 24.3, "edge_pct": 9.9, "combo": 4.88, "source": "Recent"}, {"date": "2026-10-17", "match": "Newcastle Jets vs Perth Glory", "home_team": "Newcastle Jets", "away_team": "Perth Glory", "market": "O/U 3.5", "pick": "OVER 3.5", "odds": 2.92, "prob_pct": 38.2, "edge_pct": 7.9, "combo": 4.88, "source": "Recent"}, {"date": "2026-11-06", "match": "Adelaide United vs Wellington Phoenix", "home_team": "Adelaide United", "away_team": "Wellington Phoenix", "market": "1X2", "pick": "BACK Adelaide United", "odds": 3.55, "prob_pct": 31.7, "edge_pct": 8.4, "combo": 4.73, "source": "Recent"}, {"date": "2026-11-07", "match": "Central Coast Mariners vs Newcastle Jets", "home_team": "Central Coast Mariners", "away_team": "Newcastle Jets", "market": "O/U 4.5", "pick": "OVER 4.5", "odds": 4.9, "prob_pct": 23.3, "edge_pct": 9.6, "combo": 4.63, "source": "Recent"}, {"date": "2026-12-19", "match": "Perth Glory vs Western Sydney Wanderers", "home_team": "Perth Glory", "away_team": "Western Sydney Wanderers", "market": "O/U 4.5", "pick": "UNDER 4.5", "odds": 1.14, "prob_pct": 92.5, "edge_pct": 4.8, "combo": 4.62, "source": "Recent"}, {"date": "2026-12-12", "match": "Perth Glory vs Melbourne City", "home_team": "Perth Glory", "away_team": "Melbourne City", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.32, "prob_pct": 80.6, "edge_pct": 5.1, "combo": 4.58, "source": "Recent"}, {"date": "2026-11-07", "match": "Perth Glory vs Canberra United", "home_team": "Perth Glory", "away_team": "Canberra United", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.0, "prob_pct": 54.4, "edge_pct": 6.2, "combo": 4.57, "source": "Recent"}, {"date": "2026-12-19", "match": "Melbourne City vs Melbourne Victory", "home_team": "Melbourne City", "away_team": "Melbourne Victory", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.4, "prob_pct": 25.7, "edge_pct": 8.8, "combo": 4.46, "source": "Recent"}, {"date": "2026-12-19", "match": "Canberra United vs Newcastle Jets", "home_team": "Canberra United", "away_team": "Newcastle Jets", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.48, "prob_pct": 44.4, "edge_pct": 6.7, "combo": 4.46, "source": "Recent"}, {"date": "2026-11-22", "match": "Melbourne Victory vs Perth Glory", "home_team": "Melbourne Victory", "away_team": "Perth Glory", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.28, "prob_pct": 82.9, "edge_pct": 4.9, "combo": 4.46, "source": "Recent"}, {"date": "2026-12-20", "match": "Wellington Phoenix vs Brisbane Roar", "home_team": "Wellington Phoenix", "away_team": "Brisbane Roar", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 6.6, "prob_pct": 17.5, "edge_pct": 10.5, "combo": 4.39, "source": "Recent"}, {"date": "2026-10-25", "match": "Wellington Phoenix vs Melbourne Victory", "home_team": "Wellington Phoenix", "away_team": "Melbourne Victory", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.39, "prob_pct": 76.6, "edge_pct": 5.0, "combo": 4.38, "source": "Recent"}, {"date": "2026-10-18", "match": "Wellington Phoenix vs Melbourne City", "home_team": "Wellington Phoenix", "away_team": "Melbourne City", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.47, "prob_pct": 72.6, "edge_pct": 5.1, "combo": 4.35, "source": "Recent"}, {"date": "2026-11-01", "match": "Melbourne Victory vs Newcastle Jets", "home_team": "Melbourne Victory", "away_team": "Newcastle Jets", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 5.4, "prob_pct": 21.1, "edge_pct": 9.4, "combo": 4.32, "source": "Recent"}, {"date": "2026-11-20", "match": "Western Sydney Wan. vs Wellington Phoenix", "home_team": "Western Sydney Wan.", "away_team": "Wellington Phoenix", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.24, "prob_pct": 48.7, "edge_pct": 6.0, "combo": 4.19, "source": "Recent"}, {"date": "2026-12-11", "match": "Western Sydney Wanderers vs Newcastle Jets", "home_team": "Western Sydney Wanderers", "away_team": "Newcastle Jets", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.8, "prob_pct": 23.4, "edge_pct": 8.0, "combo": 3.87, "source": "Recent"}, {"date": "2026-11-07", "match": "Central Coast Mariners vs Newcastle Jets", "home_team": "Central Coast Mariners", "away_team": "Newcastle Jets", "market": "O/U 3.5", "pick": "OVER 3.5", "odds": 2.64, "prob_pct": 41.4, "edge_pct": 6.0, "combo": 3.86, "source": "Recent"}, {"date": "2026-10-18", "match": "Sydney FC vs Adelaide United", "home_team": "Sydney FC", "away_team": "Adelaide United", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.08, "prob_pct": 51.9, "edge_pct": 5.2, "combo": 3.75, "source": "Recent"}, {"date": "2026-11-01", "match": "Canberra United vs Western Sydney Wanderers", "home_team": "Canberra United", "away_team": "Western Sydney Wanderers", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.47, "prob_pct": 72.2, "edge_pct": 4.4, "combo": 3.74, "source": "Recent"}, {"date": "2026-11-06", "match": "Adelaide United vs Wellington Phoenix", "home_team": "Adelaide United", "away_team": "Wellington Phoenix", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.4, "prob_pct": 75.6, "edge_pct": 4.3, "combo": 3.74, "source": "Recent"}, {"date": "2026-12-19", "match": "Melbourne City vs Melbourne Victory", "home_team": "Melbourne City", "away_team": "Melbourne Victory", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.14, "prob_pct": 50.5, "edge_pct": 5.2, "combo": 3.7, "source": "Recent"}, {"date": "2026-11-20", "match": "Western Sydney Wan. vs Wellington Phoenix", "home_team": "Western Sydney Wan.", "away_team": "Wellington Phoenix", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.5, "prob_pct": 70.8, "edge_pct": 4.4, "combo": 3.7, "source": "Recent"}, {"date": "2026-12-11", "match": "Western Sydney Wanderers vs Newcastle Jets", "home_team": "Western Sydney Wanderers", "away_team": "Newcastle Jets", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.28, "prob_pct": 47.4, "edge_pct": 5.1, "combo": 3.51, "source": "Recent"}, {"date": "2026-11-01", "match": "Melbourne Victory vs Newcastle Jets", "home_team": "Melbourne Victory", "away_team": "Newcastle Jets", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.46, "prob_pct": 44.1, "edge_pct": 5.2, "combo": 3.45, "source": "Recent"}, {"date": "2026-12-20", "match": "Sydney FC vs Central Coast Mariners", "home_team": "Sydney FC", "away_team": "Central Coast Mariners", "market": "O/U 4.5", "pick": "UNDER 4.5", "odds": 1.2, "prob_pct": 87.1, "edge_pct": 3.7, "combo": 3.45, "source": "Recent"}, {"date": "2026-12-19", "match": "Canberra United vs Newcastle Jets", "home_team": "Canberra United", "away_team": "Newcastle Jets", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.59, "prob_pct": 66.7, "edge_pct": 4.1, "combo": 3.35, "source": "Recent"}, {"date": "2026-10-17", "match": "Newcastle Jets vs Perth Glory", "home_team": "Newcastle Jets", "away_team": "Perth Glory", "market": "O/U 2.5", "pick": "OVER 2.5", "odds": 1.76, "prob_pct": 60.5, "edge_pct": 4.3, "combo": 3.34, "source": "Recent"}, {"date": "2026-12-11", "match": "Western Sydney Wanderers vs Newcastle Jets", "home_team": "Western Sydney Wanderers", "away_team": "Newcastle Jets", "market": "1X2", "pick": "BACK Western Sydney Wanderers", "odds": 3.1, "prob_pct": 35.3, "edge_pct": 5.6, "combo": 3.33, "source": "Recent"}, {"date": "2026-11-14", "match": "Melbourne Victory vs Adelaide United", "home_team": "Melbourne Victory", "away_team": "Adelaide United", "market": "O/U 4.5", "pick": "UNDER 4.5", "odds": 1.15, "prob_pct": 90.6, "edge_pct": 3.5, "combo": 3.33, "source": "Recent"}, {"date": "2026-10-31", "match": "Brisbane Roar vs Sydney FC", "home_team": "Brisbane Roar", "away_team": "Sydney FC", "market": "O/U 4.5", "pick": "UNDER 4.5", "odds": 1.28, "prob_pct": 81.9, "edge_pct": 3.6, "combo": 3.26, "source": "Recent"}, {"date": "2026-10-17", "match": "Western Sydney Wanderers vs Melbourne Victory", "home_team": "Western Sydney Wanderers", "away_team": "Melbourne Victory", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 3.9, "prob_pct": 28.2, "edge_pct": 5.8, "combo": 3.08, "source": "Recent"}, {"date": "2026-10-25", "match": "Wellington Phoenix vs Melbourne Victory", "home_team": "Wellington Phoenix", "away_team": "Melbourne Victory", "market": "1X2", "pick": "BACK Melbourne Victory", "odds": 4.5, "prob_pct": 24.5, "edge_pct": 6.1, "combo": 3.02, "source": "Recent"}, {"date": "2026-10-18", "match": "Sydney FC vs Adelaide United", "home_team": "Sydney FC", "away_team": "Adelaide United", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 4.1, "prob_pct": 26.8, "edge_pct": 5.7, "combo": 2.95, "source": "Recent"}, {"date": "2026-12-12", "match": "Canberra United vs Wellington Phoenix", "home_team": "Canberra United", "away_team": "Wellington Phoenix", "market": "O/U 4.5", "pick": "UNDER 4.5", "odds": 1.18, "prob_pct": 88.0, "edge_pct": 3.1, "combo": 2.91, "source": "Recent"}, {"date": "2026-10-17", "match": "Brisbane Roar vs Central Coast Mariners", "home_team": "Brisbane Roar", "away_team": "Central Coast Mariners", "market": "O/U 4.5", "pick": "UNDER 4.5", "odds": 1.18, "prob_pct": 88.0, "edge_pct": 3.0, "combo": 2.81, "source": "Recent"}, {"date": "2026-11-22", "match": "Melbourne Victory vs Perth Glory", "home_team": "Melbourne Victory", "away_team": "Perth Glory", "market": "1X2", "pick": "BACK Perth Glory", "odds": 5.8, "prob_pct": 19.1, "edge_pct": 6.4, "combo": 2.8, "source": "Recent"}, {"date": "2026-12-19", "match": "Perth Glory vs Western Sydney Wanderers", "home_team": "Perth Glory", "away_team": "Western Sydney Wanderers", "market": "1X2", "pick": "BACK Western Sydney Wanderers", "odds": 5.3, "prob_pct": 20.9, "edge_pct": 6.1, "combo": 2.79, "source": "Recent"}, {"date": "2026-11-07", "match": "Perth Glory vs Canberra United", "home_team": "Perth Glory", "away_team": "Canberra United", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.38, "prob_pct": 75.8, "edge_pct": 3.2, "combo": 2.79, "source": "Recent"}, {"date": "2026-11-01", "match": "Melbourne Victory vs Newcastle Jets", "home_team": "Melbourne Victory", "away_team": "Newcastle Jets", "market": "1X2", "pick": "BACK Newcastle Jets", "odds": 6.8, "prob_pct": 16.4, "edge_pct": 6.8, "combo": 2.75, "source": "Recent"}, {"date": "2026-11-01", "match": "Melbourne Victory vs Newcastle Jets", "home_team": "Melbourne Victory", "away_team": "Newcastle Jets", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.58, "prob_pct": 66.5, "edge_pct": 3.1, "combo": 2.53, "source": "Recent"}, {"date": "2026-10-17", "match": "Western Sydney Wanderers vs Melbourne Victory", "home_team": "Western Sydney Wanderers", "away_team": "Melbourne Victory", "market": "1X2", "pick": "BACK Western Sydney Wanderers", "odds": 3.7, "prob_pct": 29.4, "edge_pct": 4.6, "combo": 2.49, "source": "Recent"}, {"date": "2026-11-15", "match": "Canberra United vs Brisbane Roar", "home_team": "Canberra United", "away_team": "Brisbane Roar", "market": "1X2", "pick": "BACK Brisbane Roar", "odds": 4.9, "prob_pct": 22.4, "edge_pct": 5.2, "combo": 2.46, "source": "Recent"}, {"date": "2026-12-20", "match": "Wellington Phoenix vs Brisbane Roar", "home_team": "Wellington Phoenix", "away_team": "Brisbane Roar", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.73, "prob_pct": 60.9, "edge_pct": 3.1, "combo": 2.42, "source": "Recent"}, {"date": "2026-10-17", "match": "Western Sydney Wanderers vs Melbourne Victory", "home_team": "Western Sydney Wanderers", "away_team": "Melbourne Victory", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 1.97, "prob_pct": 53.7, "edge_pct": 3.2, "combo": 2.34, "source": "Recent"}, {"date": "2026-11-21", "match": "Sydney FC vs Canberra United", "home_team": "Sydney FC", "away_team": "Canberra United", "market": "O/U 2.5", "pick": "UNDER 2.5", "odds": 2.4, "prob_pct": 44.4, "edge_pct": 3.4, "combo": 2.27, "source": "Recent"}, {"date": "2026-10-24", "match": "Western Sydney Wanderers ( vs Brisbane Roar", "home_team": "Western Sydney Wanderers (", "away_team": "Brisbane Roar", "market": "1X2", "pick": "BACK Western Sydney Wanderers (", "odds": 2.92, "prob_pct": 36.7, "edge_pct": 3.7, "combo": 2.24, "source": "Recent"}, {"date": "2026-11-01", "match": "Perth Glory vs Wellington Phoenix", "home_team": "Perth Glory", "away_team": "Wellington Phoenix", "market": "O/U 4.5", "pick": "UNDER 4.5", "odds": 1.14, "prob_pct": 90.2, "edge_pct": 2.2, "combo": 2.09, "source": "Recent"}, {"date": "2026-10-18", "match": "Sydney FC vs Adelaide United", "home_team": "Sydney FC", "away_team": "Adelaide United", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.41, "prob_pct": 73.7, "edge_pct": 2.4, "combo": 2.06, "source": "Recent"}, {"date": "2026-11-20", "match": "Western Sydney Wan. vs Wellington Phoenix", "home_team": "Western Sydney Wan.", "away_team": "Wellington Phoenix", "market": "O/U 4.5", "pick": "UNDER 4.5", "odds": 1.2, "prob_pct": 85.9, "edge_pct": 2.2, "combo": 2.04, "source": "Recent"}, {"date": "2026-11-21", "match": "Sydney FC vs Canberra United", "home_team": "Sydney FC", "away_team": "Canberra United", "market": "1X2", "pick": "BACK Sydney FC", "odds": 3.1, "prob_pct": 34.5, "edge_pct": 3.4, "combo": 2.0, "source": "Recent"}, {"date": "2026-11-21", "match": "Sydney FC vs Canberra United", "home_team": "Sydney FC", "away_team": "Canberra United", "market": "O/U 1.5", "pick": "UNDER 1.5", "odds": 5.1, "prob_pct": 21.3, "edge_pct": 4.3, "combo": 1.98, "source": "Recent"}, {"date": "2026-10-18", "match": "Wellington Phoenix vs Melbourne City", "home_team": "Wellington Phoenix", "away_team": "Melbourne City", "market": "1X2", "pick": "BACK Wellington Phoenix", "odds": 3.3, "prob_pct": 32.5, "edge_pct": 3.4, "combo": 1.94, "source": "Recent"}, {"date": "2026-11-21", "match": "Sydney FC vs Canberra United", "home_team": "Sydney FC", "away_team": "Canberra United", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.56, "prob_pct": 66.8, "edge_pct": 2.3, "combo": 1.88, "source": "Recent"}, {"date": "2026-10-18", "match": "Wellington Phoenix vs Melbourne City", "home_team": "Wellington Phoenix", "away_team": "Melbourne City", "market": "O/U 4.5", "pick": "UNDER 4.5", "odds": 1.18, "prob_pct": 87.1, "edge_pct": 2.0, "combo": 1.87, "source": "Recent"}, {"date": "2026-11-07", "match": "Central Coast Mariners vs Newcastle Jets", "home_team": "Central Coast Mariners", "away_team": "Newcastle Jets", "market": "O/U 2.5", "pick": "OVER 2.5", "odds": 1.64, "prob_pct": 63.6, "edge_pct": 2.2, "combo": 1.75, "source": "Recent"}, {"date": "2026-11-01", "match": "Canberra United vs Western Sydney Wanderers", "home_team": "Canberra United", "away_team": "Western Sydney Wanderers", "market": "1X2", "pick": "BACK Western Sydney Wanderers", "odds": 5.4, "prob_pct": 20.0, "edge_pct": 3.8, "combo": 1.7, "source": "Recent"}, {"date": "2026-12-19", "match": "Melbourne City vs Melbourne Victory", "home_team": "Melbourne City", "away_team": "Melbourne Victory", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.43, "prob_pct": 72.4, "edge_pct": 2.0, "combo": 1.7, "source": "Recent"}, {"date": "2026-10-24", "match": "Central Coast Mariners vs Canberra United", "home_team": "Central Coast Mariners", "away_team": "Canberra United", "market": "1X2", "pick": "BACK Central Coast Mariners", "odds": 2.76, "prob_pct": 38.4, "edge_pct": 2.7, "combo": 1.67, "source": "Recent"}, {"date": "2026-12-11", "match": "Western Sydney Wanderers vs Newcastle Jets", "home_team": "Western Sydney Wanderers", "away_team": "Newcastle Jets", "market": "O/U 3.5", "pick": "UNDER 3.5", "odds": 1.49, "prob_pct": 69.6, "edge_pct": 2.0, "combo": 1.67, "source": "Recent"}, {"date": "2026-11-14", "match": "Melbourne Victory vs Adelaide United", "home_team": "Melbourne Victory", "away_team": "Adelaide United", "market": "1X2", "pick": "BACK Adelaide United", "odds": 5.6, "prob_pct": 19.3, "edge_pct": 3.6, "combo": 1.58, "source": "Recent"}, {"date": "2026-12-19", "match": "Canberra United vs Newcastle Jets", "home_team": "Canberra United", "away_team": "Newcastle Jets", "market": "1X2", "pick": "BACK Newcastle Jets", "odds": 4.7, "prob_pct": 22.7, "edge_pct": 2.7, "combo": 1.29, "source": "Recent"}, {"date": "2026-10-31", "match": "Central Coast Mariners vs Adelaide United", "home_team": "Central Coast Mariners", "away_team": "Adelaide United", "market": "1X2", "pick": "BACK Adelaide United", "odds": 4.6, "prob_pct": 23.2, "edge_pct": 2.4, "combo": 1.16, "source": "Recent"}]};
-const COMM = DATA.totals_state.commission || 0.05;
-let sortMode = "combo";
-let marketFilter = "ALL";
-let customPicks = [];
+const DATA = {"as_of_date": "2026-12-20", "generated_utc": "2027-01-01 04:39 UTC", "teams": ["Adelaide United", "Brisbane Roar", "Canberra United", "Central Coast Mariners", "Melbourne City", "Melbourne Victory", "Newcastle Jets", "Perth Glory", "Sydney FC", "Wellington Phoenix", "Western Sydney Wanderers", "Western United"], "totals_state": {"as_of_date": "2026-12-20", "snapshot": "30_MIN_PRIOR", "devig": "power", "venue_split": true, "team_blend": 0.35, "commission": 0.05, "ev_threshold": 0.02, "delta_hat": -0.09149724656329832, "mu": 1.0044575487958953, "r_home": {"Adelaide United": 0.017867293786571137, "Brisbane Roar": 0.1950798787814404, "Canberra United": -0.1152012754147199, "Central Coast Mariners": 0.034588567737041116, "Melbourne City": 0.06069829065818762, "Melbourne Victory": -0.2420497251994707, "Newcastle Jets": 0.16288149674027702, "Perth Glory": -0.2801470908092198, "Sydney FC": 0.04284958322814817, "Wellington Phoenix": -0.005310719708465125, "Western Sydney Wanderers": -0.07392318224330005, "Western United": 0.2026668824435101}, "r_away": {"Adelaide United": 0.00723563033349578, "Brisbane Roar": 0.2659240570474341, "Canberra United": 0.13821808827099902, "Central Coast Mariners": -0.16611259101418976, "Melbourne City": -0.06910899260344372, "Melbourne Victory": -0.08621303403742792, "Newcastle Jets": 0.13821186842961064, "Perth Glory": -0.10340596647163272, "Sydney FC": -0.2596718123835056, "Wellington Phoenix": -0.04758809541854177, "Western Sydney Wanderers": 0.06001863174782976, "Western United": 0.12249221609937216}}, "moneyline_state": {"as_of_date": "2026-12-20", "snapshot": "30_MIN_PRIOR", "devig": "power", "elo_blend": 0.2, "k_factor": 12.0, "home_adv": 50.0, "season_regress": 0.35, "draw_mode": "mkt_cal", "commission": 0.05, "ev_threshold": 0.02, "delta": [-9.642527308738312e-05, -0.08108613391511837, 0.0], "elo": {"Adelaide United": 1478.4808443347579, "Brisbane Roar": 1488.593865784306, "Canberra United": 1512.4509580720476, "Central Coast Mariners": 1516.9979093659647, "Melbourne City": 1557.8406708856637, "Melbourne Victory": 1536.6265782595901, "Newcastle Jets": 1468.801389464781, "Perth Glory": 1496.0624835146843, "Sydney FC": 1474.5973722237795, "Wellington Phoenix": 1508.4503787633778, "Western Sydney Wanderers": 1456.798887268289, "Western United": 1504.2986620627582}, "league_prior": [0.4452887537993921, 0.2006079027355623, 0.3541033434650456]}, "upcoming": [{"date": "2027-01-01", "time": "17:00 AEDT", "round": "MW10", "home_team": "Newcastle Jets", "away_team": "Wellington Phoenix", "lam_proj": 2.85, "elo_diff": 10.0, "lines": {"1.5": {"p_over": 77.7, "p_under": 22.3, "fair_over": 1.29, "fair_under": 4.48}, "2.5": {"p_over": 54.2, "p_under": 45.8, "fair_over": 1.85, "fair_under": 2.18}, "3.5": {"p_over": 31.9, "p_under": 68.1, "fair_over": 3.14, "fair_under": 1.47}, "4.5": {"p_over": 16.0, "p_under": 84.0, "fair_over": 6.26, "fair_under": 1.19}, "3.0": {"p_over": 31.9, "p_push": 22.3, "p_under": 45.8, "p_over_eff": 41.0, "p_under_eff": 59.0, "fair_over": 2.44, "fair_under": 1.7}}, "p_1x2": {"H": 41.2, "D": 20.1, "A": 38.8}, "fair_1x2": {"H": 2.43, "D": 4.98, "A": 2.58}, "key_lean": {"market": "O/U 3.5", "pick": "UNDER 3.5", "prob": 68.1, "fair": 1.47}}, {"date": "2027-01-02", "time": "16:50 AEDT", "round": "MW10", "home_team": "Sydney FC", "away_team": "Brisbane Roar", "lam_proj": 3.08, "elo_diff": 36.0, "lines": {"1.5": {"p_over": 81.2, "p_under": 18.8, "fair_over": 1.23, "fair_under": 5.32}, "2.5": {"p_over": 59.4, "p_under": 40.6, "fair_over": 1.68, "fair_under": 2.46}, "3.5": {"p_over": 37.0, "p_under": 63.0, "fair_over": 2.7, "fair_under": 1.59}, "4.5": {"p_over": 19.8, "p_under": 80.2, "fair_over": 5.06, "fair_under": 1.25}, "3.0": {"p_over": 37.0, "p_push": 22.4, "p_under": 40.6, "p_over_eff": 47.6, "p_under_eff": 52.4, "fair_over": 2.1, "fair_under": 1.91}}, "p_1x2": {"H": 44.1, "D": 20.1, "A": 35.8}, "fair_1x2": {"H": 2.27, "D": 4.98, "A": 2.79}, "key_lean": {"market": "O/U 3.5", "pick": "UNDER 3.5", "prob": 63.0, "fair": 1.59}}, {"date": "2027-01-06", "time": "19:00 AEDT", "round": "MW11", "home_team": "Melbourne City", "away_team": "Western Sydney Wanderers", "lam_proj": 2.85, "elo_diff": 151.0, "lines": {"1.5": {"p_over": 77.8, "p_under": 22.2, "fair_over": 1.29, "fair_under": 4.5}, "2.5": {"p_over": 54.3, "p_under": 45.7, "fair_over": 1.84, "fair_under": 2.19}, "3.5": {"p_over": 32.0, "p_under": 68.0, "fair_over": 3.13, "fair_under": 1.47}, "4.5": {"p_over": 16.1, "p_under": 83.9, "fair_over": 6.22, "fair_under": 1.19}, "3.0": {"p_over": 32.0, "p_push": 22.3, "p_under": 45.7, "p_over_eff": 41.2, "p_under_eff": 58.8, "fair_over": 2.43, "fair_under": 1.7}}, "p_1x2": {"H": 56.3, "D": 20.1, "A": 23.6}, "fair_1x2": {"H": 1.78, "D": 4.98, "A": 4.24}, "key_lean": {"market": "O/U 3.5", "pick": "UNDER 3.5", "prob": 68.0, "fair": 1.47}}, {"date": "2027-01-10", "time": "17:00 AEDT", "round": "MW11", "home_team": "Newcastle Jets", "away_team": "Melbourne City", "lam_proj": 2.82, "elo_diff": -39.0, "lines": {"1.5": {"p_over": 77.3, "p_under": 22.7, "fair_over": 1.29, "fair_under": 4.41}, "2.5": {"p_over": 53.6, "p_under": 46.4, "fair_over": 1.86, "fair_under": 2.16}, "3.5": {"p_over": 31.3, "p_under": 68.7, "fair_over": 3.19, "fair_under": 1.46}, "4.5": {"p_over": 15.6, "p_under": 84.4, "fair_over": 6.4, "fair_under": 1.19}, "3.0": {"p_over": 31.3, "p_push": 22.3, "p_under": 46.4, "p_over_eff": 40.3, "p_under_eff": 59.7, "fair_over": 2.48, "fair_under": 1.68}}, "p_1x2": {"H": 35.5, "D": 20.1, "A": 44.4}, "fair_1x2": {"H": 2.82, "D": 4.98, "A": 2.25}, "key_lean": {"market": "O/U 3.5", "pick": "UNDER 3.5", "prob": 68.7, "fair": 1.46}}, {"date": "2027-01-10", "time": "20:00 AEDT", "round": "MW11", "home_team": "Perth Glory", "away_team": "Sydney FC", "lam_proj": 2.33, "elo_diff": 71.0, "lines": {"1.5": {"p_over": 67.6, "p_under": 32.4, "fair_over": 1.48, "fair_under": 3.09}, "2.5": {"p_over": 41.2, "p_under": 58.8, "fair_over": 2.43, "fair_under": 1.7}, "3.5": {"p_over": 20.7, "p_under": 79.3, "fair_over": 4.83, "fair_under": 1.26}, "4.5": {"p_over": 8.8, "p_under": 91.2, "fair_over": 11.43, "fair_under": 1.1}, "3.0": {"p_over": 20.7, "p_push": 20.5, "p_under": 58.8, "p_over_eff": 26.1, "p_under_eff": 73.9, "fair_over": 3.84, "fair_under": 1.35}}, "p_1x2": {"H": 48.1, "D": 20.1, "A": 31.9}, "fair_1x2": {"H": 2.08, "D": 4.98, "A": 3.14}, "key_lean": {"market": "O/U 3.0", "pick": "UNDER 3.0", "prob": 73.9, "fair": 1.35}}, {"date": "2027-01-15", "time": "16:50 AEDT", "round": "MW12", "home_team": "Melbourne Victory", "away_team": "Central Coast Mariners", "lam_proj": 2.41, "elo_diff": 70.0, "lines": {"1.5": {"p_over": 69.4, "p_under": 30.6, "fair_over": 1.44, "fair_under": 3.27}, "2.5": {"p_over": 43.3, "p_under": 56.7, "fair_over": 2.31, "fair_under": 1.76}, "3.5": {"p_over": 22.3, "p_under": 77.7, "fair_over": 4.48, "fair_under": 1.29}, "4.5": {"p_over": 9.7, "p_under": 90.3, "fair_over": 10.29, "fair_under": 1.11}, "3.0": {"p_over": 22.3, "p_push": 21.0, "p_under": 56.7, "p_over_eff": 28.3, "p_under_eff": 71.7, "fair_over": 3.54, "fair_under": 1.39}}, "p_1x2": {"H": 47.9, "D": 20.1, "A": 32.1}, "fair_1x2": {"H": 2.09, "D": 4.98, "A": 3.12}, "key_lean": {"market": "O/U 3.0", "pick": "UNDER 3.0", "prob": 71.7, "fair": 1.39}}, {"date": "2027-01-16", "time": "15:05 AEDT", "round": "MW12", "home_team": "Wellington Phoenix", "away_team": "Perth Glory", "lam_proj": 2.63, "elo_diff": 62.0, "lines": {"1.5": {"p_over": 73.9, "p_under": 26.1, "fair_over": 1.35, "fair_under": 3.83}, "2.5": {"p_over": 49.0, "p_under": 51.0, "fair_over": 2.04, "fair_under": 1.96}, "3.5": {"p_over": 27.1, "p_under": 72.9, "fair_over": 3.69, "fair_under": 1.37}, "4.5": {"p_over": 12.7, "p_under": 87.3, "fair_over": 7.87, "fair_under": 1.15}, "3.0": {"p_over": 27.1, "p_push": 21.9, "p_under": 51.0, "p_over_eff": 34.7, "p_under_eff": 65.3, "fair_over": 2.88, "fair_under": 1.53}}, "p_1x2": {"H": 47.1, "D": 20.1, "A": 32.9}, "fair_1x2": {"H": 2.12, "D": 4.98, "A": 3.04}, "key_lean": {"market": "O/U 3.5", "pick": "UNDER 3.5", "prob": 72.9, "fair": 1.37}}, {"date": "2027-01-16", "time": "16:50 AEDT", "round": "MW12", "home_team": "Sydney FC", "away_team": "Newcastle Jets", "lam_proj": 2.92, "elo_diff": 56.0, "lines": {"1.5": {"p_over": 78.9, "p_under": 21.1, "fair_over": 1.27, "fair_under": 4.73}, "2.5": {"p_over": 55.9, "p_under": 44.1, "fair_over": 1.79, "fair_under": 2.27}, "3.5": {"p_over": 33.5, "p_under": 66.5, "fair_over": 2.99, "fair_under": 1.5}, "4.5": {"p_over": 17.1, "p_under": 82.9, "fair_over": 5.83, "fair_under": 1.21}, "3.0": {"p_over": 33.5, "p_push": 22.4, "p_under": 44.1, "p_over_eff": 43.1, "p_under_eff": 56.9, "fair_over": 2.32, "fair_under": 1.76}}, "p_1x2": {"H": 46.3, "D": 20.1, "A": 33.6}, "fair_1x2": {"H": 2.16, "D": 4.98, "A": 2.98}, "key_lean": {"market": "O/U 3.5", "pick": "UNDER 3.5", "prob": 66.5, "fair": 1.5}}, {"date": "2027-01-16", "time": "19:45 AEDT", "round": "MW12", "home_team": "Melbourne City", "away_team": "Canberra United", "lam_proj": 2.94, "elo_diff": 95.0, "lines": {"1.5": {"p_over": 79.2, "p_under": 20.8, "fair_over": 1.26, "fair_under": 4.8}, "2.5": {"p_over": 56.3, "p_under": 43.7, "fair_over": 1.77, "fair_under": 2.29}, "3.5": {"p_over": 33.9, "p_under": 66.1, "fair_over": 2.95, "fair_under": 1.51}, "4.5": {"p_over": 17.5, "p_under": 82.5, "fair_over": 5.72, "fair_under": 1.21}, "3.0": {"p_over": 33.9, "p_push": 22.4, "p_under": 43.7, "p_over_eff": 43.7, "p_under_eff": 56.3, "fair_over": 2.29, "fair_under": 1.78}}, "p_1x2": {"H": 50.7, "D": 20.1, "A": 29.3}, "fair_1x2": {"H": 1.97, "D": 4.98, "A": 3.42}, "key_lean": {"market": "O/U 3.5", "pick": "UNDER 3.5", "prob": 66.1, "fair": 1.51}}, {"date": "2027-01-17", "time": "17:00 AEDT", "round": "MW12", "home_team": "Brisbane Roar", "away_team": "Adelaide United", "lam_proj": 2.94, "elo_diff": 60.0, "lines": {"1.5": {"p_over": 79.2, "p_under": 20.8, "fair_over": 1.26, "fair_under": 4.82}, "2.5": {"p_over": 56.4, "p_under": 43.6, "fair_over": 1.77, "fair_under": 2.3}, "3.5": {"p_over": 34.0, "p_under": 66.0, "fair_over": 2.94, "fair_under": 1.52}, "4.5": {"p_over": 17.6, "p_under": 82.4, "fair_over": 5.7, "fair_under": 1.21}, "3.0": {"p_over": 34.0, "p_push": 22.4, "p_under": 43.6, "p_over_eff": 43.9, "p_under_eff": 56.1, "fair_over": 2.28, "fair_under": 1.78}}, "p_1x2": {"H": 46.8, "D": 20.1, "A": 33.1}, "fair_1x2": {"H": 2.14, "D": 4.98, "A": 3.02}, "key_lean": {"market": "O/U 3.5", "pick": "UNDER 3.5", "prob": 66.0, "fair": 1.52}}, {"date": "2027-01-23", "time": "18:00 AEDT", "round": "MW13", "home_team": "Sydney FC", "away_team": "Melbourne Victory", "lam_proj": 2.69, "elo_diff": -12.0, "lines": {"1.5": {"p_over": 74.9, "p_under": 25.1, "fair_over": 1.33, "fair_under": 3.99}, "2.5": {"p_over": 50.4, "p_under": 49.6, "fair_over": 1.98, "fair_under": 2.02}, "3.5": {"p_over": 28.4, "p_under": 71.6, "fair_over": 3.53, "fair_under": 1.4}, "4.5": {"p_over": 13.6, "p_under": 86.4, "fair_over": 7.38, "fair_under": 1.16}, "3.0": {"p_over": 28.4, "p_push": 22.0, "p_under": 49.6, "p_over_eff": 36.4, "p_under_eff": 63.6, "fair_over": 2.75, "fair_under": 1.57}}, "p_1x2": {"H": 38.6, "D": 20.1, "A": 41.4}, "fair_1x2": {"H": 2.59, "D": 4.98, "A": 2.42}, "key_lean": {"market": "O/U 3.5", "pick": "UNDER 3.5", "prob": 71.6, "fair": 1.4}}, {"date": "2027-01-23", "time": "20:00 AEDT", "round": "MW13", "home_team": "Perth Glory", "away_team": "Adelaide United", "lam_proj": 2.5, "elo_diff": 68.0, "lines": {"1.5": {"p_over": 71.3, "p_under": 28.7, "fair_over": 1.4, "fair_under": 3.49}, "2.5": {"p_over": 45.7, "p_under": 54.3, "fair_over": 2.19, "fair_under": 1.84}, "3.5": {"p_over": 24.3, "p_under": 75.7, "fair_over": 4.12, "fair_under": 1.32}, "4.5": {"p_over": 10.9, "p_under": 89.1, "fair_over": 9.16, "fair_under": 1.12}, "3.0": {"p_over": 24.3, "p_push": 21.4, "p_under": 54.3, "p_over_eff": 30.9, "p_under_eff": 69.1, "fair_over": 3.24, "fair_under": 1.45}}, "p_1x2": {"H": 47.6, "D": 20.1, "A": 32.3}, "fair_1x2": {"H": 2.1, "D": 4.98, "A": 3.1}, "key_lean": {"market": "O/U 3.0", "pick": "UNDER 3.0", "prob": 69.1, "fair": 1.45}}, {"date": "2027-01-24", "time": "17:00 AEDT", "round": "MW13", "home_team": "Melbourne City", "away_team": "Wellington Phoenix", "lam_proj": 2.74, "elo_diff": 99.0, "lines": {"1.5": {"p_over": 75.9, "p_under": 24.1, "fair_over": 1.32, "fair_under": 4.15}, "2.5": {"p_over": 51.7, "p_under": 48.3, "fair_over": 1.93, "fair_under": 2.07}, "3.5": {"p_over": 29.5, "p_under": 70.5, "fair_over": 3.39, "fair_under": 1.42}, "4.5": {"p_over": 14.4, "p_under": 85.6, "fair_over": 6.97, "fair_under": 1.17}, "3.0": {"p_over": 29.5, "p_push": 22.1, "p_under": 48.3, "p_over_eff": 37.9, "p_under_eff": 62.1, "fair_over": 2.64, "fair_under": 1.61}}, "p_1x2": {"H": 51.1, "D": 20.1, "A": 28.8}, "fair_1x2": {"H": 1.96, "D": 4.98, "A": 3.47}, "key_lean": {"market": "O/U 3.5", "pick": "UNDER 3.5", "prob": 70.5, "fair": 1.42}}, {"date": "2027-01-24", "time": "17:00 AEDT", "round": "MW13", "home_team": "Newcastle Jets", "away_team": "Brisbane Roar", "lam_proj": 3.24, "elo_diff": 30.0, "lines": {"1.5": {"p_over": 83.4, "p_under": 16.6, "fair_over": 1.2, "fair_under": 6.03}, "2.5": {"p_over": 62.9, "p_under": 37.1, "fair_over": 1.59, "fair_under": 2.69}, "3.5": {"p_over": 40.7, "p_under": 59.3, "fair_over": 2.46, "fair_under": 1.69}, "4.5": {"p_over": 22.7, "p_under": 77.3, "fair_over": 4.41, "fair_under": 1.29}, "3.0": {"p_over": 40.7, "p_push": 22.2, "p_under": 37.1, "p_over_eff": 52.3, "p_under_eff": 47.7, "fair_over": 1.91, "fair_under": 2.1}}, "p_1x2": {"H": 43.4, "D": 20.1, "A": 36.5}, "fair_1x2": {"H": 2.3, "D": 4.98, "A": 2.74}, "key_lean": {"market": "O/U 2.5", "pick": "OVER 2.5", "prob": 62.9, "fair": 1.59}}]};
+let commRate = 0.0; // Default: standard bookmaker (0% commission)
 
 document.getElementById("updated-badge").textContent =
-  `Data as of ${DATA.as_of_date} · Generated ${DATA.generated_utc}`;
+  `Model data through ${DATA.as_of_date} · Built ${DATA.generated_utc}`;
 
-function poissonPOver(lam, line) {
-  const k = Math.floor(line);
-  const l = Math.max(Math.min(lam, 20), 1e-4);
-  let cdf = 0, term = Math.exp(-l);
-  for (let j = 0; j <= k; j++) {
-    if (j > 0) term *= l / j;
-    cdf += term;
-  }
-  return Math.max(0, Math.min(1, 1 - cdf));
+function fact(n) {
+  let r = 1;
+  for (let i = 2; i <= n; i++) r *= i;
+  return r;
 }
-
+function poissonPmf(lam, k) {
+  const l = Math.max(Math.min(lam, 20), 1e-4);
+  return Math.exp(-l) * Math.pow(l, k) / fact(k);
+}
+function poissonCdf(lam, k) {
+  let s = 0;
+  for (let j = 0; j <= k; j++) s += poissonPmf(lam, j);
+  return Math.max(0, Math.min(1, s));
+}
+function poissonPOver(lam, line) {
+  return Math.max(0, Math.min(1, 1 - poissonCdf(lam, Math.floor(line))));
+}
+function fairOdds(p) {
+  return 1 / Math.max(Math.min(p, 0.999), 1e-4);
+}
 function powerDevig2(oa, ob) {
   const q1 = 1 / oa, q2 = 1 / ob;
   if (q1 + q2 <= 1.0001) return q1 / (q1 + q2);
   let lo = 0.5, hi = 3.0;
   for (let i = 0; i < 40; i++) {
     const mid = (lo + hi) / 2;
-    const s = Math.pow(q1, mid) + Math.pow(q2, mid);
-    if (s > 1) lo = mid; else hi = mid;
+    if (Math.pow(q1, mid) + Math.pow(q2, mid) > 1) lo = mid; else hi = mid;
   }
   return Math.pow(q1, (lo + hi) / 2);
 }
-
 function powerDevig3(bh, bd, ba) {
   const qs = [1 / bh, 1 / bd, 1 / ba];
   const sum = qs[0] + qs[1] + qs[2];
@@ -285,19 +284,21 @@ function powerDevig3(bh, bd, ba) {
   const k = (lo + hi) / 2;
   return qs.map(q => Math.pow(q, k));
 }
-
 function invertLam(pairs) {
-  // Golden-section search for Poisson lambda minimizing MSE across available lines
   let a = 0.8, b = 7.0;
   const phi = 0.6180339887;
-  const mse = (lam) => pairs.reduce((s, p) => s + Math.pow(poissonPOver(lam, p.line) - p.pOver, 2), 0) / pairs.length;
+  const mse = (lam) => pairs.reduce((s, p) => {
+    const pred = p.isWhole
+      ? (1 - poissonCdf(lam, p.line)) / Math.max(1 - poissonPmf(lam, p.line), 1e-6)
+      : poissonPOver(lam, p.line);
+    return s + Math.pow(pred - p.pOver, 2);
+  }, 0) / pairs.length;
   for (let i = 0; i < 40; i++) {
     const c = b - phi * (b - a), d = a + phi * (b - a);
     if (mse(c) < mse(d)) b = d; else a = c;
   }
   return (a + b) / 2;
 }
-
 function softmax(arr) {
   const m = Math.max(...arr);
   const ex = arr.map(v => Math.exp(v - m));
@@ -305,108 +306,117 @@ function softmax(arr) {
   return ex.map(v => v / s);
 }
 
-function calcCombo(evPct, probPct) {
-  return Math.round(Math.max(evPct, 0) * Math.sqrt(Math.max(probPct, 0) / 100) * 100) / 100;
+function getOrderedUpcoming() {
+  const today = new Date().toISOString().slice(0, 10);
+  const future = DATA.upcoming.filter(f => f.date >= today);
+  return future.length ? future : DATA.upcoming;
 }
 
-function allActivePicks() {
-  return [...customPicks, ...DATA.recent_picks];
-}
-
-function renderSpotlights() {
-  const picks = allActivePicks();
-  const grid = document.getElementById("spotlight-grid");
-  if (!picks.length) {
-    grid.innerHTML = `<div class="card empty">No positive-edge picks available.</div>`;
+function renderHero() {
+  const list = getOrderedUpcoming();
+  const slot = document.getElementById("hero-slot");
+  if (!list.length) {
+    slot.innerHTML = "";
     return;
   }
-  const bestCombo = [...picks].sort((a, b) => b.combo - a.combo)[0];
-  const bestEdge = [...picks].sort((a, b) => b.edge_pct - a.edge_pct)[0];
-  const bestProb = [...picks].sort((a, b) => b.prob_pct - a.prob_pct)[0];
+  const f = list[0];
+  const today = new Date().toISOString().slice(0, 10);
+  const label = f.date === today ? "TODAY'S MATCH" : "NEXT MATCH";
 
-  const cards = [
-    { cls: "spot-combo", label: "🏆 Best Combo (Edge × Prob)", p: bestCombo },
-    { cls: "spot-edge", label: "⚡ Highest Edge (EV%)", p: bestEdge },
-    { cls: "spot-prob", label: "🎯 Highest Win Probability", p: bestProb },
-  ];
-  grid.innerHTML = cards.map(({ cls, label, p }) => `
-    <div class="card">
-      <span class="spot-label ${cls}">${label}</span>
-      <div class="spot-pick">${p.pick} <span style="color:var(--accent);font-size:0.95rem;">@ ${p.odds.toFixed(2)}</span></div>
-      <div class="spot-match">${p.match} · ${p.date} · <b>${p.source}</b></div>
-      <div class="spot-metrics">
-        <div class="metric-box"><div class="metric-k">Win Prob</div><div class="metric-v">${p.prob_pct.toFixed(1)}%</div></div>
-        <div class="metric-box"><div class="metric-k">Edge (EV)</div><div class="metric-v" style="color:var(--green);">+${p.edge_pct.toFixed(1)}%</div></div>
-        <div class="metric-box"><div class="metric-k">Combo</div><div class="metric-v" style="color:var(--violet);">${p.combo.toFixed(2)}</div></div>
+  const totalRows = ["1.5", "2.5", "3.0", "3.5", "4.5"].map(k => {
+    const ln = f.lines[k];
+    const isWhole = k === "3.0";
+    const oProb = isWhole ? ln.p_over_eff : ln.p_over;
+    const uProb = isWhole ? ln.p_under_eff : ln.p_under;
+    return `
+      <tr>
+        <td><b>O/U ${k}</b>${isWhole ? ' <span style="color:var(--muted);font-size:0.7rem;">(push)</span>' : ""}</td>
+        <td class="num fair-val">${ln.fair_over.toFixed(2)}</td>
+        <td class="num">${oProb.toFixed(1)}%</td>
+        <td class="num fair-val">${ln.fair_under.toFixed(2)}</td>
+        <td class="num">${uProb.toFixed(1)}%</td>
+      </tr>
+    `;
+  }).join("");
+
+  const idx = DATA.upcoming.findIndex(x => x.date === f.date && x.home_team === f.home_team && x.away_team === f.away_team);
+  slot.innerHTML = `
+    <div class="card hero">
+      <div class="hero-tag">${label}</div>
+      <div class="hero-meta">${f.round} · ${f.date} · ${f.time}</div>
+      <div class="hero-teams">${f.home_team} <span style="color:var(--muted);font-weight:500;">vs</span> ${f.away_team}</div>
+      <div class="hero-proj">Projected total goals: <b>${f.lam_proj.toFixed(2)}</b> · Best rule: back any outcome priced <b>above</b> its Fair Odds</div>
+
+      <div class="odds-3">
+        <div class="odds-box">
+          <div class="lbl">${f.home_team}</div>
+          <div class="val">${f.fair_1x2.H.toFixed(2)}</div>
+          <div class="sub">${f.p_1x2.H.toFixed(1)}% · Fair</div>
+        </div>
+        <div class="odds-box">
+          <div class="lbl">Draw</div>
+          <div class="val">${f.fair_1x2.D.toFixed(2)}</div>
+          <div class="sub">${f.p_1x2.D.toFixed(1)}% · Fair</div>
+        </div>
+        <div class="odds-box">
+          <div class="lbl">${f.away_team}</div>
+          <div class="val">${f.fair_1x2.A.toFixed(2)}</div>
+          <div class="sub">${f.p_1x2.A.toFixed(1)}% · Fair</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Goals Line</th>
+              <th class="num">Over Fair</th>
+              <th class="num">Over %</th>
+              <th class="num">Under Fair</th>
+              <th class="num">Under %</th>
+            </tr>
+          </thead>
+          <tbody>${totalRows}</tbody>
+        </table>
+      </div>
+
+      <div class="note-bar">
+        <div>
+          Balanced target: <b>${f.key_lean.pick}</b> — fair odds <b>${f.key_lean.fair.toFixed(2)}</b> (${f.key_lean.prob.toFixed(1)}%). Take it if your bookie pays higher.
+        </div>
+        <button class="btn" type="button" onclick="loadFixture(${idx})">Check My Bookie Odds</button>
       </div>
     </div>
-  `).join("");
+  `;
 }
 
 function renderFixtures() {
+  const list = getOrderedUpcoming();
   const grid = document.getElementById("fixtures-grid");
-  grid.innerHTML = DATA.upcoming.map((f, idx) => `
-    <div class="card">
-      <div class="fx-head"><span>${f.round} · ${f.date} · ${f.time}</span><span>Proj λ = <b style="color:var(--text);">${f.lam_proj.toFixed(2)}</b></span></div>
-      <div class="fx-teams">${f.home_team} <span style="color:var(--muted);font-weight:500;">vs</span> ${f.away_team}</div>
-      <div class="fx-stats">
-        <div class="fx-pill">U 1.5<b>${f.lines["1.5"].p_under}%</b><span style="color:var(--muted);font-size:0.66rem;">≥ ${(1/(Math.max(f.lines["1.5"].p_under/100,0.01))*1.07).toFixed(2)}</span></div>
-        <div class="fx-pill">U 2.5<b>${f.lines["2.5"].p_under}%</b><span style="color:var(--muted);font-size:0.66rem;">≥ ${(1/(Math.max(f.lines["2.5"].p_under/100,0.01))*1.07).toFixed(2)}</span></div>
-        <div class="fx-pill">Home<b>${f.p_1x2.H}%</b><span style="color:var(--muted);font-size:0.66rem;">≥ ${f.min_odds_1x2.H.toFixed(2)}</span></div>
-        <div class="fx-pill">Away<b>${f.p_1x2.A}%</b><span style="color:var(--muted);font-size:0.66rem;">≥ ${f.min_odds_1x2.A.toFixed(2)}</span></div>
-      </div>
-      <div class="fx-lean">
-        <span>Top Lean: <b>${f.top_lean.pick}</b> (${f.top_lean.prob}% · play ≥ <b>${f.top_lean.min_odds.toFixed(2)}</b>)</span>
-        <button class="btn-ghost" onclick="loadFixture(${idx})">Check Odds</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-window.loadFixture = function(idx) {
-  const f = DATA.upcoming[idx];
-  document.getElementById("c-home").value = f.home_team;
-  document.getElementById("c-away").value = f.away_team;
-  document.getElementById("c-home").scrollIntoView({ behavior: "smooth", block: "center" });
-};
-
-function renderTable() {
-  const minEdge = parseFloat(document.getElementById("min-edge").value) || 2;
-  const q = document.getElementById("search-box").value.trim().toLowerCase();
-
-  let rows = allActivePicks().filter(p => {
-    if (p.edge_pct < minEdge) return false;
-    if (marketFilter !== "ALL" && p.market !== marketFilter) return false;
-    if (q && !(p.match.toLowerCase().includes(q) || p.pick.toLowerCase().includes(q) || p.market.toLowerCase().includes(q))) return false;
-    return true;
-  });
-
-  if (sortMode === "combo") rows.sort((a, b) => b.combo - a.combo || b.edge_pct - a.edge_pct);
-  else if (sortMode === "edge") rows.sort((a, b) => b.edge_pct - a.edge_pct || b.prob_pct - a.prob_pct);
-  else if (sortMode === "prob") rows.sort((a, b) => b.prob_pct - a.prob_pct || b.edge_pct - a.edge_pct);
-  else if (sortMode === "date") rows.sort((a, b) => b.date.localeCompare(a.date) || b.combo - a.combo);
-
-  document.getElementById("picks-count").textContent = `${rows.length} picks shown`;
-  const tbody = document.getElementById("picks-tbody");
-  if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="10" class="empty">No picks match the current filters.</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = rows.map((p, i) => {
-    const srcTag = p.source === "LIVE CHECK" ? "tag-violet" : "tag-blue";
+  grid.innerHTML = list.map(f => {
+    const idx = DATA.upcoming.findIndex(x => x.date === f.date && x.home_team === f.home_team && x.away_team === f.away_team);
     return `
-      <tr>
-        <td class="rank ${i < 3 ? "rank-top" : ""}">${i + 1}</td>
-        <td>${p.date}</td>
-        <td><b>${p.match}</b></td>
-        <td><span class="tag tag-amber">${p.market}</span></td>
-        <td><b>${p.pick}</b></td>
-        <td class="num">${p.odds.toFixed(2)}</td>
-        <td class="num">${p.prob_pct.toFixed(1)}%</td>
-        <td class="num" style="color:var(--green);font-weight:700;">+${p.edge_pct.toFixed(1)}%</td>
-        <td class="num" style="color:var(--violet);font-weight:700;">${p.combo.toFixed(2)}</td>
-        <td><span class="tag ${srcTag}">${p.source}</span></td>
-      </tr>
+      <div class="card">
+        <div class="fx-head">
+          <span>${f.round} · ${f.date} · ${f.time}</span>
+          <span>λ = <b style="color:var(--text);">${f.lam_proj.toFixed(2)}</b></span>
+        </div>
+        <div class="fx-teams">${f.home_team} <span style="color:var(--muted);font-weight:500;">vs</span> ${f.away_team}</div>
+        <div class="fx-1x2">
+          <div class="fx-pill">Home<b>${f.fair_1x2.H.toFixed(2)}</b><span>${f.p_1x2.H}%</span></div>
+          <div class="fx-pill">Draw<b>${f.fair_1x2.D.toFixed(2)}</b><span>${f.p_1x2.D}%</span></div>
+          <div class="fx-pill">Away<b>${f.fair_1x2.A.toFixed(2)}</b><span>${f.p_1x2.A}%</span></div>
+        </div>
+        <div class="fx-totals">
+          <div class="fx-tbox"><div class="tl">O/U 2.5</div><div class="tv">${f.lines["2.5"].fair_over.toFixed(2)} / ${f.lines["2.5"].fair_under.toFixed(2)}</div></div>
+          <div class="fx-tbox"><div class="tl">O/U 3.0</div><div class="tv">${f.lines["3.0"].fair_over.toFixed(2)} / ${f.lines["3.0"].fair_under.toFixed(2)}</div></div>
+          <div class="fx-tbox"><div class="tl">O/U 3.5</div><div class="tv">${f.lines["3.5"].fair_over.toFixed(2)} / ${f.lines["3.5"].fair_under.toFixed(2)}</div></div>
+        </div>
+        <div class="fx-foot">
+          <span>Target: <b style="color:var(--text);">${f.key_lean.pick}</b> ≥ ${f.key_lean.fair.toFixed(2)}</span>
+          <button class="btn-ghost" type="button" onclick="loadFixture(${idx})">Check Odds</button>
+        </div>
+      </div>
     `;
   }).join("");
 }
@@ -417,10 +427,24 @@ function populateTeams() {
   const aSel = document.getElementById("c-away");
   hSel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join("");
   aSel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join("");
-  if (teams.length > 1) aSel.selectedIndex = 1;
+  const list = getOrderedUpcoming();
+  if (list.length) {
+    hSel.value = list[0].home_team;
+    aSel.value = list[0].away_team;
+  } else if (teams.length > 1) {
+    aSel.selectedIndex = 1;
+  }
 }
 
-function evaluateCustomOdds() {
+window.loadFixture = function(idx) {
+  const f = DATA.upcoming[idx];
+  if (!f) return;
+  document.getElementById("c-home").value = f.home_team;
+  document.getElementById("c-away").value = f.away_team;
+  document.getElementById("checker-section").scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+function evaluateOdds() {
   const ht = document.getElementById("c-home").value;
   const at = document.getElementById("c-away").value;
   if (!ht || !at || ht === at) return;
@@ -429,16 +453,20 @@ function evaluateCustomOdds() {
   const ms = DATA.moneyline_state;
   const results = [];
 
-  // Totals evaluation
-  const lineInputs = [
-    { line: 1.5, ob: parseFloat(document.getElementById("c-o15").value), ub: parseFloat(document.getElementById("c-u15").value) },
-    { line: 2.5, ob: parseFloat(document.getElementById("c-o25").value), ub: parseFloat(document.getElementById("c-u25").value) },
-    { line: 3.5, ob: parseFloat(document.getElementById("c-o35").value), ub: parseFloat(document.getElementById("c-u35").value) },
-    { line: 4.5, ob: parseFloat(document.getElementById("c-o45").value), ub: parseFloat(document.getElementById("c-u45").value) },
+  // Totals evaluation (O/U 1.5, 2.5, 3.0 Asian push, 3.5)
+  const rawLines = [
+    { line: 1.5, isWhole: false, ob: parseFloat(document.getElementById("c-o15").value), ub: parseFloat(document.getElementById("c-u15").value) },
+    { line: 2.5, isWhole: false, ob: parseFloat(document.getElementById("c-o25").value), ub: parseFloat(document.getElementById("c-u25").value) },
+    { line: 3.0, isWhole: true,  ob: parseFloat(document.getElementById("c-o30").value), ub: parseFloat(document.getElementById("c-u30").value) },
+    { line: 3.5, isWhole: false, ob: parseFloat(document.getElementById("c-o35").value), ub: parseFloat(document.getElementById("c-u35").value) },
   ].filter(x => x.ob > 1.01 && x.ub > 1.01);
 
-  if (lineInputs.length > 0) {
-    const pairs = lineInputs.map(x => ({ line: x.line, pOver: powerDevig2(x.ob, x.ub) }));
+  if (rawLines.length > 0) {
+    const pairs = rawLines.map(x => ({
+      line: x.line,
+      isWhole: x.isWhole,
+      pOver: powerDevig2(x.ob, x.ub),
+    }));
     const lamMkt = invertLam(pairs);
     const lamCal = lamMkt * Math.exp(ts.delta_hat);
     const rh = ts.r_home[ht] || 0;
@@ -446,25 +474,36 @@ function evaluateCustomOdds() {
     const lamTeam = Math.exp(Math.max(0.3, Math.min(2.0, ts.mu + rh + ra)));
     const lamFinal = (1 - ts.team_blend) * lamCal + ts.team_blend * lamTeam;
 
-    for (const x of lineInputs) {
-      const pOver = poissonPOver(lamFinal, x.line);
-      const pUnder = 1 - pOver;
-      const evO = pOver * (x.ob - 1) * (1 - COMM) - pUnder;
-      const evU = pUnder * (x.ub - 1) * (1 - COMM) - pOver;
-      const isU = evU >= evO;
-      const ev = Math.max(evO, evU) * 100;
-      const prob = (isU ? pUnder : pOver) * 100;
-      const odds = isU ? x.ub : x.ob;
+    for (const x of rawLines) {
+      let pOver, pUnder;
+      if (x.isWhole) {
+        const pU = poissonCdf(lamFinal, x.line - 1);
+        const pPush = poissonPmf(lamFinal, x.line);
+        const pO = Math.max(0, 1 - pU - pPush);
+        const denom = Math.max(pO + pU, 1e-6);
+        pOver = pO / denom;
+        pUnder = pU / denom;
+      } else {
+        pOver = poissonPOver(lamFinal, x.line);
+        pUnder = 1 - pOver;
+      }
+      const evO = (pOver * (x.ob - 1) * (1 - commRate) - (1 - pOver)) * 100;
+      const evU = (pUnder * (x.ub - 1) * (1 - commRate) - (1 - pUnder)) * 100;
       results.push({
-        date: new Date().toISOString().slice(0, 10),
-        match: `${ht} vs ${at}`,
-        home_team: ht, away_team: at,
         market: `O/U ${x.line.toFixed(1)}`,
-        pick: `${isU ? "UNDER" : "OVER"} ${x.line.toFixed(1)}`,
-        odds, prob_pct: Math.round(prob * 10) / 10,
-        edge_pct: Math.round(ev * 10) / 10,
-        combo: calcCombo(ev, prob),
-        source: "LIVE CHECK",
+        pick: `OVER ${x.line.toFixed(1)}`,
+        odds: x.ob,
+        fair: fairOdds(pOver),
+        prob: pOver * 100,
+        ev: evO,
+      });
+      results.push({
+        market: `O/U ${x.line.toFixed(1)}`,
+        pick: `UNDER ${x.line.toFixed(1)}`,
+        odds: x.ub,
+        fair: fairOdds(pUnder),
+        prob: pUnder * 100,
+        ev: evU,
       });
     }
   }
@@ -483,89 +522,108 @@ function evaluateCustomOdds() {
     const pElo = [(1 - pD) * pWin, pD, (1 - pD) * (1 - pWin)];
     const pMod = pCal.map((v, i) => (1 - ms.elo_blend) * v + ms.elo_blend * pElo[i]);
     const oddsArr = [bh, bd, ba];
-    const names = [ht, "Draw", at];
+    const names = [`${ht} Win`, "Draw", `${at} Win`];
     for (let j = 0; j < 3; j++) {
-      const ev = (pMod[j] * (oddsArr[j] - 1) * (1 - COMM) - (1 - pMod[j])) * 100;
-      const prob = pMod[j] * 100;
+      const ev = (pMod[j] * (oddsArr[j] - 1) * (1 - commRate) - (1 - pMod[j])) * 100;
       results.push({
-        date: new Date().toISOString().slice(0, 10),
-        match: `${ht} vs ${at}`,
-        home_team: ht, away_team: at,
         market: "1X2",
-        pick: `BACK ${names[j]}`,
+        pick: names[j],
         odds: oddsArr[j],
-        prob_pct: Math.round(prob * 10) / 10,
-        edge_pct: Math.round(ev * 10) / 10,
-        combo: calcCombo(ev, prob),
-        source: "LIVE CHECK",
+        fair: fairOdds(pMod[j]),
+        prob: pMod[j] * 100,
+        ev,
       });
     }
   }
 
-  results.sort((a, b) => b.combo - a.combo || b.edge_pct - a.edge_pct);
   const box = document.getElementById("calc-results");
+  box.style.display = "block";
   if (!results.length) {
-    box.style.display = "block";
-    box.innerHTML = `<div class="empty">Enter at least one complete pair (Over &amp; Under) or 1X2 trio (H / D / A) to rank picks.</div>`;
+    box.innerHTML = `<div style="color:var(--muted);font-size:0.86rem;padding:8px 0;">Enter at least one complete pair (Over &amp; Under) or 1X2 trio (H / D / A).</div>`;
     return;
   }
 
-  // Promote positive-edge live checks into main ranked board (replacing previous check for same match)
-  const key = `${ht} vs ${at}`;
-  customPicks = customPicks.filter(p => p.match !== key);
-  const pos = results.filter(r => r.edge_pct > 0);
-  customPicks.push(...pos);
-  renderSpotlights();
-  renderTable();
+  results.sort((a, b) => b.ev - a.ev);
+  // Best playable bet: EV >= +2% AND odds >= 1.25 (never recommend heavy chalk)
+  const bestPlay = results.find(r => r.ev >= 2.0 && r.odds >= 1.25);
 
-  box.style.display = "block";
-  box.innerHTML = `
+  const banner = bestPlay
+    ? `<div class="best-bet">
+         <div class="bb-lbl">Best Bet Found</div>
+         <div class="bb-main">${bestPlay.pick} @ ${bestPlay.odds.toFixed(2)} <span style="color:var(--green);">(${bestPlay.ev >= 0 ? "+" : ""}${bestPlay.ev.toFixed(1)}% edge)</span></div>
+         <div class="bb-sub">Fair odds: <b>${bestPlay.fair.toFixed(2)}</b> · Win probability: <b>${bestPlay.prob.toFixed(1)}%</b></div>
+       </div>`
+    : `<div class="best-bet pass">
+         <div class="bb-lbl">No Playable Edge</div>
+         <div class="bb-main">PASS — Bookie odds are below our fair odds</div>
+         <div class="bb-sub">Wait for a better price above Fair Odds listed below.</div>
+       </div>`;
+
+  box.innerHTML = banner + `
     <div class="table-wrap">
       <table>
-        <thead><tr><th>#</th><th>Market</th><th>Pick</th><th class="num">Odds</th><th class="num">Win Prob</th><th class="num">Edge (EV)</th><th class="num">Combo</th><th>Call</th></tr></thead>
+        <thead>
+          <tr>
+            <th>Market</th>
+            <th>Pick</th>
+            <th class="num">Bookie</th>
+            <th class="num">Fair Odds</th>
+            <th class="num">Win %</th>
+            <th class="num">Edge</th>
+            <th>Call</th>
+          </tr>
+        </thead>
         <tbody>
-          ${results.map((r, i) => `
-            <tr>
-              <td class="rank ${i === 0 ? "rank-top" : ""}">${i + 1}</td>
-              <td>${r.market}</td>
-              <td><b>${r.pick}</b></td>
-              <td class="num">${r.odds.toFixed(2)}</td>
-              <td class="num">${r.prob_pct.toFixed(1)}%</td>
-              <td class="num" style="color:${r.edge_pct >= 2 ? "var(--green)" : "var(--muted)"};font-weight:700;">${r.edge_pct >= 0 ? "+" : ""}${r.edge_pct.toFixed(1)}%</td>
-              <td class="num">${r.combo.toFixed(2)}</td>
-              <td><span class="tag ${r.edge_pct >= 2 ? "tag-green" : "tag-red"}">${r.edge_pct >= 2 ? "PLAY" : "PASS"}</span></td>
-            </tr>
-          `).join("")}
+          ${results.map(r => {
+            const isChalk = r.odds < 1.25;
+            const isPlay = r.ev >= 2.0 && !isChalk;
+            const tag = isChalk
+              ? `<span class="tag tag-chalk">CHALK</span>`
+              : isPlay
+                ? `<span class="tag tag-play">PLAY</span>`
+                : `<span class="tag tag-pass">PASS</span>`;
+            const evColor = isPlay ? "var(--green)" : "var(--muted)";
+            return `
+              <tr>
+                <td>${r.market}</td>
+                <td><b>${r.pick}</b></td>
+                <td class="num">${r.odds.toFixed(2)}</td>
+                <td class="num fair-val">${r.fair.toFixed(2)}</td>
+                <td class="num">${r.prob.toFixed(1)}%</td>
+                <td class="num" style="color:${evColor};font-weight:700;">${r.ev >= 0 ? "+" : ""}${r.ev.toFixed(1)}%</td>
+                <td>${tag}</td>
+              </tr>
+            `;
+          }).join("")}
         </tbody>
       </table>
     </div>
   `;
 }
 
-document.getElementById("c-btn").addEventListener("click", evaluateCustomOdds);
-document.querySelectorAll("#sort-pills .pill").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#sort-pills .pill").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    sortMode = btn.dataset.sort;
-    renderTable();
-  });
+document.getElementById("mode-bookie").addEventListener("click", () => {
+  commRate = 0.0;
+  document.getElementById("mode-bookie").classList.add("active");
+  document.getElementById("mode-betfair").classList.remove("active");
+  if (document.getElementById("calc-results").style.display === "block") evaluateOdds();
 });
-document.querySelectorAll("#market-pills .pill").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#market-pills .pill").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    marketFilter = btn.dataset.mkt;
-    renderTable();
-  });
+document.getElementById("mode-betfair").addEventListener("click", () => {
+  commRate = DATA.totals_state.commission || 0.05;
+  document.getElementById("mode-betfair").classList.add("active");
+  document.getElementById("mode-bookie").classList.remove("active");
+  if (document.getElementById("calc-results").style.display === "block") evaluateOdds();
 });
-document.getElementById("min-edge").addEventListener("change", renderTable);
-document.getElementById("search-box").addEventListener("input", renderTable);
+document.getElementById("c-btn").addEventListener("click", evaluateOdds);
+document.getElementById("c-clear").addEventListener("click", () => {
+  ["c-h","c-d","c-a","c-o15","c-u15","c-o25","c-u25","c-o30","c-u30","c-o35","c-u35"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("calc-results").style.display = "none";
+});
 
 populateTeams();
-renderSpotlights();
+renderHero();
 renderFixtures();
-renderTable();
 </script>
 </body>
 </html>

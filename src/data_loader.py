@@ -81,21 +81,40 @@ BLANK_MARKET_NAME_MAP: Dict[str, str] = {
 }
 
 TEAM_ALIASES: Dict[str, str] = {
-    "Western Sydney Wanderers FC": "Western Sydney Wanderers",
-    "Western Sydney": "Western Sydney Wanderers",
-    "WS Wanderers": "Western Sydney Wanderers",
-    "Melbourne Victory FC": "Melbourne Victory",
-    "Melbourne City FC": "Melbourne City",
-    "Sydney": "Sydney FC",
-    "Brisbane Roar FC": "Brisbane Roar",
-    "Perth Glory FC": "Perth Glory",
-    "Adelaide United FC": "Adelaide United",
-    "Canberra United FC": "Canberra United",
-    "Newcastle Jets FC": "Newcastle Jets",
-    "Newcastle United Jets": "Newcastle Jets",
-    "Central Coast Mariners FC": "Central Coast Mariners",
-    "Wellington Phoenix FC": "Wellington Phoenix",
-    "Western United FC": "Western United",
+    "western sydney wanderers fc": "Western Sydney Wanderers",
+    "western sydney wanderers": "Western Sydney Wanderers",
+    "western sydney wander": "Western Sydney Wanderers",
+    "western sydney wan.": "Western Sydney Wanderers",
+    "western sydney wan": "Western Sydney Wanderers",
+    "western sydney": "Western Sydney Wanderers",
+    "ws wanderers": "Western Sydney Wanderers",
+    "melbourne victory fc": "Melbourne Victory",
+    "melbourne victory": "Melbourne Victory",
+    "melbourne city fc": "Melbourne City",
+    "melbourne city": "Melbourne City",
+    "sydney fc": "Sydney FC",
+    "sydney": "Sydney FC",
+    "brisbane roar fc": "Brisbane Roar",
+    "brisbane roar": "Brisbane Roar",
+    "brisbane": "Brisbane Roar",
+    "perth glory fc": "Perth Glory",
+    "perth glory": "Perth Glory",
+    "adelaide united fc": "Adelaide United",
+    "adelaide united": "Adelaide United",
+    "canberra united fc": "Canberra United",
+    "canberra united": "Canberra United",
+    "newcastle jets fc": "Newcastle Jets",
+    "newcastle united jets": "Newcastle Jets",
+    "newcastle jets": "Newcastle Jets",
+    "central coast mariners fc": "Central Coast Mariners",
+    "central coast mariners": "Central Coast Mariners",
+    "central coast marin": "Central Coast Mariners",
+    "central coast": "Central Coast Mariners",
+    "wellington phoenix fc": "Wellington Phoenix",
+    "wellington phoenix": "Wellington Phoenix",
+    "wellington": "Wellington Phoenix",
+    "western united fc": "Western United",
+    "western united": "Western United",
 }
 
 
@@ -105,11 +124,13 @@ def clean_team(name: object) -> str:
         return ""
     s = str(name).strip()
     s = re.sub(r"^v\s+", "", s, flags=re.IGNORECASE)
-    s = re.sub(r"\s*\(W\)\s*$", "", s, flags=re.IGNORECASE)
+    # Strip complete or truncated Betfair "(W)" / "(" / "Women" / "W" suffixes
+    s = re.sub(r"\s*\(W\)?\s*$", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"\s*\(\s*$", "", s)
     s = re.sub(r"\s+Women\s*$", "", s, flags=re.IGNORECASE)
     s = re.sub(r"\s+W$", "", s)
     s = re.sub(r"\s+", " ", s).strip()
-    return TEAM_ALIASES.get(s, s)
+    return TEAM_ALIASES.get(s.lower(), s)
 
 
 def parse_match_teams_from_path(path: object) -> Tuple[str, str]:
@@ -125,7 +146,7 @@ def parse_match_teams_from_path(path: object) -> Tuple[str, str]:
 
 def parse_event_date(series: pd.Series) -> pd.Series:
     """Parse mixed ISO/Betfair date formats into timezone-naive UTC timestamps."""
-    return pd.to_datetime(series, errors="coerce", utc=True).dt.tz_localize(None)
+    return pd.to_datetime(series, format="mixed", errors="coerce", utc=True).dt.tz_localize(None)
 
 
 def load_raw_betfair(raw_dir: str | Path = "data/raw") -> pd.DataFrame:
