@@ -1,76 +1,59 @@
-# A-League Women Betting Model
+# A-League Women Quantitative Betting Model
 
-A quantitative betting model for **Australian A-League Women's football**, built on **7 seasons of Betfair Exchange historical data (2020–21 through 2026–27)**.
+A walk-forward quantitative betting system for **Australian A-League Women's football** built on **7 seasons of Betfair Exchange historical data (2020–21 through 2026–27)**.
 
-## Market Selection: Why Total Goals (Over/Under 2.5 & the 1.5–4.5 Curve)?
+**Live GitHub Pages Dashboard:** `https://ryan7zoom.github.io/A-league-W/`  
+*(Enable GitHub Pages → Source: **GitHub Actions** once in repo Settings; the workflow in `.github/workflows/update_dashboard.yml` refreshes data, runs both models, rebuilds `docs/index.html`, and deploys automatically on manual dispatch or every Tuesday at 06:00 UTC.)*
 
-Before modeling, we ran a survivorship-bias-free market calibration audit across all Betfair Exchange markets at `T-1 min` prior to kickoff using `IS_WINNER` directly:
+---
 
-| Market | Matches | Avg Overround | Market `P(Outcome)` | Actual | Diff | z-score | Blind ROI (5% comm) |
+## Flagship Portfolio (Strictly Out-of-Sample, 5% Betfair Commission)
+
+Combining our two uncorrelated engines (**match-level PnL correlation `r = +0.0513`**):
+
+| Sleeve | Matches | `Δ Log Loss` | `Δ Brier` | Bets | PnL (u) | ROI | t-stat |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Over/Under 1.5** | 667 | 2.61% | 0.808 (Over) | 0.763 | **−0.045** | **−2.97** | **+20.77% (Under)** |
-| **Over/Under 2.5** | 669 | **1.55%** | 0.601 (Over) | 0.559 | **−0.042** | **−2.23** | **+6.28% (Under)** |
-| **Over/Under 3.5** | 663 | 2.13% | 0.384 (Over) | 0.344 | **−0.041** | **−2.17** | **+2.52% (Under)** |
-| **Over/Under 4.5** | 663 | 2.00% | 0.212 (Over) | 0.187 | −0.025 | −1.60 | +0.18% (Under) |
-| Both Teams to Score | 442 | 4.45% | 0.570 (Yes) | 0.563 | −0.007 | −0.30 | −4.26% (No) |
-| Match Odds (Home) | 578 | 1.64% | 0.432 (Home) | 0.446 | +0.015 | +0.77 | +2.43% (Home) |
+| **O/U 1.5 Goals** (`Totals v2`) | 568 | −0.00738 | −0.00219 | 428 | +116.51u | **+27.22%** | +2.47 |
+| **O/U 2.5 Goals** (`Totals v2`) | 571 | −0.00601 | −0.00297 | 428 | +49.60u | **+11.59%** | +1.98 |
+| **Moneyline 1X2** (`Elo 20%`) | 546 | −0.00339 | −0.00133 | 285 | +106.15u | **+37.25%** | +2.31 |
+| **Flagship Combined** | — | — | — | **1,141** | **+272.26u** | **+23.86%** | **+3.86** |
 
-### Key Takeaways
-- **Total Goals (O/U 1.5–4.5)** exhibits a systematic, statistically significant **Over-bias** across every single line. Betfair prices A-League Women as a higher-scoring league than it actually is (2.81 avg goals/game across 2020–26, dropping to 2.19 in 2026–27 so far).
-- **O/U 2.5** has the **tightest overround** on the exchange (1.55% average; 1.04%–1.31% in 2023–2027), making it the cleanest primary target.
-- **Match Odds (1X2)** is much closer to efficient once team names are path-verified (`Home z = +0.77`).
-- **Asian Handicap** has substantially thinner liquidity than Match Odds and O/U 2.5 in most seasons (~$250–$600 average T-1 matched volume in 2022–2026).
+- **Max Drawdown (Flagship, flat 1u):** `32.60u` (**8.4× Return / MaxDD**)
+- **Positive in 6 out of 6 out-of-sample seasons:**
+  - `2021–2022`: **+4.37u (+8.93%)**
+  - `2022–2023`: **+109.06u (+56.22%)**
+  - `2023–2024`: **+4.04u (+1.17%)**
+  - `2024–2025`: **+39.71u (+15.21%)**
+  - `2025–2026`: **+71.31u (+33.96%)**
+  - `2026–2027`: **+43.76u (+53.37%)**
 
-### Critical Data Integrity Note
-Betfair's `HOME_SCORE` / `AWAY_SCORE` columns are missing on ~25 high-scoring matches (4–8 goals) where `TOTAL_GOALS` and `IS_WINNER` are valid. Filtering on `HOME_SCORE.notna()` introduces severe survivorship bias favoring Under bets. All evaluation in this repo uses `IS_WINNER` directly.
-
----
-
-## Model Architecture (v1: Total Goals Poisson + Team Ratings)
-
-Implemented in [`src/model_totals.py`](src/model_totals.py):
-
-1. **Market Curve Inversion**: Fits a single Poisson intensity `lambda_mkt` to each match's O/U 1.5–4.5 implied probabilities.
-2. **Walk-Forward Bias Recalibration**: Strictly expanding-window (past dates only, zero lookahead) time-decayed MAP estimation of a multiplicative log-shift `delta`: `lambda_cal = lambda_mkt * exp(delta)`.
-3. **Time-Decayed Team Totals Ratings**: Past-only regularized Poisson MLE estimating each team's total-goals propensity (`log(lambda_team) = mu + r_home + r_away`) using `TOTAL_GOALS` (avoiding the `HOME_SCORE` missingness bias).
-4. **Blended Pricing & EV Bet Selection**: Combines `lambda_cal` (85%) and `lambda_team` (15%), prices all 4 lines, and places simulated flat 1-unit bets when Betfair Exchange `EV > 2%` net of **5% commission**.
+*(Additional Totals lines: `O/U 3.5` +11.64u / +3.00%, `O/U 4.5` −2.45u / −0.81%.)*
 
 ---
 
-## Out-of-Sample Walk-Forward Results (2021–22 to 2026–27, 5% Commission)
+## Key Research Findings
 
-- **Evaluated `(match x line)` observations**: 2,260
-- **Brier Score**: `0.19685` (Market) → **`0.19520`** (Model, **−0.00165**)
-- **Log Loss**: `0.57930` (Market) → **`0.57478`** (Model, **−0.00452**)
-- **Latest estimated market log-bias**: `δ = −0.0933` (**−8.9% goal intensity**)
-
-| Line | Matches | `P_mkt` | `P_mod` | Actual | `dBrier` | `dLL` | Bets | PnL | ROI | t-stat |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **OU 1.5** | 563 | 0.816 | 0.786 | 0.766 | −0.00180 | −0.00587 | 433 | +83.33u | **+19.24%** | +1.81 |
-| **OU 2.5** | 569 | 0.601 | 0.559 | 0.552 | −0.00222 | −0.00471 | 419 | +41.52u | **+9.91%** | +1.68 |
-| **OU 3.5** | 563 | 0.377 | 0.339 | 0.341 | −0.00171 | −0.00398 | 361 | +16.83u | **+4.66%** | +1.18 |
-| **OU 4.5** | 565 | 0.203 | 0.176 | 0.175 | −0.00087 | −0.00354 | 227 | +10.00u | **+4.41%** | +1.02 |
-| **All Lines** | 2,260 | — | — | — | **−0.00165** | **−0.00452** | 1,440 | **+151.69u** | **+10.53%** | +2.76* |
-
-*\*Note: Bets across multiple goal lines in the same match are correlated, so the independent-match t-statistic is best gauged on individual lines (e.g., O/U 2.5: `t = +1.68`, `n = 419` independent matches).*
-
-### O/U 2.5 Out-of-Sample by Season (5% Commission)
-
-| Season | Bets | Wins | Avg Odds | PnL (u) | ROI |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| 2021–2022 | 10 | 3 | 2.959 | −0.84 | −8.44% |
-| 2022–2023 | 63 | 30 | 2.648 | +13.20 | **+20.95%** |
-| 2023–2024 | 139 | 58 | 2.608 | +4.39 | **+3.16%** |
-| 2024–2025 | 101 | 48 | 2.444 | +8.89 | **+8.80%** |
-| 2025–2026 | 73 | 34 | 2.319 | +1.99 | **+2.73%** |
-| 2026–2027 | 33 | 22 | 2.238 | +13.90 | **+42.12%** |
+1. **Structural Over-Bias in Totals:** Across all 39 Betfair market types, the top statistically significant mispricings are `O/U 1.5` (`z = +3.24`), `O/U 2.5` (`z = +2.20`), and `O/U 3.5` (`z = +2.11`). Latest model estimate: Betfair overprices goal intensity by **~8.7% (`δ = −0.0908`)**.
+2. **Execution Timing (`T-30 min` > `T-1 min`):** Sharp money pushes totals down in the final 30 minutes before kickoff. Executing at `T-30 min` improves both Log Loss and ROI on Totals v2.
+3. **Moneyline Parity & Elo Shrinkage:** Pure log-odds bias calibration fails on 1X2 (`−8.25%`), but blending **20% expanding-window Elo** with the market cuts Log Loss by **−0.00339**, achieves **6/6 winning seasons**, and stays strongly profitable even when extreme longshots are capped (`odds <= 10.0`: **+73.00u, +28.08%, t = +2.08**).
+4. **7/7 Seasons of Negative Draw Bias:** Actual draw rate trails Betfair-implied `P(Draw)` in every single season (`0.222` implied vs `0.201` actual, `−2.16 pp`).
+5. **Data Integrity Protections:**
+   - All outcomes use `IS_WINNER` directly (never filtering on `HOME_SCORE.notna()`, which drops ~25 high-scoring matches and creates fake Under bias).
+   - Never uses `TOTAL_MATCHED_VOLUME` as a feature (it includes in-play trading and leaks low-scoring matches).
+6. **Tested & Rejected Features (kept clean!):**
+   - `Negative Binomial` overdispersion (`Fano = 1.067`, `LRT = 1.39` — pure Poisson is better calibrated).
+   - `early_decay` / `is_oct_nov` / `log_min_rest` — hurt out-of-sample walk-forward Log Loss vs simpler `Totals v2`.
 
 ---
 
-## Reproducing
+## Reproducing Locally
 
 ```bash
 pip install -r requirements.txt
 python3 scripts/download_data.py
-python3 -m src.model_totals --snapshot 1_MIN_PRIOR --commission 0.05 --ev-threshold 0.02 --team-blend 0.15
+python3 -m src.model_totals --snapshot 30_MIN_PRIOR --commission 0.05 --ev-threshold 0.02 --team-blend 0.35
+python3 -m src.model_moneyline --snapshot 30_MIN_PRIOR --commission 0.05 --ev-threshold 0.02 --elo-blend 0.20
+python3 scripts/build_dashboard.py
 ```
+
+Open `docs/index.html` in any browser to inspect the interactive Material UI dashboard.

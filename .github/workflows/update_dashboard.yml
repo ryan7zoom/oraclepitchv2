@@ -1,0 +1,71 @@
+name: Update A-League Women Model & Deploy Pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Automatically refresh every Tuesday morning (UTC) after the weekend round
+    - cron: "0 6 * * 2"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download latest Betfair Exchange CSVs
+        run: python3 scripts/download_data.py
+
+      - name: Run Total Goals v2 walk-forward model
+        run: python3 -m src.model_totals --snapshot 30_MIN_PRIOR --commission 0.05 --ev-threshold 0.02 --team-blend 0.35
+
+      - name: Run Moneyline (1X2) Elo walk-forward model
+        run: python3 -m src.model_moneyline --snapshot 30_MIN_PRIOR --commission 0.05 --ev-threshold 0.02 --elo-blend 0.20
+
+      - name: Build Material UI GitHub Pages dashboard
+        run: python3 scripts/build_dashboard.py
+
+      - name: Commit updated reports & dashboard
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/processed/totals_panel.csv reports/ docs/
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: refresh A-League Women model outputs & dashboard"
+            git push
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "docs"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
