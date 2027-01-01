@@ -102,24 +102,23 @@ python tests/test_football_data_co_uk_source.py
 
 ## Automation
 
-`.github/workflows/daily_dashboard.yml` runs every day at **04:00 UTC**:
+`.github/workflows/daily_dashboard.yml` runs every day at **04:00 UTC** (and on manual `workflow_dispatch`):
 1. Updates match data via `engine.data.update`
-2. Runs `python -m engine.v2.shots_run --days 3`
-3. Fetches scores24 trends + odds into `data/scores24/trends_latest.json`
-   (non-blocking step; also runs on manual `workflow_dispatch`)
-4. Commits updated `data/` and `docs/index.html` to `main` (auto-publishing to GitHub Pages)
+2. Fetches scores24 trends + odds into `data/scores24/trends_latest.json` (non-blocking)
+3. Scores every trend row for edge via `engine.v2.scores24_edge` into `data/scores24/edge_latest.json` (non-blocking)
+4. Runs `python -m engine.v2.shots_run --days 3`, embedding the Scores24 Trend Edge Picks into `docs/index.html`
+5. Commits updated `data/` and `docs/index.html` to `main` (auto-publishing to GitHub Pages)
 
-## Scores24 trends + odds feed (AI handoff)
+## Scores24 trends + edge engine
 
-The scores24 data layer is implemented: `engine/v2/scores24.py` fetches every
-trend and decimal odd for the six target leagues (top five European leagues +
-Saudi Pro League) with a rolling next-24-hour window displayed in UTC+8.
-`data/scores24/trends_latest.json` holds the latest snapshot.
+- **`engine/v2/scores24.py`** — fetches every trend and S24 decimal odd for the six target leagues (top five European leagues + Saudi Pro League) in a rolling 24-hour window displayed in UTC+8 (`data/scores24/trends_latest.json`).
+- **`engine/v2/count_model.py`** — opponent-adjusted Negative Binomial MLE for `corners`, `yellow_cards`, `offsides`, `shots`, and `sot`, fitting separate team (`alpha_team`) and match-total (`alpha_total`) dispersion parameters and filtering zero-filled missing ESPN box scores (Saudi).
+- **`engine/v2/scores24_edge.py`** — normalizes and prices all 50+ scores24 prediction codes across `goals_ft` (Dixon-Coles MLE), `goals_ht1`/`goals_ht2` (league-split Poisson), `sot`, `corners`, `yellow_cards`, and `offsides`, outputting `data/scores24/edge_latest.json` and `data/scores24/edge_backtest.json`. Fouls are honestly flagged as `unmodeled` (`no_historical_data`).
+- **Odds caveat:** prices in the JSON feed are **S24 decimal odds**, not a specific bookmaker quote. Always verify your bookmaker meets or beats `min_book_odds` before staking.
 
-The remaining work — the edge layer / model upgrade over every trend market —
-is written up for Gemini in:
+```bash
+python -m engine.v2.scores24_edge --in data/scores24/trends_latest.json --out data/scores24/edge_latest.json --bt-out data/scores24/edge_backtest.json
+python tests/test_scores24_edge.py
+```
 
-- [`S24_TRENDS_HANDOFF.md`](S24_TRENDS_HANDOFF.md) — findings, schema, endpoint
-  facts, mapping to the current model and open decisions
-- [`GEMINI.md`](GEMINI.md) / [`AGENTS.md`](AGENTS.md) — instructions for agents
-- [`GEMINI_PROMPT.md`](GEMINI_PROMPT.md) — ready-to-send prompt
+Background handoff notes remain in [`S24_TRENDS_HANDOFF.md`](S24_TRENDS_HANDOFF.md), [`GEMINI.md`](GEMINI.md), and [`AGENTS.md`](AGENTS.md).

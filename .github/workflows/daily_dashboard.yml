@@ -40,14 +40,18 @@ jobs:
           python -m engine.data.update --espn-budget 150
           python -m engine.v2.injuries_fpl
 
-      - name: 2. Build the Shots & SOT Over dashboard (docs/index.html)
-        run: python -m engine.v2.shots_run --days 3
-
-      - name: 2b. Fetch scores24 trends + odds for the next 24h (UTC+8)
+      - name: 1b. Fetch scores24 trends + odds for the next 24h (UTC+8)
         # Non-blocking: the dashboard still publishes if scores24 is unreachable.
         # Writes data/scores24/trends_latest.json, committed by the step below.
         continue-on-error: true
         run: python -m engine.v2.scores24 --out data/scores24/trends_latest.json
+
+      - name: 1c. Score scores24 trends for edge
+        continue-on-error: true
+        run: python -m engine.v2.scores24_edge --in data/scores24/trends_latest.json --out data/scores24/edge_latest.json --skip-backtest
+
+      - name: 2. Build the Shots & SOT Over + Scores24 Edge dashboard (docs/index.html)
+        run: python -m engine.v2.shots_run --days 3
 
       - name: Save to repo
         run: |

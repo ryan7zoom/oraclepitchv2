@@ -1,0 +1,173 @@
+"""Unit tests for engine.v2.count_model and engine.v2.scores24_edge."""
+
+from __future__ import annotations
+
+import json
+import sys
+import unittest
+from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from engine.data.model import Match
+from engine.v2 import count_model, scores24_edge, shots_run
+
+
+def _synthetic_matches(n: int = 80):
+    base = date(2026, 1, 1)
+    teams = ["Alpha", "Beta", "Gamma", "Delta"]
+    out = []
+    for k in range(n):
+        h = teams[k % len(teams)]
+        a = teams[(k + 1 + (k // len(teams))) % len(teams)]
+        if h == a:
+            a = teams[(k + 2) % len(teams)]
+        out.append(
+            Match(
+                league="epl",
+                season=2025,
+                date=base + timedelta(days=k * 3),
+                home=h,
+                away=a,
+                ft_h=(k % 3) + 1,
+                ft_a=k % 2,
+                ht_h=1 if k % 2 == 0 else 0,
+                ht_a=0,
+                sh_h=14 + (k % 5),
+                sh_a=10 + (k % 4),
+                sot_h=5 + (k % 3),
+                sot_a=3 + (k % 3),
+                co_h=5 + (k % 4),
+                co_a=4 - (k % 2),
+                yc_h=1 + (k % 3),
+                yc_a=1 + (k % 3),
+                rc_h=0,
+                rc_a=0,
+                of_h=2 + (k % 2),
+                of_a=1 + (k % 2),
+            )
+        )
+    return out
+
+
+class NormalizeTests(unittest.TestCase):
+    def test_parses_all_50_snapshot_codes(self):
+        snap_path = ROOT / "data" / "scores24" / "trends_latest.json"
+        snap = json.loads(snap_path.read_text(encoding="utf-8"))
+        seen = set()
+        for fx in snap["fixtures"]:
+            for t in fx["trends"]:
+                seen.add(t["prediction_code"].split("/", 1)[0])
+                norm = scores24_edge.normalize_prediction(t["prediction_type"])
+                self.assertNotEqual(
+                    norm["market_family"],
+                    "other",
+                    f"Unexpected 'other' for {t['prediction_type']}",
+                )
+                self.assertNotEqual(
+                    norm["selection_type"],
+                    "unknown",
+                    f"Unexpected 'unknown' for {t['prediction_type']}",
+                )
+        self.assertGreaterEqual(len(seen), 40)
+
+    def test_parse_line(self):
+        self.assertEqual(scores24_edge.parse_line("2_5"), 2.5)
+        self.assertEqual(scores24_edge.parse_line("-1_5"), -1.5)
+        self.assertEqual(scores24_edge.parse_line(0.5), 0.5)
+        self.assertEqual(scores24_edge.parse_line(2), 2.0)
+        self.assertIsNone(scores24_edge.parse_line("w1"))
+
+    def test_parse_correct_score(self):
+        self.assertEqual(scores24_edge.parse_correct_score("1:1"), (1, 1))
+        self.assertEqual(scores24_edge.parse_correct_score("2-0"), (2, 0))
+        self.assertIsNone(scores24_edge.parse_correct_score("bad"))
+
+
+class CountModelTests(unittest.TestCase):
+    def test_fit_and_probabilities(self):
+        ms = _synthetic_matches(80)
+        cf = count_model.fit(ms, "epl", "corners", date(2026, 12, 1))
+        self.assertGreater(cf.n_matches, 50)
+        mh, ma = cf.expected("Alpha", "Beta")
+        self.assertGreater(mh, 0.0)
+        self.assertGreater(ma, 0.0)
+        p_o = cf.p_over(mh, 4.5)
+        p_u = cf.p_under(mh, 4.5)
+        self.assertAlmostEqual(p_o + p_u, 1.0, places=6)
+        p_tot_o = cf.p_over(mh + ma, 9.5, total=True)
+        p_tot_u = cf.p_under(mh + ma, 9.5, total=True)
+        self.assertAlmostEqual(p_tot_o + p_tot_u, 1.0, places=6)
+
+    def test_filters_zero_filled_missing_box_scores(self):
+        ms = _synthetic_matches(40)
+        # Add 10 corrupted 0/0 corner rows (like missing ESPN Saudi box scores)
+        for k in range(10):
+            ms.append(
+                Match(
+                    league="saudi",
+                    season=2025,
+                    date=date(2026, 5, 1) + timedelta(days=k),
+                    home="Alpha",
+                    away="Beta",
+                    ft_h=2,
+                    ft_a=1,
+                    co_h=0,
+                    co_a=0,
+                )
+            )
+        cf = count_model.fit(ms, "saudi", "corners", date(2026, 12, 1))
+        self.assertEqual(cf.n_matches, 40)
+
+
+class SnapshotEdgeTests(unittest.TestCase):
+    def test_committed_snapshot_resolves_all_teams_and_handles_fouls_honestly(self):
+        snap_path = ROOT / "data" / "scores24" / "trends_latest.json"
+        snap = json.loads(snap_path.read_text(encoding="utf-8"))
+        res = scores24_edge.evaluate_snapshot(snap, data_dir=str(ROOT / "data" / "matches"))
+        c = res["counts"]
+        self.assertEqual(c["fixtures"], 24)
+        self.assertEqual(c["trends_total"], 691)
+        self.assertEqual(c["unresolved_teams"], 0)
+        self.assertEqual(c["priced"] + c["no_odds"] + c["unmodeled"], c["trends_total"])
+        self.assertEqual(res["odds_provenance"], "scores24_json_s24_decimal")
+
+        fouls_rows = [r for r in res["rows"] if r["market_family"] == "fouls"]
+        self.assertEqual(len(fouls_rows), 86)
+        for r in fouls_rows:
+            self.assertEqual(r["status"], "unmodeled")
+            self.assertEqual(r["unmodeled_reason"], "no_historical_data")
+            self.assertIsNone(r["model_prob"])
+            self.assertIsNone(r["edge"])
+            self.assertFalse(r["edge_qualified"])
+
+        no_odds_rows = [r for r in res["rows"] if r["status"] == "no_odds"]
+        self.assertEqual(len(no_odds_rows), 14)
+        for r in no_odds_rows:
+            self.assertIsNone(r["odds"])
+            self.assertFalse(r["edge_qualified"])
+
+        for p in res["qualified_picks"]:
+            self.assertEqual(p["status"], "priced")
+            self.assertGreaterEqual(p["edge"], 0.03)
+            self.assertGreaterEqual(p["ev"], 0.05)
+            self.assertNotEqual(p["trend_type"], "conflict")
+            self.assertIsNotNone(p["min_book_odds"])
+            self.assertGreater(p["min_book_odds"], p["fair_odds"])
+
+    def test_render_html_with_and_without_s24_edge(self):
+        payload = {"generated_at": "2027-01-01T00:00:00Z", "fixtures": []}
+        html_without = shots_run.render_html(payload)
+        self.assertNotIn("Scores24 Trend Edge Picks", html_without)
+        edge_path = ROOT / "data" / "scores24" / "edge_latest.json"
+        s24_edge = json.loads(edge_path.read_text(encoding="utf-8"))
+        html_with = shots_run.render_html(payload, s24_edge=s24_edge)
+        self.assertIn("Scores24 Trend Edge Picks", html_with)
+        self.assertIn("Odds provenance:", html_with)
+
+
+if __name__ == "__main__":
+    unittest.main()

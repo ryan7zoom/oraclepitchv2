@@ -110,6 +110,8 @@ ALIASES["saudi"] = {
     "al hazm": "Al Hazem",
     "al taawon": "Al Taawoun",
     "al-taawoun": "Al Taawoun",
+    "diriyah club": "Al Diriyah",
+    "al diriyah club": "Al Diriyah",
 }
 
 

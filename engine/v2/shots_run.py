@@ -618,6 +618,44 @@ h4 { margin: 10px 0 6px; font-size: 13px; font-weight: 600; color: var(--muted);
   padding: 1px 4px; border-radius: 4px; margin-left: 4px; vertical-align: middle;
 }
 .def-tough { background: rgba(220, 38, 38, 0.12); color: #b91c1c; }
+.s24-warn {
+  background: rgba(217, 119, 6, 0.10);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+.s24-risk {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(220, 38, 38, 0.12);
+  color: #b91c1c;
+  margin-left: 4px;
+}
+[data-theme="dark"] .s24-risk { color: #f87171; background: rgba(248, 113, 113, 0.16); }
+.s24-facts { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+.s24-cov-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.s24-cov-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 9px;
+}
+.s24-cov-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+.s24-cov-val { font-size: 15px; font-weight: 700; margin-top: 1px; }
+.s24-cov-sub { font-size: 10.5px; color: var(--muted); }
 .def-soft { background: var(--good-bg); color: var(--good-ink); }
 [data-theme="dark"] .def-tough { background: rgba(248, 113, 113, 0.16); color: #fca5a5; }
 .table-wrap { overflow-x: auto; }
@@ -1127,6 +1165,18 @@ JS = """
     });
   });
 
+  document.querySelectorAll('[data-s24-fam]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var fam = btn.getAttribute('data-s24-fam');
+      document.querySelectorAll('[data-s24-fam]').forEach(function(b) {
+        b.classList.toggle('active', b === btn);
+      });
+      document.querySelectorAll('tr[data-s24-row-fam]').forEach(function(tr) {
+        tr.style.display = (fam === 'all' || tr.getAttribute('data-s24-row-fam') === fam) ? '' : 'none';
+      });
+    });
+  });
+
   prefillInputs();
   renderLoggedBets();
 })();
@@ -1150,7 +1200,129 @@ def _bet_ctrl(fx: dict, side: str, team: str, stat: str, r: dict) -> str:
     )
 
 
-def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) -> str:
+def _render_s24_edge_section(s24_edge: dict = None) -> str:
+    if not s24_edge or not s24_edge.get("counts"):
+        return ""
+    c = s24_edge["counts"]
+    picks = s24_edge.get("qualified_picks") or []
+    by_fam = c.get("by_family") or {}
+    caveat = s24_edge.get("odds_caveat") or (
+        "Prices are S24 JSON decimal odds, not a specific bookmaker quote. "
+        "Confirm your bookmaker meets or beats Min Book before staking."
+    )
+    th = s24_edge.get("thresholds") or {}
+    min_e = th.get("min_edge", 0.03) * 100
+    min_ev = th.get("min_ev", 0.05) * 100
+    win_s = (s24_edge.get("window_start_china") or "")[:16].replace("T", " ")
+    win_e = (s24_edge.get("window_end_china") or "")[:16].replace("T", " ")
+
+    cov_boxes = (
+        f"<div class='s24-cov-grid'>"
+        f"<div class='s24-cov-box'><div class='s24-cov-lbl'>S24 Trends</div>"
+        f"<div class='s24-cov-val'>{c.get('trends_total', 0)}</div>"
+        f"<div class='s24-cov-sub'>{c.get('fixtures', 0)} fixtures (6 leagues)</div></div>"
+        f"<div class='s24-cov-box'><div class='s24-cov-lbl'>Model Priced</div>"
+        f"<div class='s24-cov-val'>{c.get('priced', 0)}</div>"
+        f"<div class='s24-cov-sub'>{c.get('no_odds', 0)} missing odds</div></div>"
+        f"<div class='s24-cov-box'><div class='s24-cov-lbl'>Unmodeled</div>"
+        f"<div class='s24-cov-val'>{c.get('unmodeled', 0)}</div>"
+        f"<div class='s24-cov-sub'>Fouls (no history CSV)</div></div>"
+        f"<div class='s24-cov-box'><div class='s24-cov-lbl'>Edge Picks</div>"
+        f"<div class='s24-cov-val'>{len(picks)}</div>"
+        f"<div class='s24-cov-sub'>Edge &ge;{min_e:.0f}% &middot; EV &ge;{min_ev:.0f}%</div></div>"
+        f"</div>"
+    )
+
+    fam_order = [
+        ("goals_ft", "Goals (FT)"),
+        ("goals_ht1", "Goals (1H)"),
+        ("goals_ht2", "Goals (2H)"),
+        ("sot", "SOT"),
+        ("corners", "Corners"),
+        ("yellow_cards", "Cards"),
+        ("offsides", "Offsides"),
+    ]
+    chip_btns = [f"<button class='chip active' data-s24-fam='all'>All ({len(picks)})</button>"]
+    for fk, flbl in fam_order:
+        q_cnt = (by_fam.get(fk) or {}).get("qualified", 0)
+        if q_cnt:
+            chip_btns.append(f"<button class='chip' data-s24-fam='{fk}'>{escape(flbl)} ({q_cnt})</button>")
+    chips_html = f"<div class='chips' style='margin-bottom:8px'>{''.join(chip_btns)}</div>"
+
+    trs = []
+    for p in picks:
+        risk_tag = "<span class='s24-risk'>CHECK</span>" if p.get("model_risk") == "high_disagreement" else ""
+        facts = p.get("facts") or []
+        fact_html = ""
+        if facts:
+            short = " · ".join(escape(str(f)) for f in facts[:2])
+            fact_html = f"<div class='s24-facts'>{short}</div>"
+        ev_pct = (p.get("ev") or 0.0) * 100.0
+        edge_pct = (p.get("edge") or 0.0) * 100.0
+        prob_pct = (p.get("model_prob") or 0.0) * 100.0
+        min_b = f"{p['min_book_odds']:.2f}" if p.get("min_book_odds") else "—"
+        trs.append(
+            f"<tr data-s24-row-fam='{escape(p.get('market_family') or '')}'>"
+            f"<td><b>{escape(p.get('home') or '')} vs {escape(p.get('away') or '')}</b>"
+            f"<div class='sub'>{escape(p.get('league_name') or p.get('league') or '')} &middot; "
+            f"{escape((p.get('date_china') or '')[5:])} {escape(p.get('kickoff_china_hhmm') or '')} UTC+8</div></td>"
+            f"<td><span class='badge'>{escape(p.get('market_family_label') or '')}</span> "
+            f"<b>{escape(p.get('prediction_label') or p.get('prediction_code') or '')}</b>{risk_tag}"
+            f"{fact_html}</td>"
+            f"<td class='num'>{prob_pct:.1f}%</td>"
+            f"<td class='num'>{p.get('fair_odds', 0):.2f}</td>"
+            f"<td class='num'><b>{p.get('odds', 0):.2f}</b></td>"
+            f"<td class='num'><span class='edge-pill edge-pos'>{edge_pct:+.1f}%</span></td>"
+            f"<td class='num'><b>{ev_pct:+.1f}%</b></td>"
+            f"<td class='num'>{min_b}</td>"
+            f"</tr>"
+        )
+
+    table_html = (
+        "<div class='table-wrap'><table>"
+        "<tr><th>Match</th><th>Market &amp; Trend</th>"
+        "<th class='num'>Prob</th><th class='num'>Fair</th>"
+        "<th class='num'>S24</th><th class='num'>Edge</th>"
+        "<th class='num'>EV</th><th class='num'>Min Book</th></tr>"
+        f"{''.join(trs) if trs else '<tr><td colspan=8 class=empty>No edge-qualified trends in this window.</td></tr>'}"
+        "</table></div>"
+    )
+
+    fam_rows = []
+    for fk, fb in sorted(by_fam.items()):
+        lbl = {
+            "goals_ft": "Goals (FT)", "goals_ht1": "Goals (1H)", "goals_ht2": "Goals (2H)",
+            "sot": "Shots on Target", "corners": "Corners", "yellow_cards": "Yellow Cards",
+            "offsides": "Offsides", "fouls": "Fouls (no CSV data)",
+        }.get(fk, fk)
+        fam_rows.append(
+            f"<tr><td>{escape(lbl)}</td><td class='num'>{fb['total']}</td>"
+            f"<td class='num'>{fb['priced']}</td><td class='num'>{fb['no_odds']}</td>"
+            f"<td class='num'>{fb['unmodeled']}</td><td class='num'><b>{fb['qualified']}</b></td></tr>"
+        )
+    cov_table = (
+        "<details style='margin-top:10px'><summary class='sub' style='cursor:pointer;font-weight:600'>"
+        "Market coverage &amp; unmodeled breakdown</summary>"
+        "<div class='table-wrap' style='margin-top:6px'><table>"
+        "<tr><th>Family</th><th class='num'>Total</th><th class='num'>Priced</th>"
+        "<th class='num'>No odds</th><th class='num'>Unmodeled</th><th class='num'>Qualified</th></tr>"
+        f"{''.join(fam_rows)}</table></div></details>"
+    )
+
+    win_txt = f"Window {win_s} &rarr; {win_e} UTC+8" if win_s and win_e else "Rolling 24h UTC+8"
+    return (
+        "<section class='card'>"
+        "<div class='card-head'><div><h2>Scores24 Trend Edge Picks</h2>"
+        f"<p class='sub'>{win_txt} &middot; Conflicts excluded &middot; CHECK = &gt;20% model-vs-market gap (verify team news/sharp line)</p></div>"
+        "<span class='badge'>Multi-market</span></div>"
+        f"<div class='s24-warn'><b>Odds provenance:</b> {escape(caveat)}</div>"
+        f"{cov_boxes}{chips_html}{table_html}{cov_table}"
+        "</section>"
+    )
+
+
+def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
+                s24_edge: dict = None) -> str:
     now_str = datetime.now(GMT8).strftime("%a %d %b, %H:%M GMT+8")
     fixtures = payload.get("fixtures", [])
     priced_rows = [r for r in (ledger_rows or []) if r.get("book_odds") not in ("", None)]
@@ -1421,6 +1593,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None) 
 {kpis_html}
 {sync_html}
 {logged_html}
+{_render_s24_edge_section(s24_edge)}
 {chips_html}
 {top_html}
 {body}
@@ -1441,6 +1614,7 @@ def main():
     ap.add_argument("--html", default=DEFAULT_HTML)
     ap.add_argument("--bt-out", default=DEFAULT_BT)
     ap.add_argument("--ledger", default=shots_ledger.PATH)
+    ap.add_argument("--s24-edge", default="data/scores24/edge_latest.json")
     ap.add_argument("--backtest-only", action="store_true")
     a = ap.parse_args()
 
@@ -1449,6 +1623,14 @@ def main():
     with open(a.bt_out, "w", encoding="utf-8") as f:
         json.dump(bt, f, indent=1)
     print(f"wrote {a.bt_out}")
+
+    s24_edge = None
+    if a.s24_edge and os.path.exists(a.s24_edge):
+        try:
+            with open(a.s24_edge, "r", encoding="utf-8") as f:
+                s24_edge = json.load(f)
+        except Exception as exc:
+            print(f"warning: failed to load {a.s24_edge}: {exc}")
 
     now = datetime.now(timezone.utc)
     rows = shots_ledger.read(a.ledger)
@@ -1469,7 +1651,7 @@ def main():
         json.dump(payload, f, indent=1)
     os.makedirs(os.path.dirname(a.html) or ".", exist_ok=True)
     with open(a.html, "w", encoding="utf-8") as f:
-        f.write(render_html(payload, bt, ledger_rows=rows))
+        f.write(render_html(payload, bt, ledger_rows=rows, s24_edge=s24_edge))
     print(f"wrote {a.json} and {a.html}: {len(payload['fixtures'])} fixtures")
 
 

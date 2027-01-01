@@ -1,0 +1,198 @@
+{
+  "generated_at_utc": "2027-01-01T22:28:34Z",
+  "from_season": 2025,
+  "leagues": [
+    "epl",
+    "la_liga",
+    "bundesliga",
+    "serie_a",
+    "ligue_1"
+  ],
+  "summary": {
+    "corners": [
+      {
+        "scope": "team",
+        "line": 3.5,
+        "n": 5034,
+        "pred": 0.6383,
+        "actual": 0.6373,
+        "err": -0.001,
+        "logloss": 0.6184,
+        "alpha": 0.0782
+      },
+      {
+        "scope": "team",
+        "line": 4.5,
+        "n": 5034,
+        "pred": 0.4851,
+        "actual": 0.4915,
+        "err": 0.0063,
+        "logloss": 0.6527,
+        "alpha": 0.0782
+      },
+      {
+        "scope": "team",
+        "line": 5.5,
+        "n": 5034,
+        "pred": 0.3485,
+        "actual": 0.3572,
+        "err": 0.0087,
+        "logloss": 0.6084,
+        "alpha": 0.0782
+      },
+      {
+        "scope": "match_total",
+        "line": 8.5,
+        "n": 2517,
+        "pred": 0.601,
+        "actual": 0.6063,
+        "err": 0.0053,
+        "logloss": 0.6652,
+        "alpha": 0.0118,
+        "corr": -0.214
+      },
+      {
+        "scope": "match_total",
+        "line": 9.5,
+        "n": 2517,
+        "pred": 0.4815,
+        "actual": 0.4986,
+        "err": 0.0171,
+        "logloss": 0.6877,
+        "alpha": 0.0118,
+        "corr": -0.214
+      },
+      {
+        "scope": "match_total",
+        "line": 10.5,
+        "n": 2517,
+        "pred": 0.368,
+        "actual": 0.3822,
+        "err": 0.0142,
+        "logloss": 0.6633,
+        "alpha": 0.0118,
+        "corr": -0.214
+      }
+    ],
+    "yellow_cards": [
+      {
+        "scope": "team",
+        "line": 1.5,
+        "n": 5034,
+        "pred": 0.5685,
+        "actual": 0.5904,
+        "err": 0.0219,
+        "logloss": 0.6627,
+        "alpha": 0.002
+      },
+      {
+        "scope": "team",
+        "line": 2.5,
+        "n": 5034,
+        "pred": 0.3055,
+        "actual": 0.3067,
+        "err": 0.0013,
+        "logloss": 0.6005,
+        "alpha": 0.002
+      },
+      {
+        "scope": "match_total",
+        "line": 3.5,
+        "n": 2517,
+        "pred": 0.5281,
+        "actual": 0.5522,
+        "err": 0.0242,
+        "logloss": 0.6711,
+        "alpha": 0.0211,
+        "corr": 0.178
+      },
+      {
+        "scope": "match_total",
+        "line": 4.5,
+        "n": 2517,
+        "pred": 0.3456,
+        "actual": 0.3516,
+        "err": 0.006,
+        "logloss": 0.6309,
+        "alpha": 0.0211,
+        "corr": 0.178
+      }
+    ],
+    "offsides": [
+      {
+        "scope": "team",
+        "line": 1.5,
+        "n": 4930,
+        "pred": 0.4938,
+        "actual": 0.484,
+        "err": -0.0099,
+        "logloss": 0.6669,
+        "alpha": 0.0474
+      },
+      {
+        "scope": "team",
+        "line": 2.5,
+        "n": 4930,
+        "pred": 0.2497,
+        "actual": 0.2542,
+        "err": 0.0045,
+        "logloss": 0.5361,
+        "alpha": 0.0474
+      },
+      {
+        "scope": "match_total",
+        "line": 3.5,
+        "n": 2465,
+        "pred": 0.4394,
+        "actual": 0.4369,
+        "err": -0.0025,
+        "logloss": 0.6649,
+        "alpha": 0.0191,
+        "corr": -0.035
+      },
+      {
+        "scope": "match_total",
+        "line": 4.5,
+        "n": 2465,
+        "pred": 0.2658,
+        "actual": 0.2799,
+        "err": 0.0141,
+        "logloss": 0.57,
+        "alpha": 0.0191,
+        "corr": -0.035
+      }
+    ],
+    "goals_halves": [
+      {
+        "scope": "match_total",
+        "line": "1H O1.5",
+        "n": 2517,
+        "pred": 0.3459,
+        "actual": 0.3544,
+        "err": 0.0084,
+        "logloss": 0.6412
+      },
+      {
+        "scope": "match_total",
+        "line": "2H O1.5",
+        "n": 2517,
+        "pred": 0.453,
+        "actual": 0.4847,
+        "err": 0.0318,
+        "logloss": 0.6884
+      },
+      {
+        "scope": "one_x_two",
+        "line": "1H 1X2",
+        "n": 2517,
+        "logloss": 1.0398
+      },
+      {
+        "scope": "one_x_two",
+        "line": "2H 1X2",
+        "n": 2517,
+        "logloss": 1.0481
+      }
+    ]
+  }
+}
