@@ -28,3 +28,5 @@ jobs:
         run: python tests/test_football_data_co_uk_source.py
       - name: scores24 feed tests
         run: python tests/test_scores24.py
+      - name: scores24 edge engine tests
+        run: python tests/test_scores24_edge.py
