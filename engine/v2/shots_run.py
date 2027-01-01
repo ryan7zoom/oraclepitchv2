@@ -656,6 +656,56 @@ h4 { margin: 10px 0 6px; font-size: 13px; font-weight: 600; color: var(--muted);
 .s24-cov-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
 .s24-cov-val { font-size: 15px; font-weight: 700; margin-top: 1px; }
 .s24-cov-sub { font-size: 10.5px; color: var(--muted); }
+.s24-nested-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+details.s24-match, details.s24-cat, details.s24-trend, details.sub-acc {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+details.s24-cat { background: var(--surface); border-radius: 9px; }
+details.s24-trend { background: var(--surface-2); border-radius: 8px; }
+details.s24-match > summary,
+details.s24-cat > summary,
+details.s24-trend > summary,
+details.sub-acc > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+}
+details.s24-match > summary::-webkit-details-marker,
+details.s24-cat > summary::-webkit-details-marker,
+details.s24-trend > summary::-webkit-details-marker,
+details.sub-acc > summary::-webkit-details-marker { display: none; }
+details.s24-cat > summary { padding: 8px 10px; font-size: 12.5px; }
+details.s24-trend > summary { padding: 7px 9px; font-size: 12px; }
+.acc-body { padding: 0 10px 10px; display: flex; flex-direction: column; gap: 6px; }
+.acc-body-tight { padding: 0 9px 9px; }
+.s24-chev { color: var(--muted); font-size: 11px; transition: transform 0.15s ease; flex-shrink: 0; }
+details[open] > summary .s24-chev { transform: rotate(180deg); }
+.s24-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.s24-kv-cell { background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 5px 7px; }
+.s24-kv-k { font-size: 9.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.s24-kv-v { font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.s24-fact-list { margin: 4px 0 0; padding-left: 16px; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.pill-muted {
+  display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 10.5px;
+  font-weight: 600; background: var(--surface-3); color: var(--muted);
+}
+.pill-qual {
+  display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 10.5px;
+  font-weight: 700; background: var(--good-bg); color: var(--good-ink);
+}
 .def-soft { background: var(--good-bg); color: var(--good-ink); }
 [data-theme="dark"] .def-tough { background: rgba(248, 113, 113, 0.16); color: #fca5a5; }
 .table-wrap { overflow-x: auto; }
@@ -1200,11 +1250,85 @@ def _bet_ctrl(fx: dict, side: str, team: str, stat: str, r: dict) -> str:
     )
 
 
+_S24_GROUP_ORDER = (
+    ("results", "Match Result"),
+    ("doublechance", "Double Chance"),
+    ("totals", "Goals / Totals"),
+    ("handicaps", "Handicaps"),
+    ("btts", "Both Teams To Score"),
+    ("correctscore", "Correct Score"),
+    ("shots", "Shots on Target"),
+    ("corners", "Corners"),
+    ("cards", "Yellow Cards"),
+    ("offsides", "Offsides"),
+    ("fouls", "Fouls (unmodeled)"),
+)
+
+
+def _render_s24_trend_item(t: dict) -> str:
+    label = t.get("prediction_label") or t.get("prediction_code") or ""
+    status = t.get("status")
+    risk_tag = "<span class='s24-risk'>CHECK</span>" if t.get("model_risk") == "high_disagreement" else ""
+    qual_tag = "<span class='pill-qual'>EDGE</span>" if t.get("edge_qualified") else ""
+    odds_txt = f"@{t['odds']:.2f}" if t.get("odds") is not None else "no odds"
+
+    if status == "unmodeled":
+        right_pill = "<span class='pill-muted'>Unmodeled</span>"
+    elif status == "no_odds":
+        right_pill = "<span class='pill-muted'>No odds</span>"
+    else:
+        edge_pct = (t.get("edge") or 0.0) * 100.0
+        cls = "edge-pos" if edge_pct >= 0 else "edge-neg"
+        right_pill = f"<span class='edge-pill {cls}'>{edge_pct:+.1f}%</span>"
+
+    prob_txt = f"{t['model_prob']*100:.1f}%" if t.get("model_prob") is not None else "—"
+    fair_txt = f"{t['fair_odds']:.2f}" if t.get("fair_odds") is not None else "—"
+    s24_txt = f"{t['odds']:.2f}" if t.get("odds") is not None else "—"
+    imp_txt = f"{t['implied_prob']*100:.1f}%" if t.get("implied_prob") is not None else "—"
+    edge_txt = f"{t['edge']*100:+.1f}%" if t.get("edge") is not None else "—"
+    ev_txt = f"{t['ev']*100:+.1f}%" if t.get("ev") is not None else "—"
+    minb_txt = f"{t['min_book_odds']:.2f}" if t.get("min_book_odds") is not None else "—"
+    exp_txt = f"{t['expected']:.2f}" if t.get("expected") is not None else "—"
+    ttype = t.get("trend_type") or "—"
+    msrc = t.get("model_source") or (t.get("unmodeled_reason") or "none")
+
+    facts = t.get("facts") or []
+    facts_html = (
+        "<ul class='s24-fact-list'>"
+        + "".join(f"<li>{escape(str(f))}</li>" for f in facts)
+        + "</ul>"
+        if facts else "<div class='s24-facts'>No supporting facts published.</div>"
+    )
+    return (
+        f"<details class='s24-trend'>"
+        f"<summary>"
+        f"<span style='min-width:0;overflow:hidden;text-overflow:ellipsis'><b>{escape(label)}</b> "
+        f"<span class='sub'>{escape(odds_txt)}</span> {qual_tag}{risk_tag}</span>"
+        f"<span style='display:flex;align-items:center;gap:6px;flex-shrink:0'>"
+        f"{right_pill}<span class='s24-chev' aria-hidden='true'>&#9662;</span></span>"
+        f"</summary>"
+        f"<div class='acc-body-tight'>"
+        f"<div class='s24-kv'>"
+        f"<div class='s24-kv-cell'><div class='s24-kv-k'>Model Prob</div><div class='s24-kv-v'>{prob_txt}</div></div>"
+        f"<div class='s24-kv-cell'><div class='s24-kv-k'>Fair Odds</div><div class='s24-kv-v'>{fair_txt}</div></div>"
+        f"<div class='s24-kv-cell'><div class='s24-kv-k'>S24 Odds</div><div class='s24-kv-v'>{s24_txt} ({imp_txt})</div></div>"
+        f"<div class='s24-kv-cell'><div class='s24-kv-k'>Edge / EV</div><div class='s24-kv-v'>{edge_txt} / {ev_txt}</div></div>"
+        f"<div class='s24-kv-cell'><div class='s24-kv-k'>Min Book</div><div class='s24-kv-v'>{minb_txt}</div></div>"
+        f"<div class='s24-kv-cell'><div class='s24-kv-k'>Expected</div><div class='s24-kv-v'>{exp_txt}</div></div>"
+        f"</div>"
+        f"<div class='sub'>Type: <b>{escape(str(ttype))}</b> &middot; Model: <code>{escape(str(msrc))}</code> &middot; "
+        f"Odds: <code>{escape(str(t.get('bookmaker') or 'S24'))}</code></div>"
+        f"{facts_html}"
+        f"</div></details>"
+    )
+
+
 def _render_s24_edge_section(s24_edge: dict = None) -> str:
     if not s24_edge or not s24_edge.get("counts"):
         return ""
     c = s24_edge["counts"]
     picks = s24_edge.get("qualified_picks") or []
+    all_rows = s24_edge.get("rows") or []
     by_fam = c.get("by_family") or {}
     caveat = s24_edge.get("odds_caveat") or (
         "Prices are S24 JSON decimal odds, not a specific bookmaker quote. "
@@ -1233,6 +1357,80 @@ def _render_s24_edge_section(s24_edge: dict = None) -> str:
         f"</div>"
     )
 
+    # 1. Nested Matches -> Categories -> Individual Trends (ALL collapsible)
+    by_match: Dict[str, List[dict]] = {}
+    match_meta: Dict[str, dict] = {}
+    for r in all_rows:
+        mk = r.get("match_slug") or f"{r.get('league')}|{r.get('home')}|{r.get('away')}"
+        by_match.setdefault(mk, []).append(r)
+        if mk not in match_meta:
+            match_meta[mk] = r
+
+    group_label_map = dict(_S24_GROUP_ORDER)
+    group_rank = {k: i for i, (k, _) in enumerate(_S24_GROUP_ORDER)}
+
+    match_items = []
+    sorted_matches = sorted(
+        by_match.items(),
+        key=lambda kv: (
+            match_meta[kv[0]].get("date_china") or "",
+            match_meta[kv[0]].get("kickoff_china_hhmm") or "",
+            match_meta[kv[0]].get("league") or "",
+            match_meta[kv[0]].get("home") or "",
+        ),
+    )
+    for mk, mrows in sorted_matches:
+        mm = match_meta[mk]
+        n_q = sum(1 for r in mrows if r.get("edge_qualified"))
+        by_grp: Dict[str, List[dict]] = {}
+        for r in mrows:
+            g = r.get("group") or "other"
+            by_grp.setdefault(g, []).append(r)
+        cat_html = []
+        for gk, grows in sorted(by_grp.items(), key=lambda kv: (group_rank.get(kv[0], 99), kv[0])):
+            glbl = group_label_map.get(gk, gk.replace("_", " ").title())
+            gq = sum(1 for r in grows if r.get("edge_qualified"))
+            grows_sorted = sorted(
+                grows,
+                key=lambda r: (
+                    0 if r.get("edge_qualified") else 1,
+                    -(r["ev"] if r.get("ev") is not None else -999.0),
+                    r.get("prediction_label") or "",
+                ),
+            )
+            t_items = "".join(_render_s24_trend_item(r) for r in grows_sorted)
+            q_badge = f"<span class='pill-qual'>{gq} edge</span>" if gq else ""
+            cat_html.append(
+                f"<details class='s24-cat'>"
+                f"<summary><span><b>{escape(glbl)}</b> <span class='sub'>({len(grows)})</span></span>"
+                f"<span style='display:flex;align-items:center;gap:6px'>{q_badge}"
+                f"<span class='s24-chev' aria-hidden='true'>&#9662;</span></span></summary>"
+                f"<div class='acc-body'>{t_items}</div></details>"
+            )
+        m_q_badge = f"<span class='pill-qual'>{n_q} edge</span>" if n_q else ""
+        match_items.append(
+            f"<details class='s24-match'>"
+            f"<summary>"
+            f"<div class='sum-left'><b>{escape(mm.get('home') or '')} vs {escape(mm.get('away') or '')}</b>"
+            f"<div class='sub'>{escape(mm.get('league_name') or mm.get('league') or '')} &middot; "
+            f"{escape((mm.get('date_china') or '')[5:])} {escape(mm.get('kickoff_china_hhmm') or '')} UTC+8 &middot; "
+            f"{len(mrows)} trends</div></div>"
+            f"<span style='display:flex;align-items:center;gap:6px'>{m_q_badge}"
+            f"<span class='s24-chev' aria-hidden='true'>&#9662;</span></span>"
+            f"</summary>"
+            f"<div class='acc-body'>{''.join(cat_html)}</div></details>"
+        )
+
+    matches_acc = (
+        f"<details class='sub-acc' style='margin-top:8px'>"
+        f"<summary><span><b>Browse all matches &amp; trend categories</b> "
+        f"<span class='sub'>({len(sorted_matches)} matches &middot; {len(all_rows)} trends)</span></span>"
+        f"<span class='s24-chev' aria-hidden='true'>&#9662;</span></summary>"
+        f"<div class='acc-body'>{''.join(match_items) if match_items else '<div class=empty>No matches loaded.</div>'}</div>"
+        f"</details>"
+    )
+
+    # 2. Collapsible Top Ranked Edge Picks table with market-family chips
     fam_order = [
         ("goals_ft", "Goals (FT)"),
         ("goals_ht1", "Goals (1H)"),
@@ -1278,14 +1476,18 @@ def _render_s24_edge_section(s24_edge: dict = None) -> str:
             f"</tr>"
         )
 
-    table_html = (
-        "<div class='table-wrap'><table>"
+    ranked_acc = (
+        f"<details class='sub-acc' style='margin-top:8px'>"
+        f"<summary><span><b>Top ranked edge-qualified picks</b> "
+        f"<span class='sub'>({len(picks)} picks)</span></span>"
+        f"<span class='s24-chev' aria-hidden='true'>&#9662;</span></summary>"
+        f"<div class='acc-body'>{chips_html}<div class='table-wrap'><table>"
         "<tr><th>Match</th><th>Market &amp; Trend</th>"
         "<th class='num'>Prob</th><th class='num'>Fair</th>"
         "<th class='num'>S24</th><th class='num'>Edge</th>"
         "<th class='num'>EV</th><th class='num'>Min Book</th></tr>"
         f"{''.join(trs) if trs else '<tr><td colspan=8 class=empty>No edge-qualified trends in this window.</td></tr>'}"
-        "</table></div>"
+        "</table></div></div></details>"
     )
 
     fam_rows = []
@@ -1301,23 +1503,27 @@ def _render_s24_edge_section(s24_edge: dict = None) -> str:
             f"<td class='num'>{fb['unmodeled']}</td><td class='num'><b>{fb['qualified']}</b></td></tr>"
         )
     cov_table = (
-        "<details style='margin-top:10px'><summary class='sub' style='cursor:pointer;font-weight:600'>"
-        "Market coverage &amp; unmodeled breakdown</summary>"
-        "<div class='table-wrap' style='margin-top:6px'><table>"
+        "<details class='sub-acc' style='margin-top:8px'>"
+        "<summary><span><b>Market coverage &amp; unmodeled breakdown</b></span>"
+        "<span class='s24-chev' aria-hidden='true'>&#9662;</span></summary>"
+        "<div class='acc-body'><div class='table-wrap'><table>"
         "<tr><th>Family</th><th class='num'>Total</th><th class='num'>Priced</th>"
         "<th class='num'>No odds</th><th class='num'>Unmodeled</th><th class='num'>Qualified</th></tr>"
-        f"{''.join(fam_rows)}</table></div></details>"
+        f"{''.join(fam_rows)}</table></div></div></details>"
     )
 
     win_txt = f"Window {win_s} &rarr; {win_e} UTC+8" if win_s and win_e else "Rolling 24h UTC+8"
     return (
-        "<section class='card'>"
-        "<div class='card-head'><div><h2>Scores24 Trend Edge Picks</h2>"
-        f"<p class='sub'>{win_txt} &middot; Conflicts excluded &middot; CHECK = &gt;20% model-vs-market gap (verify team news/sharp line)</p></div>"
-        "<span class='badge'>Multi-market</span></div>"
+        "<details class='card match-card'>"
+        "<summary><div class='sum-left'><h3>Scores24 Trend Edge Picks</h3>"
+        f"<div class='sub'>{win_txt} &middot; {c.get('fixtures', 0)} matches &middot; "
+        f"{c.get('trends_total', 0)} trends &middot; {len(picks)} edge-qualified</div></div>"
+        f"<div class='sum-right'><span class='badge'>{len(picks)} edge</span>"
+        "<span class='chev' aria-hidden='true'>&#9662;</span></div></summary>"
+        f"<div class='match-body'>"
         f"<div class='s24-warn'><b>Odds provenance:</b> {escape(caveat)}</div>"
-        f"{cov_boxes}{chips_html}{table_html}{cov_table}"
-        "</section>"
+        f"{cov_boxes}{matches_acc}{ranked_acc}{cov_table}"
+        "</div></details>"
     )
 
 
@@ -1382,13 +1588,15 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
     )
 
     logged_html = (
-        "<section class='card'>"
-        "<div class='card-head'><div><h2>My Logged Bets</h2>"
-        "<p id='loggedBetsSummary' class='sub'>No bets logged yet.</p></div>"
-        "<span class='badge'>ROI tracker</span></div>"
+        "<details class='card match-card'>"
+        "<summary><div class='sum-left'><h3>My Logged Bets</h3>"
+        "<div id='loggedBetsSummary' class='sub'>No bets logged yet.</div></div>"
+        "<div class='sum-right'><span class='badge'>ROI tracker</span>"
+        "<span class='chev' aria-hidden='true'>&#9662;</span></div></summary>"
+        "<div class='match-body'>"
         "<div class='table-wrap'><table><tr><th>Bet</th><th class='num'>Fair</th>"
         "<th class='num'>Book</th><th class='num'>Status</th><th class='num'>PnL</th></tr>"
-        "<tbody id='loggedBetsBody'></tbody></table></div></section>"
+        "<tbody id='loggedBetsBody'></tbody></table></div></div></details>"
     )
 
     date_map = {fx["date"]: fx.get("date_label", fx["date"]) for fx in fixtures if fx.get("date")}
@@ -1440,17 +1648,18 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
                     for r in sv["ladder"]
                 )
                 blocks.append(
-                    f"<div class='team-group'>"
-                    f"<div class='team-group-head'><span class='team-group-title'>{escape(team_name)} &middot; GK Saves</span>"
-                    f"<span class='venue-pill'>{venue_label}</span></div>"
-                    f"<div class='panel'>"
-                    f"<div class='panel-head'><div class='panel-title'>GK Saves (O/U)</div>"
-                    f"<span class='exp-pill'>exp {sv['expected']:.1f}</span></div>"
+                    f"<details class='sub-acc'>"
+                    f"<summary><span><b>{escape(team_name)} &middot; GK Saves</b> "
+                    f"<span class='venue-pill'>{venue_label}</span></span>"
+                    f"<span style='display:flex;align-items:center;gap:6px'>"
+                    f"<span class='exp-pill'>exp {sv['expected']:.1f}</span>"
+                    f"<span class='s24-chev' aria-hidden='true'>&#9662;</span></span></summary>"
+                    f"<div class='acc-body-tight'>"
                     f"<div class='table-wrap'><table><tr><th>Line</th>"
                     f"<th class='num'>O%</th><th class='num'>O Fair</th>"
                     f"<th class='num'>U%</th><th class='num'>U Fair</th>"
                     f"<th class='num'>L10</th></tr>"
-                    f"{sv_trs}</table></div></div></div>"
+                    f"{sv_trs}</table></div></div></details>"
                 )
         for stat, title in (("shots", "Shots"), ("sot", "Shots on Target")):
             for side, venue_label in (("home", "Home"), ("away", "Away")):
@@ -1469,16 +1678,17 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
                     for r in sd["ladder"]
                 )
                 blocks.append(
-                    f"<div class='team-group'>"
-                    f"<div class='team-group-head'><span class='team-group-title'>{escape(team_name)} &middot; {title}</span>"
-                    f"<span class='venue-pill'>{venue_label}</span></div>"
-                    f"<div class='panel'>"
-                    f"<div class='panel-head'><div class='panel-title'>{title}</div>"
-                    f"<span class='exp-pill'>exp {sd['expected']:.1f}</span></div>"
+                    f"<details class='sub-acc'>"
+                    f"<summary><span><b>{escape(team_name)} &middot; {title}</b> "
+                    f"<span class='venue-pill'>{venue_label}</span></span>"
+                    f"<span style='display:flex;align-items:center;gap:6px'>"
+                    f"<span class='exp-pill'>exp {sd['expected']:.1f}</span>"
+                    f"<span class='s24-chev' aria-hidden='true'>&#9662;</span></span></summary>"
+                    f"<div class='acc-body-tight'>"
                     f"<div class='table-wrap'><table><tr><th>Line</th><th class='num'>Prob</th>"
                     f"<th class='num'>Fair</th><th class='num'>For</th><th class='num'>Opp</th>"
                     f"<th class='num'>Book &middot; Edge</th></tr>"
-                    f"{trs}</table></div></div></div>"
+                    f"{trs}</table></div></div></details>"
                 )
         def _main_line(market_dict, side_key):
             lad = (market_dict or {}).get(side_key, {}).get("ladder") or []
@@ -1522,11 +1732,14 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
                         f"</tr>"
                     )
                 blocks.append(
-                    f"<div class='last5-box'>"
-                    f"<div class='last5-title'>{escape(team_name)} &middot; Last {len(recent)} {venue_label} (green = hit main line)</div>"
+                    f"<details class='sub-acc'>"
+                    f"<summary><span><b>{escape(team_name)} &middot; Last {len(recent)} {venue_label}</b> "
+                    f"<span class='sub'>(green = hit main line)</span></span>"
+                    f"<span class='s24-chev' aria-hidden='true'>&#9662;</span></summary>"
+                    f"<div class='acc-body-tight'>"
                     f"<div class='table-wrap'><table>"
                     f"<tr><th>Date</th><th>Opp</th><th class='num'>Sv</th><th class='num'>Sh</th><th class='num'>SOT</th></tr>"
-                    f"{''.join(log_rows)}</table></div></div>"
+                    f"{''.join(log_rows)}</table></div></div></details>"
                 )
         sc_badge = (
             f"<span class='strong-count'>Best {best_prob*100:.0f}% &middot; {n_strong} strong</span>"
@@ -1563,17 +1776,21 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
                 for r in bt["summary"].get(stat, [])
             )
             parts.append(
-                f"<div class='panel'><div class='panel-head'><div class='panel-title'>{title}</div>"
-                f"<span class='exp-pill'>2025+</span></div>"
-                f"<div class='table-wrap'><table><tr><th>Line</th><th class='num'>N</th>"
+                f"<details class='sub-acc'>"
+                f"<summary><span><b>{title}</b></span>"
+                f"<span style='display:flex;align-items:center;gap:6px'><span class='exp-pill'>2025+</span>"
+                f"<span class='s24-chev' aria-hidden='true'>&#9662;</span></span></summary>"
+                f"<div class='acc-body-tight'><div class='table-wrap'><table><tr><th>Line</th><th class='num'>N</th>"
                 f"<th class='num'>Pred</th><th class='num'>Actual</th>"
-                f"<th class='num'>Err</th><th class='num'>Log loss</th></tr>{trs}</table></div></div>"
+                f"<th class='num'>Err</th><th class='num'>Log loss</th></tr>{trs}</table></div></div></details>"
             )
         bt_html = (
-            "<section class='card'>"
-            "<div class='card-head'><div><h2>Walk-forward Backtest</h2>"
-            "<p class='sub'>5 European leagues, strictly out-of-sample (only past matches used before each fixture).</p></div></div>"
-            f"<div class='bt-grid'>{''.join(parts)}</div></section>"
+            "<details class='card match-card'>"
+            "<summary><div class='sum-left'><h3>Walk-forward Backtest</h3>"
+            "<div class='sub'>5 European leagues, strictly out-of-sample (only past matches used before each fixture).</div></div>"
+            "<div class='sum-right'><span class='badge'>2025+</span>"
+            "<span class='chev' aria-hidden='true'>&#9662;</span></div></summary>"
+            f"<div class='match-body'><div class='bt-grid'>{''.join(parts)}</div></div></details>"
         )
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
