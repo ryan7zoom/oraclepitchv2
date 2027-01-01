@@ -1,13 +1,13 @@
 {
-  "run_at": "2027-01-01T12:03:54.647686+00:00",
+  "run_at": "2027-01-01T22:31:20.034804+00:00",
   "epl": {
     "errors": [],
     "odds_rows": 0,
     "espn_filled": 0,
-    "espn_created": 0,
+    "espn_created": 1,
     "unmatched_espn_names": [],
-    "rows_total": 2080,
-    "latest_match": "2026-12-30",
+    "rows_total": 2081,
+    "latest_match": "2027-01-01",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
@@ -112,8 +112,8 @@
     "unmatched_espn_names": [],
     "new_team_names": [],
     "backfill_days_left": 1,
-    "rows_total": 525,
-    "latest_match": "2026-12-31",
+    "rows_total": 528,
+    "latest_match": "2027-01-01",
     "coverage_last_2_seasons_pct": {
       "ft_h": 100.0,
       "ht_h": 100.0,
