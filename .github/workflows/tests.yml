@@ -26,3 +26,5 @@ jobs:
         run: python tests/test_trends.py
       - name: data-source tests
         run: python tests/test_football_data_co_uk_source.py
+      - name: scores24 feed tests
+        run: python tests/test_scores24.py

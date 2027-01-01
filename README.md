@@ -105,4 +105,21 @@ python tests/test_football_data_co_uk_source.py
 `.github/workflows/daily_dashboard.yml` runs every day at **04:00 UTC**:
 1. Updates match data via `engine.data.update`
 2. Runs `python -m engine.v2.shots_run --days 3`
-3. Commits updated `data/` and `docs/index.html` to `main` (auto-publishing to GitHub Pages)
+3. Fetches scores24 trends + odds into `data/scores24/trends_latest.json`
+   (non-blocking step; also runs on manual `workflow_dispatch`)
+4. Commits updated `data/` and `docs/index.html` to `main` (auto-publishing to GitHub Pages)
+
+## Scores24 trends + odds feed (AI handoff)
+
+The scores24 data layer is implemented: `engine/v2/scores24.py` fetches every
+trend and decimal odd for the six target leagues (top five European leagues +
+Saudi Pro League) with a rolling next-24-hour window displayed in UTC+8.
+`data/scores24/trends_latest.json` holds the latest snapshot.
+
+The remaining work — the edge layer / model upgrade over every trend market —
+is written up for Gemini in:
+
+- [`S24_TRENDS_HANDOFF.md`](S24_TRENDS_HANDOFF.md) — findings, schema, endpoint
+  facts, mapping to the current model and open decisions
+- [`GEMINI.md`](GEMINI.md) / [`AGENTS.md`](AGENTS.md) — instructions for agents
+- [`GEMINI_PROMPT.md`](GEMINI_PROMPT.md) — ready-to-send prompt
