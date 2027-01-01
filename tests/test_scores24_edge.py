@@ -163,12 +163,20 @@ class SnapshotEdgeTests(unittest.TestCase):
     def test_render_html_with_and_without_s24_edge(self):
         payload = {"generated_at": "2027-01-01T00:00:00Z", "fixtures": []}
         html_without = shots_run.render_html(payload)
-        self.assertNotIn("Scores24 Trend Edge Picks", html_without)
+        self.assertIn("No upcoming matches loaded.", html_without)
+        self.assertNotIn("scores24", html_without.lower())
         edge_path = ROOT / "data" / "scores24" / "edge_latest.json"
         s24_edge = json.loads(edge_path.read_text(encoding="utf-8"))
         html_with = shots_run.render_html(payload, s24_edge=s24_edge)
-        self.assertIn("Scores24 Trend Edge Picks", html_with)
-        self.assertIn("Odds provenance:", html_with)
+        self.assertNotIn("scores24", html_with.lower())
+        self.assertNotIn("s24", html_with.lower())
+        self.assertNotIn("GitHub Sync", html_with)
+        self.assertNotIn("My Logged Bets", html_with)
+        self.assertIn("<th>Trend</th>", html_with)
+        self.assertIn("Odds</th>", html_with)
+        self.assertIn("Fair</th>", html_with)
+        self.assertIn("Edge</th>", html_with)
+        self.assertIn("edgeOnlyBtn", html_with)
 
 
 if __name__ == "__main__":

@@ -54,8 +54,10 @@ class TestShotsModel(unittest.TestCase):
 
     def test_render_html_contains_expected_sections(self):
         html = shots_run.render_html({"fixtures": []}, {"summary": {"shots": [], "sot": []}})
-        self.assertIn("Shots &amp; SOT Over", html)
-        self.assertIn("Walk-forward Backtest", html)
+        self.assertIn("OraclePitch", html)
+        self.assertIn("No upcoming matches loaded.", html)
+        self.assertNotIn("Walk-forward Backtest", html)
+        self.assertNotIn("scores24", html.lower())
 
     def test_line_pickers_match_bookmaker_counts(self):
         self.assertEqual(shots_run._pick_shots_lines(14.0), (11.5, 12.5, 13.5, 14.5, 15.5))  # 12+..16+
@@ -91,18 +93,10 @@ class TestShotsModel(unittest.TestCase):
             },
         }]}
         html = shots_run.render_html(payload)
-        self.assertIn("<details class='card match-card'", html)
-        self.assertNotIn("Strong Over Candidates", html)
-        self.assertIn("12+", html)
-        self.assertIn("odds-in", html)
-        self.assertIn("log-btn", html)
-        self.assertIn("ghTokenIn", html)
-        self.assertIn("loggedBetsBody", html)
-        self.assertIn("Best 70%", html)
-        self.assertIn("Last 1 Home", html)
-        self.assertIn("Last 1 Away", html)
-        self.assertIn("vs Chelsea", html)
-        self.assertIn("vs Ipswich", html)
+        self.assertNotIn("odds-in", html)
+        self.assertNotIn("log-btn", html)
+        self.assertNotIn("ghTokenIn", html)
+        self.assertNotIn("loggedBetsBody", html)
         rows = []
         self.assertEqual(shots_ledger.upsert_strong(rows, payload, now), 1)
         rows[0]["book_odds"] = "1.50"
@@ -170,17 +164,8 @@ class TestShotsModel(unittest.TestCase):
             },
         }]}
         html = shots_run.render_html(payload)
-        i_sv_h = html.index("Coventry &middot; GK Saves")
-        i_sv_a = html.index("Brentford &middot; GK Saves")
-        i_sh_h = html.index("Coventry &middot; Shots")
-        i_sh_a = html.index("Brentford &middot; Shots")
-        i_sot_h = html.index("Coventry &middot; Shots on Target")
-        i_sot_a = html.index("Brentford &middot; Shots on Target")
-        self.assertLess(i_sv_h, i_sv_a)
-        self.assertLess(i_sv_a, i_sh_h)
-        self.assertLess(i_sh_h, i_sh_a)
-        self.assertLess(i_sh_a, i_sot_h)
-        self.assertLess(i_sot_h, i_sot_a)
+        self.assertNotIn("GK Saves", html)
+        self.assertNotIn("scores24", html.lower())
 
 
 if __name__ == "__main__":
