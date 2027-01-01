@@ -2,29 +2,9 @@
   "source": "oddspapi",
   "tournament_id": 1894,
   "bookmaker": "pinnacle",
-  "fetched_utc": "2027-01-01 05:12 UTC",
+  "fetched_utc": "2027-01-01 11:20 UTC",
   "api_calls_used": 2,
   "matches": [
-    {
-      "fixture_id": "id1000189473928226",
-      "start_time_utc": "2027-01-01T06:00:00.000Z",
-      "date": "2027-01-01",
-      "home_team": "Newcastle Jets",
-      "away_team": "Wellington Phoenix",
-      "bookmaker": "pinnacle",
-      "moneyline_1x2": {
-        "H": 6.45,
-        "D": 4.93,
-        "A": 1.442
-      },
-      "main_total": {
-        "line": 3.0,
-        "over": 1.84,
-        "under": 2.0,
-        "is_main_flag": true
-      },
-      "updated_at": "2026-11-21T00:09:57.655Z"
-    },
     {
       "fixture_id": "id1000189473928228",
       "start_time_utc": "2027-01-02T05:50:00.000Z",
@@ -33,14 +13,14 @@
       "away_team": "Brisbane Roar",
       "bookmaker": "pinnacle",
       "moneyline_1x2": {
-        "H": 2.14,
-        "D": 3.82,
-        "A": 3.01
+        "H": 2.16,
+        "D": 3.87,
+        "A": 3.05
       },
       "main_total": {
         "line": 3.0,
-        "over": 2.02,
-        "under": 1.793,
+        "over": 2.03,
+        "under": 1.8,
         "is_main_flag": true
       },
       "updated_at": "2026-12-30T06:43:59.501Z"
@@ -53,14 +33,14 @@
       "away_team": "Melbourne Victory",
       "bookmaker": "pinnacle",
       "moneyline_1x2": {
-        "H": 2.62,
-        "D": 3.23,
-        "A": 2.72
+        "H": 2.64,
+        "D": 3.27,
+        "A": 2.74
       },
       "main_total": {
         "line": 2.25,
-        "over": 1.8,
-        "under": 2.01,
+        "over": 1.806,
+        "under": 2.02,
         "is_main_flag": true
       },
       "updated_at": "2026-11-21T00:09:57.655Z"
@@ -73,17 +53,17 @@
       "away_team": "Adelaide United",
       "bookmaker": "pinnacle",
       "moneyline_1x2": {
-        "H": 2.83,
-        "D": 3.52,
-        "A": 2.37
+        "H": 2.85,
+        "D": 3.57,
+        "A": 2.39
       },
       "main_total": {
         "line": 2.5,
-        "over": 1.884,
-        "under": 1.917,
+        "over": 1.892,
+        "under": 1.925,
         "is_main_flag": true
       },
-      "updated_at": "2026-12-31T15:01:56.807Z"
+      "updated_at": "2026-12-31T15:01:57.198Z"
     }
   ]
 }

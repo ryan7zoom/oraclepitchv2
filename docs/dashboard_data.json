@@ -1,8 +1,8 @@
 {
   "as_of_date": "2026-12-20",
-  "live_fetched_utc": "2027-01-01 05:12 UTC",
+  "live_fetched_utc": "2027-01-01 11:20 UTC",
   "live_bookmaker": "pinnacle",
-  "generated_utc": "2027-01-01 05:13 UTC",
+  "generated_utc": "2027-01-01 11:20 UTC",
   "teams": [
     "Adelaide United",
     "Brisbane Roar",
@@ -28,32 +28,32 @@
     "delta_hat": -0.09149724656329832,
     "mu": 1.0044575487958953,
     "r_home": {
-      "Adelaide United": 0.017867293786571137,
-      "Brisbane Roar": 0.1950798787814404,
-      "Canberra United": -0.1152012754147199,
-      "Central Coast Mariners": 0.034588567737041116,
-      "Melbourne City": 0.06069829065818762,
-      "Melbourne Victory": -0.2420497251994707,
-      "Newcastle Jets": 0.16288149674027702,
-      "Perth Glory": -0.2801470908092198,
-      "Sydney FC": 0.04284958322814817,
-      "Wellington Phoenix": -0.005310719708465125,
-      "Western Sydney Wanderers": -0.07392318224330005,
-      "Western United": 0.2026668824435101
+      "Adelaide United": 0.017867293786571075,
+      "Brisbane Roar": 0.19507987878144034,
+      "Canberra United": -0.11520127541471979,
+      "Central Coast Mariners": 0.03458856773704112,
+      "Melbourne City": 0.0606982906581878,
+      "Melbourne Victory": -0.24204972519947077,
+      "Newcastle Jets": 0.162881496740277,
+      "Perth Glory": -0.2801470908092199,
+      "Sydney FC": 0.04284958322814811,
+      "Wellington Phoenix": -0.00531071970846511,
+      "Western Sydney Wanderers": -0.07392318224330009,
+      "Western United": 0.20266688244351022
     },
     "r_away": {
-      "Adelaide United": 0.00723563033349578,
-      "Brisbane Roar": 0.2659240570474341,
-      "Canberra United": 0.13821808827099902,
+      "Adelaide United": 0.007235630333495644,
+      "Brisbane Roar": 0.26592405704743416,
+      "Canberra United": 0.13821808827099888,
       "Central Coast Mariners": -0.16611259101418976,
-      "Melbourne City": -0.06910899260344372,
-      "Melbourne Victory": -0.08621303403742792,
-      "Newcastle Jets": 0.13821186842961064,
-      "Perth Glory": -0.10340596647163272,
+      "Melbourne City": -0.06910899260344373,
+      "Melbourne Victory": -0.0862130340374279,
+      "Newcastle Jets": 0.13821186842961083,
+      "Perth Glory": -0.10340596647163271,
       "Sydney FC": -0.2596718123835056,
-      "Wellington Phoenix": -0.04758809541854177,
-      "Western Sydney Wanderers": 0.06001863174782976,
-      "Western United": 0.12249221609937216
+      "Wellington Phoenix": -0.04758809541854178,
+      "Western Sydney Wanderers": 0.06001863174782977,
+      "Western United": 0.1224922160993722
     }
   },
   "moneyline_state": {
@@ -68,8 +68,8 @@
     "commission": 0.05,
     "ev_threshold": 0.02,
     "delta": [
-      -9.642527308738312e-05,
-      -0.08108613391511837,
+      -9.63570364775826e-05,
+      -0.0810860572194679,
       0.0
     ],
     "elo": {
@@ -99,93 +99,60 @@
       "round": "MW10",
       "home_team": "Newcastle Jets",
       "away_team": "Wellington Phoenix",
-      "lam_proj": 2.99,
+      "lam_proj": 2.85,
       "elo_diff": 10.0,
       "lines": {
         "1.5": {
-          "p_over": 80.0,
-          "p_under": 20.0,
-          "fair_over": 1.25,
-          "fair_under": 5.0
+          "p_over": 77.7,
+          "p_under": 22.3,
+          "fair_over": 1.29,
+          "fair_under": 4.48
         },
         "2.5": {
-          "p_over": 57.5,
-          "p_under": 42.5,
-          "fair_over": 1.74,
-          "fair_under": 2.36
+          "p_over": 54.2,
+          "p_under": 45.8,
+          "fair_over": 1.85,
+          "fair_under": 2.18
         },
         "3.5": {
-          "p_over": 35.1,
-          "p_under": 64.9,
-          "fair_over": 2.85,
-          "fair_under": 1.54
+          "p_over": 31.9,
+          "p_under": 68.1,
+          "fair_over": 3.14,
+          "fair_under": 1.47
         },
         "4.5": {
-          "p_over": 18.4,
-          "p_under": 81.6,
-          "fair_over": 5.44,
-          "fair_under": 1.23
+          "p_over": 16.0,
+          "p_under": 84.0,
+          "fair_over": 6.26,
+          "fair_under": 1.19
         },
         "3.0": {
-          "p_over": 35.1,
-          "p_push": 22.4,
-          "p_under": 42.5,
-          "p_over_eff": 45.3,
-          "p_under_eff": 54.7,
-          "fair_over": 2.21,
-          "fair_under": 1.83
+          "p_over": 31.9,
+          "p_push": 22.3,
+          "p_under": 45.8,
+          "p_over_eff": 41.0,
+          "p_under_eff": 59.0,
+          "fair_over": 2.44,
+          "fair_under": 1.7
         }
       },
       "p_1x2": {
-        "H": 19.7,
-        "D": 17.2,
-        "A": 63.1
+        "H": 41.2,
+        "D": 20.1,
+        "A": 38.8
       },
       "fair_1x2": {
-        "H": 5.07,
-        "D": 5.82,
-        "A": 1.59
+        "H": 2.43,
+        "D": 4.98,
+        "A": 2.58
       },
       "key_lean": {
         "market": "O/U 3.5",
         "pick": "UNDER 3.5",
-        "prob": 64.9,
-        "fair": 1.54
+        "prob": 68.1,
+        "fair": 1.47
       },
-      "live": {
-        "bookmaker": "pinnacle",
-        "moneyline": {
-          "odds": {
-            "H": 6.45,
-            "D": 4.93,
-            "A": 1.44
-          },
-          "ev": {
-            "H": 27.3,
-            "D": -15.2,
-            "A": -9.1
-          }
-        },
-        "main_total": {
-          "line": 3.0,
-          "over": 1.84,
-          "under": 2.0,
-          "fair_over": 2.21,
-          "fair_under": 1.83,
-          "p_over": 45.3,
-          "p_under": 54.7,
-          "ev_over": -12.9,
-          "ev_under": 7.3
-        },
-        "best_bet": {
-          "market": "1X2",
-          "pick": "Newcastle Jets Win",
-          "odds": 6.45,
-          "fair": 5.07,
-          "prob": 19.7,
-          "ev": 27.3
-        }
-      }
+      "live": null
     },
     {
       "date": "2027-01-02",
@@ -232,12 +199,12 @@
       },
       "p_1x2": {
         "H": 37.4,
-        "D": 27.4,
+        "D": 27.3,
         "A": 35.2
       },
       "fair_1x2": {
         "H": 2.67,
-        "D": 3.65,
+        "D": 3.66,
         "A": 2.84
       },
       "key_lean": {
@@ -250,34 +217,34 @@
         "bookmaker": "pinnacle",
         "moneyline": {
           "odds": {
-            "H": 2.62,
-            "D": 3.23,
-            "A": 2.72
+            "H": 2.64,
+            "D": 3.27,
+            "A": 2.74
           },
           "ev": {
-            "H": -2.0,
-            "D": -11.6,
-            "A": -4.3
+            "H": -1.1,
+            "D": -10.7,
+            "A": -3.4
           }
         },
         "main_total": {
           "line": 2.25,
-          "over": 1.8,
-          "under": 2.01,
+          "over": 1.81,
+          "under": 2.02,
           "fair_over": 2.16,
           "fair_under": 1.86,
           "p_over": 46.3,
           "p_under": 53.7,
-          "ev_over": -16.2,
-          "ev_under": 8.8
+          "ev_over": -15.9,
+          "ev_under": 9.3
         },
         "best_bet": {
           "market": "O/U 2.25",
           "pick": "UNDER 2.25",
-          "odds": 2.01,
+          "odds": 2.02,
           "fair": 1.86,
           "prob": 53.7,
-          "ev": 8.8
+          "ev": 9.3
         }
       }
     },
@@ -325,14 +292,14 @@
         }
       },
       "p_1x2": {
-        "H": 45.0,
-        "D": 22.7,
+        "H": 44.9,
+        "D": 22.8,
         "A": 32.3
       },
       "fair_1x2": {
-        "H": 2.22,
-        "D": 4.4,
-        "A": 3.09
+        "H": 2.23,
+        "D": 4.39,
+        "A": 3.1
       },
       "key_lean": {
         "market": "O/U 3.5",
@@ -344,26 +311,26 @@
         "bookmaker": "pinnacle",
         "moneyline": {
           "odds": {
-            "H": 2.14,
-            "D": 3.82,
-            "A": 3.01
+            "H": 2.16,
+            "D": 3.87,
+            "A": 3.05
           },
           "ev": {
-            "H": -3.8,
-            "D": -13.2,
-            "A": -2.7
+            "H": -3.0,
+            "D": -11.8,
+            "A": -1.5
           }
         },
         "main_total": {
           "line": 3.0,
-          "over": 2.02,
-          "under": 1.79,
+          "over": 2.03,
+          "under": 1.8,
           "fair_over": 2.06,
           "fair_under": 1.94,
           "p_over": 48.6,
           "p_under": 51.4,
-          "ev_over": -1.5,
-          "ev_under": -6.0
+          "ev_over": -1.1,
+          "ev_under": -5.7
         },
         "best_bet": null
       }
@@ -412,13 +379,13 @@
         }
       },
       "p_1x2": {
-        "H": 35.3,
+        "H": 35.4,
         "D": 24.9,
         "A": 39.7
       },
       "fair_1x2": {
-        "H": 2.83,
-        "D": 4.01,
+        "H": 2.82,
+        "D": 4.02,
         "A": 2.52
       },
       "key_lean": {
@@ -431,34 +398,34 @@
         "bookmaker": "pinnacle",
         "moneyline": {
           "odds": {
-            "H": 2.83,
-            "D": 3.52,
-            "A": 2.37
+            "H": 2.85,
+            "D": 3.57,
+            "A": 2.39
           },
           "ev": {
-            "H": 0.0,
-            "D": -12.3,
-            "A": -5.8
+            "H": 0.9,
+            "D": -11.3,
+            "A": -5.1
           }
         },
         "main_total": {
           "line": 2.5,
-          "over": 1.88,
-          "under": 1.92,
+          "over": 1.89,
+          "under": 1.93,
           "fair_over": 2.2,
           "fair_under": 1.83,
           "p_over": 45.4,
           "p_under": 54.6,
-          "ev_over": -14.5,
-          "ev_under": 4.7
+          "ev_over": -14.1,
+          "ev_under": 5.1
         },
         "best_bet": {
           "market": "O/U 2.5",
           "pick": "UNDER 2.5",
-          "odds": 1.92,
+          "odds": 1.93,
           "fair": 1.83,
           "prob": 54.6,
-          "ev": 4.7
+          "ev": 5.1
         }
       }
     },
