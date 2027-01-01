@@ -1,59 +1,99 @@
-# A-League Women Quantitative Betting Model
+# A-League Women Quantitative Modeling Pipeline
 
-A walk-forward quantitative betting system for **Australian A-League Women's football** built on **7 seasons of Betfair Exchange historical data (2020–21 through 2026–27)**.
+An end-to-end, walk-forward probability modeling and exchange market calibration system for **Australian A-League Women's football**, built on **7 seasons of historical Betfair Exchange data (2020–21 through 2026–27)**.
 
-**Live GitHub Pages Dashboard:** `https://ryan7zoom.github.io/A-league-W/`  
-*(Enable GitHub Pages → Source: **GitHub Actions** once in repo Settings; the workflow in `.github/workflows/update_dashboard.yml` refreshes data, runs both models, rebuilds `docs/index.html`, and deploys automatically on manual dispatch or every Tuesday at 06:00 UTC.)*
-
----
-
-## Flagship Portfolio (Strictly Out-of-Sample, 5% Betfair Commission)
-
-Combining our two uncorrelated engines (**match-level PnL correlation `r = +0.0513`**):
-
-| Sleeve | Matches | `Δ Log Loss` | `Δ Brier` | Bets | PnL (u) | ROI | t-stat |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **O/U 1.5 Goals** (`Totals v2`) | 568 | −0.00738 | −0.00219 | 428 | +116.51u | **+27.22%** | +2.47 |
-| **O/U 2.5 Goals** (`Totals v2`) | 571 | −0.00601 | −0.00297 | 428 | +49.60u | **+11.59%** | +1.98 |
-| **Moneyline 1X2** (`Elo 20%`) | 546 | −0.00339 | −0.00133 | 285 | +106.15u | **+37.25%** | +2.31 |
-| **Flagship Combined** | — | — | — | **1,141** | **+272.26u** | **+23.86%** | **+3.86** |
-
-- **Max Drawdown (Flagship, flat 1u):** `32.60u` (**8.4× Return / MaxDD**)
-- **Positive in 6 out of 6 out-of-sample seasons:**
-  - `2021–2022`: **+4.37u (+8.93%)**
-  - `2022–2023`: **+109.06u (+56.22%)**
-  - `2023–2024`: **+4.04u (+1.17%)**
-  - `2024–2025`: **+39.71u (+15.21%)**
-  - `2025–2026`: **+71.31u (+33.96%)**
-  - `2026–2027`: **+43.76u (+53.37%)**
-
-*(Additional Totals lines: `O/U 3.5` +11.64u / +3.00%, `O/U 4.5` −2.45u / −0.81%.)*
+This repository implements automated data ingestion, leakage-free backtesting, commission-adjusted evaluation, and a scheduled GitHub Pages reporting pipeline.
 
 ---
 
-## Key Research Findings
+## System Architecture
 
-1. **Structural Over-Bias in Totals:** Across all 39 Betfair market types, the top statistically significant mispricings are `O/U 1.5` (`z = +3.24`), `O/U 2.5` (`z = +2.20`), and `O/U 3.5` (`z = +2.11`). Latest model estimate: Betfair overprices goal intensity by **~8.7% (`δ = −0.0908`)**.
-2. **Execution Timing (`T-30 min` > `T-1 min`):** Sharp money pushes totals down in the final 30 minutes before kickoff. Executing at `T-30 min` improves both Log Loss and ROI on Totals v2.
-3. **Moneyline Parity & Elo Shrinkage:** Pure log-odds bias calibration fails on 1X2 (`−8.25%`), but blending **20% expanding-window Elo** with the market cuts Log Loss by **−0.00339**, achieves **6/6 winning seasons**, and stays strongly profitable even when extreme longshots are capped (`odds <= 10.0`: **+73.00u, +28.08%, t = +2.08**).
-4. **7/7 Seasons of Negative Draw Bias:** Actual draw rate trails Betfair-implied `P(Draw)` in every single season (`0.222` implied vs `0.201` actual, `−2.16 pp`).
-5. **Data Integrity Protections:**
-   - All outcomes use `IS_WINNER` directly (never filtering on `HOME_SCORE.notna()`, which drops ~25 high-scoring matches and creates fake Under bias).
-   - Never uses `TOTAL_MATCHED_VOLUME` as a feature (it includes in-play trading and leaks low-scoring matches).
-6. **Tested & Rejected Features (kept clean!):**
-   - `Negative Binomial` overdispersion (`Fano = 1.067`, `LRT = 1.39` — pure Poisson is better calibrated).
-   - `early_decay` / `is_oct_nov` / `log_min_rest` — hurt out-of-sample walk-forward Log Loss vs simpler `Totals v2`.
+```mermaid
+flowchart LR
+    A["Betfair Exchange Data<br/>(scripts/download_data.py)"] --> B["Cleaning & Validation<br/>(src/data_loader.py)"]
+    B --> C["Totals Probability Model<br/>(src/model_totals.py)"]
+    B --> D["Moneyline Rating Model<br/>(src/model_moneyline.py)"]
+    C --> E["Walk-Forward Backtest<br/>& Proper Scoring Rules"]
+    D --> E
+    E --> F["Dashboard Builder<br/>(scripts/build_dashboard.py)"]
+    F --> G["GitHub Pages<br/>(docs/index.html)"]
+```
+
+Automated updates run via `.github/workflows/update_dashboard.yml` on manual dispatch and on a weekly schedule (Tuesdays at `06:00 UTC`).
 
 ---
 
-## Reproducing Locally
+## Core Technical Components
+
+### 1. Data Ingestion & Hygiene (`src/data_loader.py`)
+- Normalizes multi-season Betfair Exchange market snapshots into structured match-level datasets.
+- **Ground-truth settlement:** Resolves outcomes directly from exchange settlement flags (`IS_WINNER`) rather than auxiliary score fields, preventing silent sample drops and selection bias.
+- **Leakage prevention:** Excludes in-play and aggregate post-event fields (such as cumulative traded volume) from pre-match feature pipelines.
+
+### 2. Decoupled Probability Engines
+- **Totals Model (`src/model_totals.py`):** Parametric goal-count modeling combined with market-implied probabilities and regularized calibration. Evaluates multiple Over/Under goal lines from a unified underlying distribution.
+- **Moneyline Model (`src/model_moneyline.py`):** Sequential rating-based (Elo) shrinkage blended with market-implied 1X2 probabilities and calibrated via expanding-window estimation.
+- Models are intentionally decoupled to keep error modes independent and evaluate cross-market residual correlation.
+
+### 3. Walk-Forward Evaluation & Statistical Rigor
+- **Strictly out-of-sample:** Every prediction is generated using an expanding historical window with zero lookahead into future fixtures or results.
+- **Proper scoring rules:** Model updates are accepted only when they improve out-of-sample probability calibration measured by **Log Loss** and **Brier Score** relative to raw market baselines.
+- **Commission-aware simulation:** Execution simulation applies full exchange commission (**5% on net winning positions**) rather than gross mid-market pricing.
+- **Model selection discipline:** Complexity is only retained when statistically justified via out-of-sample testing (e.g., evaluating overdispersion assumptions with likelihood-ratio tests and pruning candidate features that degrade generalization).
+- **Risk diagnostics:** Tracks sample size, t-statistics, drawdown profile, season-over-season stability, and cross-model PnL correlation.
+
+### 4. Automated Reporting (`scripts/build_dashboard.py`)
+- Compiles model outputs into `docs/dashboard_data.json` and builds a static, interactive Material-style dashboard at `docs/index.html`.
+- Hosted via GitHub Pages (Settings → Pages → Source: **GitHub Actions**).
+
+---
+
+## Repository Structure
+
+```text
+.
+├── .github/workflows/
+│   └── update_dashboard.yml   # Weekly data refresh, modeling, and Pages deploy
+├── docs/
+│   ├── dashboard_data.json    # Generated reporting payload
+│   └── index.html             # Static interactive dashboard
+├── scripts/
+│   ├── build_dashboard.py     # Aggregates outputs and renders docs/index.html
+│   └── download_data.py       # Fetches historical exchange datasets
+├── src/
+│   ├── data_loader.py         # Parsing, alignment, and leakage-safe preprocessing
+│   ├── model_moneyline.py     # Expanding-window Elo & 1X2 calibration engine
+│   └── model_totals.py        # Goal-count & totals calibration engine
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Tech Stack
+
+- **Modeling & Statistics:** Python 3, NumPy, Pandas, SciPy, scikit-learn
+- **Data & Automation:** Requests, GitHub Actions
+- **Visualization:** HTML/CSS, JavaScript, Chart.js (GitHub Pages)
+
+---
+
+## Running Locally
 
 ```bash
 pip install -r requirements.txt
 python3 scripts/download_data.py
-python3 -m src.model_totals --snapshot 30_MIN_PRIOR --commission 0.05 --ev-threshold 0.02 --team-blend 0.35
-python3 -m src.model_moneyline --snapshot 30_MIN_PRIOR --commission 0.05 --ev-threshold 0.02 --elo-blend 0.20
+
+# Run modeling modules (configure parameters via CLI flags; see --help)
+python3 -m src.model_totals --help
+python3 -m src.model_moneyline --help
+
+# Build static dashboard
 python3 scripts/build_dashboard.py
 ```
 
-Open `docs/index.html` in any browser to inspect the interactive Material UI dashboard.
+Open `docs/index.html` in a browser to view the generated dashboard locally.
+
+---
+
+> **Note:** This README intentionally focuses on system architecture, data hygiene, and validation methodology rather than tuned hyperparameters, snapshot timing rules, or specific market-mispricing findings.
