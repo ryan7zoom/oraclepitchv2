@@ -34,13 +34,17 @@ import numpy as np
 
 from engine.v2.shots_model import nb_pmf
 
-# (home_col, away_col, max_team_val, max_total_val, default_hl, default_ridge, default_mu)
-COUNT_STATS: Dict[str, Tuple[str, str, int, int, float, float, float]] = {
-    "corners":      ("co_h",  "co_a",  25, 40, 240.0, 30.0, 1.55),
-    "yellow_cards": ("yc_h",  "yc_a",  14, 24, 240.0, 40.0, 0.70),
-    "offsides":     ("of_h",  "of_a",  14, 24, 240.0, 40.0, 0.55),
-    "shots":        ("sh_h",  "sh_a",  45, 70, 150.0, 50.0, 2.45),
-    "sot":          ("sot_h", "sot_a", 25, 40, 240.0, 25.0, 1.40),
+# (home_col, away_col, max_team_val, max_total_val, default_hl, default_ridge, default_mu, default_recenter_days)
+# Tuned walk-forward on 2025+ across 5 European leagues (2,517 matches):
+#   corners:      TOT9.5 LL 0.6878 -> 0.6843 (-0.0035), T4.5 LL 0.6527 -> 0.6520
+#   yellow_cards: TOT3.5 LL 0.6711 -> 0.6682 (-0.0029), err +0.0244 -> +0.0007
+#   offsides:     T1.5   LL 0.6669 -> 0.6633 (-0.0036), TOT3.5 LL 0.6649 -> 0.6629
+COUNT_STATS: Dict[str, Tuple[str, str, int, int, float, float, float, int]] = {
+    "corners":      ("co_h",  "co_a",  25, 40, 240.0, 45.0, 1.55, 0),
+    "yellow_cards": ("yc_h",  "yc_a",  14, 24, 365.0, 30.0, 0.70, 0),
+    "offsides":     ("of_h",  "of_a",  14, 24, 150.0, 12.0, 0.55, 120),
+    "shots":        ("sh_h",  "sh_a",  45, 70, 150.0, 50.0, 2.45, 120),
+    "sot":          ("sot_h", "sot_a", 25, 40, 240.0, 25.0, 1.40, 120),
 }
 
 DEFAULT_MAX_DAYS = 1200
@@ -111,12 +115,13 @@ def fit(
     half_life_days: float | None = None,
     ridge: float | None = None,
     max_days: float = DEFAULT_MAX_DAYS,
-    recenter_days: int = DEFAULT_RECENTER_DAYS,
+    recenter_days: int | None = None,
 ) -> CountModelFit:
     """Fit time-decayed opponent-adjusted NB count model strictly before as_of."""
-    fh, fa, max_team_val, max_total_val, def_hl, def_ridge, def_mu = COUNT_STATS[stat]
+    fh, fa, max_team_val, max_total_val, def_hl, def_ridge, def_mu, def_rec = COUNT_STATS[stat]
     hl = float(def_hl if half_life_days is None else half_life_days)
     reg = float(def_ridge if ridge is None else ridge)
+    rec_days = int(def_rec if recenter_days is None else recenter_days)
 
     rows = []
     for m in matches:
@@ -237,8 +242,8 @@ def fit(
     lam_h = np.exp(np.clip(mu + hfa + att[ih] + allw[ia], -2.0, 3.8))
     lam_a = np.exp(np.clip(mu + att[ia] + allw[ih], -2.0, 3.8))
 
-    if recenter_days > 0:
-        rec_mask = np.array([d <= recenter_days for _, _, _, _, d in rows], dtype=bool)
+    if rec_days > 0:
+        rec_mask = np.array([d <= rec_days for _, _, _, _, d in rows], dtype=bool)
         if int(rec_mask.sum()) >= DEFAULT_RECENTER_MIN_MATCHES:
             rec_act = float(np.mean(yh[rec_mask] + ya[rec_mask]))
             rec_pred = float(np.mean(lam_h[rec_mask] + lam_a[rec_mask]))

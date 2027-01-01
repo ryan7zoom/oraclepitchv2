@@ -627,6 +627,13 @@ def evaluate_snapshot(
         for raw, can, side in ((fx.get("home"), hc, "home"), (fx.get("away"), ac, "away")):
             if can not in known:
                 unresolved_teams.append({"league": lg, "side": side, "raw": str(raw), "resolved": str(can)})
+        if hc and ac and hc == ac:
+            unresolved_teams.append({
+                "league": lg,
+                "side": "both",
+                "raw": f"{fx.get('home')} vs {fx.get('away')}",
+                "resolved": f"{hc} == {ac}",
+            })
         for row in fx.get("trends") or []:
             evaluated_rows.append(
                 _evaluate_row(

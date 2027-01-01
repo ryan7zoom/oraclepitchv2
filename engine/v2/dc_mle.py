@@ -27,8 +27,10 @@ DEFAULT_HALF_LIFE = 730.0
 DEFAULT_RIDGE = 6.0
 DEFAULT_XG_WEIGHT = 0.50
 DEFAULT_TOTAL_SHRINK = 0.70
-DEFAULT_SUP_SCALE = 1.15
+DEFAULT_SUP_SCALE = 1.25
 DEFAULT_MAX_DAYS = 1100
+DEFAULT_RECENTER_DAYS = 180
+DEFAULT_RHO = -0.05
 DEFAULT_RHO_RANGE = (-0.18, 0.12)
 
 
@@ -108,7 +110,8 @@ def fit(matches: list, league: str, as_of: date,
         ridge: float = DEFAULT_RIDGE,
         xg_weight: float = DEFAULT_XG_WEIGHT,
         max_days: float = DEFAULT_MAX_DAYS,
-        fit_rho: bool = True) -> DixonColesFit:
+        fit_rho: bool = True,
+        recenter_days: int = DEFAULT_RECENTER_DAYS) -> DixonColesFit:
     """Fit a time-decayed Dixon-Coles model on finished matches strictly before as_of."""
     rows = []
     for m in matches:
@@ -223,6 +226,16 @@ def fit(matches: list, league: str, as_of: date,
 
     lam_h = np.exp(np.clip(mu + hfa + att[ih] - dfn[ia], -3.0, 2.2))
     lam_a = np.exp(np.clip(mu + att[ia] - dfn[ih], -3.0, 2.2))
-    rho = _fit_rho(lam_h, lam_a, gh, ga, w) if fit_rho else 0.0
+    if recenter_days > 0:
+        rec_mask = np.array([days <= recenter_days for _, days in rows], dtype=bool)
+        if int(rec_mask.sum()) >= 40:
+            rec_act = float(np.mean(gh[rec_mask] + ga[rec_mask]))
+            rec_pred = float(np.mean(lam_h[rec_mask] + lam_a[rec_mask]))
+            if rec_pred > 1e-6:
+                scale = float(np.clip(rec_act / rec_pred, 0.85, 1.20))
+                mu += float(np.log(scale))
+                lam_h = np.exp(np.clip(mu + hfa + att[ih] - dfn[ia], -3.0, 2.2))
+                lam_a = np.exp(np.clip(mu + att[ia] - dfn[ih], -3.0, 2.2))
+    rho = _fit_rho(lam_h, lam_a, gh, ga, w) if fit_rho else DEFAULT_RHO
 
     return DixonColesFit(league, as_of, teams, mu, hfa, att, dfn, rho, n)

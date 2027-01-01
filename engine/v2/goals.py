@@ -121,7 +121,8 @@ class GoalModel:
                  total_shrink: float = 0.70,
                  half_life_days: float = 730.0,
                  ridge: float = 6.0,
-                 sup_scale: float = 1.15):
+                 sup_scale: float = 1.25,
+                 fit_rho: bool = False):
         self.book = book
         self.power = power
         self.as_of = as_of or date.today()
@@ -132,6 +133,7 @@ class GoalModel:
         self.half_life_days = half_life_days
         self.ridge = ridge
         self.sup_scale = sup_scale
+        self.fit_rho = fit_rho
         self._fits: Dict[str, object] = {}
         self._cache: Dict[tuple, GoalPrediction] = {}
 
@@ -145,7 +147,7 @@ class GoalModel:
                 half_life_days=self.half_life_days,
                 ridge=self.ridge,
                 xg_weight=self.xg_weight,
-                fit_rho=True,
+                fit_rho=self.fit_rho,
             )
         return self._fits[league]
 
