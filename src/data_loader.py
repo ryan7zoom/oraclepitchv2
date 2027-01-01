@@ -21,6 +21,37 @@ from typing import Dict, List, Tuple
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import minimize_scalar
+
+
+def power_devig_2way(odds_a: float, odds_b: float) -> float:
+    """Return Power-devigged fair probability for outcome A in a 2-way market.
+
+    Solves (1/odds_a)^k + (1/odds_b)^k = 1 to account for favorite-longshot bias.
+    """
+    q1, q2 = 1.0 / odds_a, 1.0 / odds_b
+    if q1 + q2 <= 1.0001:
+        return q1 / (q1 + q2)
+    res = minimize_scalar(
+        lambda k: (q1 ** k + q2 ** k - 1.0) ** 2,
+        bounds=(0.5, 3.0),
+        method="bounded",
+    )
+    return float(q1 ** float(res.x))
+
+
+def power_devig_3way(odds_h: float, odds_d: float, odds_a: float) -> np.ndarray:
+    """Return Power-devigged fair probabilities [p_H, p_D, p_A] for a 3-way market."""
+    qs = np.array([1.0 / odds_h, 1.0 / odds_d, 1.0 / odds_a], dtype=float)
+    if qs.sum() <= 1.0001:
+        return qs / qs.sum()
+    res = minimize_scalar(
+        lambda k: float((np.sum(qs ** k) - 1.0) ** 2),
+        bounds=(0.5, 3.0),
+        method="bounded",
+    )
+    return qs ** float(res.x)
+
 
 SEASONS: List[str] = [
     "2020-2021",
@@ -135,6 +166,7 @@ def build_totals_market_table(
     raw: pd.DataFrame,
     market_type: str = "OVER_UNDER_25",
     snapshot: str = "1_MIN_PRIOR",
+    devig: str = "power",
 ) -> pd.DataFrame:
     """Build one-row-per-match table for a binary Over/Under goals market.
 
@@ -143,6 +175,7 @@ def build_totals_market_table(
     raw : DataFrame returned by `load_raw_betfair`.
     market_type : One of OVER_UNDER_15, OVER_UNDER_25, OVER_UNDER_35, OVER_UNDER_45.
     snapshot : One of "60_MIN_PRIOR", "30_MIN_PRIOR", "1_MIN_PRIOR".
+    devig : "power" (default, favorite-longshot aware) or "mid" (mid-price proportional).
     """
     col_back = f"BEST_BACK_PRICE_{snapshot}"
     col_lay = f"BEST_LAY_PRICE_{snapshot}"
@@ -190,6 +223,8 @@ def build_totals_market_table(
             p_over_mid = p_over_back
             lay_overround = np.nan
 
+        p_over_mkt = power_devig_2way(ob, ub) if devig == "power" else p_over_mid
+
         home_team, away_team = parse_match_teams_from_path(ov["PATH"])
         if not home_team:
             home_team = clean_team(ov["HOME_TEAM"])
@@ -227,7 +262,8 @@ def build_totals_market_table(
                 "under_lay": ul,
                 "overround_back": s_back - 1.0,
                 "overround_lay": lay_overround,
-                "p_over_mkt": p_over_mid,
+                "p_over_mkt": p_over_mkt,
+                "p_over_mid": p_over_mid,
                 "p_over_back": p_over_back,
                 "vol_snapshot": vol_snap,
                 "vol_total": vol_total,
@@ -243,6 +279,7 @@ def build_totals_market_table(
 def build_all_totals_panel(
     raw: pd.DataFrame,
     snapshot: str = "1_MIN_PRIOR",
+    devig: str = "power",
 ) -> pd.DataFrame:
     """Build combined panel across O/U 1.5, 2.5, 3.5, and 4.5 markets."""
     market_lines = {
@@ -253,7 +290,7 @@ def build_all_totals_panel(
     }
     frames = []
     for mt, line in market_lines.items():
-        df = build_totals_market_table(raw, market_type=mt, snapshot=snapshot)
+        df = build_totals_market_table(raw, market_type=mt, snapshot=snapshot, devig=devig)
         if not df.empty:
             df["line"] = line
             frames.append(df)

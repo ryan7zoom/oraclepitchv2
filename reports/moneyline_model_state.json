@@ -1,0 +1,44 @@
+{
+  "as_of_date": "2026-12-20",
+  "snapshot": "30_MIN_PRIOR",
+  "devig": "power",
+  "elo_blend": 0.2,
+  "k_factor": 12.0,
+  "home_adv": 50.0,
+  "season_regress": 0.35,
+  "draw_mode": "mkt_cal",
+  "commission": 0.05,
+  "ev_threshold": 0.02,
+  "delta": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "elo": {
+    "Adelaide United": 1442.608843555515,
+    "Brisbane Roar": 1479.1559208782046,
+    "Brisbane Roar FC (W": 1498.9494831808775,
+    "Canberra United": 1490.6080270613513,
+    "Central Coast": 1524.627173148744,
+    "Central Coast Mariners": 1505.3684565513925,
+    "Central Coast Mariners (W": 1507.0520287284198,
+    "Melbourne City": 1558.7464389130282,
+    "Melbourne Victory": 1539.5055607893853,
+    "Melbourne Victory (": 1494.2459302330424,
+    "Newcastle Jets": 1481.2793406572,
+    "Perth Glory": 1472.075407818788,
+    "Sydney FC": 1526.3801575765021,
+    "Wellington": 1487.8678183717243,
+    "Wellington Phoenix": 1498.5868503946456,
+    "Western Sydney Wan.": 1495.5785295060728,
+    "Western Sydney Wanderers": 1479.534846362025,
+    "Western Sydney Wanderers (": 1503.2635895027079,
+    "Western United": 1514.7109489576853,
+    "Western sydney": 1499.8546478126882
+  },
+  "league_prior": [
+    0.44891640866873067,
+    0.19814241486068113,
+    0.35294117647058826
+  ]
+}

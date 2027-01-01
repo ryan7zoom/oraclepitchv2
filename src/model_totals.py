@@ -96,17 +96,17 @@ def fit_team_totals_ratings(
     ref_date: pd.Timestamp,
     half_life_days: float = 365.0,
     l2_reg: float = 2.0,
-) -> Tuple[float, Dict[str, float]]:
+    venue_split: bool = False,
+) -> Tuple[float, Dict[str, float], Dict[str, float]]:
     """Fit time-decayed team total-goals propensity ratings via Poisson MLE.
 
     Uses only matches with valid `total_goals` strictly prior to `ref_date`.
-    Note: Because Betfair's `HOME_SCORE` drops ~25 high-scoring games while
-    `TOTAL_GOALS` is retained on nearly all of them, fitting on `TOTAL_GOALS`
-    avoids the score-parser survivorship bias!
+    When `venue_split=True`, estimates separate home and away propensity vectors:
+        log(lambda) = mu + r_home[home_team] + r_away[away_team]
     """
     sub = hist_df.dropna(subset=["total_goals"]).copy()
     if len(sub) < 40:
-        return 2.95, {}
+        return float(np.log(2.95)), {}, {}
 
     teams = sorted(set(sub["home_team"].dropna()) | set(sub["away_team"].dropna()))
     team_to_idx = {t: i for i, t in enumerate(teams)}
@@ -118,24 +118,62 @@ def fit_team_totals_ratings(
 
     days_ago = np.maximum((ref_date - sub["event_date"]).dt.total_seconds().values / 86400.0, 0.0)
     w = np.power(0.5, days_ago / half_life_days)
+    if float(np.sum(w)) <= 0.0:
+        return float(np.log(2.95)), {}, {}
 
-    # Parameter vector: [mu, r_0, ..., r_{T-1}] where log(lambda) = mu + r_home + r_away
-    def loss(params: np.ndarray) -> float:
+    if not venue_split:
+        def val_and_grad(params: np.ndarray):
+            mu = params[0]
+            r = params[1:]
+            log_lam = np.clip(mu + r[h_idx] + r[a_idx], -2.0, 3.0)
+            lam = np.exp(log_lam)
+            diff = w * (lam - y)
+            nll = float(np.sum(w * (lam - y * log_lam)) + 0.5 * l2_reg * np.sum(r ** 2))
+            g = np.zeros_like(params)
+            g[0] = np.sum(diff)
+            np.add.at(g[1:], h_idx, diff)
+            np.add.at(g[1:], a_idx, diff)
+            g[1:] += l2_reg * r
+            return nll, g
+
+        x0 = np.zeros(1 + n_teams)
+        x0[0] = np.log(max(np.average(y, weights=w), 0.5))
+        res = minimize(val_and_grad, x0=x0, jac=True, method="L-BFGS-B")
+        mu_hat = float(res.x[0])
+        r_hat = res.x[1:] - np.mean(res.x[1:])
+        ratings = {t: float(r_hat[i]) for t, i in team_to_idx.items()}
+        return mu_hat, ratings, ratings
+
+    def val_and_grad_venue(params: np.ndarray):
         mu = params[0]
-        r = params[1:]
-        log_lam = np.clip(mu + r[h_idx] + r[a_idx], -2.0, 3.0)
+        rh = params[1 : 1 + n_teams]
+        ra = params[1 + n_teams :]
+        log_lam = np.clip(mu + rh[h_idx] + ra[a_idx], -2.0, 3.0)
         lam = np.exp(log_lam)
-        nll = np.sum(w * (lam - y * log_lam))
-        reg = 0.5 * l2_reg * np.sum(r ** 2)
-        return float(nll + reg)
+        diff = w * (lam - y)
+        nll = float(
+            np.sum(w * (lam - y * log_lam))
+            + 0.5 * l2_reg * (np.sum(rh ** 2) + np.sum(ra ** 2))
+        )
+        g = np.zeros_like(params)
+        g[0] = np.sum(diff)
+        np.add.at(g[1 : 1 + n_teams], h_idx, diff)
+        np.add.at(g[1 + n_teams :], a_idx, diff)
+        g[1 : 1 + n_teams] += l2_reg * rh
+        g[1 + n_teams :] += l2_reg * ra
+        return nll, g
 
-    x0 = np.zeros(1 + n_teams)
+    x0 = np.zeros(1 + 2 * n_teams)
     x0[0] = np.log(max(np.average(y, weights=w), 0.5))
-    res = minimize(loss, x0=x0, method="BFGS")
+    res = minimize(val_and_grad_venue, x0=x0, jac=True, method="L-BFGS-B")
     mu_hat = float(res.x[0])
-    r_hat = res.x[1:] - np.mean(res.x[1:])
-    ratings = {t: float(r_hat[i]) for t, i in team_to_idx.items()}
-    return mu_hat, ratings
+    rh_hat = res.x[1 : 1 + n_teams] - np.mean(res.x[1 : 1 + n_teams])
+    ra_hat = res.x[1 + n_teams :] - np.mean(res.x[1 + n_teams :])
+    return (
+        mu_hat,
+        {t: float(rh_hat[i]) for t, i in team_to_idx.items()},
+        {t: float(ra_hat[i]) for t, i in team_to_idx.items()},
+    )
 
 
 def build_event_lambda_table(panel: pd.DataFrame) -> pd.DataFrame:
@@ -171,7 +209,8 @@ def run_walk_forward_backtest(
     commission: float = 0.05,
     prior_std: float = 0.15,
     half_life_days: float = 540.0,
-    team_blend: float = 0.0,
+    team_blend: float = 0.35,
+    venue_split: bool = True,
     refit_every: int = 10,
 ) -> Tuple[pd.DataFrame, Dict]:
     """Run strictly chronological expanding-window walk-forward backtest."""
@@ -189,8 +228,9 @@ def run_walk_forward_backtest(
 
     preds_rows = []
     cached_delta = 0.0
-    cached_mu = np.log(2.85)
-    cached_ratings: Dict[str, float] = {}
+    cached_mu = float(np.log(2.85))
+    cached_r_home: Dict[str, float] = {}
+    cached_r_away: Dict[str, float] = {}
     last_fit_i = -999
 
     for i in range(min_train_events, len(events)):
@@ -215,8 +255,11 @@ def run_walk_forward_backtest(
                 )
             if team_blend > 0.0:
                 hist_ev = events[events["event_date"] < cur_date]
-                cached_mu, cached_ratings = fit_team_totals_ratings(
-                    hist_ev, ref_date=cur_date, half_life_days=365.0
+                cached_mu, cached_r_home, cached_r_away = fit_team_totals_ratings(
+                    hist_ev,
+                    ref_date=cur_date,
+                    half_life_days=365.0,
+                    venue_split=venue_split,
                 )
             last_fit_i = i
 
@@ -224,9 +267,9 @@ def run_walk_forward_backtest(
         lam_mkt = float(ev_row["lam_mkt"])
         lam_cal = lam_mkt * np.exp(cached_delta)
 
-        if team_blend > 0.0 and cached_ratings:
-            r_h = cached_ratings.get(ev_row["home_team"], 0.0)
-            r_a = cached_ratings.get(ev_row["away_team"], 0.0)
+        if team_blend > 0.0 and cached_r_home:
+            r_h = cached_r_home.get(ev_row["home_team"], 0.0)
+            r_a = cached_r_away.get(ev_row["away_team"], 0.0)
             lam_team = float(np.exp(np.clip(cached_mu + r_h + r_a, 0.3, 2.0)))
             lam_final = (1.0 - team_blend) * lam_cal + team_blend * lam_team
         else:
@@ -371,19 +414,22 @@ def summarize_results(res_df: pd.DataFrame) -> Dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="A-League Women Total Goals Model v1")
-    parser.add_argument("--snapshot", default="1_MIN_PRIOR", choices=["60_MIN_PRIOR", "30_MIN_PRIOR", "1_MIN_PRIOR"])
+    parser = argparse.ArgumentParser(description="A-League Women Total Goals Model v3")
+    parser.add_argument("--snapshot", default="30_MIN_PRIOR", choices=["60_MIN_PRIOR", "30_MIN_PRIOR", "1_MIN_PRIOR"])
+    parser.add_argument("--devig", default="power", choices=["power", "mid"])
     parser.add_argument("--commission", type=float, default=0.05)
     parser.add_argument("--ev-threshold", type=float, default=0.02)
     parser.add_argument("--min-train", type=int, default=100)
-    parser.add_argument("--team-blend", type=float, default=0.0)
+    parser.add_argument("--team-blend", type=float, default=0.35)
+    parser.add_argument("--no-venue-split", action="store_true", help="Use symmetric team totals ratings instead of venue-split")
     args = parser.parse_args()
+    venue_split = not args.no_venue_split
 
     raw = load_raw_betfair("data/raw")
-    panel = build_all_totals_panel(raw, snapshot=args.snapshot)
+    panel = build_all_totals_panel(raw, snapshot=args.snapshot, devig=args.devig)
 
-    print(f"Loaded {len(panel):,} market rows across {panel['event_id'].nunique()} matches ({args.snapshot}).")
-    print(f"Commission: {args.commission*100:.1f}% | EV threshold: {args.ev_threshold*100:.1f}% | Team blend: {args.team_blend:.2f}\n")
+    print(f"Loaded {len(panel):,} market rows across {panel['event_id'].nunique()} matches ({args.snapshot}, devig={args.devig}).")
+    print(f"Commission: {args.commission*100:.1f}% | EV threshold: {args.ev_threshold*100:.1f}% | Team blend: {args.team_blend:.2f} | Venue-split: {venue_split}\n")
 
     # Save clean processed panel for reproducibility
     Path("data/processed").mkdir(parents=True, exist_ok=True)
@@ -396,7 +442,44 @@ def main() -> None:
         ev_threshold=args.ev_threshold,
         commission=args.commission,
         team_blend=args.team_blend,
+        venue_split=venue_split,
     )
+
+    # Fit latest state on all settled data for upcoming-match predictions
+    events = build_event_lambda_table(panel)
+    latest_date = pd.Timestamp(events["event_date"].max()) + pd.Timedelta(days=1)
+    work_state = panel.copy()
+    work_state["lam_mkt"] = work_state["event_id"].map(events.set_index("event_id")["lam_mkt"])
+    da_all = np.maximum((latest_date - work_state["event_date"]).dt.total_seconds().values / 86400.0, 0.0)
+    w_all = np.power(0.5, da_all / 540.0)
+    latest_delta = fit_log_bias_mle(
+        lam_mkt=work_state["lam_mkt"].values,
+        lines=work_state["line"].values,
+        y_over=work_state["y_over"].values,
+        prior_std=0.15,
+        weights=w_all,
+    )
+    latest_mu, latest_rh, latest_ra = fit_team_totals_ratings(
+        events,
+        ref_date=latest_date,
+        half_life_days=365.0,
+        venue_split=venue_split,
+    )
+    state = {
+        "as_of_date": events["event_date"].max().strftime("%Y-%m-%d"),
+        "snapshot": args.snapshot,
+        "devig": args.devig,
+        "venue_split": venue_split,
+        "team_blend": args.team_blend,
+        "commission": args.commission,
+        "ev_threshold": args.ev_threshold,
+        "delta_hat": latest_delta,
+        "mu": latest_mu,
+        "r_home": latest_rh,
+        "r_away": latest_ra,
+    }
+    with open("reports/totals_model_state.json", "w", encoding="utf-8") as fh:
+        json.dump(state, fh, indent=2)
 
     print("=== WALK-FORWARD OUT-OF-SAMPLE SCORING ACCURACY ===")
     print(f"  Evaluated (match x line) obs: {summary['total_eval_rows']}")

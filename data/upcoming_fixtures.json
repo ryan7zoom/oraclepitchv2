@@ -1,0 +1,16 @@
+[
+  {"date": "2027-01-01", "time_aedt": "17:00 AEDT", "round": "MW10", "home_team": "Newcastle Jets", "away_team": "Wellington Phoenix"},
+  {"date": "2027-01-02", "time_aedt": "16:50 AEDT", "round": "MW10", "home_team": "Sydney FC", "away_team": "Brisbane Roar"},
+  {"date": "2027-01-06", "time_aedt": "19:00 AEDT", "round": "MW11", "home_team": "Melbourne City", "away_team": "Western Sydney Wanderers"},
+  {"date": "2027-01-10", "time_aedt": "17:00 AEDT", "round": "MW11", "home_team": "Newcastle Jets", "away_team": "Melbourne City"},
+  {"date": "2027-01-10", "time_aedt": "20:00 AEDT", "round": "MW11", "home_team": "Perth Glory", "away_team": "Sydney FC"},
+  {"date": "2027-01-15", "time_aedt": "16:50 AEDT", "round": "MW12", "home_team": "Melbourne Victory", "away_team": "Central Coast Mariners"},
+  {"date": "2027-01-16", "time_aedt": "15:05 AEDT", "round": "MW12", "home_team": "Wellington Phoenix", "away_team": "Perth Glory"},
+  {"date": "2027-01-16", "time_aedt": "16:50 AEDT", "round": "MW12", "home_team": "Sydney FC", "away_team": "Newcastle Jets"},
+  {"date": "2027-01-16", "time_aedt": "19:45 AEDT", "round": "MW12", "home_team": "Melbourne City", "away_team": "Canberra United"},
+  {"date": "2027-01-17", "time_aedt": "17:00 AEDT", "round": "MW12", "home_team": "Brisbane Roar", "away_team": "Adelaide United"},
+  {"date": "2027-01-23", "time_aedt": "18:00 AEDT", "round": "MW13", "home_team": "Sydney FC", "away_team": "Melbourne Victory"},
+  {"date": "2027-01-23", "time_aedt": "20:00 AEDT", "round": "MW13", "home_team": "Perth Glory", "away_team": "Adelaide United"},
+  {"date": "2027-01-24", "time_aedt": "17:00 AEDT", "round": "MW13", "home_team": "Melbourne City", "away_team": "Wellington Phoenix"},
+  {"date": "2027-01-24", "time_aedt": "17:00 AEDT", "round": "MW13", "home_team": "Newcastle Jets", "away_team": "Brisbane Roar"}
+]

@@ -1,825 +1,812 @@
-"""Build the static Material UI GitHub Pages dashboard at docs/index.html.
+"""Build a clean, picks-first HTML dashboard (docs/index.html) for A-League Women.
 
-Reads the latest walk-forward outputs from reports/ and embeds the computed
-metrics, equity curves, season breakdowns, and recent bet log directly into a
-self-contained HTML page with rounded Material Design 3 cards and Chart.js.
+Focuses strictly on actionable predictions — NO ROI/PnL backtest charts, NO model-explainer prose:
+- Top 3 Spotlight picks (Best Combo Score, Highest Edge EV%, Highest Win Probability)
+- Next Games board with projected goals, 1X2 probabilities, and inline live Betfair odds checker
+- Custom Match Edge Calculator (any teams + live odds -> instant ranked +EV picks)
+- All Positive-Edge Picks ranked best to worst (sortable & filterable by market, min edge, team)
 """
 
 from __future__ import annotations
 
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Dict, List
 
 import numpy as np
 import pandas as pd
 
 
-def compute_sleeve_stats(df: pd.DataFrame, pnl_col: str = "pnl", won_col: str = "won", odds_col: str = "odds") -> dict:
-    if df.empty:
-        return {
-            "n": 0, "win_rate": 0.0, "pnl": 0.0, "roi": 0.0, "t_stat": 0.0,
-            "max_dd": 0.0, "avg_odds": 0.0, "seasons": [], "equity": [],
-        }
-    d = df.sort_values("event_date").reset_index(drop=True)
-    pnl = d[pnl_col].astype(float).values
-    cum = np.cumsum(pnl)
-    peak = np.maximum.accumulate(np.insert(cum, 0, 0.0))[1:]
-    max_dd = float(np.max(peak - cum))
-    se = float(np.std(pnl, ddof=1) / np.sqrt(len(pnl))) if len(pnl) > 1 else 0.0
-    t_stat = float(np.mean(pnl) / se) if se > 0 else 0.0
-
-    # Downsample equity curve slightly only if huge (keeps HTML snappy)
-    dates = pd.to_datetime(d["event_date"]).dt.strftime("%Y-%m-%d").tolist()
-    eq = [{"x": dates[i], "y": round(float(cum[i]), 2)} for i in range(len(cum))]
-
-    seasons = []
-    for season, g in d.groupby("season"):
-        sp = g[pnl_col].astype(float).values
-        seasons.append({
-            "season": str(season),
-            "bets": int(len(sp)),
-            "wins": int(g[won_col].fillna(0).sum()),
-            "pnl": round(float(sp.sum()), 2),
-            "roi": round(float(sp.mean() * 100.0), 2),
-        })
-
-    return {
-        "n": int(len(d)),
-        "win_rate": round(float(d[won_col].fillna(0).mean() * 100.0), 1),
-        "pnl": round(float(pnl.sum()), 2),
-        "roi": round(float(pnl.mean() * 100.0), 2),
-        "t_stat": round(t_stat, 2),
-        "max_dd": round(max_dd, 2),
-        "avg_odds": round(float(d[odds_col].astype(float).mean()), 3),
-        "seasons": seasons,
-        "equity": eq,
-    }
+def poisson_p_over(lam: float, line: float) -> float:
+    k = int(math.floor(line))
+    l = max(min(float(lam), 20.0), 1e-4)
+    cdf = 0.0
+    term = math.exp(-l)
+    for j in range(k + 1):
+        if j > 0:
+            term *= l / j
+        cdf += term
+    return float(max(0.0, min(1.0, 1.0 - cdf)))
 
 
-def build_payload() -> dict:
-    tot = pd.read_csv("reports/walk_forward_predictions.csv")
-    ml = pd.read_csv("reports/moneyline_predictions.csv")
-    with open("reports/walk_forward_summary.json", encoding="utf-8") as fh:
-        tot_sum = json.load(fh)
-    with open("reports/moneyline_summary.json", encoding="utf-8") as fh:
-        ml_sum = json.load(fh)
+def combo_score(ev_pct: float, prob_pct: float) -> float:
+    """Balanced pick ranking score combining Edge (EV%) and Win Probability (%).
 
-    t_bets = tot[tot["bet_side"] != "PASS"].copy()
-    t_bets["odds"] = t_bets["bet_odds"]
-    t_bets["sleeve"] = t_bets["line"].map(lambda x: f"O/U {x:.1f}")
-    t_bets["action"] = t_bets["bet_side"] + " " + t_bets["line"].map(lambda x: f"{x:.1f}")
-    t_bets["ev_pct"] = t_bets["bet_ev"] * 100.0
-
-    m_bets = ml[ml["action"] != "PASS"].copy()
-    m_bets["sleeve"] = "Moneyline 1X2"
-    m_bets["ev_pct"] = m_bets["ev"] * 100.0
-
-    t15 = t_bets[t_bets["line"] == 1.5]
-    t25 = t_bets[t_bets["line"] == 2.5]
-
-    cols = ["event_date", "season", "home_team", "away_team", "sleeve", "action", "odds", "ev_pct", "won", "pnl"]
-    flagship = pd.concat([t15[cols], t25[cols], m_bets[cols]], ignore_index=True).sort_values("event_date")
-
-    # Correlation between match-level Totals PnL and Moneyline PnL
-    t_ev = tot.groupby("event_id")["pnl"].sum()
-    m_ev = ml.groupby("event_id")["pnl"].sum()
-    both = pd.concat([t_ev.rename("totals"), m_ev.rename("moneyline")], axis=1).fillna(0.0)
-    corr = float(both["totals"].corr(both["moneyline"]))
-
-    recent_df = flagship.sort_values("event_date", ascending=False).head(50)
-    recent_bets = []
-    for _, r in recent_df.iterrows():
-        recent_bets.append({
-            "date": str(pd.to_datetime(r["event_date"]).strftime("%Y-%m-%d")),
-            "season": str(r["season"]),
-            "match": f"{r['home_team']} vs {r['away_team']}",
-            "sleeve": str(r["sleeve"]),
-            "action": str(r["action"]),
-            "odds": round(float(r["odds"]), 2),
-            "ev": round(float(r["ev_pct"]), 1),
-            "won": int(r["won"]) if pd.notna(r["won"]) else 0,
-            "pnl": round(float(r["pnl"]), 2),
-        })
-
-    # Per-line calibration table
-    cal_rows = []
-    for k, v in tot_sum["per_line"].items():
-        cal_rows.append({
-            "name": k.replace("_", " "),
-            "n": v["n_matches"],
-            "d_ll": round(v["ll_mod"] - v["ll_mkt"], 5),
-            "d_brier": round(v["brier_mod"] - v["brier_mkt"], 5),
-            "bets": v["n_bets"],
-            "pnl": round(v["pnl_units"], 2),
-            "roi": round(v["roi_pct"], 2),
-            "t_stat": round(v["t_stat"], 2) if v.get("t_stat") is not None else 0.0,
-        })
-    cal_rows.append({
-        "name": "Moneyline 1X2",
-        "n": ml_sum["n_eval"],
-        "d_ll": round(ml_sum["ll_mod"] - ml_sum["ll_mkt"], 5),
-        "d_brier": round(ml_sum["br_mod"] - ml_sum["br_mkt"], 5),
-        "bets": ml_sum["bets_n"],
-        "pnl": round(ml_sum["pnl_units"], 2),
-        "roi": round(ml_sum["roi_pct"], 2),
-        "t_stat": round(ml_sum["t_stat"], 2),
-    })
-
-    sleeves = {
-        "flagship": {
-            "label": "Flagship Portfolio",
-            "subtitle": "O/U 1.5 + O/U 2.5 + Moneyline 1X2 (flat 1u)",
-            **compute_sleeve_stats(flagship),
-        },
-        "ou15": {
-            "label": "O/U 1.5 Goals",
-            "subtitle": "Totals v2 · Poisson + 35% team ratings",
-            **compute_sleeve_stats(t15),
-        },
-        "ou25": {
-            "label": "O/U 2.5 Goals",
-            "subtitle": "Totals v2 · Tightest vig (1.55% avg)",
-            **compute_sleeve_stats(t25),
-        },
-        "moneyline": {
-            "label": "Moneyline 1X2",
-            "subtitle": "Elo-blended (20%) + log-odds bias calibration",
-            **compute_sleeve_stats(m_bets),
-        },
-        "all_totals": {
-            "label": "All Totals (1.5–4.5)",
-            "subtitle": "Full goal-line curve (correlated within match)",
-            **compute_sleeve_stats(t_bets),
-        },
-    }
-
-    return {
-        "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "snapshot": "T-30 min prior",
-        "commission": "5.0%",
-        "ev_threshold": "2.0%",
-        "correlation": round(corr, 3),
-        "totals_delta_latest": round(float(tot_sum["final_delta_hat"]), 4),
-        "totals_intensity_pct": round(float((np.exp(tot_sum["final_delta_hat"]) - 1.0) * 100.0), 1),
-        "ml_delta_h": round(float(ml_sum["final_delta_h"]), 4),
-        "ml_delta_d": round(float(ml_sum["final_delta_d"]), 4),
-        "sleeves": sleeves,
-        "calibration": cal_rows,
-        "recent_bets": recent_bets,
-    }
+    Uses EV * sqrt(P) so high-probability +EV picks beat thin longshots while
+    still rewarding genuinely large edges.
+    """
+    return float(round(max(ev_pct, 0.0) * math.sqrt(max(prob_pct, 0.0) / 100.0), 2))
 
 
-HTML_TEMPLATE = r"""<!DOCTYPE html>
+def build_upcoming_predictions(
+    fixtures: List[Dict],
+    totals_state: Dict,
+    ml_state: Dict,
+) -> List[Dict]:
+    mu = float(totals_state["mu"])
+    rh_map = totals_state.get("r_home", {})
+    ra_map = totals_state.get("r_away", {})
+    delta_tot = float(totals_state["delta_hat"])
+    team_blend = float(totals_state["team_blend"])
+
+    elo_map = ml_state.get("elo", {})
+    home_adv = float(ml_state.get("home_adv", 50.0))
+    prior = ml_state.get("league_prior", [0.43, 0.21, 0.36])
+
+    out = []
+    for fx in fixtures:
+        ht = fx["home_team"]
+        at = fx["away_team"]
+        rh = float(rh_map.get(ht, 0.0))
+        ra = float(ra_map.get(at, 0.0))
+        lam_team = float(np.exp(np.clip(mu + rh + ra, 0.3, 2.0)))
+        # Before live market odds are entered, blend team intensity with league baseline adjusted by market bias
+        lam_base = float(np.exp(mu + delta_tot))
+        lam_proj = (1.0 - team_blend) * lam_base + team_blend * lam_team
+
+        lines = {}
+        for ln in (1.5, 2.5, 3.5, 4.5):
+            po = poisson_p_over(lam_proj, ln)
+            lines[str(ln)] = {"p_over": round(po * 100.0, 1), "p_under": round((1.0 - po) * 100.0, 1)}
+
+        # Elo 1X2 baseline before live odds are entered
+        eh = float(elo_map.get(ht, 1500.0))
+        ea = float(elo_map.get(at, 1500.0))
+        diff = (eh + home_adv) - ea
+        p_win = 1.0 / (1.0 + 10.0 ** (-diff / 400.0))
+        p_d = float(np.clip(prior[1], 0.14, 0.28))
+        p_h = (1.0 - p_d) * p_win
+        p_a = (1.0 - p_d) * (1.0 - p_win)
+
+        # Best baseline directional lean (highest-confidence pre-odds lean)
+        leans = [
+            {"market": "O/U 1.5", "pick": "OVER 1.5", "prob": lines["1.5"]["p_over"]},
+            {"market": "O/U 1.5", "pick": "UNDER 1.5", "prob": lines["1.5"]["p_under"]},
+            {"market": "O/U 2.5", "pick": "OVER 2.5", "prob": lines["2.5"]["p_over"]},
+            {"market": "O/U 2.5", "pick": "UNDER 2.5", "prob": lines["2.5"]["p_under"]},
+            {"market": "O/U 3.5", "pick": "UNDER 3.5", "prob": lines["3.5"]["p_under"]},
+            {"market": "O/U 4.5", "pick": "UNDER 4.5", "prob": lines["4.5"]["p_under"]},
+            {"market": "1X2", "pick": f"HOME ({ht})", "prob": round(p_h * 100.0, 1)},
+            {"market": "1X2", "pick": f"AWAY ({at})", "prob": round(p_a * 100.0, 1)},
+        ]
+        # Primary fair-odds suggestion for the user to look for on Betfair (break-even + 2% edge @ 5% comm)
+        comm = float(totals_state.get("commission", 0.05))
+        def min_odds(prob_pct: float, target_ev: float = 0.02) -> float:
+            p = max(prob_pct / 100.0, 1e-4)
+            return round(1.0 + (target_ev + 1.0 - p) / (p * (1.0 - comm)), 2)
+
+        for ln_item in leans:
+            ln_item["min_odds"] = min_odds(ln_item["prob"], 0.02)
+
+        out.append(
+            {
+                "date": fx["date"],
+                "time": fx.get("time_aedt", ""),
+                "round": fx.get("round", ""),
+                "home_team": ht,
+                "away_team": at,
+                "lam_proj": round(lam_proj, 2),
+                "elo_diff": round(diff, 0),
+                "lines": lines,
+                "p_1x2": {
+                    "H": round(p_h * 100.0, 1),
+                    "D": round(p_d * 100.0, 1),
+                    "A": round(p_a * 100.0, 1),
+                },
+                "min_odds_1x2": {
+                    "H": min_odds(p_h * 100.0, 0.02),
+                    "D": min_odds(p_d * 100.0, 0.02),
+                    "A": min_odds(p_a * 100.0, 0.02),
+                },
+                "top_lean": max(
+                    [l for l in leans if l["market"] in ("O/U 1.5", "O/U 2.5", "1X2")],
+                    key=lambda x: x["prob"],
+                ),
+            }
+        )
+    return out
+
+
+def build_recent_edge_picks(
+    totals_df: pd.DataFrame,
+    ml_df: pd.DataFrame,
+    max_days_back: int = 120,
+) -> List[Dict]:
+    """Collect all recent positive-edge picks across Totals and 1X2 (no ROI/PnL fields!)."""
+    picks: List[Dict] = []
+
+    if not totals_df.empty:
+        td = totals_df.copy()
+        td["event_date"] = pd.to_datetime(td["event_date"])
+        cutoff = td["event_date"].max() - pd.Timedelta(days=max_days_back)
+        tb = td[(td["bet_side"] != "PASS") & (td["event_date"] >= cutoff)].copy()
+        for _, r in tb.iterrows():
+            side = str(r["bet_side"])
+            ln = float(r["line"])
+            p_mod = float(r["p_mod"]) if side == "OVER" else (1.0 - float(r["p_mod"]))
+            prob_pct = round(p_mod * 100.0, 1)
+            ev_pct = round(float(r["bet_ev"]) * 100.0, 1)
+            odds = round(float(r["bet_odds"]), 2)
+            picks.append(
+                {
+                    "date": r["event_date"].strftime("%Y-%m-%d"),
+                    "match": f"{r['home_team']} vs {r['away_team']}",
+                    "home_team": str(r["home_team"]),
+                    "away_team": str(r["away_team"]),
+                    "market": f"O/U {ln:.1f}",
+                    "pick": f"{side} {ln:.1f}",
+                    "odds": odds,
+                    "prob_pct": prob_pct,
+                    "edge_pct": ev_pct,
+                    "combo": combo_score(ev_pct, prob_pct),
+                    "source": "Recent",
+                }
+            )
+
+    if not ml_df.empty:
+        md = ml_df.copy()
+        md["event_date"] = pd.to_datetime(md["event_date"])
+        cutoff = md["event_date"].max() - pd.Timedelta(days=max_days_back)
+        mb = md[(md["action"] != "PASS") & (md["event_date"] >= cutoff)].copy()
+        for _, r in mb.iterrows():
+            act = str(r["action"])  # e.g. BACK_H, LAY_D
+            kind, side = act.split("_", 1)
+            col_p = {"H": "p_h_mod", "D": "p_d_mod", "A": "p_a_mod"}[side]
+            p_base = float(r[col_p])
+            prob_pct = round((p_base if kind == "BACK" else (1.0 - p_base)) * 100.0, 1)
+            ev_pct = round(float(r["ev"]) * 100.0, 1)
+            odds = round(float(r["odds"]), 2)
+            label_side = {"H": r["home_team"], "D": "Draw", "A": r["away_team"]}[side]
+            picks.append(
+                {
+                    "date": r["event_date"].strftime("%Y-%m-%d"),
+                    "match": f"{r['home_team']} vs {r['away_team']}",
+                    "home_team": str(r["home_team"]),
+                    "away_team": str(r["away_team"]),
+                    "market": "1X2",
+                    "pick": f"{kind} {label_side}",
+                    "odds": odds,
+                    "prob_pct": prob_pct,
+                    "edge_pct": ev_pct,
+                    "combo": combo_score(ev_pct, prob_pct),
+                    "source": "Recent",
+                }
+            )
+
+    picks.sort(key=lambda x: (x["combo"], x["edge_pct"]), reverse=True)
+    return picks
+
+
+HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A-League Women Quantitative Betting Model</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <style>
-    :root {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
-      --surface-variant: #eef2f9;
-      --text: #151b26;
-      --text-muted: #5a6578;
-      --primary: #1a73e8;
-      --primary-soft: #e8f0fe;
-      --positive: #0d904f;
-      --positive-soft: #e6f4ea;
-      --negative: #d93025;
-      --negative-soft: #fce8e6;
-      --border: #e3e8f0;
-      --radius: 20px;
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A-League Women — Picks &amp; Edge Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b1020;
+    --surface: #121a30;
+    --surface-2: #192340;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --green-bg: rgba(34, 197, 94, 0.14);
+    --amber: #f59e0b;
+    --amber-bg: rgba(245, 158, 11, 0.14);
+    --violet: #a78bfa;
+    --violet-bg: rgba(167, 139, 250, 0.15);
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at top right, #172554 0%, var(--bg) 48%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 64px;
+  }
+  .container { max-width: 1220px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+    gap: 12px; margin-bottom: 22px;
+  }
+  h1 { margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; color: var(--muted);
+  }
+  .section-title {
+    font-size: 1.05rem; font-weight: 700; margin: 28px 0 12px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  .spotlight-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px;
+  }
+  .card {
+    background: rgba(18, 26, 48, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.35);
+  }
+  .spot-label {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    display: inline-block; padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+  }
+  .spot-combo { background: var(--violet-bg); color: var(--violet); }
+  .spot-edge { background: var(--green-bg); color: var(--green); }
+  .spot-prob { background: var(--amber-bg); color: var(--amber); }
+  .spot-pick { font-size: 1.25rem; font-weight: 800; margin: 2px 0 4px; }
+  .spot-match { color: var(--muted); font-size: 0.86rem; margin-bottom: 12px; }
+  .spot-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .metric-box { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+  .metric-k { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .metric-v { font-size: 0.98rem; font-weight: 700; margin-top: 2px; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .pill:hover { color: var(--text); border-color: var(--accent); }
+  .pill.active { background: var(--accent); color: #0b1020; border-color: var(--accent); }
+  input[type="text"], input[type="number"], select {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    padding: 7px 11px; border-radius: 10px; font-size: 0.84rem; font-family: inherit;
+  }
+  input[type="number"] { width: 84px; }
+  button.btn {
+    background: var(--accent); color: #0b1020; border: none; padding: 8px 14px;
+    border-radius: 10px; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+  }
+  button.btn:hover { filter: brightness(1.08); }
+  button.btn-ghost {
+    background: transparent; color: var(--muted); border: 1px solid var(--border);
+    padding: 5px 10px; border-radius: 8px; font-size: 0.76rem; cursor: pointer;
+  }
 
-    .app-bar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .app-bar-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 16px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
-    }
-    .brand h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
-    .brand p { font-size: 12.5px; color: var(--text-muted); }
+  .calc-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; align-items: end;
+  }
+  .field label { display: block; font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+  .field select, .field input { width: 100%; }
+  .calc-results { margin-top: 14px; display: none; }
 
-    .meta-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-    .chip {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface-variant);
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-    }
-    .chip.live {
-      background: var(--positive-soft);
-      color: var(--positive);
-      border-color: #ceead6;
-    }
-
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 28px 24px 64px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .pill {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      box-shadow: var(--shadow-sm);
-    }
-    .pill:hover {
-      background: var(--surface-variant);
-      color: var(--text);
-    }
-    .pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 14px rgba(26, 115, 232, 0.28);
-    }
-
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid rgba(227, 232, 240, 0.8);
-      transition: box-shadow 0.2s ease, transform 0.2s ease;
-    }
-    .card:hover {
-      box-shadow: var(--shadow-md);
-    }
-    .kpi-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 10px;
-    }
-    .kpi-value {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      margin-bottom: 6px;
-    }
-    .kpi-value.pos { color: var(--positive); }
-    .kpi-value.neg { color: var(--negative); }
-    .kpi-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .charts-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 20px;
-    }
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .card-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
-    .card-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
-    .chart-wrap { position: relative; height: 300px; width: 100%; }
-
-    .insights-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 20px;
-    }
-
-    .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      font-variant-numeric: tabular-nums;
-    }
-    th {
-      text-align: left;
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      padding: 12px 12px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    td {
-      padding: 13px 12px;
-      border-bottom: 1px solid #f0f3f8;
-      white-space: nowrap;
-    }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: #fafcff; }
-    .num { text-align: right; }
-    .pos-text { color: var(--positive); font-weight: 700; }
-    .neg-text { color: var(--negative); font-weight: 700; }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-    .badge.win { background: var(--positive-soft); color: var(--positive); }
-    .badge.loss { background: var(--negative-soft); color: var(--negative); }
-    .badge.blue { background: var(--primary-soft); color: var(--primary); }
-
-    .insight-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .insight-item {
-      background: var(--surface-variant);
-      border-radius: 16px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-    .insight-item strong { display: block; font-size: 13.5px; }
-    .insight-item span { font-size: 12px; color: var(--text-muted); }
-    .insight-stat {
-      font-size: 16px;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--primary);
-    }
-
-    .search-input {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 14px;
-      font-family: inherit;
-      font-size: 13px;
-      background: var(--bg);
-      color: var(--text);
-      min-width: 220px;
-      outline: none;
-    }
-    .search-input:focus {
-      border-color: var(--primary);
-      background: #fff;
-    }
-
-    footer {
-      text-align: center;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      padding-top: 8px;
-    }
-
-    @media (max-width: 980px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .charts-grid, .insights-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 560px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .container { padding: 18px 14px 48px; }
-      .card { padding: 18px; }
-      .kpi-value { font-size: 26px; }
-    }
-  </style>
+  .fixtures-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 12px;
+  }
+  .fx-head { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 6px; }
+  .fx-teams { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+  .fx-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .fx-pill {
+    background: var(--surface-2); border-radius: 8px; padding: 6px; text-align: center;
+    font-size: 0.74rem;
+  }
+  .fx-pill b { display: block; font-size: 0.86rem; margin-top: 2px; }
+  .fx-lean {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.28);
+    border-radius: 10px; padding: 8px 10px; font-size: 0.8rem;
+  }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th {
+    text-align: left; color: var(--muted); font-weight: 600; font-size: 0.72rem;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 10px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
+  }
+  td { padding: 10px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.08); white-space: nowrap; }
+  tr:hover td { background: rgba(255, 255, 255, 0.025); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .rank { font-weight: 800; color: var(--muted); }
+  .rank-top { color: var(--accent); }
+  .tag {
+    display: inline-block; padding: 3px 8px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700;
+  }
+  .tag-green { background: var(--green-bg); color: var(--green); }
+  .tag-blue { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+  .tag-violet { background: var(--violet-bg); color: var(--violet); }
+  .tag-amber { background: var(--amber-bg); color: var(--amber); }
+  .tag-red { background: rgba(248, 113, 113, 0.14); color: var(--red); }
+  .empty { text-align: center; color: var(--muted); padding: 26px; }
+</style>
 </head>
 <body>
-  <header class="app-bar">
-    <div class="app-bar-inner">
-      <div class="brand">
-        <div class="brand-icon">AW</div>
-        <div>
-          <h1>A-League Women Betting Model</h1>
-          <p>Walk-forward Betfair Exchange edge tracker · Totals v2 &amp; Moneyline Elo</p>
-        </div>
-      </div>
-      <div class="meta-chips" id="metaChips"></div>
+<div class="container">
+  <header>
+    <div>
+      <h1>A-League Women — Picks &amp; Edge Board</h1>
+      <div class="subtitle">Ranked predictions &amp; live +EV edge checker across O/U 1.5–4.5 and 1X2</div>
     </div>
+    <div class="badge" id="updated-badge">Updated: —</div>
   </header>
 
-  <main class="container">
-    <div class="filter-bar" id="filterBar"></div>
+  <!-- Spotlight Cards -->
+  <div class="spotlight-grid" id="spotlight-grid"></div>
 
-    <section class="kpi-grid">
-      <div class="card">
-        <div class="kpi-label">Total Profit (Flat 1u)</div>
-        <div class="kpi-value pos" id="kpiPnl">—</div>
-        <div class="kpi-sub" id="kpiPnlSub">—</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Out-of-Sample ROI</div>
-        <div class="kpi-value pos" id="kpiRoi">—</div>
-        <div class="kpi-sub" id="kpiRoiSub">—</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">t-Statistic</div>
-        <div class="kpi-value" id="kpiT">—</div>
-        <div class="kpi-sub" id="kpiTSub">—</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Max Drawdown</div>
-        <div class="kpi-value" id="kpiDd">—</div>
-        <div class="kpi-sub" id="kpiDdSub">—</div>
-      </div>
-    </section>
+  <!-- Live Odds & Edge Calculator -->
+  <div class="section-title">
+    <span>⚡ Live Odds Edge Checker (Any Upcoming Game)</span>
+    <span style="font-size:0.78rem; color:var(--muted); font-weight:500;">Enter live Betfair decimal odds (5% commission baked in)</span>
+  </div>
+  <div class="card">
+    <div class="calc-grid">
+      <div class="field"><label>Home Team</label><select id="c-home"></select></div>
+      <div class="field"><label>Away Team</label><select id="c-away"></select></div>
+      <div class="field"><label>O/U 1.5 (Over / Under)</label><div style="display:flex;gap:4px;"><input id="c-o15" type="number" step="0.01" placeholder="O" /><input id="c-u15" type="number" step="0.01" placeholder="U" /></div></div>
+      <div class="field"><label>O/U 2.5 (Over / Under)</label><div style="display:flex;gap:4px;"><input id="c-o25" type="number" step="0.01" placeholder="O" /><input id="c-u25" type="number" step="0.01" placeholder="U" /></div></div>
+      <div class="field"><label>O/U 3.5 (Over / Under)</label><div style="display:flex;gap:4px;"><input id="c-o35" type="number" step="0.01" placeholder="O" /><input id="c-u35" type="number" step="0.01" placeholder="U" /></div></div>
+      <div class="field"><label>O/U 4.5 (Over / Under)</label><div style="display:flex;gap:4px;"><input id="c-o45" type="number" step="0.01" placeholder="O" /><input id="c-u45" type="number" step="0.01" placeholder="U" /></div></div>
+      <div class="field"><label>1X2 Back (H / D / A)</label><div style="display:flex;gap:4px;"><input id="c-h" type="number" step="0.01" placeholder="H" /><input id="c-d" type="number" step="0.01" placeholder="D" /><input id="c-a" type="number" step="0.01" placeholder="A" /></div></div>
+      <div><button class="btn" id="c-btn" style="width:100%;">Rank Picks</button></div>
+    </div>
+    <div class="calc-results" id="calc-results"></div>
+  </div>
 
-    <section class="charts-grid">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Cumulative Profit Curve</div>
-            <div class="card-subtitle" id="eqSubtitle">Strictly walk-forward · 5% Betfair commission</div>
-          </div>
-          <span class="badge blue" id="eqBadge">Flagship</span>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="equityChart"></canvas>
-        </div>
-      </div>
+  <!-- Upcoming Games -->
+  <div class="section-title">
+    <span>📅 Next Games &amp; Fair-Odds Thresholds</span>
+    <span style="font-size:0.78rem; color:var(--muted); font-weight:500;">Click “Load into Checker” on any match to enter live odds</span>
+  </div>
+  <div class="fixtures-grid" id="fixtures-grid"></div>
 
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">ROI by Season (%)</div>
-            <div class="card-subtitle">Out-of-sample performance per campaign</div>
-          </div>
-        </div>
-        <div class="chart-wrap">
-          <canvas id="seasonChart"></canvas>
-        </div>
+  <!-- All Positive-Edge Picks Ranked Best -> Worst -->
+  <div class="section-title">
+    <span>🔥 All Picks With Edge (Ranked Best → Worst)</span>
+    <span id="picks-count" style="font-size:0.8rem; color:var(--muted); font-weight:500;"></span>
+  </div>
+  <div class="card">
+    <div class="controls">
+      <div class="pill-group" id="sort-pills">
+        <button class="pill active" data-sort="combo">Best Combo</button>
+        <button class="pill" data-sort="edge">Highest Edge (EV%)</button>
+        <button class="pill" data-sort="prob">Highest Win Prob</button>
+        <button class="pill" data-sort="date">Newest First</button>
       </div>
-    </section>
+      <div class="pill-group" id="market-pills">
+        <button class="pill active" data-mkt="ALL">All</button>
+        <button class="pill" data-mkt="O/U 1.5">O/U 1.5</button>
+        <button class="pill" data-mkt="O/U 2.5">O/U 2.5</button>
+        <button class="pill" data-mkt="O/U 3.5">O/U 3.5</button>
+        <button class="pill" data-mkt="O/U 4.5">O/U 4.5</button>
+        <button class="pill" data-mkt="1X2">1X2</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <select id="min-edge">
+          <option value="2">Edge ≥ 2%</option>
+          <option value="5">Edge ≥ 5%</option>
+          <option value="10">Edge ≥ 10%</option>
+          <option value="15">Edge ≥ 15%</option>
+        </select>
+        <input type="text" id="search-box" placeholder="Search team or pick..." />
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Match</th>
+            <th>Market</th>
+            <th>Pick</th>
+            <th class="num">Odds</th>
+            <th class="num">Win Prob</th>
+            <th class="num">Edge (EV)</th>
+            <th class="num">Combo</th>
+            <th>Type</th>
+          </tr>
+        </thead>
+        <tbody id="picks-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
 
-    <section class="insights-grid">
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Model vs Market Calibration</div>
-            <div class="card-subtitle">Every sleeve beats Betfair Exchange on both Log Loss and Brier</div>
-          </div>
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Market</th>
-                <th class="num">Matches</th>
-                <th class="num">&Delta; Log Loss</th>
-                <th class="num">&Delta; Brier</th>
-                <th class="num">Bets</th>
-                <th class="num">PnL (u)</th>
-                <th class="num">ROI</th>
-                <th class="num">t-stat</th>
-              </tr>
-            </thead>
-            <tbody id="calBody"></tbody>
-          </table>
-        </div>
-      </div>
+<script>
+const DATA = __PAYLOAD__;
+const COMM = DATA.totals_state.commission || 0.05;
+let sortMode = "combo";
+let marketFilter = "ALL";
+let customPicks = [];
 
-      <div class="card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Live Model Signals &amp; Bias</div>
-            <div class="card-subtitle">Current estimated Betfair Exchange mispricing</div>
-          </div>
-        </div>
-        <div class="insight-list" id="insightList"></div>
-      </div>
-    </section>
+document.getElementById("updated-badge").textContent =
+  `Data as of ${DATA.as_of_date} · Generated ${DATA.generated_utc}`;
 
-    <section class="card">
-      <div class="card-header" style="flex-wrap: wrap;">
-        <div>
-          <div class="card-title">Recent Out-of-Sample Bets</div>
-          <div class="card-subtitle">Latest 50 flagged value bets across Flagship sleeves (O/U 1.5, O/U 2.5, Moneyline 1X2)</div>
-        </div>
-        <input class="search-input" id="betSearch" type="text" placeholder="Filter by team, sleeve, or date..." />
+function poissonPOver(lam, line) {
+  const k = Math.floor(line);
+  const l = Math.max(Math.min(lam, 20), 1e-4);
+  let cdf = 0, term = Math.exp(-l);
+  for (let j = 0; j <= k; j++) {
+    if (j > 0) term *= l / j;
+    cdf += term;
+  }
+  return Math.max(0, Math.min(1, 1 - cdf));
+}
+
+function powerDevig2(oa, ob) {
+  const q1 = 1 / oa, q2 = 1 / ob;
+  if (q1 + q2 <= 1.0001) return q1 / (q1 + q2);
+  let lo = 0.5, hi = 3.0;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    const s = Math.pow(q1, mid) + Math.pow(q2, mid);
+    if (s > 1) lo = mid; else hi = mid;
+  }
+  return Math.pow(q1, (lo + hi) / 2);
+}
+
+function powerDevig3(bh, bd, ba) {
+  const qs = [1 / bh, 1 / bd, 1 / ba];
+  const sum = qs[0] + qs[1] + qs[2];
+  if (sum <= 1.0001) return qs.map(q => q / sum);
+  let lo = 0.5, hi = 3.0;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    const s = qs.reduce((acc, q) => acc + Math.pow(q, mid), 0);
+    if (s > 1) lo = mid; else hi = mid;
+  }
+  const k = (lo + hi) / 2;
+  return qs.map(q => Math.pow(q, k));
+}
+
+function invertLam(pairs) {
+  // Golden-section search for Poisson lambda minimizing MSE across available lines
+  let a = 0.8, b = 7.0;
+  const phi = 0.6180339887;
+  const mse = (lam) => pairs.reduce((s, p) => s + Math.pow(poissonPOver(lam, p.line) - p.pOver, 2), 0) / pairs.length;
+  for (let i = 0; i < 40; i++) {
+    const c = b - phi * (b - a), d = a + phi * (b - a);
+    if (mse(c) < mse(d)) b = d; else a = c;
+  }
+  return (a + b) / 2;
+}
+
+function softmax(arr) {
+  const m = Math.max(...arr);
+  const ex = arr.map(v => Math.exp(v - m));
+  const s = ex.reduce((a, b) => a + b, 0);
+  return ex.map(v => v / s);
+}
+
+function calcCombo(evPct, probPct) {
+  return Math.round(Math.max(evPct, 0) * Math.sqrt(Math.max(probPct, 0) / 100) * 100) / 100;
+}
+
+function allActivePicks() {
+  return [...customPicks, ...DATA.recent_picks];
+}
+
+function renderSpotlights() {
+  const picks = allActivePicks();
+  const grid = document.getElementById("spotlight-grid");
+  if (!picks.length) {
+    grid.innerHTML = `<div class="card empty">No positive-edge picks available.</div>`;
+    return;
+  }
+  const bestCombo = [...picks].sort((a, b) => b.combo - a.combo)[0];
+  const bestEdge = [...picks].sort((a, b) => b.edge_pct - a.edge_pct)[0];
+  const bestProb = [...picks].sort((a, b) => b.prob_pct - a.prob_pct)[0];
+
+  const cards = [
+    { cls: "spot-combo", label: "🏆 Best Combo (Edge × Prob)", p: bestCombo },
+    { cls: "spot-edge", label: "⚡ Highest Edge (EV%)", p: bestEdge },
+    { cls: "spot-prob", label: "🎯 Highest Win Probability", p: bestProb },
+  ];
+  grid.innerHTML = cards.map(({ cls, label, p }) => `
+    <div class="card">
+      <span class="spot-label ${cls}">${label}</span>
+      <div class="spot-pick">${p.pick} <span style="color:var(--accent);font-size:0.95rem;">@ ${p.odds.toFixed(2)}</span></div>
+      <div class="spot-match">${p.match} · ${p.date} · <b>${p.source}</b></div>
+      <div class="spot-metrics">
+        <div class="metric-box"><div class="metric-k">Win Prob</div><div class="metric-v">${p.prob_pct.toFixed(1)}%</div></div>
+        <div class="metric-box"><div class="metric-k">Edge (EV)</div><div class="metric-v" style="color:var(--green);">+${p.edge_pct.toFixed(1)}%</div></div>
+        <div class="metric-box"><div class="metric-k">Combo</div><div class="metric-v" style="color:var(--violet);">${p.combo.toFixed(2)}</div></div>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
+    </div>
+  `).join("");
+}
+
+function renderFixtures() {
+  const grid = document.getElementById("fixtures-grid");
+  grid.innerHTML = DATA.upcoming.map((f, idx) => `
+    <div class="card">
+      <div class="fx-head"><span>${f.round} · ${f.date} · ${f.time}</span><span>Proj λ = <b style="color:var(--text);">${f.lam_proj.toFixed(2)}</b></span></div>
+      <div class="fx-teams">${f.home_team} <span style="color:var(--muted);font-weight:500;">vs</span> ${f.away_team}</div>
+      <div class="fx-stats">
+        <div class="fx-pill">U 1.5<b>${f.lines["1.5"].p_under}%</b><span style="color:var(--muted);font-size:0.66rem;">≥ ${(1/(Math.max(f.lines["1.5"].p_under/100,0.01))*1.07).toFixed(2)}</span></div>
+        <div class="fx-pill">U 2.5<b>${f.lines["2.5"].p_under}%</b><span style="color:var(--muted);font-size:0.66rem;">≥ ${(1/(Math.max(f.lines["2.5"].p_under/100,0.01))*1.07).toFixed(2)}</span></div>
+        <div class="fx-pill">Home<b>${f.p_1x2.H}%</b><span style="color:var(--muted);font-size:0.66rem;">≥ ${f.min_odds_1x2.H.toFixed(2)}</span></div>
+        <div class="fx-pill">Away<b>${f.p_1x2.A}%</b><span style="color:var(--muted);font-size:0.66rem;">≥ ${f.min_odds_1x2.A.toFixed(2)}</span></div>
+      </div>
+      <div class="fx-lean">
+        <span>Top Lean: <b>${f.top_lean.pick}</b> (${f.top_lean.prob}% · play ≥ <b>${f.top_lean.min_odds.toFixed(2)}</b>)</span>
+        <button class="btn-ghost" onclick="loadFixture(${idx})">Check Odds</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+window.loadFixture = function(idx) {
+  const f = DATA.upcoming[idx];
+  document.getElementById("c-home").value = f.home_team;
+  document.getElementById("c-away").value = f.away_team;
+  document.getElementById("c-home").scrollIntoView({ behavior: "smooth", block: "center" });
+};
+
+function renderTable() {
+  const minEdge = parseFloat(document.getElementById("min-edge").value) || 2;
+  const q = document.getElementById("search-box").value.trim().toLowerCase();
+
+  let rows = allActivePicks().filter(p => {
+    if (p.edge_pct < minEdge) return false;
+    if (marketFilter !== "ALL" && p.market !== marketFilter) return false;
+    if (q && !(p.match.toLowerCase().includes(q) || p.pick.toLowerCase().includes(q) || p.market.toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  if (sortMode === "combo") rows.sort((a, b) => b.combo - a.combo || b.edge_pct - a.edge_pct);
+  else if (sortMode === "edge") rows.sort((a, b) => b.edge_pct - a.edge_pct || b.prob_pct - a.prob_pct);
+  else if (sortMode === "prob") rows.sort((a, b) => b.prob_pct - a.prob_pct || b.edge_pct - a.edge_pct);
+  else if (sortMode === "date") rows.sort((a, b) => b.date.localeCompare(a.date) || b.combo - a.combo);
+
+  document.getElementById("picks-count").textContent = `${rows.length} picks shown`;
+  const tbody = document.getElementById("picks-tbody");
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="10" class="empty">No picks match the current filters.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map((p, i) => {
+    const srcTag = p.source === "LIVE CHECK" ? "tag-violet" : "tag-blue";
+    return `
+      <tr>
+        <td class="rank ${i < 3 ? "rank-top" : ""}">${i + 1}</td>
+        <td>${p.date}</td>
+        <td><b>${p.match}</b></td>
+        <td><span class="tag tag-amber">${p.market}</span></td>
+        <td><b>${p.pick}</b></td>
+        <td class="num">${p.odds.toFixed(2)}</td>
+        <td class="num">${p.prob_pct.toFixed(1)}%</td>
+        <td class="num" style="color:var(--green);font-weight:700;">+${p.edge_pct.toFixed(1)}%</td>
+        <td class="num" style="color:var(--violet);font-weight:700;">${p.combo.toFixed(2)}</td>
+        <td><span class="tag ${srcTag}">${p.source}</span></td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function populateTeams() {
+  const teams = DATA.teams;
+  const hSel = document.getElementById("c-home");
+  const aSel = document.getElementById("c-away");
+  hSel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join("");
+  aSel.innerHTML = teams.map(t => `<option value="${t}">${t}</option>`).join("");
+  if (teams.length > 1) aSel.selectedIndex = 1;
+}
+
+function evaluateCustomOdds() {
+  const ht = document.getElementById("c-home").value;
+  const at = document.getElementById("c-away").value;
+  if (!ht || !at || ht === at) return;
+
+  const ts = DATA.totals_state;
+  const ms = DATA.moneyline_state;
+  const results = [];
+
+  // Totals evaluation
+  const lineInputs = [
+    { line: 1.5, ob: parseFloat(document.getElementById("c-o15").value), ub: parseFloat(document.getElementById("c-u15").value) },
+    { line: 2.5, ob: parseFloat(document.getElementById("c-o25").value), ub: parseFloat(document.getElementById("c-u25").value) },
+    { line: 3.5, ob: parseFloat(document.getElementById("c-o35").value), ub: parseFloat(document.getElementById("c-u35").value) },
+    { line: 4.5, ob: parseFloat(document.getElementById("c-o45").value), ub: parseFloat(document.getElementById("c-u45").value) },
+  ].filter(x => x.ob > 1.01 && x.ub > 1.01);
+
+  if (lineInputs.length > 0) {
+    const pairs = lineInputs.map(x => ({ line: x.line, pOver: powerDevig2(x.ob, x.ub) }));
+    const lamMkt = invertLam(pairs);
+    const lamCal = lamMkt * Math.exp(ts.delta_hat);
+    const rh = ts.r_home[ht] || 0;
+    const ra = ts.r_away[at] || 0;
+    const lamTeam = Math.exp(Math.max(0.3, Math.min(2.0, ts.mu + rh + ra)));
+    const lamFinal = (1 - ts.team_blend) * lamCal + ts.team_blend * lamTeam;
+
+    for (const x of lineInputs) {
+      const pOver = poissonPOver(lamFinal, x.line);
+      const pUnder = 1 - pOver;
+      const evO = pOver * (x.ob - 1) * (1 - COMM) - pUnder;
+      const evU = pUnder * (x.ub - 1) * (1 - COMM) - pOver;
+      const isU = evU >= evO;
+      const ev = Math.max(evO, evU) * 100;
+      const prob = (isU ? pUnder : pOver) * 100;
+      const odds = isU ? x.ub : x.ob;
+      results.push({
+        date: new Date().toISOString().slice(0, 10),
+        match: `${ht} vs ${at}`,
+        home_team: ht, away_team: at,
+        market: `O/U ${x.line.toFixed(1)}`,
+        pick: `${isU ? "UNDER" : "OVER"} ${x.line.toFixed(1)}`,
+        odds, prob_pct: Math.round(prob * 10) / 10,
+        edge_pct: Math.round(ev * 10) / 10,
+        combo: calcCombo(ev, prob),
+        source: "LIVE CHECK",
+      });
+    }
+  }
+
+  // 1X2 evaluation
+  const bh = parseFloat(document.getElementById("c-h").value);
+  const bd = parseFloat(document.getElementById("c-d").value);
+  const ba = parseFloat(document.getElementById("c-a").value);
+  if (bh > 1.01 && bd > 1.01 && ba > 1.01) {
+    const pm = powerDevig3(bh, bd, ba);
+    const pCal = softmax(pm.map((p, i) => Math.log(Math.max(p, 1e-6)) + ms.delta[i]));
+    const rh = ms.elo[ht] || 1500;
+    const ra = ms.elo[at] || 1500;
+    const pWin = 1 / (1 + Math.pow(10, -((rh + ms.home_adv) - ra) / 400));
+    const pD = Math.max(0.08, Math.min(0.35, pCal[1]));
+    const pElo = [(1 - pD) * pWin, pD, (1 - pD) * (1 - pWin)];
+    const pMod = pCal.map((v, i) => (1 - ms.elo_blend) * v + ms.elo_blend * pElo[i]);
+    const oddsArr = [bh, bd, ba];
+    const names = [ht, "Draw", at];
+    for (let j = 0; j < 3; j++) {
+      const ev = (pMod[j] * (oddsArr[j] - 1) * (1 - COMM) - (1 - pMod[j])) * 100;
+      const prob = pMod[j] * 100;
+      results.push({
+        date: new Date().toISOString().slice(0, 10),
+        match: `${ht} vs ${at}`,
+        home_team: ht, away_team: at,
+        market: "1X2",
+        pick: `BACK ${names[j]}`,
+        odds: oddsArr[j],
+        prob_pct: Math.round(prob * 10) / 10,
+        edge_pct: Math.round(ev * 10) / 10,
+        combo: calcCombo(ev, prob),
+        source: "LIVE CHECK",
+      });
+    }
+  }
+
+  results.sort((a, b) => b.combo - a.combo || b.edge_pct - a.edge_pct);
+  const box = document.getElementById("calc-results");
+  if (!results.length) {
+    box.style.display = "block";
+    box.innerHTML = `<div class="empty">Enter at least one complete pair (Over &amp; Under) or 1X2 trio (H / D / A) to rank picks.</div>`;
+    return;
+  }
+
+  // Promote positive-edge live checks into main ranked board (replacing previous check for same match)
+  const key = `${ht} vs ${at}`;
+  customPicks = customPicks.filter(p => p.match !== key);
+  const pos = results.filter(r => r.edge_pct > 0);
+  customPicks.push(...pos);
+  renderSpotlights();
+  renderTable();
+
+  box.style.display = "block";
+  box.innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>Market</th><th>Pick</th><th class="num">Odds</th><th class="num">Win Prob</th><th class="num">Edge (EV)</th><th class="num">Combo</th><th>Call</th></tr></thead>
+        <tbody>
+          ${results.map((r, i) => `
             <tr>
-              <th>Date</th>
-              <th>Match</th>
-              <th>Sleeve</th>
-              <th>Bet</th>
-              <th class="num">Odds</th>
-              <th class="num">Est. EV</th>
-              <th>Outcome</th>
-              <th class="num">PnL</th>
+              <td class="rank ${i === 0 ? "rank-top" : ""}">${i + 1}</td>
+              <td>${r.market}</td>
+              <td><b>${r.pick}</b></td>
+              <td class="num">${r.odds.toFixed(2)}</td>
+              <td class="num">${r.prob_pct.toFixed(1)}%</td>
+              <td class="num" style="color:${r.edge_pct >= 2 ? "var(--green)" : "var(--muted)"};font-weight:700;">${r.edge_pct >= 0 ? "+" : ""}${r.edge_pct.toFixed(1)}%</td>
+              <td class="num">${r.combo.toFixed(2)}</td>
+              <td><span class="tag ${r.edge_pct >= 2 ? "tag-green" : "tag-red"}">${r.edge_pct >= 2 ? "PLAY" : "PASS"}</span></td>
             </tr>
-          </thead>
-          <tbody id="betBody"></tbody>
-        </table>
-      </div>
-    </section>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
 
-    <footer id="footer"></footer>
-  </main>
+document.getElementById("c-btn").addEventListener("click", evaluateCustomOdds);
+document.querySelectorAll("#sort-pills .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#sort-pills .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    sortMode = btn.dataset.sort;
+    renderTable();
+  });
+});
+document.querySelectorAll("#market-pills .pill").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("#market-pills .pill").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    marketFilter = btn.dataset.mkt;
+    renderTable();
+  });
+});
+document.getElementById("min-edge").addEventListener("change", renderTable);
+document.getElementById("search-box").addEventListener("input", renderTable);
 
-  <script>
-    const DATA = __DASHBOARD_DATA__;
-    let activeKey = "flagship";
-    let equityChart = null;
-    let seasonChart = null;
-
-    function fmtSign(v, digits = 2, suffix = "") {
-      const s = v >= 0 ? "+" : "";
-      return s + v.toFixed(digits) + suffix;
-    }
-
-    function renderMeta() {
-      const chips = document.getElementById("metaChips");
-      chips.innerHTML = [
-        `<span class="chip live">Updated ${DATA.updated_utc}</span>`,
-        `<span class="chip">${DATA.snapshot}</span>`,
-        `<span class="chip">Comm ${DATA.commission}</span>`,
-        `<span class="chip">EV &gt; ${DATA.ev_threshold}</span>`,
-      ].join("");
-    }
-
-    function renderFilters() {
-      const bar = document.getElementById("filterBar");
-      bar.innerHTML = "";
-      Object.entries(DATA.sleeves).forEach(([key, sl]) => {
-        const btn = document.createElement("button");
-        btn.className = "pill" + (key === activeKey ? " active" : "");
-        btn.textContent = sl.label;
-        btn.onclick = () => {
-          activeKey = key;
-          renderFilters();
-          renderActiveSleeve();
-        };
-        bar.appendChild(btn);
-      });
-    }
-
-    function renderActiveSleeve() {
-      const sl = DATA.sleeves[activeKey];
-      const pnlEl = document.getElementById("kpiPnl");
-      pnlEl.textContent = fmtSign(sl.pnl, 2, "u");
-      pnlEl.className = "kpi-value " + (sl.pnl >= 0 ? "pos" : "neg");
-      document.getElementById("kpiPnlSub").textContent = `${sl.n} bets · Win rate ${sl.win_rate.toFixed(1)}%`;
-
-      const roiEl = document.getElementById("kpiRoi");
-      roiEl.textContent = fmtSign(sl.roi, 2, "%");
-      roiEl.className = "kpi-value " + (sl.roi >= 0 ? "pos" : "neg");
-      document.getElementById("kpiRoiSub").textContent = `Avg odds ${sl.avg_odds.toFixed(2)}`;
-
-      document.getElementById("kpiT").textContent = fmtSign(sl.t_stat, 2);
-      document.getElementById("kpiTSub").textContent = sl.t_stat >= 2.0 ? "Statistically significant (p < 0.05)" : "Positive edge trend";
-
-      document.getElementById("kpiDd").textContent = sl.max_dd.toFixed(2) + "u";
-      const ratio = sl.max_dd > 0 ? (sl.pnl / sl.max_dd).toFixed(2) : "—";
-      document.getElementById("kpiDdSub").textContent = `Return / MaxDD: ${ratio}×`;
-
-      document.getElementById("eqBadge").textContent = sl.label;
-      document.getElementById("eqSubtitle").textContent = sl.subtitle;
-
-      // Equity Chart
-      const eqCtx = document.getElementById("equityChart").getContext("2d");
-      if (equityChart) equityChart.destroy();
-      const grad = eqCtx.createLinearGradient(0, 0, 0, 280);
-      grad.addColorStop(0, "rgba(26, 115, 232, 0.22)");
-      grad.addColorStop(1, "rgba(26, 115, 232, 0.01)");
-      equityChart = new Chart(eqCtx, {
-        type: "line",
-        data: {
-          labels: sl.equity.map(p => p.x),
-          datasets: [{
-            label: "Cumulative PnL (u)",
-            data: sl.equity.map(p => p.y),
-            borderColor: "#1a73e8",
-            backgroundColor: grad,
-            borderWidth: 2.5,
-            fill: true,
-            pointRadius: 0,
-            tension: 0.22,
-          }],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: "#151b26",
-              padding: 10,
-              cornerRadius: 10,
-              callbacks: { label: ctx => ` ${fmtSign(ctx.parsed.y, 2, "u")}` },
-            },
-          },
-          scales: {
-            x: { ticks: { maxTicksLimit: 7, color: "#5a6578", font: { size: 11 } }, grid: { display: false } },
-            y: { ticks: { color: "#5a6578", font: { size: 11 }, callback: v => v + "u" }, grid: { color: "#eef2f9" } },
-          },
-        },
-      });
-
-      // Season Chart
-      const sCtx = document.getElementById("seasonChart").getContext("2d");
-      if (seasonChart) seasonChart.destroy();
-      seasonChart = new Chart(sCtx, {
-        type: "bar",
-        data: {
-          labels: sl.seasons.map(s => s.season),
-          datasets: [{
-            label: "ROI %",
-            data: sl.seasons.map(s => s.roi),
-            backgroundColor: sl.seasons.map(s => s.roi >= 0 ? "#0d904f" : "#d93025"),
-            borderRadius: 10,
-            borderSkipped: false,
-          }],
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: "#151b26",
-              padding: 10,
-              cornerRadius: 10,
-              callbacks: {
-                label: (ctx) => {
-                  const s = sl.seasons[ctx.dataIndex];
-                  return ` ${fmtSign(s.roi, 2, "%")} (${fmtSign(s.pnl, 2, "u")} / ${s.bets} bets)`;
-                },
-              },
-            },
-          },
-          scales: {
-            x: { ticks: { color: "#5a6578", font: { size: 11 } }, grid: { display: false } },
-            y: { ticks: { color: "#5a6578", font: { size: 11 }, callback: v => v + "%" }, grid: { color: "#eef2f9" } },
-          },
-        },
-      });
-    }
-
-    function renderCalibration() {
-      const body = document.getElementById("calBody");
-      body.innerHTML = DATA.calibration.map(r => `
-        <tr>
-          <td><strong>${r.name}</strong></td>
-          <td class="num">${r.n}</td>
-          <td class="num ${r.d_ll < 0 ? "pos-text" : "neg-text"}">${fmtSign(r.d_ll, 5)}</td>
-          <td class="num ${r.d_brier < 0 ? "pos-text" : "neg-text"}">${fmtSign(r.d_brier, 5)}</td>
-          <td class="num">${r.bets}</td>
-          <td class="num ${r.pnl >= 0 ? "pos-text" : "neg-text"}">${fmtSign(r.pnl, 2)}</td>
-          <td class="num ${r.roi >= 0 ? "pos-text" : "neg-text"}">${fmtSign(r.roi, 2, "%")}</td>
-          <td class="num">${fmtSign(r.t_stat, 2)}</td>
-        </tr>
-      `).join("");
-    }
-
-    function renderInsights() {
-      const list = document.getElementById("insightList");
-      list.innerHTML = `
-        <div class="insight-item">
-          <div><strong>Totals Goal-Intensity Bias</strong><span>Latest Poisson log-shift vs Betfair Exchange</span></div>
-          <div class="insight-stat">${fmtSign(DATA.totals_intensity_pct, 1, "%")}</div>
-        </div>
-        <div class="insight-item">
-          <div><strong>Totals vs Moneyline Correlation</strong><span>Match-level PnL diversification</span></div>
-          <div class="insight-stat">r = ${fmtSign(DATA.correlation, 3)}</div>
-        </div>
-        <div class="insight-item">
-          <div><strong>Moneyline Draw Log-Odds Shift</strong><span>Market overprices draws across all 7 seasons</span></div>
-          <div class="insight-stat">${fmtSign(DATA.ml_delta_d, 4)}</div>
-        </div>
-        <div class="insight-item">
-          <div><strong>Moneyline Home Log-Odds Shift</strong><span>Elo shrinkage handles favorite-longshot bias</span></div>
-          <div class="insight-stat">${fmtSign(DATA.ml_delta_h, 4)}</div>
-        </div>
-      `;
-    }
-
-    function renderBets(query = "") {
-      const q = query.trim().toLowerCase();
-      const filtered = DATA.recent_bets.filter(b =>
-        !q || b.match.toLowerCase().includes(q) || b.sleeve.toLowerCase().includes(q) || b.date.includes(q) || b.action.toLowerCase().includes(q)
-      );
-      const body = document.getElementById("betBody");
-      body.innerHTML = filtered.map(b => `
-        <tr>
-          <td>${b.date}</td>
-          <td><strong>${b.match}</strong></td>
-          <td><span class="badge blue">${b.sleeve}</span></td>
-          <td>${b.action}</td>
-          <td class="num">${b.odds.toFixed(2)}</td>
-          <td class="num pos-text">${fmtSign(b.ev, 1, "%")}</td>
-          <td><span class="badge ${b.won ? "win" : "loss"}">${b.won ? "WIN" : "LOSS"}</span></td>
-          <td class="num ${b.pnl >= 0 ? "pos-text" : "neg-text"}">${fmtSign(b.pnl, 2, "u")}</td>
-        </tr>
-      `).join("");
-    }
-
-    renderMeta();
-    renderFilters();
-    renderActiveSleeve();
-    renderCalibration();
-    renderInsights();
-    renderBets();
-
-    document.getElementById("betSearch").addEventListener("input", e => renderBets(e.target.value));
-    document.getElementById("footer").textContent =
-      `Data: Betfair Australia Exchange Historical CSVs (2020–21 to 2026–27) · All results strictly out-of-sample walk-forward using IS_WINNER · Built automatically via GitHub Actions.`;
-  </script>
+populateTeams();
+renderSpotlights();
+renderFixtures();
+renderTable();
+</script>
 </body>
 </html>
 """
 
 
 def main() -> None:
-    payload = build_payload()
-    docs_dir = Path("docs")
-    docs_dir.mkdir(parents=True, exist_ok=True)
-    html = HTML_TEMPLATE.replace("__DASHBOARD_DATA__", json.dumps(payload, separators=(",", ":")))
-    out_path = docs_dir / "index.html"
-    out_path.write_text(html, encoding="utf-8")
-    (docs_dir / "dashboard_data.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
-    print(f"Wrote {out_path} ({out_path.stat().st_size:,} bytes)")
+    totals_df = pd.read_csv("reports/walk_forward_predictions.csv")
+    ml_df = pd.read_csv("reports/moneyline_predictions.csv")
+    with open("reports/totals_model_state.json", "r", encoding="utf-8") as fh:
+        totals_state = json.load(fh)
+    with open("reports/moneyline_model_state.json", "r", encoding="utf-8") as fh:
+        ml_state = json.load(fh)
+
+    fixtures_path = Path("data/upcoming_fixtures.json")
+    fixtures = json.loads(fixtures_path.read_text(encoding="utf-8")) if fixtures_path.exists() else []
+
+    teams = sorted(set(totals_state.get("r_home", {}).keys()) | set(ml_state.get("elo", {}).keys()))
+    upcoming = build_upcoming_predictions(fixtures, totals_state, ml_state)
+    recent_picks = build_recent_edge_picks(totals_df, ml_df, max_days_back=120)
+
+    payload = {
+        "as_of_date": totals_state.get("as_of_date", ""),
+        "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
+        "teams": teams,
+        "totals_state": totals_state,
+        "moneyline_state": ml_state,
+        "upcoming": upcoming,
+        "recent_picks": recent_picks,
+    }
+
+    Path("docs").mkdir(parents=True, exist_ok=True)
+    with open("docs/dashboard_data.json", "w", encoding="utf-8") as fh:
+        json.dump(payload, fh, indent=2)
+
+    html = HTML_TEMPLATE.replace("__PAYLOAD__", json.dumps(payload))
+    with open("docs/index.html", "w", encoding="utf-8") as fh:
+        fh.write(html)
+
+    print(f"Built picks-first docs/index.html ({len(html):,} bytes) | {len(upcoming)} upcoming games | {len(recent_picks)} ranked recent +EV picks.")
 
 
 if __name__ == "__main__":

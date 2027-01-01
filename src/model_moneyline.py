@@ -22,12 +22,18 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
 
-from src.data_loader import load_raw_betfair, parse_match_teams_from_path, clean_team
+from src.data_loader import (
+    clean_team,
+    load_raw_betfair,
+    parse_match_teams_from_path,
+    power_devig_3way,
+)
 
 
 def build_match_odds_table(
     raw: pd.DataFrame,
     snapshot: str = "30_MIN_PRIOR",
+    devig: str = "power",
 ) -> pd.DataFrame:
     """Build path-verified, one-row-per-match 1X2 table using IS_WINNER only."""
     col_back = f"BEST_BACK_PRICE_{snapshot}"
@@ -85,6 +91,12 @@ def build_match_odds_table(
         if yh + yd + ya != 1:
             continue
 
+        if devig == "power":
+            p_arr = power_devig_3way(bh, bd, ba)
+            p_h_mkt, p_d_mkt, p_a_mkt = float(p_arr[0]), float(p_arr[1]), float(p_arr[2])
+        else:
+            p_h_mkt, p_d_mkt, p_a_mkt = (1.0 / bh) / s, (1.0 / bd) / s, (1.0 / ba) / s
+
         vol_snap = sum(float(r[col_vol]) if pd.notna(r[col_vol]) else 0.0 for r in [h_row, d_row, a_row])
 
         rows.append(
@@ -94,9 +106,9 @@ def build_match_odds_table(
                 "season": h_row["SEASON"],
                 "home_team": clean_team(h_row["RUNNER_NAME"]),
                 "away_team": clean_team(a_row["RUNNER_NAME"]),
-                "p_h_mkt": (1.0 / bh) / s,
-                "p_d_mkt": (1.0 / bd) / s,
-                "p_a_mkt": (1.0 / ba) / s,
+                "p_h_mkt": p_h_mkt,
+                "p_d_mkt": p_d_mkt,
+                "p_a_mkt": p_a_mkt,
                 "b_h": bh, "b_d": bd, "b_a": ba,
                 "l_h": lh, "l_d": ld, "l_a": la,
                 "y_h": yh, "y_d": yd, "y_a": ya,
@@ -144,9 +156,11 @@ def run_walk_forward_moneyline(
     commission: float = 0.05,
     prior_std: float = 0.20,
     half_life_days: float = 730.0,
-    elo_blend: float = 0.0,
-    k_factor: float = 20.0,
+    elo_blend: float = 0.20,
+    k_factor: float = 12.0,
     home_adv: float = 50.0,
+    season_regress: float = 0.35,
+    draw_mode: str = "mkt_cal",
     refit_every: int = 10,
 ) -> Tuple[pd.DataFrame, Dict]:
     """Run strictly chronological walk-forward 1X2 + Lay-the-Draw backtest."""
@@ -156,11 +170,18 @@ def run_walk_forward_moneyline(
     elo: Dict[str, float] = {}
     cached_delta = np.zeros(3)
     last_fit = -999
+    prev_season = None
 
     rows = []
     for i in range(len(df)):
         r = df.iloc[i]
         cur_date = pd.Timestamp(r["event_date"])
+        season = r["season"]
+        if prev_season is not None and season != prev_season and season_regress > 0.0:
+            for t in list(elo.keys()):
+                elo[t] = 1500.0 + (1.0 - season_regress) * (elo[t] - 1500.0)
+        prev_season = season
+
         ht, at = r["home_team"], r["away_team"]
         rh, ra = elo.get(ht, 1500.0), elo.get(at, 1500.0)
 
@@ -188,8 +209,10 @@ def run_walk_forward_moneyline(
             if elo_blend > 0.0:
                 diff = (rh + home_adv) - ra
                 p_win_elo = 1.0 / (1.0 + 10.0 ** (-diff / 400.0))
-                # Allocate draw prob using calibrated market draw prob scaled slightly for closeness
-                p_d_e = float(np.clip(0.20 + 0.05 * np.exp(-((diff / 250.0) ** 2)), 0.12, 0.28))
+                if draw_mode == "mkt_cal":
+                    p_d_e = float(np.clip(p_cal[1], 0.08, 0.35))
+                else:
+                    p_d_e = float(np.clip(0.20 + 0.05 * np.exp(-((diff / 250.0) ** 2)), 0.12, 0.28))
                 p_h_e = (1.0 - p_d_e) * p_win_elo
                 p_a_e = (1.0 - p_d_e) * (1.0 - p_win_elo)
                 p_elo = np.array([p_h_e, p_d_e, p_a_e])
@@ -291,22 +314,31 @@ def run_walk_forward_moneyline(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="A-League Women Moneyline (1X2) Walk-Forward Model")
+    parser = argparse.ArgumentParser(description="A-League Women Moneyline (1X2) Walk-Forward Model v2")
     parser.add_argument("--snapshot", default="30_MIN_PRIOR")
+    parser.add_argument("--devig", default="power", choices=["power", "back_prop"])
     parser.add_argument("--commission", type=float, default=0.05)
     parser.add_argument("--ev-threshold", type=float, default=0.02)
-    parser.add_argument("--elo-blend", type=float, default=0.10)
+    parser.add_argument("--elo-blend", type=float, default=0.20)
+    parser.add_argument("--k-factor", type=float, default=12.0)
+    parser.add_argument("--home-adv", type=float, default=50.0)
+    parser.add_argument("--season-regress", type=float, default=0.35)
+    parser.add_argument("--draw-mode", default="mkt_cal", choices=["mkt_cal", "fixed"])
     args = parser.parse_args()
 
     raw = load_raw_betfair("data/raw")
-    mo_df = build_match_odds_table(raw, snapshot=args.snapshot)
-    print(f"Loaded {len(mo_df)} path-verified MATCH_ODDS events ({args.snapshot}).")
+    mo_df = build_match_odds_table(raw, snapshot=args.snapshot, devig=args.devig)
+    print(f"Loaded {len(mo_df)} path-verified MATCH_ODDS events ({args.snapshot}, devig={args.devig}).")
 
     res_df, summary = run_walk_forward_moneyline(
         mo_df,
         ev_threshold=args.ev_threshold,
         commission=args.commission,
         elo_blend=args.elo_blend,
+        k_factor=args.k_factor,
+        home_adv=args.home_adv,
+        season_regress=args.season_regress,
+        draw_mode=args.draw_mode,
     )
     print(f"  Market LL: {summary['ll_mkt']:.5f} -> Model LL: {summary['ll_mod']:.5f} ({summary['ll_mod']-summary['ll_mkt']:+.5f})")
     print(f"  Market Br: {summary['br_mkt']:.5f} -> Model Br: {summary['br_mod']:.5f} ({summary['br_mod']-summary['br_mkt']:+.5f})")
@@ -317,10 +349,57 @@ def main() -> None:
         for act, v in summary["by_action"].items():
             print(f"    {act:<8s}: {v['n']:3d} bets | WR={v['win_rate']*100:5.1f}% | PnL={v['pnl_units']:+6.2f}u | ROI={v['roi_pct']:+6.2f}%")
 
+    # Compute final Elo ratings & latest delta across all settled events for upcoming picks
+    elo_final: Dict[str, float] = {}
+    prev_season = None
+    for _, r in mo_df.iterrows():
+        s = r["season"]
+        if prev_season is not None and s != prev_season and args.season_regress > 0.0:
+            for t in list(elo_final.keys()):
+                elo_final[t] = 1500.0 + (1.0 - args.season_regress) * (elo_final[t] - 1500.0)
+        prev_season = s
+        ht, at = r["home_team"], r["away_team"]
+        rh, ra = elo_final.get(ht, 1500.0), elo_final.get(at, 1500.0)
+        score_h = 1.0 if r["y_h"] == 1 else (0.5 if r["y_d"] == 1 else 0.0)
+        exp_h = 1.0 / (1.0 + 10.0 ** (-((rh + args.home_adv) - ra) / 400.0))
+        elo_final[ht] = rh + args.k_factor * (score_h - exp_h)
+        elo_final[at] = ra + args.k_factor * ((1.0 - score_h) - (1.0 - exp_h))
+
+    latest_date = pd.Timestamp(mo_df["event_date"].max()) + pd.Timedelta(days=1)
+    da = np.maximum((latest_date - mo_df["event_date"]).dt.total_seconds().values / 86400.0, 0.0)
+    w_all = np.power(0.5, da / 730.0)
+    delta_all = fit_1x2_bias_mle(
+        mo_df[["p_h_mkt", "p_d_mkt", "p_a_mkt"]].values,
+        mo_df[["y_h", "y_d", "y_a"]].values,
+        w_all,
+        prior_std=0.20,
+    )
+    state = {
+        "as_of_date": mo_df["event_date"].max().strftime("%Y-%m-%d"),
+        "snapshot": args.snapshot,
+        "devig": args.devig,
+        "elo_blend": args.elo_blend,
+        "k_factor": args.k_factor,
+        "home_adv": args.home_adv,
+        "season_regress": args.season_regress,
+        "draw_mode": args.draw_mode,
+        "commission": args.commission,
+        "ev_threshold": args.ev_threshold,
+        "delta": [float(x) for x in delta_all],
+        "elo": {k: float(v) for k, v in sorted(elo_final.items())},
+        "league_prior": [
+            float(mo_df["y_h"].mean()),
+            float(mo_df["y_d"].mean()),
+            float(mo_df["y_a"].mean()),
+        ],
+    }
+
     Path("reports").mkdir(parents=True, exist_ok=True)
     res_df.to_csv("reports/moneyline_predictions.csv", index=False)
     with open("reports/moneyline_summary.json", "w", encoding="utf-8") as fh:
         json.dump(summary, fh, indent=2)
+    with open("reports/moneyline_model_state.json", "w", encoding="utf-8") as fh:
+        json.dump(state, fh, indent=2)
 
 
 if __name__ == "__main__":
