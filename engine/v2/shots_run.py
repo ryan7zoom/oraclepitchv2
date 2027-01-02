@@ -29,6 +29,7 @@ from engine.v2.aleague_w_view import (
 )
 from engine.v2.features import LEAGUES, LEAGUE_NAMES, TeamBook
 from engine.v2.fixtures import Fixture, fetch as fetch_fixtures, from_json
+from engine.v2.prediction_view import render_prediction_panel
 
 GMT8 = timezone(timedelta(hours=8))
 DEFAULT_JSON = "data/v2/shots_latest.json"
@@ -549,6 +550,66 @@ tr.edge-row .edge-pos { background: transparent; padding: 0; }
   color: var(--muted);
   line-height: 1.35;
 }
+.prediction-panel {
+  margin: 10px 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.prediction-panel > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  user-select: none;
+}
+.prediction-panel > summary::-webkit-details-marker { display: none; }
+.prediction-panel > summary:hover { background: var(--accent-soft); }
+.pred-summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; min-width: 0; }
+.pred-summary-title { font-size: 12.5px; font-weight: 700; }
+.pred-summary-pick { font-size: 11.5px; color: var(--muted); }
+.pred-chev {
+  width: 20px; height: 20px; border-radius: 999px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 10px;
+  transition: transform 0.15s ease;
+}
+.prediction-panel[open] .pred-chev { transform: rotate(180deg); color: var(--accent-ink); }
+.prediction-body { border-top: 1px solid var(--border); padding: 10px 12px 12px; }
+.pred-meta, .pred-record, .pred-note {
+  font-size: 10.5px; line-height: 1.45; color: var(--muted);
+}
+.pred-record { margin-top: 2px; }
+.pred-note { margin-top: 12px; padding-top: 8px; border-top: 1px dashed var(--border); }
+.pred-pick {
+  margin-top: 10px; padding: 9px 10px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface);
+}
+.pred-pick-kicker {
+  font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--muted);
+}
+.pred-pick-label { margin-top: 3px; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.pred-pick-odds { margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+.pred-section { margin-top: 13px; }
+.pred-section h4 {
+  margin: 0 0 4px; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-ink);
+}
+.pred-subheading { margin: 4px 0 3px; font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+.pred-section p { margin: 4px 0; font-size: 12.5px; line-height: 1.55; }
+.pred-item {
+  margin-top: 8px; padding-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.pred-section > .pred-item:first-of-type { border-top: none; padding-top: 2px; }
+.pred-item-title { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+.pred-empty { margin: 0; font-size: 12.5px; color: var(--muted); }
 .val-tag {
   display: inline-block;
   font-size: 10px;
@@ -720,10 +781,22 @@ def _render_trend_row(r: dict, home: str, away: str) -> str:
 
 
 def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
-                s24_edge: dict = None) -> str:
+                s24_edge: dict = None, s24_predictions: dict = None) -> str:
     now_str = datetime.now(GMT8).strftime("%a %d %b, %H:%M GMT+8")
     all_rows = (s24_edge or {}).get("rows") or []
     aleague_w_data = load_aleague_w_dashboard()
+
+    pred_by_slug: Dict[str, dict] = {}
+    pred_by_fixture: Dict[str, dict] = {}
+    if isinstance(s24_predictions, dict):
+        for key, pred in (s24_predictions.get("predictions") or {}).items():
+            if not isinstance(pred, dict):
+                continue
+            slug = str(pred.get("scores24_slug") or key)
+            pred_by_slug[slug] = pred
+            fixture_id = pred.get("fixture_id")
+            if fixture_id is not None:
+                pred_by_fixture[str(fixture_id)] = pred
 
     by_match: Dict[str, List[dict]] = {}
     match_meta: Dict[str, dict] = {}
@@ -790,6 +863,11 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
         )
         trs = "".join(_render_trend_row(r, home, away) for r in rows_sorted)
         edge_badge = f"<span class='edge-badge'>{n_edge} value</span>" if n_edge else ""
+        prediction_html = render_prediction_panel(
+            pred_by_slug.get(str(mm.get("match_slug") or "")),
+            home=home,
+            away=away,
+        )
         cards.append(
             f"<details class='card match-card' data-match-league='{escape(lg)}' "
             f"data-match-date='{escape(dt)}' data-edge-count='{n_edge}'>"
@@ -798,7 +876,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
             f"<div class='sub'>{escape(lg_name)} &middot; {escape(dt[5:])} {escape(hhmm)} UTC+8</div></div>"
             f"<div class='sum-right'>{edge_badge}<span class='chev' aria-hidden='true'>&#9662;</span></div>"
             f"</summary>"
-            f"<div class='match-body'><div class='table-wrap'><table>"
+            f"<div class='match-body'>{prediction_html}<div class='table-wrap'><table>"
             f"<thead><tr><th>Trend</th><th class='num'>Odds</th><th class='num'>Fair</th><th class='num'>Signal</th></tr></thead>"
             f"<tbody>{trs}</tbody>"
             f"</table></div></div></details>"
@@ -807,7 +885,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
     body = "".join(cards) if cards else (
         "<section class='card'><div class='empty'>No upcoming matches loaded.</div></section>"
     )
-    aleague_w_html = render_aleague_w_section(aleague_w_data)
+    aleague_w_html = render_aleague_w_section(aleague_w_data, predictions=pred_by_fixture)
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -840,6 +918,7 @@ def main():
     ap.add_argument("--bt-out", default=DEFAULT_BT)
     ap.add_argument("--ledger", default=shots_ledger.PATH)
     ap.add_argument("--s24-edge", default="data/scores24/edge_latest.json")
+    ap.add_argument("--s24-predictions", default="data/scores24/predictions_latest.json")
     ap.add_argument("--backtest-only", action="store_true")
     a = ap.parse_args()
 
@@ -856,6 +935,14 @@ def main():
                 s24_edge = json.load(f)
         except Exception as exc:
             print(f"warning: failed to load {a.s24_edge}: {exc}")
+
+    s24_predictions = None
+    if a.s24_predictions and os.path.exists(a.s24_predictions):
+        try:
+            with open(a.s24_predictions, "r", encoding="utf-8") as f:
+                s24_predictions = json.load(f)
+        except Exception as exc:
+            print(f"warning: failed to load {a.s24_predictions}: {exc}")
 
     now = datetime.now(timezone.utc)
     rows = shots_ledger.read(a.ledger)
@@ -876,7 +963,10 @@ def main():
         json.dump(payload, f, indent=1)
     os.makedirs(os.path.dirname(a.html) or ".", exist_ok=True)
     with open(a.html, "w", encoding="utf-8") as f:
-        f.write(render_html(payload, bt, ledger_rows=rows, s24_edge=s24_edge))
+        f.write(render_html(
+            payload, bt, ledger_rows=rows, s24_edge=s24_edge,
+            s24_predictions=s24_predictions,
+        ))
     print(f"wrote {a.json} and {a.html}: {len(payload['fixtures'])} fixtures")
 
 

@@ -64,6 +64,17 @@ jobs:
           python -m scripts.fetch_scores24_odds
           python scripts/build_dashboard.py
 
+      - name: 1e. Fetch scores24 editorial prediction pages
+        # Same daily/manual cadence as the trend feed. Non-blocking so a
+        # prediction-page failure never stops the dashboard build.
+        # Writes data/scores24/predictions_latest.json, committed below.
+        continue-on-error: true
+        run: |
+          python -m engine.v2.scores24_predictions \
+            --trends data/scores24/trends_latest.json \
+            --a-league-odds aleague_w/data/live_odds.json \
+            --out data/scores24/predictions_latest.json
+
       - name: 2. Build the Shots & SOT Over + Scores24 Edge dashboard (docs/index.html)
         run: python -m engine.v2.shots_run --days 3
 

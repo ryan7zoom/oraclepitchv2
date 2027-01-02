@@ -245,7 +245,8 @@
           "fair": 1.66,
           "prob": 60.2,
           "ev": 3.5
-        }
+        },
+        "fixture_id": "ts_jw2r09hke5vwrz8"
       }
     },
     {
@@ -332,7 +333,8 @@
           "ev_over": -5.5,
           "ev_under": -6.2
         },
-        "best_bet": null
+        "best_bet": null,
+        "fixture_id": "ts_l5ergph4zk6er8k"
       }
     },
     {
@@ -419,7 +421,8 @@
           "ev_over": -17.4,
           "ev_under": 1.0
         },
-        "best_bet": null
+        "best_bet": null,
+        "fixture_id": "ts_l7oqdehgvjk1r51"
       }
     },
     {

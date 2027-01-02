@@ -170,6 +170,7 @@ def main() -> None:
             matches.append(
                 {
                     "fixture_id": node.get("id"),
+                    "scores24_slug": str(slug),
                     "start_time_utc": start_utc,
                     "date": start_utc[:10],
                     "home_team": _canonical_team(teams[0].get("name")),

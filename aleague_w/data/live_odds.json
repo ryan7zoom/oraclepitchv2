@@ -23,7 +23,8 @@
         "under": 1.87,
         "is_main_flag": true
       },
-      "updated_at": "2027-01-02 01:26:32"
+      "updated_at": "2027-01-02 01:26:32",
+      "scores24_slug": "02-01-2027-sydney-w-brisbane-roar-w-"
     },
     {
       "fixture_id": "ts_jw2r09hke5vwrz8",
@@ -43,7 +44,8 @@
         "under": 1.72,
         "is_main_flag": true
       },
-      "updated_at": "2027-01-02 01:26:32"
+      "updated_at": "2027-01-02 01:26:32",
+      "scores24_slug": "02-01-2027-canberra-united-w-melbourne-victory-w-"
     },
     {
       "fixture_id": "ts_l7oqdehgvjk1r51",
@@ -63,7 +65,8 @@
         "under": 1.85,
         "is_main_flag": true
       },
-      "updated_at": "2027-01-02 01:26:32"
+      "updated_at": "2027-01-02 01:26:32",
+      "scores24_slug": "02-01-2027-western-sydney-wanderers-w-adelaide-united-w-"
     }
   ]
 }
