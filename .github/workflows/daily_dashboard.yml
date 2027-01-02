@@ -29,7 +29,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt -r aleague_w/requirements.txt
 
       - name: 0. Manual full refresh (optional)
         if: github.event_name == 'workflow_dispatch' && github.event.inputs.refresh_ratings == 'true'
@@ -50,14 +50,35 @@ jobs:
         continue-on-error: true
         run: python -m engine.v2.scores24_edge --in data/scores24/trends_latest.json --out data/scores24/edge_latest.json --skip-backtest
 
+      - name: 1d. Update A-League Women models + live odds (A-League-W code unchanged)
+        # Non-blocking: OraclePitch still publishes with the last committed
+        # A-League-W outputs if this step fails. The A-League-W model source,
+        # CLI flags and calculations are byte-for-byte unchanged.
+        continue-on-error: true
+        working-directory: aleague_w
+        env:
+          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
+        run: |
+          set -e
+          python scripts/download_data.py
+          python -m src.model_totals --snapshot 30_MIN_PRIOR --devig power --commission 0.05 --ev-threshold 0.02 --team-blend 0.35
+          python -m src.model_moneyline --snapshot 30_MIN_PRIOR --devig power --commission 0.05 --ev-threshold 0.02 --elo-blend 0.20 --k-factor 12 --season-regress 0.35 --draw-mode mkt_cal
+          python -m scripts.fetch_oddspapi
+          python scripts/build_dashboard.py
+
       - name: 2. Build the Shots & SOT Over + Scores24 Edge dashboard (docs/index.html)
         run: python -m engine.v2.shots_run --days 3
+
+      - name: 2b. Publish full A-League Women dashboard under docs/aleague-w
+        run: |
+          mkdir -p docs/aleague-w
+          cp -R aleague_w/docs/. docs/aleague-w/
 
       - name: Save to repo
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data docs
+          git add data docs aleague_w/data/live_odds.json aleague_w/data/processed/totals_panel.csv aleague_w/reports aleague_w/docs
           if ! git diff --staged --quiet; then
             git commit -m "Daily update [skip ci]"
             git pull --rebase origin "${GITHUB_REF_NAME}"

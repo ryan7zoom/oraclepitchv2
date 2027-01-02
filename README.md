@@ -49,6 +49,7 @@ Retained for reference, tests, and match context. Switching from the old ad-hoc 
 - Italian Serie A (`serie_a`)
 - French Ligue 1 (`ligue_1`)
 - Saudi Pro League (`saudi`)
+- Separate model: **A-League Women** (merged from A-League-W; see below)
 
 ---
 
@@ -106,8 +107,9 @@ python tests/test_football_data_co_uk_source.py
 1. Updates match data via `engine.data.update`
 2. Fetches scores24 trends + odds into `data/scores24/trends_latest.json` (non-blocking)
 3. Scores every trend row for edge via `engine.v2.scores24_edge` into `data/scores24/edge_latest.json` (non-blocking)
-4. Runs `python -m engine.v2.shots_run --days 3`, embedding the Scores24 Trend Edge Picks into `docs/index.html`
-5. Commits updated `data/` and `docs/index.html` to `main` (auto-publishing to GitHub Pages)
+4. Runs the unchanged A-League-W totals + moneyline pipeline inside `aleague_w/` (non-blocking)
+5. Runs `python -m engine.v2.shots_run --days 3`, embedding both the Scores24 Trend Edge Picks and the A-League Women picks into `docs/index.html`
+6. Copies the full A-League-W dashboard to `docs/aleague-w/` and commits updated data/docs to `main` (auto-publishing to GitHub Pages)
 
 ## Scores24 trends + edge engine
 
@@ -122,3 +124,37 @@ python tests/test_scores24_edge.py
 ```
 
 Background handoff notes remain in [`S24_TRENDS_HANDOFF.md`](S24_TRENDS_HANDOFF.md), [`GEMINI.md`](GEMINI.md), and [`AGENTS.md`](AGENTS.md).
+
+## A-League Women (merged from A-League-W)
+
+The original [`A-league-W`](https://github.com/ryan7zoom/A-league-W) repository is
+preserved verbatim under [`aleague_w/`](aleague_w/). Its model code, CLI flags and
+calculation logic were not modified. It contains:
+
+- `src/model_totals.py` — goal totals (Over/Under) walk-forward model
+- `src/model_moneyline.py` — 1X2 moneyline walk-forward model
+- `scripts/download_data.py` — Betfair Exchange history download
+- `scripts/fetch_oddspapi.py` — live 1X2/main-total odds from OddsPapi (Pinnacle)
+- `scripts/build_dashboard.py` — its original standalone dashboard payload
+
+How it is integrated:
+
+- `engine/v2/aleague_w_view.py` reads `aleague_w/docs/dashboard_data.json` and
+  renders the A-League Women fixtures in **the same card/table style** as
+  OraclePitch, inside `docs/index.html`, below the scores24 edge picks. This is
+  presentation only; all probabilities/fair odds/EV values come from the
+  A-League-W payload.
+- The full original A-League-W dashboard is also published at
+  `docs/aleague-w/index.html`, linked from the section header.
+- `daily_dashboard.yml` step **1d** runs the original pipeline from
+  `working-directory: aleague_w` with the original tuned CLI flags, then copies
+  its docs to `docs/aleague-w/`. The live-odds fetch needs the repository secret
+  `ODDSPAPI_API_KEY` (unless set, `fetch_oddspapi.py` skips the fetch and keeps
+  the committed `aleague_w/data/live_odds.json`).
+
+Local commands from inside `aleague_w/` (same as the original repo):
+
+```bash
+python -m src.model_totals --snapshot 30_MIN_PRIOR --devig power --commission 0.05 --ev-threshold 0.02 --team-blend 0.35
+python -m src.model_moneyline --snapshot 30_MIN_PRIOR --devig power --commission 0.05 --ev-threshold 0.02 --elo-blend 0.20 --k-factor 12 --season-regress 0.35 --draw-mode mkt_cal
+```

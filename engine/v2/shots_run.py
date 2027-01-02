@@ -23,6 +23,7 @@ import numpy as np
 
 from engine.trends.names import display
 from engine.v2 import dc_mle, shots_ledger, shots_model
+from engine.v2.aleague_w_view import render_section as render_aleague_w_section
 from engine.v2.features import LEAGUES, LEAGUE_NAMES, TeamBook
 from engine.v2.fixtures import Fixture, fetch as fetch_fixtures, from_json
 
@@ -544,6 +545,36 @@ tr.edge-row .edge-pos { background: transparent; padding: 0; }
   font-size: 13px;
 }
 .hidden { display: none !important; }
+h2 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.alw-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 10px; flex-wrap: wrap; padding: 12px 14px;
+}
+.alw-head .sub { margin-top: 3px; }
+.alw-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 8px; padding-top: 10px;
+}
+.alw-panel {
+  border: 1px solid var(--border); border-radius: 10px;
+  background: var(--surface-2); overflow: hidden;
+}
+.alw-panel-title {
+  padding: 7px 10px; font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--muted); border-bottom: 1px solid var(--border);
+}
+.alw-panel th, .alw-panel td { padding: 6px 8px; }
+.alw-wide { grid-column: 1 / -1; }
+.alw-live {
+  background: var(--good-bg); color: var(--good-ink); font-size: 10px;
+  font-weight: 700; padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+}
+.alw-link {
+  color: var(--accent); text-decoration: none; font-weight: 600;
+  font-size: 11.5px; white-space: nowrap;
+}
+.alw-note { padding: 8px 0 0; }
+.alw-push { color: var(--muted); font-size: 10px; margin-left: 4px; }
 """
 
 JS = """
@@ -736,6 +767,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
     body = "".join(cards) if cards else (
         "<section class='card'><div class='empty'>No upcoming matches loaded.</div></section>"
     )
+    aleague_w_html = render_aleague_w_section()
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -753,6 +785,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
 </header>
 {chips_html}
 {body}
+{aleague_w_html}
 </div>
 <script>{JS}</script></body></html>"""
 
