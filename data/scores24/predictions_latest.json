@@ -1,16 +1,17 @@
 {
-  "generated_at_utc": "2027-01-02T04:36:38Z",
+  "generated_at_utc": "2027-01-02T04:59:35Z",
   "source": "scores24_editorial_prediction",
   "counts": {
-    "fixtures_considered": 27,
-    "with_prediction": 27,
+    "fixtures_considered": 28,
+    "with_prediction": 28,
     "by_league": {
       "serie_a": 5,
       "epl": 7,
       "la_liga": 4,
       "saudi": 3,
       "ligue_1": 5,
-      "aleague_w": 3
+      "aleague_w": 3,
+      "aleague_men": 1
     },
     "errors": 0
   },
@@ -22,9 +23,9 @@
       "away": "Genoa",
       "page_url": "https://scores24.live/en/soccer/m-03-01-2027-cagliari-calcio-genoa-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/03-01-2027-cagliari-calcio-genoa/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T14:05:21+00:00",
-      "modified_date": "2027-01-02T04:06:10+00:00",
+      "modified_date": "2027-01-02T04:36:13+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -125,7 +126,7 @@
       "away": "Manchester United",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-brighton-hove-albion-manchester-united-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-brighton-hove-albion-manchester-united/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T14:40:02+00:00",
       "modified_date": "2027-01-02T04:06:42+00:00",
       "handwritten": true,
@@ -252,9 +253,9 @@
       "away": "Atletico Madrid",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-rayo-vallecano-atletico-madrid-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-rayo-vallecano-atletico-madrid/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T13:59:46+00:00",
-      "modified_date": "2027-01-02T04:07:18+00:00",
+      "modified_date": "2027-01-02T04:37:25+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -357,9 +358,9 @@
       "away": "Al Riyadh",
       "page_url": "https://scores24.live/en/soccer/m-10-12-2026-al-faisaly-al-riyadh-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/10-12-2026-al-faisaly-al-riyadh/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T14:17:08+00:00",
-      "modified_date": "2027-01-02T04:08:03+00:00",
+      "modified_date": "2027-01-02T04:38:11+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -438,9 +439,9 @@
       "away": "Lazio Rome",
       "page_url": "https://scores24.live/en/soccer/m-03-01-2027-fiorentina-lazio-rome-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/03-01-2027-fiorentina-lazio-rome/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T17:05:19+00:00",
-      "modified_date": "2027-01-02T04:08:31+00:00",
+      "modified_date": "2027-01-02T04:38:39+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -541,9 +542,9 @@
       "away": "Venezia",
       "page_url": "https://scores24.live/en/soccer/m-03-01-2027-torino-venezia-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/03-01-2027-torino-venezia/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T16:27:08+00:00",
-      "modified_date": "2027-01-02T04:08:26+00:00",
+      "modified_date": "2027-01-02T04:38:34+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -644,9 +645,9 @@
       "away": "Al Shabab",
       "page_url": "https://scores24.live/en/soccer/m-10-12-2026-draih-al-shabab-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/10-12-2026-draih-al-shabab/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T14:27:26+00:00",
-      "modified_date": "2027-01-02T04:09:07+00:00",
+      "modified_date": "2027-01-02T04:39:15+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -725,7 +726,7 @@
       "away": "Ipswich Town",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-arsenal-ipswich-town-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-arsenal-ipswich-town/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T14:46:30+00:00",
       "modified_date": "2027-01-02T04:10:04+00:00",
       "handwritten": true,
@@ -852,9 +853,9 @@
       "away": "Crystal Palace",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-brentford-crystal-palace-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-brentford-crystal-palace/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T20:18:24+00:00",
-      "modified_date": "2027-01-02T04:10:09+00:00",
+      "modified_date": "2027-01-02T04:40:17+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -980,9 +981,9 @@
       "away": "Coventry",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-liverpool-coventry-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-liverpool-coventry/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T14:51:55+00:00",
-      "modified_date": "2027-01-02T04:10:15+00:00",
+      "modified_date": "2027-01-02T04:40:22+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1102,7 +1103,7 @@
       "away": "Fulham",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-nottingham-forest-fulham-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-nottingham-forest-fulham/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T20:26:11+00:00",
       "modified_date": "2027-01-02T04:10:20+00:00",
       "handwritten": true,
@@ -1230,7 +1231,7 @@
       "away": "Hull City",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-sunderland-hull-city-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sunderland-hull-city/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T20:40:12+00:00",
       "modified_date": "2027-01-02T04:10:25+00:00",
       "handwritten": true,
@@ -1358,9 +1359,9 @@
       "away": "Valencia",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-levante-ud-valencia-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-levante-ud-valencia/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T14:16:54+00:00",
-      "modified_date": "2027-01-02T04:14:14+00:00",
+      "modified_date": "2027-01-02T04:44:23+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1465,9 +1466,9 @@
       "away": "Olympique Marseille",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-stade-brest-olympique-marseille-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-stade-brest-olympique-marseille/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-30T09:22:46+00:00",
-      "modified_date": "2027-01-02T04:14:29+00:00",
+      "modified_date": "2027-01-02T04:44:37+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1568,9 +1569,9 @@
       "away": "Al Khaleej",
       "page_url": "https://scores24.live/en/soccer/m-10-12-2026-al-qadisiyah-al-khaleej-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/10-12-2026-al-qadisiyah-al-khaleej/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T14:28:34+00:00",
-      "modified_date": "2027-01-02T04:14:56+00:00",
+      "modified_date": "2027-01-02T04:45:03+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1654,9 +1655,9 @@
       "away": "Frosinone Calcio",
       "page_url": "https://scores24.live/en/soccer/m-03-01-2027-roma-frosinone-calcio-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/03-01-2027-roma-frosinone-calcio/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T17:38:11+00:00",
-      "modified_date": "2027-01-02T04:15:19+00:00",
+      "modified_date": "2027-01-02T04:45:27+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1757,9 +1758,9 @@
       "away": "Aston Villa",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-bournemouth-aston-villa-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-bournemouth-aston-villa/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T14:57:15+00:00",
-      "modified_date": "2027-01-02T04:15:31+00:00",
+      "modified_date": "2027-01-02T04:45:39+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1884,7 +1885,7 @@
       "away": "Osasuna",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-real-sociedad-osasuna-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-real-sociedad-osasuna/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T14:48:49+00:00",
       "modified_date": "2027-01-02T04:15:38+00:00",
       "handwritten": true,
@@ -1991,9 +1992,9 @@
       "away": "Milan",
       "page_url": "https://scores24.live/en/soccer/m-03-01-2027-monza-milan-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/03-01-2027-monza-milan/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T18:50:28+00:00",
-      "modified_date": "2027-01-02T04:16:33+00:00",
+      "modified_date": "2027-01-02T04:46:40+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -2119,9 +2120,9 @@
       "away": "Barcelona",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-espanyol-barcelona-barcelona-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-espanyol-barcelona-barcelona/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T14:59:58+00:00",
-      "modified_date": "2027-01-02T04:17:03+00:00",
+      "modified_date": "2027-01-02T04:47:09+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -2246,7 +2247,7 @@
       "away": "Auxerre",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-lorient-auxerre-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-lorient-auxerre/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-30T09:33:47+00:00",
       "modified_date": "2027-01-02T04:16:39+00:00",
       "handwritten": true,
@@ -2349,9 +2350,9 @@
       "away": "Nice",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-monaco-nice-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-monaco-nice/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-30T09:42:21+00:00",
-      "modified_date": "2027-01-02T04:16:45+00:00",
+      "modified_date": "2027-01-02T04:46:51+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -2452,9 +2453,9 @@
       "away": "Angers",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-toulouse-angers-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-toulouse-angers/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-30T10:24:25+00:00",
-      "modified_date": "2027-01-02T04:16:51+00:00",
+      "modified_date": "2027-01-02T04:46:57+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -2555,7 +2556,7 @@
       "away": "Stade Rennes",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-troyes-stade-rennes-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-troyes-stade-rennes/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-30T10:19:54+00:00",
       "modified_date": "2027-01-02T04:16:56+00:00",
       "handwritten": true,
@@ -2658,9 +2659,9 @@
       "away": "Brisbane Roar",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-sydney-w-brisbane-roar-w--prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-w-brisbane-roar-w-/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T06:08:30+00:00",
-      "modified_date": "2027-01-02T04:35:04+00:00",
+      "modified_date": "2027-01-02T04:05:05+00:00",
       "handwritten": false,
       "editor_pick": {
         "type": [
@@ -2759,7 +2760,7 @@
       "away": "Melbourne Victory",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-canberra-united-w-melbourne-victory-w--prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-canberra-united-w-melbourne-victory-w-/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T06:09:49+00:00",
       "modified_date": "2027-01-02T04:35:07+00:00",
       "handwritten": false,
@@ -2850,7 +2851,7 @@
       "away": "Adelaide United",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-western-sydney-wanderers-w-adelaide-united-w--prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-western-sydney-wanderers-w-adelaide-united-w-/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:36:38Z",
+      "fetched_at": "2027-01-02T04:59:35Z",
       "created_date": "2026-12-31T07:06:22+00:00",
       "modified_date": "2027-01-02T04:35:12+00:00",
       "handwritten": false,
@@ -2939,6 +2940,90 @@
       "fixture_id": "ts_l7oqdehgvjk1r51",
       "scores24_slug": "02-01-2027-western-sydney-wanderers-w-adelaide-united-w-",
       "kickoff_utc": "2027-01-02T07:00:00.000000Z"
+    },
+    "02-01-2027-sydney-brisbane-roar": {
+      "available": true,
+      "home": "Sydney",
+      "away": "Brisbane Roar",
+      "page_url": "https://scores24.live/en/soccer/m-02-01-2027-sydney-brisbane-roar-prediction",
+      "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/prediction?lang=en&audience=en",
+      "fetched_at": "2027-01-02T04:59:35Z",
+      "created_date": "2026-12-31T20:09:34+00:00",
+      "modified_date": "2027-01-02T04:35:22+00:00",
+      "handwritten": true,
+      "editor_pick": {
+        "type": [
+          "both_to_score",
+          "yes"
+        ],
+        "label": "both teams to score: yes",
+        "odds": 1.71
+      },
+      "author": {
+        "name": "Vladislav Kolyada",
+        "description": "Football expert",
+        "statistic": {
+          "wins": 4,
+          "loses": 1,
+          "refunds": 0,
+          "prediction_count": 5
+        }
+      },
+      "sections": [
+        {
+          "key": "intro",
+          "label": "Introduction",
+          "text": "🔊 Sydney have yet to lose at home in the league this season, while Brisbane Roar have not dropped a point away. Neither side managed to score when they met earlier in the campaign. This time, we expect a higher-scoring game."
+        },
+        {
+          "key": "h2h",
+          "label": "Head-to-head",
+          "text": "The teams played out a 0:0 draw in Brisbane in November. It was Roar’s third consecutive A-League match against Sydney without scoring. Before that run, however, the sides had produced several entertaining encounters. In January 2025, Brisbane won 4:3 in Sydney, having lost 2:3 at home a few months earlier.",
+          "subheading": "⚔️ Brisbane Roar have gone a long time without scoring against Sydney"
+        },
+        {
+          "key": "teams",
+          "label": "Current form",
+          "items": [
+            {
+              "label": "Home — Sydney",
+              "text": "Sydney will continue their pursuit of the league leaders in the new year. Patrick Kisnorbo’s side have taken 16 points from nine matches and sit fourth. The Sky Blues remain unbeaten at home, although they have not always managed to turn those games into wins. In six home matches, they have won three and drawn three.\n\nIn the last round, Sydney had to settle for a 1:1 draw with Macarthur, with Al Hassan Toure’s fifth goal of the season saving the hosts from defeat. Before that, Kisnorbo’s side beat Perth Glory (2:1) and Auckland (1:0). Sydney’s unbeaten league run now stands at six matches, and the hosts are unlikely to want it to end in their first game of the new year.",
+              "subheading": "Sydney are unbeaten at home"
+            },
+            {
+              "label": "Away — Brisbane Roar",
+              "text": "Brisbane Roar were unbeaten in the league until mid-December and looked like one of the toughest opponents around. But then came two painful defeats: 0:3 to Western Sydney Wanderers and 1:3 to Perth Glory. In their last two league matches, Brisbane conceded twice as many goals as they had in their first six.\n\nAway from home, however, Roar have yet to slip up. Brisbane beat Macarthur (2:1), Central Coast (1:0) and Adelaide United (1:0) in succession. Michael Valkanis’s side now face a trip to another strong opponent, with the visitors having less time to recover from their match against Perth Glory than the hosts have had since their previous game.",
+              "subheading": "Brisbane Roar look for answers after two defeats"
+            }
+          ]
+        },
+        {
+          "key": "trend_block_outcome",
+          "label": "Match result prediction",
+          "text": "Brisbane Roar have avoided defeat by two or more goals in 19 of their last 20 A-League away matches. Even if Sydney extend their unbeaten run, we would not expect a big win for the hosts. Prediction: Brisbane Roar - Handicap (+1.5) at 1.35*."
+        },
+        {
+          "key": "trend_block_total",
+          "label": "Total goals prediction",
+          "text": "Sydney have conceded at least one goal in 7 of their last 8 home league matches. Brisbane Roar have scored in 8 of their last 9 away A-League matches. Valkanis' side also scored in reply after conceding three goals against Perth Glory in the previous round. The bet is Brisbane Roar to Score at odds of 1.45*."
+        },
+        {
+          "key": "trend_block_reliable",
+          "label": "🔒 Cautious bet",
+          "text": "In 8 of Sydney's last 9 home matches across all competitions, the teams combined for at least two goals. For our bet to land, it is enough for each team to score at least once. We are backing Total Goals - Over 1.5 at 1.24*.\n\n*Odds are indicative and may vary across bookmakers."
+        },
+        {
+          "key": "prediction",
+          "label": "Editorial Prediction",
+          "text": "Sydney have been scoring regularly at home lately, but clean sheets have been rare. The Sky Blues have both scored and conceded in five consecutive home A-League matches. The hosts could find themselves chasing the game or defending a one-goal lead once again.\n\nAfter two defeats, Brisbane Roar will surely look to tighten up defensively first and foremost. However, the visitors are unlikely to benefit from sitting back. We expect them to score at least once, but not to come away with all three points. Our main pick is Both Teams to Score - Yes. Correct score prediction: 2:1."
+        }
+      ],
+      "warnings": [],
+      "league": "aleague_men",
+      "league_name": "A-League Men",
+      "fixture_id": "ts_ednm9whwnkwvryo",
+      "scores24_slug": "02-01-2027-sydney-brisbane-roar",
+      "kickoff_utc": "2027-01-02T08:40:00+00:00"
     }
   }
 }

@@ -11,6 +11,8 @@ from `docs/index.html` (GitHub Pages).
   model/edge work.
 - `S24_PREDICTIONS_HANDOFF.md` — scores24 editorial prediction-page endpoint,
   snapshot schema, collapsed dashboard panel and A-League Women attachment.
+- `ALEAGUE_MEN_HANDOFF.md` — raw-only A-League Men feed and the collapsed
+  trend-category menus used by every match.
 - `GEMINI.md` — instructions for Gemini agents working on the model upgrade.
 - `README.md` — current model, commands, workflow and data layout.
 
@@ -28,10 +30,15 @@ from `docs/index.html` (GitHub Pages).
   manual dispatch. A fresh snapshot is committed.
 - **Editorial prediction pages are wired in separately:** step **1e** fetches
   the per-match scores24 prediction page into
-  `data/scores24/predictions_latest.json`. Every six-league match card and every
-  merged A-League Women card gets a collapsed-by-default **Prediction** block
-  above its trend/model table. It is editorial content, not an OraclePitch
-  probability or edge calculation.
+  `data/scores24/predictions_latest.json`. Every six-league match card, every
+  merged A-League Women card, and the A-League Men card gets a
+  collapsed-by-default **Prediction** block above its trend/model table. It is
+  editorial content, not an OraclePitch probability or edge calculation.
+- **A-League Men is a separate raw-only feed.** Step **1c2** writes
+  `data/scores24/aleague_men_latest.json`; it is not passed to the edge engine.
+  Its card shows only Selection/Odds and the Prediction panel. Every match's
+  trends are now split into collapsed category menus (`Match Result`, `Goals`,
+  `Handicap`, `Corners`, `Cards`, etc.) before being read.
 - **Open task:** validate and improve the edge strategy; see `SYSTEM_AUDIT.md`
   for the current gaps (backtest coverage, odds provenance, A-League-W
   revalidation, fouls, threshold validation).
@@ -45,7 +52,8 @@ from `docs/index.html` (GitHub Pages).
 ## Working rules
 
 1. **Six leagues:** `epl`, `la_liga`, `bundesliga`, `serie_a`, `ligue_1`,
-   `saudi`. Do not drop Saudi.
+   `saudi`. Do not drop Saudi. **A-League Men** is an additional raw-only
+   scrape; never feed it into the edge/model math.
 2. **Cadence:** once per day automatically and on manual Action dispatch. The
    window is always a rolling `[now, now + 24h]`, computed at run time, displayed
    in UTC+8. Do not switch to a China calendar-day window.
@@ -62,7 +70,8 @@ from `docs/index.html` (GitHub Pages).
    scores24 cards may show a different bookmaker-specific price. Do not call the
    JSON odds a specific bookmaker's price. See the handoff before using them for
    edge.
-7. **Tests:** `python tests/test_scores24.py` and
+7. **Tests:** `python tests/test_scores24.py`,
+   `tests/test_aleague_men.py` and
    `tests/test_scores24_predictions.py` for the feeds; existing
    `python tests/test_v2.py`, `tests/test_model.py`, `tests/test_trends.py`,
    `tests/test_football_data_co_uk_source.py`. Add a backtest/evidence for any

@@ -59,13 +59,14 @@ and labelled from the source's own dynamic headings where available.
 
 ## Daily workflow
 
-Step **1e** runs after trends/edge/A-League Women odds and before the dashboard
-build:
+Step **1e** runs after trends/edge, A-League Men raw trends, and A-League Women
+odds, and before the dashboard build:
 
 ```bash
 python -m engine.v2.scores24_predictions \
   --trends data/scores24/trends_latest.json \
   --a-league-odds aleague_w/data/live_odds.json \
+  --a-league-men data/scores24/aleague_men_latest.json \
   --out data/scores24/predictions_latest.json
 ```
 
@@ -74,8 +75,8 @@ trend feed it is `continue-on-error: true`; a per-fixture failure is recorded in
 `errors` and that card shows "No editorial prediction is published for this
 match yet." The normal dashboard build still runs.
 
-Current local snapshot: **27 fixtures considered, 27 with prediction pages**
-(24 six-league + 3 A-League Women), no errors.
+Current local snapshot: **28 fixtures considered, 28 with prediction pages**
+(24 six-league + 3 A-League Women + 1 A-League Men), no errors.
 
 ### A-League Women scope
 
@@ -85,13 +86,20 @@ attaches them by `fixture_id`. The merged OraclePitch A-League Women cards show
 the panel. The legacy standalone A-League-W page under `docs/aleague-w/` remains
 the original page and is not modified.
 
+### A-League Men scope
+
+`engine/v2/aleague_men.py` writes the raw men's snapshot. The prediction fetch
+reads that file with `--a-league-men`, so the A-League Men card also gets its
+editorial Prediction panel. That card deliberately has no Fair/Signal columns
+or edge math; see `ALEAGUE_MEN_HANDOFF.md`.
+
 ## UI behaviour
 
 - It is a native `<details class='prediction-panel'>` with **no `open`
   attribute**, so it is collapsed by default.
 - The match card itself is still collapsed by default; expand a match, then
-  open **Prediction** to read the analysis. The existing trend table is directly
-  below it.
+  open **Prediction** to read the analysis. The grouped trend category menus are
+  directly below it.
 - The collapsed summary shows **Prediction** and the editor's pick plus odds.
 - It is explicitly labelled as external editorial analysis, not an OraclePitch
   model probability or edge calculation. Editorial odds are marked indicative
@@ -108,6 +116,6 @@ python tests/test_scores24_edge.py
 python tests/test_aleague_w_view.py
 ```
 
-The real snapshot had 27/27 pages. The rebuilt dashboard had one collapsed panel
-in each of 24 main cards and 16 merged A-League Women cards, all before their
+The real snapshot had 28/28 pages. The rebuilt dashboard had one collapsed panel
+in each of 25 main cards and 16 merged A-League Women cards, all before their
 existing trend/model tables, with zero `<details open>` elements.

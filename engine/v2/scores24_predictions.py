@@ -42,6 +42,7 @@ from engine.v2.scores24 import (
 
 DEFAULT_TRENDS = "data/scores24/trends_latest.json"
 DEFAULT_ALEAGUE_ODDS = "aleague_w/data/live_odds.json"
+DEFAULT_ALEAGUE_MEN = "data/scores24/aleague_men_latest.json"
 DEFAULT_OUT = "data/scores24/predictions_latest.json"
 
 A_LEAGUE_W_LEAGUE = "aleague_w"
@@ -533,6 +534,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--a-league-odds", default=DEFAULT_ALEAGUE_ODDS,
         help=f"A-League Women live-odds file (default {DEFAULT_ALEAGUE_ODDS})",
     )
+    parser.add_argument(
+        "--a-league-men", default=DEFAULT_ALEAGUE_MEN,
+        help=f"A-League Men raw snapshot (default {DEFAULT_ALEAGUE_MEN})",
+    )
     parser.add_argument("--out", default=DEFAULT_OUT, help=f"output JSON (default {DEFAULT_OUT})")
     parser.add_argument("--min-interval", type=float, default=0.2, help="seconds between requests")
     parser.add_argument("--timeout", type=float, default=30.0, help="per-request timeout")
@@ -555,6 +560,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             errors.append({"stage": "a_league_odds", "path": args.a_league_odds, "error": str(exc)})
     else:
         errors.append({"stage": "a_league_odds", "path": args.a_league_odds, "error": "file not found"})
+
+    if Path(args.a_league_men).exists():
+        try:
+            fixtures.extend(fixtures_from_trends(args.a_league_men))
+        except Exception as exc:
+            errors.append({"stage": "a_league_men", "path": args.a_league_men, "error": str(exc)})
+    else:
+        errors.append({"stage": "a_league_men", "path": args.a_league_men, "error": "file not found"})
 
     client = Scores24Client(min_interval=args.min_interval, timeout=args.timeout)
     snapshot = fetch_predictions(fixtures, client=client)
