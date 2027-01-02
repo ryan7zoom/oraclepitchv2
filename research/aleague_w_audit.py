@@ -48,12 +48,23 @@ def summarize_bets(bets: pd.DataFrame) -> Dict[str, Any]:
 
 
 def moving_block_bootstrap(pnl: np.ndarray, block: int = 10, n: int = 20000, seed: int = 7) -> Dict[str, Any]:
+    """Circular moving-block bootstrap of the full-history mean ROI.
+
+    Each replicate concatenates enough blocks to cover the whole bet history
+    (not just one block). The block length preserves some local dependence
+    between consecutive bets while the replicate length matches the observed
+    sample size.
+    """
     rng = np.random.default_rng(seed)
+    pnl = np.asarray(pnl, dtype=float)
     n_obs = len(pnl)
     if n_obs == 0:
         return {}
-    starts = rng.integers(0, max(1, n_obs - block + 1), size=n)
-    idx = (starts[:, None] + np.arange(block)[None, :]) % n_obs
+    block = max(1, min(int(block), n_obs))
+    n_blocks = int(math.ceil(n_obs / block))
+    starts = rng.integers(0, n_obs, size=(n, n_blocks))
+    idx = (starts[:, :, None] + np.arange(block)[None, None, :]) % n_obs
+    idx = idx.reshape(n, -1)[:, :n_obs]
     means = pnl[idx].mean(axis=1)
     return {
         "block": block,
@@ -259,6 +270,7 @@ def main() -> int:
         "notes": [
             "A-League-W moneyline reports use Betfair 30-min best back/lay prices, 5% commission.",
             "Double chance uses the same 1X2 model probabilities converted to X1=H+D, X2=A+D, W12=H+A.",
+            "Bootstrap intervals are conditional on the fixed fitted model and selected bets; they do not capture parameter/model-selection uncertainty or the change to scores24 prices.",
             "No live model code was modified.",
         ],
     }

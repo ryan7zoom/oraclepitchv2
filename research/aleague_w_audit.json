@@ -88,10 +88,10 @@
       "block": 10,
       "replicates": 20000,
       "roi_pct_ci95": [
-        -100.0,
-        240.04
+        11.45,
+        65.94
       ],
-      "prob_roi_positive": 0.6242
+      "prob_roi_positive": 0.998
     },
     "last_3_full_seasons": "['2023-2024', '2024-2025', '2025-2026']",
     "last_3_full_roi_pct": 25.617
@@ -330,10 +330,10 @@
         "block": 10,
         "replicates": 20000,
         "roi_pct_ci95": [
-          -100.0,
-          400.1
+          3.15,
+          123.37
         ],
-        "prob_roi_positive": 0.7258
+        "prob_roi_positive": 0.9818
       }
     },
     "market_baseline": {
@@ -357,6 +357,7 @@
   "notes": [
     "A-League-W moneyline reports use Betfair 30-min best back/lay prices, 5% commission.",
     "Double chance uses the same 1X2 model probabilities converted to X1=H+D, X2=A+D, W12=H+A.",
+    "Bootstrap intervals are conditional on the fixed fitted model and selected bets; they do not capture parameter/model-selection uncertainty or the change to scores24 prices.",
     "No live model code was modified."
   ]
 }

@@ -6,10 +6,10 @@
 
 This is a research-only audit of the existing A-League Women models. **No live
 A-League-W model, threshold, dashboard, workflow or odds source was changed.**
-The historical evidence is positive, but much weaker statistically than the
-headline ROI suggests. The appropriate use is still **model-led, human-checked**
-for A-League Women, with small stakes or paper tracking until the edge is
-confirmed on the new scores24 prices.
+The historical evidence is positive and statistically meaningful on this fixed
+sample, but it is not an independent forward validation. The appropriate use is
+still **model-led, human-checked** for A-League Women, with position sizes that
+survive the remaining model-selection and odds-source uncertainty.
 
 ## Bottom line
 
@@ -21,14 +21,19 @@ confirmed on the new scores24 prices.
 - The edge depends heavily on the **Elo overlay**. Removing Elo turns the
   result into **-18.567% ROI** on 42 bets and makes the probabilities worse than
   the market. Every tested Elo weight (10%, 20%, 30%) was positive.
-- A moving-block bootstrap gives a **95% ROI interval of about -100% to +240%**
-  and only a **62.4%** probability that ROI is positive. This is a very wide
-  interval; the point estimate is not precise enough to treat +37.7% as a
-  reliable expected return.
+- A corrected circular moving-block bootstrap (block length 10, 20,000
+  replicates, each covering the full 328-bet history) gives a **95% ROI
+  interval of +11.45% to +65.94%** and a **99.8%** bootstrap probability that
+  ROI is positive.
+- Those intervals are conditional on the **fixed fitted model and the bets it
+  selected**. They do not capture parameter/model-selection uncertainty or the
+  change to scores24 prices. With one negative season and multiple variants
+  examined, +37.7% should not be read as a guaranteed expected return.
 - The first double-chance test is also positive: **120 bets, +65.951 units,
   +54.959% ROI, t = 1.921**, average price 1.496. But it is lay-heavy, based on
-  a small sample, and its bootstrap interval is even wider: **-100% to +400%**.
-  Treat double chance as **exploratory**, not established.
+  a small sample, and its bootstrap interval is wide: **+3.15% to +123.37%**
+  (98.18% probability positive). Treat double chance as **exploratory**, not
+  established.
 
 ## 1. Data and method
 
@@ -117,14 +122,17 @@ consistent with a small incremental signal, not a large information edge.
 
 ### Bootstrap
 
-- Moving-block bootstrap, block length 10, 20,000 replicates, sorted by date.
-- 95% ROI interval: **-100.0% to +240.0%**.
-- Probability that ROI is positive: **0.6242**.
+- Corrected circular moving-block bootstrap, block length 10, 20,000
+  replicates, sorted by date. Each replicate concatenates enough blocks to
+  cover the full bet history rather than averaging a single block.
+- 95% ROI interval: **+11.45% to +65.94%**.
+- Probability that ROI is positive: **0.998**.
 
-The interval is extremely wide because a small number of high-odds winning bets
-drive the return. This does not invalidate the positive result, but it means the
-data cannot distinguish a genuinely profitable model from one with a lucky
-tail. The interval also does not correct for parameter/model selection.
+The interval supports a positive average return for this fixed set of bets, but
+it is conditional on the model, parameters and bet selection that produced the
+history. It does not correct for parameter/model selection, and it cannot say
+whether the same edge will exist at scores24 prices. The result is encouraging
+evidence, not an independent out-of-sample guarantee.
 
 ## 3. Parameter and timing sensitivity
 
@@ -178,8 +186,8 @@ Key observations:
 | t-stat | 1.921 |
 | Win rate | 25.83% |
 | Average odds | 1.496 |
-| Bootstrap 95% ROI interval | **-100.0% to +400.1%** |
-| Bootstrap probability ROI > 0 | 0.7258 |
+| Bootstrap 95% ROI interval | **+3.15% to +123.37%** |
+| Bootstrap probability ROI > 0 | 0.9818 |
 
 ### By season
 
@@ -228,8 +236,9 @@ different baseline definition.
 - The strong result comes from **laying at short odds around 1.16-1.29**. Such
   strategies can show a high hit rate and large ROI until a losing run; the
   bootstrap reflects that uncertainty.
-- The 20,000-replicate block bootstrap is a guide, not a substitute for more
-  independent data.
+- The 20,000-replicate block bootstrap is conditional on the fixed fitted model
+  and selected bets; it is a guide, not a substitute for independent data or a
+  parameter-selection audit.
 - Live prices now come from scores24, not Betfair. The historical prices and
   commission model may not match what is actually available.
 
@@ -241,10 +250,10 @@ reliable "print money" result.
 1. **A-League Women is the right league to prioritise the model.** Its
    moneyline model is market-anchored, has a positive walk-forward record, and
    its edge depends on Elo rather than pure goal-model guesswork.
-2. **Do not over-trust the headline.** The bootstrap interval spans losing to
-   extraordinary. One full season was negative, and the individual action
-   t-statistics are weak. The model should be used with smaller stakes and
-   human sanity checks.
+2. **Do not over-trust the headline.** The bootstrap is positive but conditional
+   on the fitted model and selected bets. One full season was negative, and the
+   individual action t-statistics are weak. The model should be used with
+   position sizes and human sanity checks that can survive being wrong.
 3. **Double chance needs a forward test.** The result is positive and worth
    following, but 120 bets cannot justify a major policy change or larger
    stakes. Track it as a paper strategy first.

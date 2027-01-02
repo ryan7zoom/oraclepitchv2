@@ -17,8 +17,8 @@ research-only; no live model, threshold, dashboard or workflow has changed.
 
 | Experiment | Status | Result |
 |---|---|---|
-| **E3** A-League Women moneyline robustness | **Done** | 558 OOS matches, 328 bets, **+123.679u / +37.71% ROI, t = 2.499**. Positive in 5 of 6 seasons; last 3 full seasons **+25.62%**. Bootstrap 95% ROI CI **-100% to +240%**. The edge depends on Elo: no-Elo is **-18.57%** and worse than market on proper scores. See [ALEAGUE_W_AUDIT_REPORT.md](ALEAGUE_W_AUDIT_REPORT.md). |
-| **E4** A-League Women double chance | **Exploratory** | 120 bets, **+65.951u / +54.96% ROI, t = 1.921**, average odds 1.496. Lay-heavy, small sample, bootstrap CI **-100% to +400%**. Needs forward validation and sensitivity work. See [ALEAGUE_W_AUDIT_REPORT.md](ALEAGUE_W_AUDIT_REPORT.md). |
+| **E3** A-League Women moneyline robustness | **Done** | 558 OOS matches, 328 bets, **+123.679u / +37.71% ROI, t = 2.499**. Positive in 5 of 6 seasons; last 3 full seasons **+25.62%**. Corrected block-bootstrap 95% ROI CI **+11.45% to +65.94%**, conditional on the fixed fitted model and selected bets. The edge depends on Elo: no-Elo is **-18.57%** and worse than market on proper scores. See [ALEAGUE_W_AUDIT_REPORT.md](ALEAGUE_W_AUDIT_REPORT.md). |
+| **E4** A-League Women double chance | **Exploratory** | 120 bets, **+65.951u / +54.96% ROI, t = 1.921**, average odds 1.496. Lay-heavy, small sample; corrected bootstrap 95% ROI CI **+3.15% to +123.37%**, conditional on fixed selections. Needs forward validation and sensitivity work. See [ALEAGUE_W_AUDIT_REPORT.md](ALEAGUE_W_AUDIT_REPORT.md). |
 | **E1 (first pass)** Top-five market-anchored 1X2 | **Negative** | A-League-W market-anchor + 20% Elo default: 2,517 bets, **-21.81% ROI, t = -5.329**. No-Elo: 724 bets, **-2.82% ROI**, slightly worse than market on proper scores. All six variants negative. See [TOP5_MARKET_ANCHORED_REPORT.md](TOP5_MARKET_ANCHORED_REPORT.md). |
 
 The next top-five experiment should be a **proper market-residual stack**
