@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Raw downloaded Betfair CSVs (~42 MB); regenerate with scripts/download_data.py
+data/raw/*.csv
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
