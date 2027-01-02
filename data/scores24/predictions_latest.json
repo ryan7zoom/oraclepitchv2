@@ -1,21 +1,39 @@
 {
-  "generated_at_utc": "2027-01-02T04:59:35Z",
+  "generated_at_utc": "2027-01-02T11:01:56Z",
   "source": "scores24_editorial_prediction",
   "counts": {
     "fixtures_considered": 28,
-    "with_prediction": 28,
+    "with_prediction": 25,
     "by_league": {
       "serie_a": 5,
       "epl": 7,
       "la_liga": 4,
       "saudi": 3,
       "ligue_1": 5,
-      "aleague_w": 3,
       "aleague_men": 1
     },
-    "errors": 0
+    "errors": 3
   },
-  "errors": [],
+  "errors": [
+    {
+      "league": "aleague_w",
+      "slug": "06-01-2027-melbourne-city-w-western-sydney-wanderers-w-",
+      "stage": "prediction",
+      "error": "HTTP 404 from https://scores24.live/rapi/localized/matches/soccer/06-01-2027-melbourne-city-w-western-sydney-wanderers-w-/prediction?lang=en&audience=en: {\"message\":\"Not found\"}"
+    },
+    {
+      "league": "aleague_w",
+      "slug": "09-01-2027-wellington-phoenix-w-central-coast-mariners-w-",
+      "stage": "prediction",
+      "error": "HTTP 404 from https://scores24.live/rapi/localized/matches/soccer/09-01-2027-wellington-phoenix-w-central-coast-mariners-w-/prediction?lang=en&audience=en: {\"message\":\"Not found\"}"
+    },
+    {
+      "league": "aleague_w",
+      "slug": "09-01-2027-adelaide-united-w-canberra-united-w-",
+      "stage": "prediction",
+      "error": "HTTP 404 from https://scores24.live/rapi/localized/matches/soccer/09-01-2027-adelaide-united-w-canberra-united-w-/prediction?lang=en&audience=en: {\"message\":\"Not found\"}"
+    }
+  ],
   "predictions": {
     "03-01-2027-cagliari-calcio-genoa": {
       "available": true,
@@ -23,9 +41,9 @@
       "away": "Genoa",
       "page_url": "https://scores24.live/en/soccer/m-03-01-2027-cagliari-calcio-genoa-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/03-01-2027-cagliari-calcio-genoa/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T14:05:21+00:00",
-      "modified_date": "2027-01-02T04:36:13+00:00",
+      "modified_date": "2027-01-02T10:35:21+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -126,9 +144,9 @@
       "away": "Manchester United",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-brighton-hove-albion-manchester-united-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-brighton-hove-albion-manchester-united/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T14:40:02+00:00",
-      "modified_date": "2027-01-02T04:06:42+00:00",
+      "modified_date": "2027-01-02T10:35:56+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -253,9 +271,9 @@
       "away": "Atletico Madrid",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-rayo-vallecano-atletico-madrid-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-rayo-vallecano-atletico-madrid/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T13:59:46+00:00",
-      "modified_date": "2027-01-02T04:37:25+00:00",
+      "modified_date": "2027-01-02T10:36:33+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -358,9 +376,9 @@
       "away": "Al Riyadh",
       "page_url": "https://scores24.live/en/soccer/m-10-12-2026-al-faisaly-al-riyadh-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/10-12-2026-al-faisaly-al-riyadh/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T14:17:08+00:00",
-      "modified_date": "2027-01-02T04:38:11+00:00",
+      "modified_date": "2027-01-02T10:37:22+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -439,9 +457,9 @@
       "away": "Lazio Rome",
       "page_url": "https://scores24.live/en/soccer/m-03-01-2027-fiorentina-lazio-rome-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/03-01-2027-fiorentina-lazio-rome/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T17:05:19+00:00",
-      "modified_date": "2027-01-02T04:38:39+00:00",
+      "modified_date": "2027-01-02T10:37:50+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -542,9 +560,9 @@
       "away": "Venezia",
       "page_url": "https://scores24.live/en/soccer/m-03-01-2027-torino-venezia-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/03-01-2027-torino-venezia/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T16:27:08+00:00",
-      "modified_date": "2027-01-02T04:38:34+00:00",
+      "modified_date": "2027-01-02T10:37:45+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -645,9 +663,9 @@
       "away": "Al Shabab",
       "page_url": "https://scores24.live/en/soccer/m-10-12-2026-draih-al-shabab-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/10-12-2026-draih-al-shabab/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T14:27:26+00:00",
-      "modified_date": "2027-01-02T04:39:15+00:00",
+      "modified_date": "2027-01-02T10:38:27+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -726,9 +744,9 @@
       "away": "Ipswich Town",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-arsenal-ipswich-town-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-arsenal-ipswich-town/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T14:46:30+00:00",
-      "modified_date": "2027-01-02T04:10:04+00:00",
+      "modified_date": "2027-01-02T10:39:23+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -853,9 +871,9 @@
       "away": "Crystal Palace",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-brentford-crystal-palace-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-brentford-crystal-palace/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T20:18:24+00:00",
-      "modified_date": "2027-01-02T04:40:17+00:00",
+      "modified_date": "2027-01-02T10:39:28+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -869,10 +887,10 @@
         "name": "Vladislav Kolyada",
         "description": "Football expert",
         "statistic": {
-          "wins": 4,
-          "loses": 1,
+          "wins": 5,
+          "loses": 2,
           "refunds": 0,
-          "prediction_count": 5
+          "prediction_count": 7
         }
       },
       "sections": [
@@ -981,9 +999,9 @@
       "away": "Coventry",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-liverpool-coventry-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-liverpool-coventry/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T14:51:55+00:00",
-      "modified_date": "2027-01-02T04:40:22+00:00",
+      "modified_date": "2027-01-02T10:39:34+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1077,7 +1095,7 @@
         {
           "key": "trend_block_off_scenario",
           "label": "Main risk to the tip",
-          "text": "The main bet requires Liverpool to win by at least two goals. Coventry may sit in a low block away from home, and Liverpool will need energy and time to break it down. The biggest danger is a goal for the visitors, which would allow Coventry City to sit even deeper and focus solely on counter-attacks. Liverpool are unbeaten in four consecutive Premier League home games, but Manchester United were the only team they beat by a wide margin. They drew with Leeds and beat Sunderland and Tottenham by one goal."
+          "text": "For the main bet to win, Liverpool need to win by three goals or more. A victory by exactly two goals would result in a refund. Away from home, Coventry City could sit in a low block, and Liverpool will need time and energy to break them down. The biggest danger is a goal from the visitors, which would allow Coventry City to sit even deeper and focus solely on counter-attacks. Liverpool are unbeaten in their last four home Premier League matches, but Manchester United were the only team they beat comfortably. They drew with Leeds and beat Sunderland and Tottenham by a single goal."
         },
         {
           "key": "prediction",
@@ -1103,9 +1121,9 @@
       "away": "Fulham",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-nottingham-forest-fulham-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-nottingham-forest-fulham/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T20:26:11+00:00",
-      "modified_date": "2027-01-02T04:10:20+00:00",
+      "modified_date": "2027-01-02T10:39:39+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1119,10 +1137,10 @@
         "name": "Vladislav Kolyada",
         "description": "Football expert",
         "statistic": {
-          "wins": 4,
-          "loses": 1,
+          "wins": 5,
+          "loses": 2,
           "refunds": 0,
-          "prediction_count": 5
+          "prediction_count": 7
         }
       },
       "sections": [
@@ -1231,9 +1249,9 @@
       "away": "Hull City",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-sunderland-hull-city-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sunderland-hull-city/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T20:40:12+00:00",
-      "modified_date": "2027-01-02T04:10:25+00:00",
+      "modified_date": "2027-01-02T10:39:45+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1247,10 +1265,10 @@
         "name": "Vladislav Kolyada",
         "description": "Football expert",
         "statistic": {
-          "wins": 4,
-          "loses": 1,
+          "wins": 5,
+          "loses": 2,
           "refunds": 0,
-          "prediction_count": 5
+          "prediction_count": 7
         }
       },
       "sections": [
@@ -1359,9 +1377,9 @@
       "away": "Valencia",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-levante-ud-valencia-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-levante-ud-valencia/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T14:16:54+00:00",
-      "modified_date": "2027-01-02T04:44:23+00:00",
+      "modified_date": "2027-01-02T10:43:31+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1403,7 +1421,7 @@
             },
             {
               "label": "Away — Valencia",
-              "text": "Valencia may well be glad that the first derby of the new league season will be played at their neighbours' ground. All four of their wins have come away from home. They have picked up 14 of their 17 points on the road and scored a third of their league goals this season on their last two trips to the Madrid region.\n\nJavi Guerra and Arnaut Danjuma linked up particularly well at Getafe (3:0) and away to Atletico (2:2). In the first game, the midfielder provided two assists for the Dutchman, while in the second, his free-kick delivery started the move that ended with Danjuma beating Jan Oblak at the second attempt. Danjuma scored three of Valencia's five goals across those matches.",
+              "text": "Valencia may be glad that their first derby of the new league season will be played at their neighbours’ ground. The Bats have claimed all four of their wins away from home. They have picked up 14 of their 17 points on the road and scored a third of their goals this season on their last two trips to the Madrid region.\n\nJavi Guerra and Arnaut Danjuma combined particularly well in Valencia’s previous two away league games. At Getafe (3:0), the midfielder assisted the Dutchman twice, while against Atletico (2:2), his delivery from a free kick started another goalscoring move. However, Aguirre will be unable to call on Danjuma for the derby after the forward scored three of the team’s five goals in those matches.",
               "subheading": "All four wins away from home"
             }
           ]
@@ -1425,7 +1443,7 @@
         {
           "key": "trend_block_lineups",
           "label": "Predicted lineups",
-          "text": "📋 Levante predicted starting XI: Ryan - Dela, Mandi, Ndukwe, Marc Santos - Requena, Olasagasti, Bardeli - Brugui, Ratkov, Ivan Romero.\n\n📋 Valencia predicted starting XI: Dimitrievski - Arnau Martinez, Tarrega, Copete, Gaya - Javi Guerra, Guido Rodríguez, Pepelu - Rioja, Sadiq, Danjuma."
+          "text": "📋 Levante predicted starting XI: Ryan - Dela, Mandi, Ndukwe, Marc Santos - Requena, Olasagasti, Bardhi - Brugui, Ratkov, Iván Romero.\n\n📋 Valencia predicted starting XI: Dimitrievski - Arnau Martínez, Tárrega, Copete, Gayà - Javi Guerra, Guido Rodríguez, Pepelu - Rioja, Sadiq, Raba."
         },
         {
           "key": "trend_block_total",
@@ -1445,7 +1463,7 @@
         {
           "key": "prediction",
           "label": "Editorial Prediction",
-          "text": "Levante have both scored and conceded in seven of their eight home league games this season. Ahead of the derby, the hosts have an additional problem on the very flank where Valencia could deploy Danjuma and José Gayà. If Dela does play on the right, he will have to readjust to facing quick wide players after three full matches in central defence. The main risk to our bet is that Aguirre takes no chances with the fit-again Danjuma and leaves him on the bench. In their last league game against Espanyol (0:2), Valencia could not find a way to score. However, against a defence that has conceded more than two goals per home game on average, there is reason to expect the visitors to score. Valencia's defenders will also have a difficult task dealing with the in-form Ratkov. Bet - Both Teams to Score - Yes. Score prediction - 1:1."
+          "text": "Levante have scored and conceded in seven of their eight home matches in the league this season. The hosts have lost right-back Nacho Pérez ahead of the derby, which could benefit José Gayà, who frequently joins the attack. However, Valencia have also lost a key player on that flank: Danjuma scored three of their five goals in their last two away league games. His absence is the main risk to our bet. Valencia failed to score against Espanyol in the previous round (0:2), but in the derby they face a team who concede an average of more than two goals per home game. Hugo Duro is also back at Aguirre's disposal. The visitors' defenders, meanwhile, will have a tough time dealing with the in-form Ratkov. The bet is Both Teams to Score - Yes. Predicted score: 1:1."
         },
         {
           "key": "summary",
@@ -1466,9 +1484,9 @@
       "away": "Olympique Marseille",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-stade-brest-olympique-marseille-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-stade-brest-olympique-marseille/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-30T09:22:46+00:00",
-      "modified_date": "2027-01-02T04:44:37+00:00",
+      "modified_date": "2027-01-02T10:43:46+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1569,9 +1587,9 @@
       "away": "Al Khaleej",
       "page_url": "https://scores24.live/en/soccer/m-10-12-2026-al-qadisiyah-al-khaleej-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/10-12-2026-al-qadisiyah-al-khaleej/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T14:28:34+00:00",
-      "modified_date": "2027-01-02T04:45:03+00:00",
+      "modified_date": "2027-01-02T10:44:06+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1655,9 +1673,9 @@
       "away": "Frosinone Calcio",
       "page_url": "https://scores24.live/en/soccer/m-03-01-2027-roma-frosinone-calcio-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/03-01-2027-roma-frosinone-calcio/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T17:38:11+00:00",
-      "modified_date": "2027-01-02T04:45:27+00:00",
+      "modified_date": "2027-01-02T10:44:27+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1758,9 +1776,9 @@
       "away": "Aston Villa",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-bournemouth-aston-villa-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-bournemouth-aston-villa/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T14:57:15+00:00",
-      "modified_date": "2027-01-02T04:45:39+00:00",
+      "modified_date": "2027-01-02T10:44:37+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1885,9 +1903,9 @@
       "away": "Osasuna",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-real-sociedad-osasuna-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-real-sociedad-osasuna/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T14:48:49+00:00",
-      "modified_date": "2027-01-02T04:15:38+00:00",
+      "modified_date": "2027-01-02T10:44:44+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -1951,7 +1969,7 @@
         {
           "key": "trend_block_lineups",
           "label": "Predicted lineups",
-          "text": "📋 Real Sociedad Predicted starting XI: Remiro - Aramburu, Jon Martín, Sarr, Sergio Gómez - Kubo, Gorrotxategi, Soler, Guedes - Óskarsson, Oyarzabal.\n\n📋 Osasuna Predicted starting XI: Sergio Herrera - Rosier, Catena, Herrando, Diego Rico - Torró, Moi Gómez - Rubén García, Aimar Oroz, Raúl Moro - Budimir."
+          "text": "📋 Real Sociedad Predicted starting XI: Remiro - Aramburu, Jon Martín, Sarr, Sergio Gómez - Kubo, Gorrotxategi, Turrientes, Guedes - Óskarsson, Oyarzabal.\n\n📋 Osasuna Predicted starting XI: Sergio Herrera - Rosier, Catena, Herrando, Diego Rico - Torró, Moi Gómez - Rubén García, Aimar Oroz, Raúl Moro - Budimir."
         },
         {
           "key": "trend_block_total",
@@ -1992,9 +2010,9 @@
       "away": "Milan",
       "page_url": "https://scores24.live/en/soccer/m-03-01-2027-monza-milan-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/03-01-2027-monza-milan/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T18:50:28+00:00",
-      "modified_date": "2027-01-02T04:46:40+00:00",
+      "modified_date": "2027-01-02T10:45:33+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -2120,9 +2138,9 @@
       "away": "Barcelona",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-espanyol-barcelona-barcelona-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-espanyol-barcelona-barcelona/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-31T14:59:58+00:00",
-      "modified_date": "2027-01-02T04:47:09+00:00",
+      "modified_date": "2027-01-02T10:46:04+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -2247,9 +2265,9 @@
       "away": "Auxerre",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-lorient-auxerre-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-lorient-auxerre/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-30T09:33:47+00:00",
-      "modified_date": "2027-01-02T04:16:39+00:00",
+      "modified_date": "2027-01-02T10:45:39+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -2350,9 +2368,9 @@
       "away": "Nice",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-monaco-nice-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-monaco-nice/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-30T09:42:21+00:00",
-      "modified_date": "2027-01-02T04:46:51+00:00",
+      "modified_date": "2027-01-02T10:45:45+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -2453,9 +2471,9 @@
       "away": "Angers",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-toulouse-angers-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-toulouse-angers/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-30T10:24:25+00:00",
-      "modified_date": "2027-01-02T04:46:57+00:00",
+      "modified_date": "2027-01-02T10:45:52+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -2556,9 +2574,9 @@
       "away": "Stade Rennes",
       "page_url": "https://scores24.live/en/soccer/m-02-01-2027-troyes-stade-rennes-prediction",
       "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-troyes-stade-rennes/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
+      "fetched_at": "2027-01-02T11:01:56Z",
       "created_date": "2026-12-30T10:19:54+00:00",
-      "modified_date": "2027-01-02T04:16:56+00:00",
+      "modified_date": "2027-01-02T10:45:58+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -2653,303 +2671,15 @@
       "scores24_slug": "02-01-2027-troyes-stade-rennes",
       "kickoff_utc": "2027-01-02T20:00:00+00:00"
     },
-    "02-01-2027-sydney-w-brisbane-roar-w-": {
+    "03-01-2027-melbourne-victory-perth-glory": {
       "available": true,
-      "home": "Sydney FC",
-      "away": "Brisbane Roar",
-      "page_url": "https://scores24.live/en/soccer/m-02-01-2027-sydney-w-brisbane-roar-w--prediction",
-      "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-w-brisbane-roar-w-/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
-      "created_date": "2026-12-31T06:08:30+00:00",
-      "modified_date": "2027-01-02T04:05:05+00:00",
-      "handwritten": false,
-      "editor_pick": {
-        "type": [
-          "total_over",
-          "2_5"
-        ],
-        "label": "Total goals Over 2.5",
-        "odds": 1.78
-      },
-      "author": {
-        "name": "Scores24 Editorial",
-        "description": "Football Expert",
-        "statistic": {
-          "wins": 20,
-          "loses": 16,
-          "refunds": 1,
-          "prediction_count": 37
-        }
-      },
-      "sections": [
-        {
-          "key": "intro",
-          "label": "Introduction",
-          "text": "⚽ Sydney FC and Brisbane Roar FC will face each other in the Women’s A-League. Both teams are currently in the bottom half of the table, but they still have a decent chance to fight for a spot in the playoffs: Sydney FC are 4 points off the top six, while Brisbane Roar FC are 2 points behind. At the mid-point of the season, both clubs need points to strengthen their positions, but the hosts’ recent form and home results highlight a few interesting trends."
-        },
-        {
-          "key": "h2h",
-          "label": "Head-to-head",
-          "text": "In the most recent head-to-head match between Brisbane Roar FC (W) and Sydney FC (W), the visitors claimed a narrow 1-0 victory (31 Oct 2026). Sydney FC (W) were in complete control throughout the match: 62% possession, 24 shots compared to 8 from their opponents and 13 corners. Despite creating plenty of chances, the visitors managed to score just once.\n\nIn the last 21 official meetings between the teams, Sydney FC Women have come out on top more often - 11 wins compared to Brisbane Roar FC Women's 7, with three draws recorded. During this period, Sydney FC Women averaged 1.76 goals per game, while Brisbane Roar FC Women averaged 1.24."
-        },
-        {
-          "key": "teams",
-          "label": "Current form",
-          "items": [
-            {
-              "label": "Home — Sydney FC",
-              "text": "In their previous league match, Sydney FC played away against Melbourne City (W) and suffered a heavy 0:5 defeat (27 Dec 2026). The team actually had slightly more possession (54%), but failed to register a single shot on target and only threatened from inside the box once.\n\nSydney FC come into this match on the back of four defeats in their last five games and have had notable defensive struggles - they are conceding an average of 2.5 goals per match this season and 2.1 over the last ten games. At the same time, their attacking output remains low: they've scored just 0.9 goals per game across their previous ten matches. At home, the team have won only 1 of their last 11 games, and there is a strong trend towards high-scoring matches - Total Goals - Over 2.5 has landed in 9 of their last 10 home fixtures."
-            },
-            {
-              "label": "Away — Brisbane Roar",
-              "text": "Brisbane Roar FC lost their last home match to Perth Glory Women with a score of 0:1 (30 Dec 2026). In an evenly contested game, and with a slight advantage in possession, the hosts managed only two shots on target throughout the match.\n\nBrisbane Roar FC currently sit one place above their opponents and have also shown inconsistent form, with three wins and six defeats in their nine league matches this season. Over their last ten games, they have averaged 0.9 goals scored and 1.8 conceded per match. The team has a tendency to play open football but rarely draw. In their previous head-to-head, Brisbane Roar FC lost 0:1 to Sydney FC, though that result is not a decisive factor when analysing their expected goal output or making a betting choice."
-            }
-          ]
-        },
-        {
-          "key": "statsFirstTime",
-          "label": "Prediction for the 1st half",
-          "text": "In 8 of their last 9 away matches, Brisbane Roar FC Women have conceded at least once in the first half, indicating a high probability of a lively start. Given this trend, we suggest Total Goals - Over 0.5 in the First Half at odds of 1.32*."
-        },
-        {
-          "key": "trend_block_outcome",
-          "label": "Match result prediction",
-          "text": "Brisbane Roar FC have delivered positive results against Sydney FC in recent meetings: in 6 of the last 7 head-to-head matches, the visitors have avoided heavy defeats. Moreover, this season Sydney FC have won only 2 of their 8 home games and score less than a goal per match at home on average (0.75). In this situation, the bet on Brisbane Roar FC - Handicap +1.5 looks justified at odds of 1.32*."
-        },
-        {
-          "key": "trend_block_total",
-          "label": "Total goals prediction",
-          "text": "In 9 out of 10 home matches, Sydney FC (W) have seen at least 3 goals scored, indicating a tendency for high-scoring games on their turf. At the same time, the team concedes an average of 2.75 goals at home and Brisbane Roar FC (W) have also been involved in high-scoring away matches, conceding an average of 2.5. Based on these numbers, we opt for Total Goals - Over 2.5 at odds of 1.78*."
-        },
-        {
-          "key": "trend_block_btts",
-          "label": "Both teams to score prediction",
-          "text": "Sydney FC are conceding an average of 2.75 goals per home game, while Brisbane Roar FC score 1 goal per match regardless of venue. At the same time, the hosts have found the net at least once in 9 of their last 10 home matches against Brisbane Roar FC. These figures confirm that there is a high probability of goals from both sides. We’re backing Both Teams to Score - Yes at 1.52*."
-        },
-        {
-          "key": "trend_block_risky",
-          "label": "High-risk bet",
-          "text": "Sydney FC’s home matches this season have been entertaining: they concede an average of 2.75 goals and are almost always involved in high-scoring games on their own turf. If both teams continue their recent attacking form, we could see four goals or more. We’re backing Total Goals - Over 3 at 2.32*."
-        },
-        {
-          "key": "trend_block_reliable",
-          "label": "Safer bet",
-          "text": "In six consecutive head-to-head matches between these teams at Sydney FC’s ground, there have been at least 2 goals scored. Both clubs tend to play relatively open football; the average number of goals conceded per game this season is over 1.7 for both the hosts and the visitors. We’re backing Total Goals - Over 1.5 at odds of 1.24*.\n\nOdds are approximate and may vary depending on the bookmaker’s market."
-        },
-        {
-          "key": "trend_block_exact_score",
-          "label": "Correct score prediction",
-          "text": "Among the most likely scenarios is a 1-1 draw, followed by a 2-1 win for Sydney FC and a 2-1 win for Brisbane Roar FC. Probabilities have been calculated using the Poisson distribution. The top three outcomes are: 1-1 (11.02%), 2-1 (8.80%), and 1-2 (7.40%). The next closest probabilities are quite similar, highlighting the unpredictability of the match."
-        },
-        {
-          "key": "prediction",
-          "label": "Editorial Prediction",
-          "text": "Both teams are showing mediocre form and have struggled in attack lately, but Sydney FC's defensive problems could result in a high-scoring encounter. The Over 2.5 Total Goals trend has landed in 9 of Sydney FC’s last 10 home matches, backed up by a notable average number of goals conceded. Against this backdrop, a bet on the overall total stands out as optimal. Bet - Total Goals - Over 2.5."
-        }
-      ],
-      "warnings": [],
-      "league": "aleague_w",
-      "league_name": "A-League Women",
-      "fixture_id": "ts_l5ergph4zk6er8k",
-      "scores24_slug": "02-01-2027-sydney-w-brisbane-roar-w-",
-      "kickoff_utc": "2027-01-02T05:50:00.000000Z"
-    },
-    "02-01-2027-canberra-united-w-melbourne-victory-w-": {
-      "available": true,
-      "home": "Canberra United",
-      "away": "Melbourne Victory",
-      "page_url": "https://scores24.live/en/soccer/m-02-01-2027-canberra-united-w-melbourne-victory-w--prediction",
-      "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-canberra-united-w-melbourne-victory-w-/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
-      "created_date": "2026-12-31T06:09:49+00:00",
-      "modified_date": "2027-01-02T04:35:07+00:00",
-      "handwritten": false,
-      "editor_pick": {
-        "type": [
-          "total_under",
-          "2_5"
-        ],
-        "label": "Total goals Under 2.5",
-        "odds": 1.72
-      },
-      "author": {
-        "name": "Scores24 Editorial",
-        "description": "Football Expert",
-        "statistic": {
-          "wins": 20,
-          "loses": 16,
-          "refunds": 1,
-          "prediction_count": 37
-        }
-      },
-      "sections": [
-        {
-          "key": "intro",
-          "label": "Introduction",
-          "text": "⚽ In the Women's A-League fixture, Canberra United FC will host Melbourne Victory FC. The hosts are sitting very close to the top of the table, while the visitors are holding onto a spot in the play-off zone. The main feature of this match appears to be the low average number of goals scored by both teams - Canberra United FC score just over one goal per game, and Melbourne Victory FC have an even more modest attacking record."
-        },
-        {
-          "key": "h2h",
-          "label": "Head-to-head",
-          "text": "Melbourne Victory FC claimed a 3:1 away win over Canberra United FC in their A-League Women encounter on 25 Apr 2026. Despite the hosts having the edge in shots (14 to 11) and possession (53% to 47%), the visitors were clinical in front of goal, almost doubling their opponents in shots on target - 7 to 3.\n\nIn the last 21 official meetings between Canberra United FC (W) and Melbourne Victory FC (W), each team has claimed 9 wins, while 5 matches ended in a draw. Canberra United FC (W) average 1.52 goals per game, with Melbourne Victory FC (W) averaging 1.62 goals. Both sides have been prolific in attack, with both teams scoring in 12 of those matches."
-        },
-        {
-          "key": "teams",
-          "label": "Current form",
-          "items": [
-            {
-              "label": "Home — Canberra United",
-              "text": "In their previous A-League Women’s match, Canberra United FC picked up three points away against Western Sydney Wanderers (W), winning 2:1. Their opponents had a significant advantage in possession and dangerous chances, but Canberra were clinical in front of goal and solid at the back, with the goalkeeper making 7 saves.\n\nCanberra United FC are currently in second place, showing solid form with 6 wins from 8 matches and a 5-game winning streak heading into this fixture. Over their last 10 games, the team has averaged 1.2 goals scored and 1.4 conceded per match, indicating a relatively stable but not particularly high-scoring record. At home, Canberra United FC have scored under 1.5 goals in each of their last 6 matches, reflecting a trend of modest results on their own ground."
-            },
-            {
-              "label": "Away — Melbourne Victory",
-              "text": "Melbourne Victory FC claimed a narrow 1-0 win in the away derby against Melbourne City FC last round of the league 19 Dec 2026. The visitors controlled a modest share of possession (41%) and had fewer attacking chances, but managed to convert one of their four shots on target.\n\nMelbourne Victory FC are currently fifth and also boast a solid run: they have lost just once in their last 7 matches, recording 3 wins and 3 draws. However, their attacking output remains low - an average of just 0.8 goals per game over the last 10 matches - while their defence has been very reliable, conceding just 0.7 per match. In 14 of their last 15 games, Melbourne Victory FC have scored fewer than 1.5 goals, and the Total Goals - Under 2.5 has landed in 9 consecutive matches."
-            }
-          ]
-        },
-        {
-          "key": "statsFirstTime",
-          "label": "Prediction for the 1st half",
-          "text": "Despite the generally low scoring, it is rare for both halves to end without goals. On average this season, both teams concede just over 0.5 goals in the first half, and their games often start quietly but not entirely without goals. We suggest Total Goals - Over 0.5 in the 1st Half at odds of 1.42*."
-        },
-        {
-          "key": "trend_block_outcome",
-          "label": "Match result prediction",
-          "text": "Canberra United FC are having a strong season, claiming 6 wins with 2 losses and no draws so far. They have also won all 3 of their home games. Meanwhile, Melbourne Victory FC have managed just 1 win in 3 away matches, conceding an average of 0.75 goals per away game. Based on these stats, we opt for Canberra United FC Double Chance - 1X at 1.38*."
-        },
-        {
-          "key": "trend_block_btts",
-          "label": "Both teams to score prediction",
-          "text": "Melbourne Victory FC are struggling in attack, averaging just 0.71 goals per match and scoring more than once in only 1 of their last 15 games. The hosts aren’t particularly prolific either and concede just 0.5 goals per home game on average. Given these factors, a bet on Both Teams to Score - No at 1.92* looks justified."
-        },
-        {
-          "key": "trend_block_reliable",
-          "label": "Safer bet",
-          "text": "Melbourne Victory FC Women have struggled in front of goal, scoring under 1.5 goals in 14 of their last 15 matches. Over the entire season, the visitors are averaging less than one goal per game. The optimal bet here is Melbourne Victory FC Women Team Total Goals - Under 1.5 at odds of 1.47*.\n\nBookmaker odds may differ from those quoted and are for reference only."
-        },
-        {
-          "key": "trend_block_exact_score",
-          "label": "Correct score prediction",
-          "text": "The most likely outcome of this match is considered to be a 1-0 win for Canberra United FC. According to Poisson estimates, the second most probable result is a narrow victory for Melbourne Victory FC, while a goalless draw ranks third: 1-0 (16.31%), 0-1 (15.32%), 0-0 (14.74%). The probabilities are quite close, indicating a tight match with only a minimal edge for either side."
-        },
-        {
-          "key": "prediction",
-          "label": "Editorial Prediction",
-          "text": "Both teams approach this match with solid defensive records and a measured attacking approach, as proven by their consistent runs. The Under 2.5 Total Goals trend has followed the away side for nine consecutive matches, and both sides rarely score more than one goal. Their current form further supports the likelihood of a low-scoring encounter. Bet - Total Goals Under 2.5."
-        }
-      ],
-      "warnings": [],
-      "league": "aleague_w",
-      "league_name": "A-League Women",
-      "fixture_id": "ts_jw2r09hke5vwrz8",
-      "scores24_slug": "02-01-2027-canberra-united-w-melbourne-victory-w-",
-      "kickoff_utc": "2027-01-02T06:00:00.000000Z"
-    },
-    "02-01-2027-western-sydney-wanderers-w-adelaide-united-w-": {
-      "available": true,
-      "home": "Western Sydney Wanderers",
-      "away": "Adelaide United",
-      "page_url": "https://scores24.live/en/soccer/m-02-01-2027-western-sydney-wanderers-w-adelaide-united-w--prediction",
-      "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-western-sydney-wanderers-w-adelaide-united-w-/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
-      "created_date": "2026-12-31T07:06:22+00:00",
-      "modified_date": "2027-01-02T04:35:12+00:00",
-      "handwritten": false,
-      "editor_pick": {
-        "type": [
-          "double_chance",
-          "x1"
-        ],
-        "label": "double chance: Team 1 or draw (X1)",
-        "odds": 1.49
-      },
-      "author": {
-        "name": "Scores24 Editorial",
-        "description": "Football Expert",
-        "statistic": {
-          "wins": 20,
-          "loses": 16,
-          "refunds": 1,
-          "prediction_count": 37
-        }
-      },
-      "sections": [
-        {
-          "key": "intro",
-          "label": "Introduction",
-          "text": "⚽ Western Sydney Wanderers FC host Adelaide United FC in a Women's A-League fixture. Both teams are near the bottom of the table, with 6 points each after 7 rounds and a 5-point gap from the playoff zone. This season, both sides have struggled to pick up points, and their attacking potential has been limited, reflected by the low-scoring nature of most of their recent games."
-        },
-        {
-          "key": "h2h",
-          "label": "Head-to-head",
-          "text": "In their most recent head-to-head, the match was played at the home ground of Western Sydney Wanderers FC, with Adelaide United FC taking a 1:0 victory. The visitors managed to score the only goal of the game, despite Western Sydney Wanderers FC having a significant advantage in possession (65% to 35%), shots on goal, and overall control of play. Adelaide United FC also had the overall advantage in total shots: 15 to 6, but both teams showed reasonable efficiency, with the hosts recording more shots on target (4 to 3). The decisive goal was scored in the second half, with the scoreline remaining level before the break. The match took place on 08 Feb 2026.\n\nIn the last 19 official meetings between Western Sydney Wanderers FC (W) and Adelaide United FC (W), Adelaide United have the advantage with 11 wins compared to 5 for Western Sydney Wanderers. On average, matches have featured 3.6 goals, with both teams scoring in 13 of the 19 games. Western Sydney Wanderers FC (W) have been defeated significantly more often, especially in away matches. Adelaide United FC (W) have shown particularly high scoring at home, averaging 3 goals per game."
-        },
-        {
-          "key": "teams",
-          "label": "Current form",
-          "items": [
-            {
-              "label": "Home — Western Sydney Wanderers",
-              "text": "In their previous A-League Women’s match, Western Sydney Wanderers FC hosted Canberra United and suffered a 1:2 defeat. Despite a significant advantage in shots (21 to 10) and substantial possession (58%), the hosts were unable to capitalise on their superiority: the opponents scored twice, while the home side managed their only goal after the break. The match took place on 28 Dec 2026.\n\nWestern Sydney Wanderers FC have played seven matches, recording two wins and five defeats. Their recent form has been poor, with four consecutive losses, and an average of 0.9 goals scored and 1.4 conceded over their last 10 games. In attack, the team rarely scores more than one goal, and defensive errors are frequent, making it difficult to pick up points consistently. However, at home, they have shown the ability to put up a fight against their opponents, and a match against a direct rival could be an opportunity to improve their position."
-            },
-            {
-              "label": "Away — Adelaide United",
-              "text": "In their previous league match, Adelaide United FC defeated Central Coast Mariners FC 2-1 at home. Although the visitors had more possession, Adelaide United FC made the most of their chances in the second half, scoring twice and holding on to the win until the final whistle. The match took place on 27 Dec 2026.\n\nAdelaide United FC have also struggled with consistency: just one win in seven rounds, along with three draws and three defeats. Their average scoring rate over the past 10 matches is 0.7 goals per game, while they concede 1.8 goals per match, highlighting the vulnerability of their defence. The trend from their last 12 fixtures shows that Adelaide United FC failed to win in 11 of them. Away from home, they rarely manage to put significant pressure on opponents’ goal or secure victories, which further complicates their prospects for success in the upcoming match."
-            }
-          ]
-        },
-        {
-          "key": "statsFirstTime",
-          "label": "Prediction for the 1st half",
-          "text": "The teams rarely engage in high-scoring battles from the start: according to recent stats, each averages less than 1 goal per match, and their head-to-head meetings often see little action in the first half. The optimal choice here is Total Goals - Under 1.5 in the First Half at odds of 1.44*."
-        },
-        {
-          "key": "trend_block_outcome",
-          "label": "Match result prediction",
-          "text": "Western Sydney Wanderers FC have not won in 11 consecutive head-to-head matches against Adelaide United FC, which marks a significant run for the home side. Moreover, the visitors themselves have drawn frequently this season - three draws, one win, and three defeats, while the hosts have suffered four losses with just one victory at home. Today, it seems safer to back Double Chance - X2 on Adelaide United FC at 1.33*."
-        },
-        {
-          "key": "trend_block_total",
-          "label": "Total goals prediction",
-          "text": "In 8 of the last 9 head-to-head matches between these teams at the Western Sydney Wanderers FC’s ground, no more than 3 goals have been scored. Both sides’ seasonal averages are also low: the hosts average 1 goal per game, while the visitors score around 0.9. Recent encounters have not been high-scoring, so it makes sense to go for Total Goals - Under 3.5 at odds of 1.34*."
-        },
-        {
-          "key": "trend_block_btts",
-          "label": "Both teams to score prediction",
-          "text": "Western Sydney Wanderers FC have failed to score in each of their last 5 home games against Adelaide United FC, underlining the hosts’ lack of attacking output in these fixtures. Both teams also create few chances overall this season, with an average goals scored of less than 1 per match. Therefore, the suggested bet is Both Teams to Score - No at 2.05*."
-        },
-        {
-          "key": "trend_block_reliable",
-          "label": "Safer bet",
-          "text": "Adelaide United FC have failed to score more than two goals in 8 of their last 9 away matches against Western Sydney Wanderers FC. The season statistics also show a low average attacking output for the visitors - they average 1 goal per away match. Therefore, it makes sense to go for Team Total Goals - Under 2.5 for Adelaide United FC at odds of 1.17*.\n\nOdds are approximate and may vary between bookmakers."
-        },
-        {
-          "key": "trend_block_exact_score",
-          "label": "Correct score prediction",
-          "text": "The most likely outcome for this match is considered to be a 1-1 draw, but among the top three predictions there are also wins for Adelaide United FC - 0-1 and 1-2. The probabilities are calculated based on the Poisson distribution. The leading results are 1-1 (12.75%), 0-1 (10.49%) and 1-2 (8.78%). Two options with a narrow advantage for the away side are featured among the top three outcomes."
-        },
-        {
-          "key": "prediction",
-          "label": "Editorial Prediction",
-          "text": "This is a meeting between two bottom sides at a stage where every win could significantly improve their position in the table. Both teams have struggled to score and seldom secure convincing victories. The trend of 11 out of Adelaide United FC’s last 12 matches without a win highlights their inconsistent form, and the low scoring from both sides suggests a tight match with a likely draw or a home win. Bet - Double Chance: Western Sydney Wanderers FC not to lose."
-        }
-      ],
-      "warnings": [],
-      "league": "aleague_w",
-      "league_name": "A-League Women",
-      "fixture_id": "ts_l7oqdehgvjk1r51",
-      "scores24_slug": "02-01-2027-western-sydney-wanderers-w-adelaide-united-w-",
-      "kickoff_utc": "2027-01-02T07:00:00.000000Z"
-    },
-    "02-01-2027-sydney-brisbane-roar": {
-      "available": true,
-      "home": "Sydney",
-      "away": "Brisbane Roar",
-      "page_url": "https://scores24.live/en/soccer/m-02-01-2027-sydney-brisbane-roar-prediction",
-      "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/prediction?lang=en&audience=en",
-      "fetched_at": "2027-01-02T04:59:35Z",
-      "created_date": "2026-12-31T20:09:34+00:00",
-      "modified_date": "2027-01-02T04:35:22+00:00",
+      "home": "Melbourne Victory",
+      "away": "Perth Glory",
+      "page_url": "https://scores24.live/en/soccer/m-03-01-2027-melbourne-victory-perth-glory-prediction",
+      "source_url": "https://scores24.live/rapi/localized/matches/soccer/03-01-2027-melbourne-victory-perth-glory/prediction?lang=en&audience=en",
+      "fetched_at": "2027-01-02T11:01:56Z",
+      "created_date": "2027-01-01T17:43:58+00:00",
+      "modified_date": "2027-01-02T10:46:35+00:00",
       "handwritten": true,
       "editor_pick": {
         "type": [
@@ -2957,73 +2687,73 @@
           "yes"
         ],
         "label": "both teams to score: yes",
-        "odds": 1.71
+        "odds": 1.64
       },
       "author": {
         "name": "Vladislav Kolyada",
         "description": "Football expert",
         "statistic": {
-          "wins": 4,
-          "loses": 1,
+          "wins": 5,
+          "loses": 2,
           "refunds": 0,
-          "prediction_count": 5
+          "prediction_count": 7
         }
       },
       "sections": [
         {
           "key": "intro",
           "label": "Introduction",
-          "text": "🔊 Sydney have yet to lose at home in the league this season, while Brisbane Roar have not dropped a point away. Neither side managed to score when they met earlier in the campaign. This time, we expect a higher-scoring game."
+          "text": "🔊 Just one point separates Melbourne Victory and Perth Glory in the table. The hosts have struggled to turn draws into wins, while the visitors only picked up their first away win in their final match of the year. Perth now travel to a stadium where they have not won since 2021."
         },
         {
           "key": "h2h",
           "label": "Head-to-head",
-          "text": "The teams played out a 0:0 draw in Brisbane in November. It was Roar’s third consecutive A-League match against Sydney without scoring. Before that run, however, the sides had produced several entertaining encounters. In January 2025, Brisbane won 4:3 in Sydney, having lost 2:3 at home a few months earlier.",
-          "subheading": "⚔️ Brisbane Roar have gone a long time without scoring against Sydney"
+          "text": "The teams last met almost a year ago, when Melbourne Victory won 3:2 at home. It was the hosts’ fourth consecutive win over Perth Glory in competitive meetings.",
+          "subheading": "⚔️ Four wins in a row"
         },
         {
           "key": "teams",
           "label": "Current form",
           "items": [
             {
-              "label": "Home — Sydney",
-              "text": "Sydney will continue their pursuit of the league leaders in the new year. Patrick Kisnorbo’s side have taken 16 points from nine matches and sit fourth. The Sky Blues remain unbeaten at home, although they have not always managed to turn those games into wins. In six home matches, they have won three and drawn three.\n\nIn the last round, Sydney had to settle for a 1:1 draw with Macarthur, with Al Hassan Toure’s fifth goal of the season saving the hosts from defeat. Before that, Kisnorbo’s side beat Perth Glory (2:1) and Auckland (1:0). Sydney’s unbeaten league run now stands at six matches, and the hosts are unlikely to want it to end in their first game of the new year.",
-              "subheading": "Sydney are unbeaten at home"
+              "label": "Home — Melbourne Victory",
+              "text": "Giovanni Savarese’s side are struggling to find a way to pick up three points regularly. They have managed just one win and six draws in nine rounds, and ended the year with a 1:2 defeat to Wellington Phoenix. The hosts were two goals down by the 13th minute and, after an opponent was sent off, spent almost the entire match trying to fight back. Denis Genreau’s second-half goal was not enough to prevent defeat.\n\nVictory have won just once in four league matches at AAMI Park this season. After the defeat to Wellington, Savarese was unhappy with his team’s performance at both ends of the pitch, which was understandable. The hosts had plenty of chances and outshot their opponents 31:8, but scored just once.",
+              "subheading": "Melbourne Victory stuck in ninth place"
             },
             {
-              "label": "Away — Brisbane Roar",
-              "text": "Brisbane Roar were unbeaten in the league until mid-December and looked like one of the toughest opponents around. But then came two painful defeats: 0:3 to Western Sydney Wanderers and 1:3 to Perth Glory. In their last two league matches, Brisbane conceded twice as many goals as they had in their first six.\n\nAway from home, however, Roar have yet to slip up. Brisbane beat Macarthur (2:1), Central Coast (1:0) and Adelaide United (1:0) in succession. Michael Valkanis’s side now face a trip to another strong opponent, with the visitors having less time to recover from their match against Perth Glory than the hosts have had since their previous game.",
-              "subheading": "Brisbane Roar look for answers after two defeats"
+              "label": "Away — Perth Glory",
+              "text": "Three consecutive defeats in which Perth scored just once were followed by a 3:1 win over Brisbane Roar. Will Freney was the star of the match, scoring twice. Giovanni De Abreu added another goal. For both players, these were their first goals of the current league campaign.\n\nBefore their trip to Brisbane, Adam Griffiths’ side had failed to win any of their five away matches in the A-League. The visitors must now find out how timely their victory over Roar was. The return of Tom Lawrence, Jay O’Shea, Cher Deng and Calem Nieuwenhof to the squad offers hope of picking up points in Melbourne too.",
+              "subheading": "Perth Glory finally won away"
             }
           ]
         },
         {
-          "key": "trend_block_outcome",
-          "label": "Match result prediction",
-          "text": "Brisbane Roar have avoided defeat by two or more goals in 19 of their last 20 A-League away matches. Even if Sydney extend their unbeaten run, we would not expect a big win for the hosts. Prediction: Brisbane Roar - Handicap (+1.5) at 1.35*."
+          "key": "statsFirstTime",
+          "label": "Prediction for the 1st half",
+          "text": "Melbourne Victory have conceded in the second half in 6 of their last 7 home matches. Perth scored after the break in the previous round, so the visitors will have chances to find the net. Our prediction is Perth Glory to score in the second half at 2.10*."
         },
         {
           "key": "trend_block_total",
           "label": "Total goals prediction",
-          "text": "Sydney have conceded at least one goal in 7 of their last 8 home league matches. Brisbane Roar have scored in 8 of their last 9 away A-League matches. Valkanis' side also scored in reply after conceding three goals against Perth Glory in the previous round. The bet is Brisbane Roar to Score at odds of 1.45*."
+          "text": "Each of Melbourne Victory’s last eight home matches has featured no more than three goals. It is a similar story for Perth Glory away from home, with fewer than four goals scored in seven of their last eight away matches across all competitions. The bet is Total Goals - Under 3.5 at odds of 1.48*."
         },
         {
-          "key": "trend_block_reliable",
-          "label": "🔒 Cautious bet",
-          "text": "In 8 of Sydney's last 9 home matches across all competitions, the teams combined for at least two goals. For our bet to land, it is enough for each team to score at least once. We are backing Total Goals - Over 1.5 at 1.24*.\n\n*Odds are indicative and may vary across bookmakers."
+          "key": "trend_block_corners",
+          "label": "Corners prediction",
+          "text": "Even when Melbourne Victory fail to score enough to win, they still earn corners. The hosts have taken over 5.5 corners in 7 of their last 8 home A-League matches, averaging seven corners per home game this season. Perth could have plenty of defending to do again this time: we’re backing Melbourne Victory Team Total Corners - Over 5.5 at 1.67*.\n\n*Odds are indicative and may vary between bookmakers."
         },
         {
           "key": "prediction",
           "label": "Editorial Prediction",
-          "text": "Sydney have been scoring regularly at home lately, but clean sheets have been rare. The Sky Blues have both scored and conceded in five consecutive home A-League matches. The hosts could find themselves chasing the game or defending a one-goal lead once again.\n\nAfter two defeats, Brisbane Roar will surely look to tighten up defensively first and foremost. However, the visitors are unlikely to benefit from sitting back. We expect them to score at least once, but not to come away with all three points. Our main pick is Both Teams to Score - Yes. Correct score prediction: 2:1."
+          "text": "Melbourne Victory have scored and conceded in 8 of their last 9 A-League matches. The hosts will surely find a way to score again, but they are unlikely to win without conceding. After scoring three goals against Brisbane Roar, Perth Glory will have more confidence.\n\nEven so, Victory are overdue a win for their fans, and they face a side they have beaten in their previous four meetings. We think the hosts will take all three points, although they will allow the visitors to score. Our main bet is Both Teams to Score - Yes. Correct score prediction: 2:1."
         }
       ],
       "warnings": [],
       "league": "aleague_men",
       "league_name": "A-League Men",
-      "fixture_id": "ts_ednm9whwnkwvryo",
-      "scores24_slug": "02-01-2027-sydney-brisbane-roar",
-      "kickoff_utc": "2027-01-02T08:40:00+00:00"
+      "fixture_id": "ts_dn1m1ghlj423moe",
+      "scores24_slug": "03-01-2027-melbourne-victory-perth-glory",
+      "kickoff_utc": "2027-01-03T06:00:00+00:00"
     }
   }
 }

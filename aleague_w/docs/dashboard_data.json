@@ -1,8 +1,8 @@
 {
   "as_of_date": "2026-12-20",
-  "live_fetched_utc": "2027-01-02 01:26 UTC",
+  "live_fetched_utc": "2027-01-02 11:01 UTC",
   "live_bookmaker": "S24",
-  "generated_utc": "2027-01-02 01:26 UTC",
+  "generated_utc": "2027-01-02 11:01 UTC",
   "teams": [
     "Adelaide United",
     "Brisbane Roar",
@@ -28,32 +28,32 @@
     "delta_hat": -0.09149724656329832,
     "mu": 1.0044575487958953,
     "r_home": {
-      "Adelaide United": 0.017867293786571075,
-      "Brisbane Roar": 0.19507987878144034,
-      "Canberra United": -0.11520127541471979,
-      "Central Coast Mariners": 0.03458856773704112,
-      "Melbourne City": 0.0606982906581878,
-      "Melbourne Victory": -0.24204972519947077,
-      "Newcastle Jets": 0.162881496740277,
-      "Perth Glory": -0.2801470908092199,
-      "Sydney FC": 0.04284958322814811,
-      "Wellington Phoenix": -0.00531071970846511,
-      "Western Sydney Wanderers": -0.07392318224330009,
-      "Western United": 0.20266688244351022
+      "Adelaide United": 0.017867293786571137,
+      "Brisbane Roar": 0.1950798787814404,
+      "Canberra United": -0.1152012754147199,
+      "Central Coast Mariners": 0.034588567737041116,
+      "Melbourne City": 0.06069829065818762,
+      "Melbourne Victory": -0.2420497251994707,
+      "Newcastle Jets": 0.16288149674027702,
+      "Perth Glory": -0.2801470908092198,
+      "Sydney FC": 0.04284958322814817,
+      "Wellington Phoenix": -0.005310719708465125,
+      "Western Sydney Wanderers": -0.07392318224330005,
+      "Western United": 0.2026668824435101
     },
     "r_away": {
-      "Adelaide United": 0.007235630333495644,
-      "Brisbane Roar": 0.26592405704743416,
-      "Canberra United": 0.13821808827099888,
+      "Adelaide United": 0.00723563033349578,
+      "Brisbane Roar": 0.2659240570474341,
+      "Canberra United": 0.13821808827099902,
       "Central Coast Mariners": -0.16611259101418976,
-      "Melbourne City": -0.06910899260344373,
-      "Melbourne Victory": -0.0862130340374279,
-      "Newcastle Jets": 0.13821186842961083,
-      "Perth Glory": -0.10340596647163271,
+      "Melbourne City": -0.06910899260344372,
+      "Melbourne Victory": -0.08621303403742792,
+      "Newcastle Jets": 0.13821186842961064,
+      "Perth Glory": -0.10340596647163272,
       "Sydney FC": -0.2596718123835056,
-      "Wellington Phoenix": -0.04758809541854178,
-      "Western Sydney Wanderers": 0.06001863174782977,
-      "Western United": 0.1224922160993722
+      "Wellington Phoenix": -0.04758809541854177,
+      "Western Sydney Wanderers": 0.06001863174782976,
+      "Western United": 0.12249221609937216
     }
   },
   "moneyline_state": {
@@ -68,8 +68,8 @@
     "commission": 0.05,
     "ev_threshold": 0.02,
     "delta": [
-      -9.63570364775826e-05,
-      -0.0810860572194679,
+      -9.642527308738312e-05,
+      -0.08108613391511837,
       0.0
     ],
     "elo": {
@@ -156,274 +156,64 @@
     },
     {
       "date": "2027-01-02",
-      "time": "06:00 UTC",
-      "round": "LIVE",
-      "home_team": "Canberra United",
-      "away_team": "Melbourne Victory",
-      "lam_proj": 2.28,
-      "elo_diff": 26.0,
-      "lines": {
-        "1.5": {
-          "p_over": 66.4,
-          "p_under": 33.6,
-          "fair_over": 1.51,
-          "fair_under": 2.98
-        },
-        "2.5": {
-          "p_over": 39.8,
-          "p_under": 60.2,
-          "fair_over": 2.51,
-          "fair_under": 1.66
-        },
-        "3.5": {
-          "p_over": 19.6,
-          "p_under": 80.4,
-          "fair_over": 5.09,
-          "fair_under": 1.24
-        },
-        "4.5": {
-          "p_over": 8.1,
-          "p_under": 91.9,
-          "fair_over": 12.29,
-          "fair_under": 1.09
-        },
-        "3.0": {
-          "p_over": 19.6,
-          "p_push": 20.2,
-          "p_under": 60.2,
-          "p_over_eff": 24.6,
-          "p_under_eff": 75.4,
-          "fair_over": 4.06,
-          "fair_under": 1.33
-        }
-      },
-      "p_1x2": {
-        "H": 38.1,
-        "D": 26.1,
-        "A": 35.8
-      },
-      "fair_1x2": {
-        "H": 2.63,
-        "D": 3.83,
-        "A": 2.79
-      },
-      "key_lean": {
-        "market": "O/U 2.5",
-        "pick": "UNDER 2.5",
-        "prob": 60.2,
-        "fair": 1.66
-      },
-      "live": {
-        "bookmaker": "S24",
-        "moneyline": {
-          "odds": {
-            "H": 2.44,
-            "D": 3.15,
-            "A": 2.53
-          },
-          "ev": {
-            "H": -7.1,
-            "D": -17.7,
-            "A": -9.4
-          }
-        },
-        "main_total": {
-          "line": 2.5,
-          "over": 1.96,
-          "under": 1.72,
-          "fair_over": 2.51,
-          "fair_under": 1.66,
-          "p_over": 39.8,
-          "p_under": 60.2,
-          "ev_over": -21.9,
-          "ev_under": 3.5
-        },
-        "best_bet": {
-          "market": "O/U 2.5",
-          "pick": "UNDER 2.5",
-          "odds": 1.72,
-          "fair": 1.66,
-          "prob": 60.2,
-          "ev": 3.5
-        },
-        "fixture_id": "ts_jw2r09hke5vwrz8"
-      }
-    },
-    {
-      "date": "2027-01-02",
       "time": "16:50 AEDT",
       "round": "MW10",
       "home_team": "Sydney FC",
       "away_team": "Brisbane Roar",
-      "lam_proj": 3.19,
+      "lam_proj": 3.08,
       "elo_diff": 36.0,
       "lines": {
         "1.5": {
-          "p_over": 82.7,
-          "p_under": 17.3,
-          "fair_over": 1.21,
-          "fair_under": 5.79
+          "p_over": 81.2,
+          "p_under": 18.8,
+          "fair_over": 1.23,
+          "fair_under": 5.32
         },
         "2.5": {
-          "p_over": 61.8,
-          "p_under": 38.2,
-          "fair_over": 1.62,
-          "fair_under": 2.62
+          "p_over": 59.4,
+          "p_under": 40.6,
+          "fair_over": 1.68,
+          "fair_under": 2.46
         },
         "3.5": {
-          "p_over": 39.5,
-          "p_under": 60.5,
-          "fair_over": 2.53,
-          "fair_under": 1.65
+          "p_over": 37.0,
+          "p_under": 63.0,
+          "fair_over": 2.7,
+          "fair_under": 1.59
         },
         "4.5": {
-          "p_over": 21.7,
-          "p_under": 78.3,
-          "fair_over": 4.6,
-          "fair_under": 1.28
+          "p_over": 19.8,
+          "p_under": 80.2,
+          "fair_over": 5.06,
+          "fair_under": 1.25
         },
         "3.0": {
-          "p_over": 39.5,
-          "p_push": 22.3,
-          "p_under": 38.2,
-          "p_over_eff": 50.8,
-          "p_under_eff": 49.2,
-          "fair_over": 1.97,
-          "fair_under": 2.03
+          "p_over": 37.0,
+          "p_push": 22.4,
+          "p_under": 40.6,
+          "p_over_eff": 47.6,
+          "p_under_eff": 52.4,
+          "fair_over": 2.1,
+          "fair_under": 1.91
         }
       },
       "p_1x2": {
-        "H": 47.2,
-        "D": 22.1,
-        "A": 30.7
+        "H": 44.1,
+        "D": 20.1,
+        "A": 35.8
       },
       "fair_1x2": {
-        "H": 2.12,
-        "D": 4.52,
-        "A": 3.26
+        "H": 2.27,
+        "D": 4.98,
+        "A": 2.79
       },
       "key_lean": {
-        "market": "O/U 2.5",
-        "pick": "OVER 2.5",
-        "prob": 61.8,
-        "fair": 1.62
+        "market": "O/U 3.5",
+        "pick": "UNDER 3.5",
+        "prob": 63.0,
+        "fair": 1.59
       },
-      "live": {
-        "bookmaker": "S24",
-        "moneyline": {
-          "odds": {
-            "H": 1.98,
-            "D": 3.76,
-            "A": 3.1
-          },
-          "ev": {
-            "H": -6.5,
-            "D": -16.9,
-            "A": -4.9
-          }
-        },
-        "main_total": {
-          "line": 3.0,
-          "over": 1.83,
-          "under": 1.87,
-          "fair_over": 1.97,
-          "fair_under": 2.03,
-          "p_over": 50.8,
-          "p_under": 49.2,
-          "ev_over": -5.5,
-          "ev_under": -6.2
-        },
-        "best_bet": null,
-        "fixture_id": "ts_l5ergph4zk6er8k"
-      }
-    },
-    {
-      "date": "2027-01-02",
-      "time": "07:00 UTC",
-      "round": "LIVE",
-      "home_team": "Western Sydney Wanderers",
-      "away_team": "Adelaide United",
-      "lam_proj": 2.49,
-      "elo_diff": 28.0,
-      "lines": {
-        "1.5": {
-          "p_over": 71.1,
-          "p_under": 28.9,
-          "fair_over": 1.41,
-          "fair_under": 3.46
-        },
-        "2.5": {
-          "p_over": 45.4,
-          "p_under": 54.6,
-          "fair_over": 2.2,
-          "fair_under": 1.83
-        },
-        "3.5": {
-          "p_over": 24.1,
-          "p_under": 75.9,
-          "fair_over": 4.16,
-          "fair_under": 1.32
-        },
-        "4.5": {
-          "p_over": 10.8,
-          "p_under": 89.2,
-          "fair_over": 9.29,
-          "fair_under": 1.12
-        },
-        "3.0": {
-          "p_over": 24.1,
-          "p_push": 21.3,
-          "p_under": 54.6,
-          "p_over_eff": 30.6,
-          "p_under_eff": 69.4,
-          "fair_over": 3.27,
-          "fair_under": 1.44
-        }
-      },
-      "p_1x2": {
-        "H": 33.8,
-        "D": 25.3,
-        "A": 40.9
-      },
-      "fair_1x2": {
-        "H": 2.96,
-        "D": 3.95,
-        "A": 2.45
-      },
-      "key_lean": {
-        "market": "O/U 3.0",
-        "pick": "UNDER 3.0",
-        "prob": 69.4,
-        "fair": 1.44
-      },
-      "live": {
-        "bookmaker": "S24",
-        "moneyline": {
-          "odds": {
-            "H": 2.84,
-            "D": 3.28,
-            "A": 2.21
-          },
-          "ev": {
-            "H": -3.9,
-            "D": -16.9,
-            "A": -9.7
-          }
-        },
-        "main_total": {
-          "line": 2.5,
-          "over": 1.82,
-          "under": 1.85,
-          "fair_over": 2.2,
-          "fair_under": 1.83,
-          "p_over": 45.4,
-          "p_under": 54.6,
-          "ev_over": -17.4,
-          "ev_under": 1.0
-        },
-        "best_bet": null,
-        "fixture_id": "ts_l7oqdehgvjk1r51"
-      }
+      "live": null
     },
     {
       "date": "2027-01-06",
@@ -431,60 +221,277 @@
       "round": "MW11",
       "home_team": "Melbourne City",
       "away_team": "Western Sydney Wanderers",
-      "lam_proj": 2.85,
+      "lam_proj": 3.04,
       "elo_diff": 151.0,
       "lines": {
         "1.5": {
-          "p_over": 77.8,
-          "p_under": 22.2,
-          "fair_over": 1.29,
-          "fair_under": 4.5
+          "p_over": 80.7,
+          "p_under": 19.3,
+          "fair_over": 1.24,
+          "fair_under": 5.19
         },
         "2.5": {
-          "p_over": 54.3,
-          "p_under": 45.7,
-          "fair_over": 1.84,
-          "fair_under": 2.19
+          "p_over": 58.7,
+          "p_under": 41.3,
+          "fair_over": 1.7,
+          "fair_under": 2.42
         },
         "3.5": {
-          "p_over": 32.0,
-          "p_under": 68.0,
-          "fair_over": 3.13,
-          "fair_under": 1.47
+          "p_over": 36.3,
+          "p_under": 63.7,
+          "fair_over": 2.76,
+          "fair_under": 1.57
         },
         "4.5": {
-          "p_over": 16.1,
-          "p_under": 83.9,
-          "fair_over": 6.22,
-          "fair_under": 1.19
+          "p_over": 19.2,
+          "p_under": 80.8,
+          "fair_over": 5.2,
+          "fair_under": 1.24
         },
         "3.0": {
-          "p_over": 32.0,
-          "p_push": 22.3,
-          "p_under": 45.7,
-          "p_over_eff": 41.2,
-          "p_under_eff": 58.8,
-          "fair_over": 2.43,
-          "fair_under": 1.7
+          "p_over": 36.3,
+          "p_push": 22.4,
+          "p_under": 41.3,
+          "p_over_eff": 46.7,
+          "p_under_eff": 53.3,
+          "fair_over": 2.14,
+          "fair_under": 1.88
         }
       },
       "p_1x2": {
-        "H": 56.3,
-        "D": 20.1,
-        "A": 23.6
+        "H": 79.7,
+        "D": 10.2,
+        "A": 10.1
       },
       "fair_1x2": {
-        "H": 1.78,
-        "D": 4.98,
-        "A": 4.24
+        "H": 1.25,
+        "D": 9.78,
+        "A": 9.93
       },
       "key_lean": {
         "market": "O/U 3.5",
         "pick": "UNDER 3.5",
-        "prob": 68.0,
-        "fair": 1.47
+        "prob": 63.7,
+        "fair": 1.57
       },
-      "live": null
+      "live": {
+        "fixture_id": "ts_jw2r09hke5d4rz8",
+        "bookmaker": "S24",
+        "moneyline": {
+          "odds": {
+            "H": 1.17,
+            "D": 6.5,
+            "A": 11.0
+          },
+          "ev": {
+            "H": -6.8,
+            "D": -33.5,
+            "A": 10.8
+          }
+        },
+        "main_total": {
+          "line": 3.0,
+          "over": 1.72,
+          "under": 2.0,
+          "fair_over": 2.14,
+          "fair_under": 1.88,
+          "p_over": 46.7,
+          "p_under": 53.3,
+          "ev_over": -15.2,
+          "ev_under": 5.1
+        },
+        "best_bet": {
+          "market": "1X2",
+          "pick": "Western Sydney Wanderers Win",
+          "odds": 11.0,
+          "fair": 9.93,
+          "prob": 10.1,
+          "ev": 10.8
+        }
+      }
+    },
+    {
+      "date": "2027-01-09",
+      "time": "05:50 UTC",
+      "round": "LIVE",
+      "home_team": "Adelaide United",
+      "away_team": "Canberra United",
+      "lam_proj": 2.74,
+      "elo_diff": 16.0,
+      "lines": {
+        "1.5": {
+          "p_over": 75.8,
+          "p_under": 24.2,
+          "fair_over": 1.32,
+          "fair_under": 4.13
+        },
+        "2.5": {
+          "p_over": 51.5,
+          "p_under": 48.5,
+          "fair_over": 1.94,
+          "fair_under": 2.06
+        },
+        "3.5": {
+          "p_over": 29.4,
+          "p_under": 70.6,
+          "fair_over": 3.4,
+          "fair_under": 1.42
+        },
+        "4.5": {
+          "p_over": 14.3,
+          "p_under": 85.7,
+          "fair_over": 7.02,
+          "fair_under": 1.17
+        },
+        "3.0": {
+          "p_over": 29.4,
+          "p_push": 22.1,
+          "p_under": 48.5,
+          "p_over_eff": 37.7,
+          "p_under_eff": 62.3,
+          "fair_over": 2.65,
+          "fair_under": 1.61
+        }
+      },
+      "p_1x2": {
+        "H": 34.9,
+        "D": 24.7,
+        "A": 40.5
+      },
+      "fair_1x2": {
+        "H": 2.87,
+        "D": 4.06,
+        "A": 2.47
+      },
+      "key_lean": {
+        "market": "O/U 3.5",
+        "pick": "UNDER 3.5",
+        "prob": 70.6,
+        "fair": 1.42
+      },
+      "live": {
+        "fixture_id": "ts_2y8m4zh52v9nql0",
+        "bookmaker": "S24",
+        "moneyline": {
+          "odds": {
+            "H": 2.75,
+            "D": 3.4,
+            "A": 2.27
+          },
+          "ev": {
+            "H": -4.1,
+            "D": -16.2,
+            "A": -8.1
+          }
+        },
+        "main_total": {
+          "line": 2.5,
+          "over": 1.81,
+          "under": 1.9,
+          "fair_over": 1.94,
+          "fair_under": 2.06,
+          "p_over": 51.5,
+          "p_under": 48.5,
+          "ev_over": -6.7,
+          "ev_under": -7.9
+        },
+        "best_bet": null
+      }
+    },
+    {
+      "date": "2027-01-09",
+      "time": "04:00 UTC",
+      "round": "LIVE",
+      "home_team": "Wellington Phoenix",
+      "away_team": "Central Coast Mariners",
+      "lam_proj": 2.48,
+      "elo_diff": 41.0,
+      "lines": {
+        "1.5": {
+          "p_over": 70.9,
+          "p_under": 29.1,
+          "fair_over": 1.41,
+          "fair_under": 3.43
+        },
+        "2.5": {
+          "p_over": 45.1,
+          "p_under": 54.9,
+          "fair_over": 2.22,
+          "fair_under": 1.82
+        },
+        "3.5": {
+          "p_over": 23.8,
+          "p_under": 76.2,
+          "fair_over": 4.2,
+          "fair_under": 1.31
+        },
+        "4.5": {
+          "p_over": 10.6,
+          "p_under": 89.4,
+          "fair_over": 9.41,
+          "fair_under": 1.12
+        },
+        "3.0": {
+          "p_over": 23.8,
+          "p_push": 21.3,
+          "p_under": 54.9,
+          "p_over_eff": 30.3,
+          "p_under_eff": 69.7,
+          "fair_over": 3.3,
+          "fair_under": 1.43
+        }
+      },
+      "p_1x2": {
+        "H": 57.8,
+        "D": 21.0,
+        "A": 21.2
+      },
+      "fair_1x2": {
+        "H": 1.73,
+        "D": 4.77,
+        "A": 4.71
+      },
+      "key_lean": {
+        "market": "O/U 3.0",
+        "pick": "UNDER 3.0",
+        "prob": 69.7,
+        "fair": 1.43
+      },
+      "live": {
+        "fixture_id": "ts_dj2ryohlw70dq1z",
+        "bookmaker": "S24",
+        "moneyline": {
+          "odds": {
+            "H": 1.58,
+            "D": 3.85,
+            "A": 4.8
+          },
+          "ev": {
+            "H": -8.7,
+            "D": -19.2,
+            "A": 1.8
+          }
+        },
+        "main_total": {
+          "line": 2.5,
+          "over": 1.71,
+          "under": 1.94,
+          "fair_over": 2.22,
+          "fair_under": 1.82,
+          "p_over": 45.1,
+          "p_under": 54.9,
+          "ev_over": -22.8,
+          "ev_under": 6.4
+        },
+        "best_bet": {
+          "market": "O/U 2.5",
+          "pick": "UNDER 2.5",
+          "odds": 1.94,
+          "fair": 1.82,
+          "prob": 54.9,
+          "ev": 6.4
+        }
+      }
     },
     {
       "date": "2027-01-10",
