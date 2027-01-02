@@ -50,6 +50,12 @@ jobs:
         continue-on-error: true
         run: python -m engine.v2.scores24_edge --in data/scores24/trends_latest.json --out data/scores24/edge_latest.json --skip-backtest
 
+      - name: 1c2. Fetch A-League Men raw selections + trends
+        # Raw scrape only. No OraclePitch model, fair odds, edge or EV math.
+        # Writes data/scores24/aleague_men_latest.json, committed below.
+        continue-on-error: true
+        run: python -m engine.v2.aleague_men --out data/scores24/aleague_men_latest.json
+
       - name: 1d. Update A-League Women models + live odds (A-League-W code unchanged)
         # Non-blocking: OraclePitch still publishes with the last committed
         # A-League-W outputs if this step fails. The A-League-W model source,
@@ -73,6 +79,7 @@ jobs:
           python -m engine.v2.scores24_predictions \
             --trends data/scores24/trends_latest.json \
             --a-league-odds aleague_w/data/live_odds.json \
+            --a-league-men data/scores24/aleague_men_latest.json \
             --out data/scores24/predictions_latest.json
 
       - name: 2. Build the Shots & SOT Over + Scores24 Edge dashboard (docs/index.html)

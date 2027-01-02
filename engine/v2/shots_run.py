@@ -35,6 +35,24 @@ GMT8 = timezone(timedelta(hours=8))
 DEFAULT_JSON = "data/v2/shots_latest.json"
 DEFAULT_HTML = "docs/index.html"
 DEFAULT_BT = "data/v2/shots_backtest.json"
+RAW_MEN_LEAGUE = "aleague_men"
+TREND_GROUP_ORDER = (
+    "results", "doublechance", "totals", "handicaps", "btts",
+    "shots", "corners", "cards", "offsides", "fouls", "correctscore",
+)
+TREND_GROUP_LABELS = {
+    "results": "Match Result",
+    "doublechance": "Double Chance",
+    "totals": "Goals",
+    "handicaps": "Handicap",
+    "btts": "Both Teams To Score",
+    "shots": "Shots on Target",
+    "corners": "Corners",
+    "cards": "Cards",
+    "offsides": "Offsides",
+    "fouls": "Fouls",
+    "correctscore": "Correct Score",
+}
 
 
 def _recent_hits(book: TeamBook, league: str, team: str, stat: str, line: float,
@@ -610,6 +628,46 @@ tr.edge-row .edge-pos { background: transparent; padding: 0; }
 .pred-section > .pred-item:first-of-type { border-top: none; padding-top: 2px; }
 .pred-item-title { font-size: 11.5px; font-weight: 700; color: var(--muted); }
 .pred-empty { margin: 0; font-size: 12.5px; color: var(--muted); }
+.trends-heading {
+  margin: 12px 0 2px;
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--muted);
+}
+details.trend-group {
+  margin-top: 7px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  overflow: hidden;
+}
+details.trend-group > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  user-select: none;
+  background: var(--surface-2);
+}
+details.trend-group > summary::-webkit-details-marker { display: none; }
+details.trend-group > summary:hover { background: var(--accent-soft); }
+.tg-summary-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tg-title { font-size: 12.5px; font-weight: 700; }
+.tg-count {
+  font-size: 10px; font-weight: 600; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; padding: 1px 7px;
+}
+.tg-chev {
+  width: 20px; height: 20px; border-radius: 999px; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 10px;
+  transition: transform 0.15s ease;
+}
+details.trend-group[open] .tg-chev { transform: rotate(180deg); color: var(--accent-ink); }
+details.trend-group > .table-wrap { padding: 0 10px 2px; background: var(--surface); }
 .val-tag {
   display: inline-block;
   font-size: 10px;
@@ -698,6 +756,14 @@ JS = """
         if (edgeOnly && tr.getAttribute('data-edge') !== '1') tr.classList.add('hidden');
         else tr.classList.remove('hidden');
       });
+      el.querySelectorAll('details.trend-group').forEach(function(group) {
+        if (!edgeOnly) {
+          group.classList.remove('hidden');
+          return;
+        }
+        var hasValue = group.querySelector('tr[data-edge="1"]');
+        group.classList.toggle('hidden', !hasValue);
+      });
     });
     // The A-League Women section heading should only show while at least one
     // of its fixture cards is visible under the current league/date filter.
@@ -749,7 +815,35 @@ def _clean_trend_label(raw_label: str, home: str, away: str) -> str:
     return txt[:1].upper() + txt[1:] if txt else raw_label
 
 
-def _render_trend_row(r: dict, home: str, away: str) -> str:
+def _trend_group_key(r: dict) -> str:
+    return str(r.get("group") or "other")
+
+
+def _trend_group_label(key: str, rows: List[dict]) -> str:
+    if key in TREND_GROUP_LABELS:
+        return TREND_GROUP_LABELS[key]
+    for row in rows:
+        label = str(row.get("group_label") or "").strip()
+        if label:
+            return label
+    return key.replace("_", " ").title()
+
+
+def _trend_group_sort_key(key: str, rows: List[dict]) -> tuple:
+    if key in TREND_GROUP_ORDER:
+        return (0, TREND_GROUP_ORDER.index(key), "")
+    return (1, 0, _trend_group_label(key, rows))
+
+
+def _trend_row_sort_key(r: dict) -> tuple:
+    return (
+        0 if r.get("edge_qualified") else (1 if r.get("edge") is not None else 2),
+        -(r["edge"] if r.get("edge") is not None else -999.0),
+        r.get("prediction_label") or "",
+    )
+
+
+def _render_trend_row(r: dict, home: str, away: str, *, raw_only: bool = False) -> str:
     label = _clean_trend_label(r.get("prediction_label") or r.get("prediction_code") or "", home, away)
     facts = [str(f).strip() for f in (r.get("facts") or []) if str(f).strip()]
     facts_html = ""
@@ -759,6 +853,13 @@ def _render_trend_row(r: dict, home: str, away: str) -> str:
     is_edge = bool(r.get("edge_qualified"))
     odds_txt = f"{r['odds']:.2f}" if r.get("odds") is not None else "—"
     fair_txt = f"{r['fair_odds']:.2f}" if r.get("fair_odds") is not None else "—"
+    if raw_only:
+        return (
+            "<tr data-edge='0'>"
+            f"<td><div class='trend-main'>{escape(label)}</div>{facts_html}</td>"
+            f"<td class='num'>{odds_txt}</td>"
+            "</tr>"
+        )
     if is_edge and r.get("edge") is not None:
         edge_pct = r["edge"] * 100.0
         sig_html = f"<span class='val-tag'>&#10003; VALUE</span><span class='edge-pill edge-pos'>{edge_pct:+.1f}%</span>"
@@ -780,10 +881,105 @@ def _render_trend_row(r: dict, home: str, away: str) -> str:
     )
 
 
+def _render_trend_group(
+    key: str,
+    label: str,
+    rows: List[dict],
+    home: str,
+    away: str,
+    *,
+    raw_only: bool,
+) -> str:
+    if raw_only:
+        head = "<th>Selection</th><th class='num'>Odds</th>"
+    else:
+        head = (
+            "<th>Trend</th><th class='num'>Odds</th>"
+            "<th class='num'>Fair</th><th class='num'>Signal</th>"
+        )
+    body = "".join(_render_trend_row(r, home, away, raw_only=raw_only) for r in rows)
+    return (
+        f"<details class='trend-group' data-trend-group='{escape(key)}'>"
+        "<summary>"
+        f"<span class='tg-summary-left'><span class='tg-title'>{escape(label)}</span>"
+        f"<span class='tg-count'>{len(rows)}</span></span>"
+        "<span class='tg-chev' aria-hidden='true'>&#9662;</span>"
+        "</summary>"
+        "<div class='table-wrap'><table>"
+        f"<thead><tr>{head}</tr></thead>"
+        f"<tbody>{body}</tbody>"
+        "</table></div></details>"
+    )
+
+
+def _render_trend_groups(
+    rows: List[dict],
+    home: str,
+    away: str,
+    *,
+    raw_only: bool = False,
+) -> str:
+    grouped: Dict[str, List[dict]] = {}
+    for row in rows:
+        grouped.setdefault(_trend_group_key(row), []).append(row)
+    ordered = sorted(
+        grouped.items(),
+        key=lambda item: _trend_group_sort_key(item[0], item[1]),
+    )
+    parts: List[str] = []
+    for key, group_rows in ordered:
+        if not raw_only:
+            group_rows = sorted(group_rows, key=_trend_row_sort_key)
+        parts.append(
+            _render_trend_group(
+                key,
+                _trend_group_label(key, group_rows),
+                group_rows,
+                home,
+                away,
+                raw_only=raw_only,
+            )
+        )
+    return "".join(parts)
+
+
+def _raw_men_rows(snapshot: dict) -> List[dict]:
+    """Convert a raw A-League Men snapshot into dashboard card rows."""
+    rows: List[dict] = []
+    if not isinstance(snapshot, dict):
+        return rows
+    for fixture in snapshot.get("fixtures") or []:
+        if not isinstance(fixture, dict):
+            continue
+        slug = fixture.get("scores24_slug")
+        for trend in fixture.get("trends") or []:
+            if not isinstance(trend, dict):
+                continue
+            row = dict(trend)
+            row.update({
+                "league": fixture.get("league") or RAW_MEN_LEAGUE,
+                "league_name": fixture.get("league_name") or "A-League Men",
+                "date_china": fixture.get("date_china"),
+                "kickoff_china_hhmm": fixture.get("kickoff_china_hhmm"),
+                "kickoff_utc": fixture.get("kickoff_utc"),
+                "home": fixture.get("home"),
+                "away": fixture.get("away"),
+                "match_slug": slug,
+                "raw_only": True,
+                "edge_qualified": False,
+                "edge": None,
+                "fair_odds": None,
+            })
+            rows.append(row)
+    return rows
+
+
 def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
-                s24_edge: dict = None, s24_predictions: dict = None) -> str:
+                s24_edge: dict = None, s24_predictions: dict = None,
+                s24_raw_men: dict = None) -> str:
     now_str = datetime.now(GMT8).strftime("%a %d %b, %H:%M GMT+8")
     all_rows = (s24_edge or {}).get("rows") or []
+    all_rows = list(all_rows) + _raw_men_rows(s24_raw_men)
     aleague_w_data = load_aleague_w_dashboard()
 
     pred_by_slug: Dict[str, dict] = {}
@@ -825,7 +1021,14 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
 
     l_btns = ["<button class='chip active' data-league='all'>All leagues</button>"]
     for lg in sorted(league_map):
+        if lg == RAW_MEN_LEAGUE:
+            continue
         l_btns.append(f"<button class='chip' data-league='{escape(lg)}'>{escape(league_map[lg])}</button>")
+    if RAW_MEN_LEAGUE in league_map:
+        l_btns.append(
+            f"<button class='chip' data-league='{RAW_MEN_LEAGUE}'>"
+            f"{escape(league_map[RAW_MEN_LEAGUE])}</button>"
+        )
     if aleague_w_data and aleague_w_data.get("upcoming"):
         l_btns.append("<button class='chip' data-league='aleague_w'>A-League Women</button>")
     l_btns.append("<button id='edgeOnlyBtn' class='chip' type='button'>Value only</button>")
@@ -852,16 +1055,12 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
         dt = mm.get("date_china") or ""
         hhmm = mm.get("kickoff_china_hhmm") or ""
         n_edge = sum(1 for r in mrows if r.get("edge_qualified"))
-
-        rows_sorted = sorted(
-            mrows,
-            key=lambda r: (
-                0 if r.get("edge_qualified") else (1 if r.get("edge") is not None else 2),
-                -(r["edge"] if r.get("edge") is not None else -999.0),
-                r.get("prediction_label") or "",
-            ),
+        raw_only = bool(mm.get("raw_only")) or lg == RAW_MEN_LEAGUE
+        groups_html = _render_trend_groups(mrows, home, away, raw_only=raw_only)
+        trends_html = (
+            f"<div class='trends-heading'>Trends</div>{groups_html}"
+            if groups_html else ""
         )
-        trs = "".join(_render_trend_row(r, home, away) for r in rows_sorted)
         edge_badge = f"<span class='edge-badge'>{n_edge} value</span>" if n_edge else ""
         prediction_html = render_prediction_panel(
             pred_by_slug.get(str(mm.get("match_slug") or "")),
@@ -876,10 +1075,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
             f"<div class='sub'>{escape(lg_name)} &middot; {escape(dt[5:])} {escape(hhmm)} UTC+8</div></div>"
             f"<div class='sum-right'>{edge_badge}<span class='chev' aria-hidden='true'>&#9662;</span></div>"
             f"</summary>"
-            f"<div class='match-body'>{prediction_html}<div class='table-wrap'><table>"
-            f"<thead><tr><th>Trend</th><th class='num'>Odds</th><th class='num'>Fair</th><th class='num'>Signal</th></tr></thead>"
-            f"<tbody>{trs}</tbody>"
-            f"</table></div></div></details>"
+            f"<div class='match-body'>{prediction_html}{trends_html}</div></details>"
         )
 
     body = "".join(cards) if cards else (
@@ -919,6 +1115,7 @@ def main():
     ap.add_argument("--ledger", default=shots_ledger.PATH)
     ap.add_argument("--s24-edge", default="data/scores24/edge_latest.json")
     ap.add_argument("--s24-predictions", default="data/scores24/predictions_latest.json")
+    ap.add_argument("--s24-aleague-men", default="data/scores24/aleague_men_latest.json")
     ap.add_argument("--backtest-only", action="store_true")
     a = ap.parse_args()
 
@@ -944,6 +1141,14 @@ def main():
         except Exception as exc:
             print(f"warning: failed to load {a.s24_predictions}: {exc}")
 
+    s24_raw_men = None
+    if a.s24_aleague_men and os.path.exists(a.s24_aleague_men):
+        try:
+            with open(a.s24_aleague_men, "r", encoding="utf-8") as f:
+                s24_raw_men = json.load(f)
+        except Exception as exc:
+            print(f"warning: failed to load {a.s24_aleague_men}: {exc}")
+
     now = datetime.now(timezone.utc)
     rows = shots_ledger.read(a.ledger)
     if a.backtest_only:
@@ -965,7 +1170,7 @@ def main():
     with open(a.html, "w", encoding="utf-8") as f:
         f.write(render_html(
             payload, bt, ledger_rows=rows, s24_edge=s24_edge,
-            s24_predictions=s24_predictions,
+            s24_predictions=s24_predictions, s24_raw_men=s24_raw_men,
         ))
     print(f"wrote {a.json} and {a.html}: {len(payload['fixtures'])} fixtures")
 

@@ -1,0 +1,970 @@
+{
+  "generated_at_utc": "2027-01-02T04:59:30Z",
+  "window_start_utc": "2027-01-02T04:59:28.864872+00:00",
+  "window_end_utc": "2027-01-03T04:59:28.864872+00:00",
+  "window_start_china": "2027-01-02T12:59:28.864872+08:00",
+  "window_end_china": "2027-01-03T12:59:28.864872+08:00",
+  "window_hours": 24.0,
+  "leagues": [
+    {
+      "slug": "australia-a-league",
+      "name": "A-League Men",
+      "repo": "aleague_men"
+    }
+  ],
+  "counts": {
+    "fixtures": 1,
+    "by_league": {
+      "aleague_men": 1
+    },
+    "trends_total": 28,
+    "fixtures_with_any_trends": 1,
+    "trends_by_target_market": {
+      "other": 23,
+      "shots_on_target": 5
+    },
+    "fixtures_with_sot_trends": 1,
+    "fixtures_with_team_sot_over": 1,
+    "team_sot_over_trends_total": 2,
+    "base_codes": {
+      "both_to_score": 1,
+      "double_chance": 1,
+      "fouls_total_over": 1,
+      "fouls_total_t1_under": 1,
+      "fouls_total_under": 1,
+      "handicap2": 1,
+      "offsides_total_over": 1,
+      "offsides_total_t1_under": 2,
+      "offsides_total_t2_over": 1,
+      "offsides_total_t2_under": 1,
+      "offsides_total_under": 2,
+      "one_x_two": 1,
+      "shots_on_target_total_over": 1,
+      "shots_on_target_total_t1_over": 1,
+      "shots_on_target_total_t1_under": 1,
+      "shots_on_target_total_t2_over": 1,
+      "shots_on_target_total_under": 1,
+      "total_over": 1,
+      "total_t1_over_half2": 1,
+      "total_t1_under": 1,
+      "total_t2_over": 1,
+      "total_t2_under": 1,
+      "total_under": 1,
+      "yellow_cards_total_over": 1,
+      "yellow_cards_total_t2_over": 1,
+      "yellow_cards_total_under": 1
+    }
+  },
+  "errors": [],
+  "fixtures": [
+    {
+      "league": "aleague_men",
+      "league_name": "A-League Men",
+      "league_slug": "australia-a-league",
+      "match_id": "ts_ednm9whwnkwvryo",
+      "scores24_slug": "02-01-2027-sydney-brisbane-roar",
+      "kickoff_utc": "2027-01-02T08:40:00+00:00",
+      "kickoff_china": "2027-01-02T16:40:00+08:00",
+      "date_china": "2027-01-02",
+      "kickoff_china_hhmm": "16:40",
+      "home": "Sydney",
+      "away": "Brisbane Roar",
+      "home_slug": "sydney-fc",
+      "away_slug": "brisbane-roar-fc",
+      "has_odds": true,
+      "has_prediction": true,
+      "status": "Not started",
+      "trends": [
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "results",
+          "group_label": "Match Result predictions",
+          "trend_id": "917451a9f2207c2ab448e8db563f5e6a",
+          "trend_type": "conflict",
+          "conflict_group": 1,
+          "prediction_type": [
+            "one_x_two",
+            "w2"
+          ],
+          "prediction_code": "one_x_two/w2",
+          "prediction_label": "match result: Team 2 win (W2)",
+          "odds": 4.56,
+          "implied_probability": 0.219298,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Brisbane Roar have won"
+          ],
+          "facts": [
+            "Brisbane Roar have won in last 4 away games."
+          ],
+          "group_min_odds": 4.56,
+          "group_max_odds": 4.56,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "doublechance",
+          "group_label": "Double Chance predictions",
+          "trend_id": "865ccf2359663b59cb770a3862114e89",
+          "trend_type": "conflict",
+          "conflict_group": 1,
+          "prediction_type": [
+            "double_chance",
+            "x1"
+          ],
+          "prediction_code": "double_chance/x1",
+          "prediction_label": "double chance: Team 1 or draw (X1)",
+          "odds": 1.216,
+          "implied_probability": 0.822368,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Sydney have not lost"
+          ],
+          "facts": [
+            "Sydney have not lost in last 9 home games (A-League).",
+            "Sydney have not lost in last 6 games (A-League)."
+          ],
+          "group_min_odds": 1.216,
+          "group_max_odds": 1.216,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "totals",
+          "group_label": "Over/Under predictions",
+          "trend_id": "87a56dcaa7f7a5f1e054b25a48d251e9",
+          "trend_type": "surefire",
+          "conflict_group": 0,
+          "prediction_type": [
+            "total_t2_over",
+            0.5
+          ],
+          "prediction_code": "total_t2_over/0.5",
+          "prediction_label": "Team 2 total goals Over 0.5",
+          "odds": 1.42,
+          "implied_probability": 0.704225,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Sydney have conceded",
+            "Brisbane Roar have scored"
+          ],
+          "facts": [
+            "Sydney have conceded in 8 of last 9 home games.",
+            "Sydney have conceded in 7 of last 8 home games (A-League).",
+            "Brisbane Roar have scored in 9 of last 10 away games.",
+            "Brisbane Roar have scored in 8 of last 9 away games (A-League)."
+          ],
+          "group_min_odds": 1.234,
+          "group_max_odds": 1.47,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "totals",
+          "group_label": "Over/Under predictions",
+          "trend_id": "d18d6a979af072adc6617c7ea59c2a88",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "total_t1_under",
+            "2_5"
+          ],
+          "prediction_code": "total_t1_under/2_5",
+          "prediction_label": "Team 1 total goals Under 2.5",
+          "odds": 1.28,
+          "implied_probability": 0.78125,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Sydney have scored under 2.5 goals"
+          ],
+          "facts": [
+            "Sydney have scored under 2.5 goals in 24 of last 25 games (A-League).",
+            "Sydney have scored under 2.5 goals in 15 of last 16 home games.",
+            "Sydney have scored under 2.5 goals in 14 of last 15 home games (A-League).",
+            "Sydney have scored under 2.5 goals in 10 of last 11 games."
+          ],
+          "group_min_odds": 1.234,
+          "group_max_odds": 1.47,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "totals",
+          "group_label": "Over/Under predictions",
+          "trend_id": "84500f46365e406d9a9d5b5ff1342733",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "total_over",
+            "1_5"
+          ],
+          "prediction_code": "total_over/1_5",
+          "prediction_label": "Total goals Over 1.5",
+          "odds": 1.234,
+          "implied_probability": 0.810373,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Over 1.5 goals scored"
+          ],
+          "facts": [
+            "Over 1.5 goals scored in 8 of last 9 Sydney home games.",
+            "Over 1.5 goals scored in last 5 Sydney home games (A-League)."
+          ],
+          "group_min_odds": 1.234,
+          "group_max_odds": 1.47,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "totals",
+          "group_label": "Over/Under predictions",
+          "trend_id": "704660de1ad56da2949b11a56a82a72a",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "total_under",
+            "3_5"
+          ],
+          "prediction_code": "total_under/3_5",
+          "prediction_label": "Total goals Under 3.5",
+          "odds": 1.376,
+          "implied_probability": 0.726744,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Under 3.5 goals scored"
+          ],
+          "facts": [
+            "Under 3.5 goals scored in 8 of last 9 Brisbane Roar games (A-League).",
+            "Under 3.5 goals scored in 7 of last 8 Brisbane Roar games.",
+            "Under 3.5 goals scored in 6 of last 7 Brisbane Roar away games (A-League).",
+            "Under 3.5 goals scored in last 5 Brisbane Roar away games."
+          ],
+          "group_min_odds": 1.234,
+          "group_max_odds": 1.47,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "totals",
+          "group_label": "Over/Under predictions",
+          "trend_id": "d32b4216b1bd05d8675219c127b9b820",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "total_t2_under",
+            "1_5"
+          ],
+          "prediction_code": "total_t2_under/1_5",
+          "prediction_label": "Team 2 total goals Under 1.5",
+          "odds": 1.31,
+          "implied_probability": 0.763359,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Brisbane Roar have scored under 1.5 goals"
+          ],
+          "facts": [
+            "Brisbane Roar have scored under 1.5 goals in last 5 games (A-League)."
+          ],
+          "group_min_odds": 1.234,
+          "group_max_odds": 1.47,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "totals",
+          "group_label": "Over/Under predictions",
+          "trend_id": "0aeee833a4d712856eb11d3634dba9dc",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "total_t1_over_half2",
+            0.5
+          ],
+          "prediction_code": "total_t1_over_half2/0.5",
+          "prediction_label": "2nd half, Team 1 total goals Over 0.5",
+          "odds": 1.47,
+          "implied_probability": 0.680272,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Sydney scored in the 2nd half"
+          ],
+          "facts": [
+            "Sydney scored in the 2nd half in last 5 home games (A-League)."
+          ],
+          "group_min_odds": 1.234,
+          "group_max_odds": 1.47,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "handicaps",
+          "group_label": "Handicap predictions",
+          "trend_id": "8c5b1e7d5b5cd49c55c17b4f2c107efb",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "handicap2",
+            "1_5"
+          ],
+          "prediction_code": "handicap2/1_5",
+          "prediction_label": "Team 2 handicap +1.5",
+          "odds": 1.33,
+          "implied_probability": 0.75188,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Brisbane Roar won with a +1.5 handicap"
+          ],
+          "facts": [
+            "Brisbane Roar won with a +1.5 handicap in 21 of last 22 away games.",
+            "Brisbane Roar won with a +1.5 handicap in 19 of last 20 away games (A-League).",
+            "Brisbane Roar won with a +1.5 handicap in 16 of last 18 games (A-League)."
+          ],
+          "group_min_odds": 1.33,
+          "group_max_odds": 1.33,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "btts",
+          "group_label": "Both Teams To Score predictions",
+          "trend_id": "3d2be764f694c05775a1798ef0cd4422",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "both_to_score",
+            "yes"
+          ],
+          "prediction_code": "both_to_score/yes",
+          "prediction_label": "both teams to score: yes",
+          "odds": 1.71,
+          "implied_probability": 0.584795,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Sydney have scored and conceded"
+          ],
+          "facts": [
+            "Sydney have scored and conceded in last 5 home games (A-League)."
+          ],
+          "group_min_odds": 1.71,
+          "group_max_odds": 1.71,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "cards",
+          "group_label": "Cards predictions",
+          "trend_id": "1e826a21417a1ec71cb7d588eb7a3e81",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "yellow_cards_total_over",
+            "3_5"
+          ],
+          "prediction_code": "yellow_cards_total_over/3_5",
+          "prediction_label": "Yellow cards total Over 3.5",
+          "odds": 1.41,
+          "implied_probability": 0.70922,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Over 3.5 yellow cards"
+          ],
+          "facts": [
+            "Over 3.5 yellow cards in 13 of last 14 Brisbane Roar away games (A-League).",
+            "Over 3.5 yellow cards in 7 of last 8 Brisbane Roar away games.",
+            "Over 3.5 yellow cards in last 6 Brisbane Roar games (A-League)."
+          ],
+          "group_min_odds": 1.29,
+          "group_max_odds": 1.67,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "cards",
+          "group_label": "Cards predictions",
+          "trend_id": "8ceb4eb90be296d1f4fd3b4be7283f27",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "yellow_cards_total_under",
+            "4_5"
+          ],
+          "prediction_code": "yellow_cards_total_under/4_5",
+          "prediction_label": "Yellow cards total Under 4.5",
+          "odds": 1.67,
+          "implied_probability": 0.598802,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Under 4.5 yellow cards"
+          ],
+          "facts": [
+            "Under 4.5 yellow cards in 11 of last 12 Alexander King games."
+          ],
+          "group_min_odds": 1.29,
+          "group_max_odds": 1.67,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "cards",
+          "group_label": "Cards predictions",
+          "trend_id": "a0eb7c73291596df76c1c297db3707fe",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "yellow_cards_total_t2_over",
+            "1_5"
+          ],
+          "prediction_code": "yellow_cards_total_t2_over/1_5",
+          "prediction_label": "Team 2 yellow cards total Over 1.5",
+          "odds": 1.29,
+          "implied_probability": 0.775194,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Brisbane Roar had over 1.5 yellow cards"
+          ],
+          "facts": [
+            "Brisbane Roar had over 1.5 yellow cards in 8 of last 9 games (A-League).",
+            "Brisbane Roar had over 1.5 yellow cards in last 7 away games (A-League)."
+          ],
+          "group_min_odds": 1.29,
+          "group_max_odds": 1.67,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "shots",
+          "group_label": "Shots predictions",
+          "trend_id": "7b22ee94dddfa0d15b829b97da56c082",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "shots_on_target_total_t2_over",
+            "2_5"
+          ],
+          "prediction_code": "shots_on_target_total_t2_over/2_5",
+          "prediction_label": "Team 2 shots on target total Over 2.5",
+          "odds": 1.31,
+          "implied_probability": 0.763359,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Brisbane Roar had over 2.5 shots on target"
+          ],
+          "facts": [
+            "Brisbane Roar had over 2.5 shots on target in 17 of last 19 games.",
+            "Brisbane Roar had over 2.5 shots on target in 15 of last 17 games (A-League).",
+            "Brisbane Roar had over 2.5 shots on target in 9 of last 10 away games.",
+            "Brisbane Roar had over 2.5 shots on target in 8 of last 9 away games (A-League)."
+          ],
+          "group_min_odds": 1.22,
+          "group_max_odds": 1.31,
+          "target_market": "shots_on_target",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "shots",
+          "group_label": "Shots predictions",
+          "trend_id": "d9604874481cf536b63a8269e1ce5b8c",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "shots_on_target_total_t1_under",
+            "6_5"
+          ],
+          "prediction_code": "shots_on_target_total_t1_under/6_5",
+          "prediction_label": "Team 1 shots on target total Under 6.5",
+          "odds": 1.25,
+          "implied_probability": 0.8,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Sydney had under 6.5 shots on target"
+          ],
+          "facts": [
+            "Sydney had under 6.5 shots on target in 13 of last 14 home games.",
+            "Sydney had under 6.5 shots on target in 12 of last 13 home games (A-League).",
+            "Sydney had under 6.5 shots on target in 11 of last 12 games.",
+            "Sydney had under 6.5 shots on target in 9 of last 10 games (A-League)."
+          ],
+          "group_min_odds": 1.22,
+          "group_max_odds": 1.31,
+          "target_market": "shots_on_target",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "shots",
+          "group_label": "Shots predictions",
+          "trend_id": "0ed1cafe7d34208ea0d3a00ce35ff26e",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "shots_on_target_total_t1_over",
+            "3_5"
+          ],
+          "prediction_code": "shots_on_target_total_t1_over/3_5",
+          "prediction_label": "Team 1 shots on target total Over 3.5",
+          "odds": 1.31,
+          "implied_probability": 0.763359,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Sydney had over 3.5 shots on target"
+          ],
+          "facts": [
+            "Sydney had over 3.5 shots on target in 9 of last 10 home games (A-League).",
+            "Sydney had over 3.5 shots on target in last 6 games (A-League).",
+            "Sydney had over 3.5 shots on target in last 5 home games."
+          ],
+          "group_min_odds": 1.22,
+          "group_max_odds": 1.31,
+          "target_market": "shots_on_target",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "shots",
+          "group_label": "Shots predictions",
+          "trend_id": "74593e46733fc37aef7df9d67211d8ed",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "shots_on_target_total_under",
+            "10_5"
+          ],
+          "prediction_code": "shots_on_target_total_under/10_5",
+          "prediction_label": "Shots on target total Under 10.5",
+          "odds": 1.3,
+          "implied_probability": 0.769231,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Under 10.5 shots on target"
+          ],
+          "facts": [
+            "Under 10.5 shots on target in 8 of last 9 Brisbane Roar away games.",
+            "Under 10.5 shots on target in 7 of last 8 Brisbane Roar away games (A-League)."
+          ],
+          "group_min_odds": 1.22,
+          "group_max_odds": 1.31,
+          "target_market": "shots_on_target",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "shots",
+          "group_label": "Shots predictions",
+          "trend_id": "7d24561c8b1ccbdff1f1013b9cfda7be",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "shots_on_target_total_over",
+            "6_5"
+          ],
+          "prediction_code": "shots_on_target_total_over/6_5",
+          "prediction_label": "Shots on target total Over 6.5",
+          "odds": 1.22,
+          "implied_probability": 0.819672,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Over 6.5 shots on target"
+          ],
+          "facts": [
+            "Over 6.5 shots on target in 6 of last 7 Brisbane Roar away games."
+          ],
+          "group_min_odds": 1.22,
+          "group_max_odds": 1.31,
+          "target_market": "shots_on_target",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "offsides",
+          "group_label": "Offsides predictions",
+          "trend_id": "d907c1dd9454bcfe9a3835e7e249a85e",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "offsides_total_t2_under",
+            "2_5"
+          ],
+          "prediction_code": "offsides_total_t2_under/2_5",
+          "prediction_label": "Team 2 offsides total Under 2.5",
+          "odds": 1.24,
+          "implied_probability": 0.806452,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Brisbane Roar had under 2.5 offsides"
+          ],
+          "facts": [
+            "Brisbane Roar had under 2.5 offsides in 16 of last 18 games.",
+            "Brisbane Roar had under 2.5 offsides in 14 of last 16 games (A-League)."
+          ],
+          "group_min_odds": 1.24,
+          "group_max_odds": 1.81,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "offsides",
+          "group_label": "Offsides predictions",
+          "trend_id": "0b1b3a7b96428d42e544b70f733024f0",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "offsides_total_t1_under",
+            "3_5"
+          ],
+          "prediction_code": "offsides_total_t1_under/3_5",
+          "prediction_label": "Team 1 offsides total Under 3.5",
+          "odds": 1.27,
+          "implied_probability": 0.787402,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Sydney had under 3.5 offsides"
+          ],
+          "facts": [
+            "Sydney had under 3.5 offsides in 9 of last 10 games.",
+            "Sydney had under 3.5 offsides in 8 of last 9 games (A-League)."
+          ],
+          "group_min_odds": 1.24,
+          "group_max_odds": 1.81,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "offsides",
+          "group_label": "Offsides predictions",
+          "trend_id": "4dd89013ec3d4b407534d3548c1d058b",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "offsides_total_under",
+            "5_5"
+          ],
+          "prediction_code": "offsides_total_under/5_5",
+          "prediction_label": "Offsides total Under 5.5",
+          "odds": 1.27,
+          "implied_probability": 0.787402,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Under 5.5 offsides"
+          ],
+          "facts": [
+            "Under 5.5 offsides in 9 of last 10 Sydney games.",
+            "Under 5.5 offsides in 8 of last 9 Sydney games (A-League)."
+          ],
+          "group_min_odds": 1.24,
+          "group_max_odds": 1.81,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "offsides",
+          "group_label": "Offsides predictions",
+          "trend_id": "b64e00c714f7917f0036d9bdb2d8bc59",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "offsides_total_t2_over",
+            "1_5"
+          ],
+          "prediction_code": "offsides_total_t2_over/1_5",
+          "prediction_label": "Team 2 offsides total Over 1.5",
+          "odds": 1.81,
+          "implied_probability": 0.552486,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Brisbane Roar had over 1.5 offsides"
+          ],
+          "facts": [
+            "Brisbane Roar had over 1.5 offsides in 8 of last 9 games (A-League).",
+            "Brisbane Roar had over 1.5 offsides in 7 of last 8 games."
+          ],
+          "group_min_odds": 1.24,
+          "group_max_odds": 1.81,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "offsides",
+          "group_label": "Offsides predictions",
+          "trend_id": "9f0438030ee046be659834afa8ca30af",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "offsides_total_under",
+            "4_5"
+          ],
+          "prediction_code": "offsides_total_under/4_5",
+          "prediction_label": "Offsides total Under 4.5",
+          "odds": 1.59,
+          "implied_probability": 0.628931,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Under 4.5 offsides"
+          ],
+          "facts": [
+            "Under 4.5 offsides in last 7 Sydney home games.",
+            "Under 4.5 offsides in last 6 Sydney home games (A-League)."
+          ],
+          "group_min_odds": 1.24,
+          "group_max_odds": 1.81,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "offsides",
+          "group_label": "Offsides predictions",
+          "trend_id": "d52389e33cc1d70b659d6579d38e5cd5",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "offsides_total_t1_under",
+            "2_5"
+          ],
+          "prediction_code": "offsides_total_t1_under/2_5",
+          "prediction_label": "Team 1 offsides total Under 2.5",
+          "odds": 1.74,
+          "implied_probability": 0.574713,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Sydney had under 2.5 offsides"
+          ],
+          "facts": [
+            "Sydney had under 2.5 offsides in last 6 home games (A-League)."
+          ],
+          "group_min_odds": 1.24,
+          "group_max_odds": 1.81,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "offsides",
+          "group_label": "Offsides predictions",
+          "trend_id": "25aa758260975189c2a3149bdad4df0d",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "offsides_total_over",
+            "3_5"
+          ],
+          "prediction_code": "offsides_total_over/3_5",
+          "prediction_label": "Offsides total Over 3.5",
+          "odds": 1.54,
+          "implied_probability": 0.649351,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Over 3.5 offsides"
+          ],
+          "facts": [
+            "Over 3.5 offsides in 6 of last 7 Brisbane Roar away games (A-League)."
+          ],
+          "group_min_odds": 1.24,
+          "group_max_odds": 1.81,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "fouls",
+          "group_label": "Fouls predictions",
+          "trend_id": "019d26d7016f119c1c81a92e24efa4fb",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "fouls_total_t1_under",
+            "13_5"
+          ],
+          "prediction_code": "fouls_total_t1_under/13_5",
+          "prediction_label": "Team 1 fouls total Under 13.5",
+          "odds": 1.48,
+          "implied_probability": 0.675676,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Sydney committed under 13.5 fouls"
+          ],
+          "facts": [
+            "Sydney committed under 13.5 fouls in 14 of last 16 home games.",
+            "Sydney committed under 13.5 fouls in 13 of last 15 home games (A-League)."
+          ],
+          "group_min_odds": 1.48,
+          "group_max_odds": 1.69,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "fouls",
+          "group_label": "Fouls predictions",
+          "trend_id": "d4735be1e3a9d55c9218e6f8f336f23c",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "fouls_total_over",
+            "22_5"
+          ],
+          "prediction_code": "fouls_total_over/22_5",
+          "prediction_label": "Fouls total Over 22.5",
+          "odds": 1.69,
+          "implied_probability": 0.591716,
+          "bookmaker": "S24",
+          "fact_titles": [
+            "Over 22.5 fouls"
+          ],
+          "facts": [
+            "Over 22.5 fouls in 7 of last 8 Brisbane Roar away games (A-League)."
+          ],
+          "group_min_odds": 1.48,
+          "group_max_odds": 1.69,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        },
+        {
+          "match": "02-01-2027-sydney-brisbane-roar",
+          "sport": "soccer",
+          "lang": "en",
+          "group": "fouls",
+          "group_label": "Fouls predictions",
+          "trend_id": "6a6d5765fb2d0dcace6a52247aa8a024",
+          "trend_type": "single",
+          "conflict_group": 0,
+          "prediction_type": [
+            "fouls_total_under",
+            "23_5"
+          ],
+          "prediction_code": "fouls_total_under/23_5",
+          "prediction_label": "Fouls total Under 23.5",
+          "odds": null,
+          "implied_probability": null,
+          "bookmaker": null,
+          "fact_titles": [
+            "Under 23.5 fouls"
+          ],
+          "facts": [
+            "Under 23.5 fouls in 6 of last 7 Alexander King games (in the A-League)."
+          ],
+          "group_min_odds": 1.48,
+          "group_max_odds": 1.69,
+          "target_market": "other",
+          "fetched_at": "2027-01-02T04:59:32Z",
+          "source_url": "https://scores24.live/rapi/localized/matches/soccer/02-01-2027-sydney-brisbane-roar/trends?lang=en&audience=en"
+        }
+      ],
+      "trend_count": 28,
+      "trend_groups": [
+        "btts",
+        "cards",
+        "doublechance",
+        "fouls",
+        "handicaps",
+        "offsides",
+        "results",
+        "shots",
+        "totals"
+      ],
+      "target_market_counts": {
+        "shots_on_target": 5
+      }
+    }
+  ],
+  "raw_only": true,
+  "raw_only_reason": "Scraped selections and trends only; no OraclePitch model, fair odds, edge, EV or value calculation is applied."
+}

@@ -473,8 +473,10 @@ def discover_fixtures(
     *,
     now: datetime | None = None,
     hours: float = 24.0,
+    leagues: Iterable[dict[str, str]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any], list[dict[str, Any]]]:
-    """Upcoming target-league fixtures in the rolling [now, now + hours] window."""
+    """Upcoming selected-league fixtures in the rolling [now, now + hours] window."""
+    selected_leagues = tuple(leagues) if leagues is not None else TARGET_LEAGUES
     if now is None:
         now = utc_now()
     elif now.tzinfo is None:
@@ -484,7 +486,7 @@ def discover_fixtures(
     fixtures: list[dict[str, Any]] = []
     errors: list[dict[str, Any]] = []
     by_league: dict[str, int] = {}
-    for league in TARGET_LEAGUES:
+    for league in selected_leagues:
         try:
             nodes = client.league_matches(
                 league["slug"],
@@ -538,7 +540,7 @@ def discover_fixtures(
         "window_start_china": start.astimezone(CHINA_TZ).isoformat(),
         "window_end_china": end.astimezone(CHINA_TZ).isoformat(),
         "window_hours": hours,
-        "leagues": [dict(league) for league in TARGET_LEAGUES],
+        "leagues": [dict(league) for league in selected_leagues],
         "fixture_counts_by_league": by_league,
     }
     return fixtures, meta, errors
@@ -550,10 +552,13 @@ def fetch_snapshot(
     hours: float = 24.0,
     min_interval: float = 0.2,
     timeout: float = DEFAULT_TIMEOUT,
+    leagues: Iterable[dict[str, str]] | None = None,
 ) -> dict[str, Any]:
     """Fetch fixtures + all trends for the window and return the snapshot dict."""
     client = Scores24Client(min_interval=min_interval, timeout=timeout)
-    fixtures, meta, errors = discover_fixtures(client, now=now, hours=hours)
+    fixtures, meta, errors = discover_fixtures(
+        client, now=now, hours=hours, leagues=leagues
+    )
     all_rows: list[dict[str, Any]] = []
     for fixture in fixtures:
         slug = fixture["scores24_slug"]

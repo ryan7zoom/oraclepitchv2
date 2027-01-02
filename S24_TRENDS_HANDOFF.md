@@ -10,6 +10,12 @@ that is the next task for Gemini.
 > `data/scores24/predictions_latest.json` and rendered as a collapsed panel above
 > each match's trends. See `S24_PREDICTIONS_HANDOFF.md`.
 
+> **A-League Men raw feed and grouped trend menus, added 2027-01-02.**
+> `engine/v2/aleague_men.py` writes a separate raw-only snapshot for the
+> Australian men's league; it is never scored by the edge engine. All match
+> trends are now grouped into collapsed category menus. See
+> `ALEAGUE_MEN_HANDOFF.md`.
+
 Repo: <https://github.com/ryan7zoom/oraclepitchv2>
 
 ## Read this first — what the user wants

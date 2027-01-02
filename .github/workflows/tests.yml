@@ -32,5 +32,7 @@ jobs:
         run: python tests/test_scores24_edge.py
       - name: scores24 editorial prediction tests
         run: python tests/test_scores24_predictions.py
+      - name: A-League Men raw feed and grouped trends tests
+        run: python tests/test_aleague_men.py
       - name: A-League Women dashboard view tests
         run: python tests/test_aleague_w_view.py

@@ -49,6 +49,7 @@ Retained for reference, tests, and match context. Switching from the old ad-hoc 
 - Italian Serie A (`serie_a`)
 - French Ligue 1 (`ligue_1`)
 - Saudi Pro League (`saudi`)
+- Raw-only scrape: **A-League Men** (`aleague_men`; no model/edge math)
 - Separate model: **A-League Women** (merged from A-League-W; see below)
 
 ---
@@ -98,6 +99,7 @@ python tests/test_model.py
 python tests/test_trends.py
 python tests/test_football_data_co_uk_source.py
 python tests/test_scores24_predictions.py
+python tests/test_aleague_men.py
 ```
 
 ---
@@ -108,10 +110,11 @@ python tests/test_scores24_predictions.py
 1. Updates match data via `engine.data.update`
 2. Fetches scores24 trends + odds into `data/scores24/trends_latest.json` (non-blocking)
 3. Scores every trend row for edge via `engine.v2.scores24_edge` into `data/scores24/edge_latest.json` (non-blocking)
-4. Runs the unchanged A-League-W totals + moneyline pipeline inside `aleague_w/` (non-blocking)
-5. Fetches scores24 editorial prediction pages into `data/scores24/predictions_latest.json` (non-blocking)
-6. Runs `python -m engine.v2.shots_run --days 3`, embedding the Scores24 Trend Edge Picks, the collapsed prediction panels and the A-League Women picks into `docs/index.html`
-7. Copies the full A-League-W dashboard to `docs/aleague-w/` and commits updated data/docs to `main` (auto-publishing to GitHub Pages)
+4. Fetches A-League Men's **raw selections + trends** into `data/scores24/aleague_men_latest.json` (non-blocking, no model math)
+5. Runs the unchanged A-League-W totals + moneyline pipeline inside `aleague_w/` (non-blocking)
+6. Fetches scores24 editorial prediction pages into `data/scores24/predictions_latest.json` (non-blocking)
+7. Runs `python -m engine.v2.shots_run --days 3`, embedding the grouped trend menus, collapsed prediction panels, A-League Men raw cards and A-League Women picks into `docs/index.html`
+8. Copies the full A-League-W dashboard to `docs/aleague-w/` and commits updated data/docs to `main` (auto-publishing to GitHub Pages)
 
 ## Scores24 trends + edge engine
 
@@ -119,20 +122,41 @@ python tests/test_scores24_predictions.py
 - **`engine/v2/count_model.py`** — opponent-adjusted Negative Binomial MLE for `corners`, `yellow_cards`, `offsides`, `shots`, and `sot`, fitting separate team (`alpha_team`) and match-total (`alpha_total`) dispersion parameters and filtering zero-filled missing ESPN box scores (Saudi).
 - **`engine/v2/scores24_edge.py`** — normalizes and prices all 50+ scores24 prediction codes across `goals_ft` (Dixon-Coles MLE), `goals_ht1`/`goals_ht2` (league-split Poisson), `sot`, `corners`, `yellow_cards`, and `offsides`, outputting `data/scores24/edge_latest.json` and `data/scores24/edge_backtest.json`. Fouls are honestly flagged as `unmodeled` (`no_historical_data`).
 - **Odds caveat:** prices in the JSON feed are **S24 decimal odds**, not a specific bookmaker quote. Always verify your bookmaker meets or beats `min_book_odds` before staking.
+- **Trend menus:** every match's trends are separated into collapsed-by-default
+  category menus (`Match Result`, `Double Chance`, `Goals`, `Handicap`, `Both Teams
+  To Score`, `Shots on Target`, `Corners`, `Cards`, `Offsides`, `Fouls`, `Correct
+  Score`) inside each card. Each category opens independently.
 
 ```bash
 python -m engine.v2.scores24_edge --in data/scores24/trends_latest.json --out data/scores24/edge_latest.json --bt-out data/scores24/edge_backtest.json
 python tests/test_scores24_edge.py
 ```
 
+## A-League Men — raw selections and trends
+
+- **`engine/v2/aleague_men.py`** scrapes the Australian men's league
+  (`australia-a-league`) on the same rolling 24-hour window into its own raw
+  snapshot: `data/scores24/aleague_men_latest.json`.
+- It is **not** passed to the edge engine: no fair odds, signal, EV or value
+  badge. The card shows only **Selection / Odds** tables and the normal
+  Prediction panel.
+- The top bar gets a data-driven **A-League Men** chip immediately before
+  A-League Women. Fixtures appear on the same date/league filters and "All
+  leagues" view.
+
+```bash
+python -m engine.v2.aleague_men --out data/scores24/aleague_men_latest.json
+python tests/test_aleague_men.py
+```
+
 ## scores24 editorial prediction pages
 
 - **`engine/v2/scores24_predictions.py`** fetches the editorial prediction page
   for every current fixture (same rolling window as the trends feed, plus
-  A-League Women fixtures with live odds) and writes
+  A-League Women fixtures with live odds and A-League Men fixtures) and writes
   `data/scores24/predictions_latest.json`.
 - **`engine/v2/prediction_view.py`** renders one **Prediction** block per match,
-  collapsed by default and placed above the trend table. It contains the editor
+  collapsed by default and placed above the grouped trend menus. It contains the editor
   pick, form, injuries/suspensions, predicted lineups, goals/corners/cards/
   player-prop analysis, high-risk and safer bets, the main risk and the summary.
 - The fetch is the non-blocking daily workflow step **1e**. The panel content is
@@ -143,13 +167,14 @@ python tests/test_scores24_edge.py
 python -m engine.v2.scores24_predictions \
   --trends data/scores24/trends_latest.json \
   --a-league-odds aleague_w/data/live_odds.json \
+  --a-league-men data/scores24/aleague_men_latest.json \
   --out data/scores24/predictions_latest.json
 python tests/test_scores24_predictions.py
 ```
 
 Background handoff notes remain in [`S24_TRENDS_HANDOFF.md`](S24_TRENDS_HANDOFF.md),
 [`S24_PREDICTIONS_HANDOFF.md`](S24_PREDICTIONS_HANDOFF.md), [`GEMINI.md`](GEMINI.md),
-and [`AGENTS.md`](AGENTS.md).
+[`ALEAGUE_MEN_HANDOFF.md`](ALEAGUE_MEN_HANDOFF.md), and [`AGENTS.md`](AGENTS.md).
 
 ## A-League Women (merged from A-League-W)
 
