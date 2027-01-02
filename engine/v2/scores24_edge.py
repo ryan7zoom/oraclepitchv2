@@ -368,6 +368,59 @@ def _grid_prob(grid: np.ndarray, norm: Dict[str, Any]) -> Tuple[Optional[float],
     return None, f"unsupported_goals_selection:{sel}"
 
 
+def _grid_probs_wpl(
+    grid: np.ndarray, norm: Dict[str, Any]
+) -> Tuple[Optional[float], float, Optional[float], Optional[str]]:
+    """Return (p_win, p_push, p_loss, reason) for a bivariate goals grid."""
+    sel = norm["selection_type"]
+    line = norm["line"]
+    scope = norm["scope"]
+    n = grid.shape[0]
+
+    if sel == "handicap":
+        if line is None:
+            return None, 0.0, None, "missing_line"
+        is_home = scope == "team1"
+        win = push = loss = 0.0
+        for i in range(n):
+            for j in range(n):
+                margin = (i - j) if is_home else (j - i)
+                adj = margin + line
+                if adj > 1e-9:
+                    win += float(grid[i, j])
+                elif abs(adj) <= 1e-9:
+                    push += float(grid[i, j])
+                else:
+                    loss += float(grid[i, j])
+        return win, push, loss, None
+
+    if sel in ("total_over", "total_under", "team_total_over", "team_total_under"):
+        if line is None:
+            return None, 0.0, None, "missing_line"
+        is_team = sel.startswith("team_")
+        is_over = sel.endswith("_over")
+        is_home = scope == "team1"
+        is_int = abs(line - round(line)) < 1e-9
+        over = push = under = 0.0
+        for i in range(n):
+            for j in range(n):
+                val = (i if is_home else j) if is_team else (i + j)
+                if is_int and val == int(round(line)):
+                    push += float(grid[i, j])
+                elif val > line:
+                    over += float(grid[i, j])
+                else:
+                    under += float(grid[i, j])
+        if is_over:
+            return over, push, under, None
+        return under, push, over, None
+
+    p, reason = _grid_prob(grid, norm)
+    if p is None:
+        return None, 0.0, None, reason
+    return p, 0.0, 1.0 - p, None
+
+
 class _FixtureModels:
     """Lazy per-league fitted models strictly before ``as_of``."""
 
@@ -476,6 +529,9 @@ def _evaluate_row(
     implied = round(1.0 / odds, 6) if odds else None
 
     prob: Optional[float] = None
+    p_win: Optional[float] = None
+    p_push: float = 0.0
+    p_loss: Optional[float] = None
     reason: Optional[str] = None
     expected_val: Optional[float] = None
     model_source = MODEL_SOURCES.get(fam)
@@ -487,7 +543,9 @@ def _evaluate_row(
     elif fam in ("goals_ft", "goals_ht1", "goals_ht2"):
         gp, g1, g2 = models.goals_preds(league, home_canon, away_canon)
         grid = gp.grid if fam == "goals_ft" else (g1 if fam == "goals_ht1" else g2)
-        prob, reason = _grid_prob(grid, norm)
+        p_win, p_push, p_loss, reason = _grid_probs_wpl(grid, norm)
+        if p_win is not None:
+            prob = p_win + 0.5 * p_push
         if fam == "goals_ft":
             if scope == "team1":
                 expected_val = round(gp.lam_h, 2)
@@ -526,6 +584,9 @@ def _evaluate_row(
     if prob is not None:
         prob = max(0.0001, min(0.9999, float(prob)))
 
+    has_push = p_push > 1e-9 and p_win is not None and p_loss is not None
+    p_eff = (p_win / (p_win + p_loss)) if (has_push and (p_win + p_loss) > 1e-9) else prob
+
     status: str
     edge: Optional[float] = None
     ev: Optional[float] = None
@@ -538,14 +599,14 @@ def _evaluate_row(
         status = "unmodeled"
     elif odds is None:
         status = "no_odds"
-        fair_odds = round(1.0 / prob, 2)
-        min_book = _min_book_odds(prob)
+        fair_odds = round((1.0 + p_loss / p_win), 2) if (has_push and p_win > 1e-9) else round(1.0 / prob, 2)
+        min_book = _min_book_odds(p_eff)
     else:
         status = "priced"
-        fair_odds = round(1.0 / prob, 2)
-        edge = round(prob - (1.0 / odds), 4)
-        ev = round(prob * odds - 1.0, 4)
-        min_book = _min_book_odds(prob)
+        fair_odds = round((1.0 + p_loss / p_win), 2) if (has_push and p_win > 1e-9) else round(1.0 / prob, 2)
+        edge = round(p_eff - (1.0 / odds), 4)
+        ev = round(p_win * (odds - 1.0) - p_loss, 4) if has_push else round(prob * odds - 1.0, 4)
+        min_book = _min_book_odds(p_eff)
         qualified = bool(
             min_odds <= odds <= max_odds
             and edge >= min_edge

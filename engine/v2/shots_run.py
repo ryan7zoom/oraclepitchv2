@@ -541,6 +541,22 @@ tr.edge-row td:first-child { font-weight: 600; }
 tr.edge-row .edge-pos { background: transparent; padding: 0; }
 .edge-neg { background: var(--bad-bg); color: var(--bad-ink); }
 .edge-flat { color: var(--muted); }
+.trend-main { line-height: 1.3; }
+.trend-facts {
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.val-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--good-ink);
+  margin-right: 4px;
+}
 .empty {
   text-align: center;
   padding: 20px 12px;
@@ -674,23 +690,31 @@ def _clean_trend_label(raw_label: str, home: str, away: str) -> str:
 
 def _render_trend_row(r: dict, home: str, away: str) -> str:
     label = _clean_trend_label(r.get("prediction_label") or r.get("prediction_code") or "", home, away)
+    facts = [str(f).strip() for f in (r.get("facts") or []) if str(f).strip()]
+    facts_html = ""
+    if facts:
+        shown = " &middot; ".join(escape(f) for f in facts[:2])
+        facts_html = f"<div class='trend-facts'>{shown}</div>"
     is_edge = bool(r.get("edge_qualified"))
     odds_txt = f"{r['odds']:.2f}" if r.get("odds") is not None else "—"
     fair_txt = f"{r['fair_odds']:.2f}" if r.get("fair_odds") is not None else "—"
-    if r.get("edge") is not None:
+    if is_edge and r.get("edge") is not None:
+        edge_pct = r["edge"] * 100.0
+        sig_html = f"<span class='val-tag'>&#10003; VALUE</span><span class='edge-pill edge-pos'>{edge_pct:+.1f}%</span>"
+    elif r.get("edge") is not None:
         edge_pct = r["edge"] * 100.0
         cls = "edge-pos" if edge_pct > 0 else ("edge-neg" if edge_pct < 0 else "edge-flat")
-        edge_html = f"<span class='edge-pill {cls}'>{edge_pct:+.1f}%</span>"
+        sig_html = f"<span class='edge-pill {cls}'>{edge_pct:+.1f}%</span>"
     else:
-        edge_html = "<span class='edge-flat'>—</span>"
+        sig_html = "<span class='edge-flat'>—</span>"
     tr_cls = " class='edge-row'" if is_edge else ""
     edge_flag = "1" if is_edge else "0"
     return (
         f"<tr{tr_cls} data-edge='{edge_flag}'>"
-        f"<td>{escape(label)}</td>"
+        f"<td><div class='trend-main'>{escape(label)}</div>{facts_html}</td>"
         f"<td class='num'>{odds_txt}</td>"
         f"<td class='num'>{fair_txt}</td>"
-        f"<td class='num'>{edge_html}</td>"
+        f"<td class='num'>{sig_html}</td>"
         f"</tr>"
     )
 
@@ -731,7 +755,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
         l_btns.append(f"<button class='chip' data-league='{escape(lg)}'>{escape(league_map[lg])}</button>")
     if aleague_w_data and aleague_w_data.get("upcoming"):
         l_btns.append("<button class='chip' data-league='aleague_w'>A-League Women</button>")
-    l_btns.append("<button id='edgeOnlyBtn' class='chip' type='button'>Edge only</button>")
+    l_btns.append("<button id='edgeOnlyBtn' class='chip' type='button'>Value only</button>")
     chips_parts.append(f"<nav class='chips' aria-label='Filter by league'>{''.join(l_btns)}</nav>")
     chips_html = "".join(chips_parts)
 
@@ -765,7 +789,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
             ),
         )
         trs = "".join(_render_trend_row(r, home, away) for r in rows_sorted)
-        edge_badge = f"<span class='edge-badge'>{n_edge} edge</span>" if n_edge else ""
+        edge_badge = f"<span class='edge-badge'>{n_edge} value</span>" if n_edge else ""
         cards.append(
             f"<details class='card match-card' data-match-league='{escape(lg)}' "
             f"data-match-date='{escape(dt)}' data-edge-count='{n_edge}'>"
@@ -775,7 +799,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
             f"<div class='sum-right'>{edge_badge}<span class='chev' aria-hidden='true'>&#9662;</span></div>"
             f"</summary>"
             f"<div class='match-body'><div class='table-wrap'><table>"
-            f"<thead><tr><th>Trend</th><th class='num'>Odds</th><th class='num'>Fair</th><th class='num'>Edge</th></tr></thead>"
+            f"<thead><tr><th>Trend</th><th class='num'>Odds</th><th class='num'>Fair</th><th class='num'>Signal</th></tr></thead>"
             f"<tbody>{trs}</tbody>"
             f"</table></div></div></details>"
         )

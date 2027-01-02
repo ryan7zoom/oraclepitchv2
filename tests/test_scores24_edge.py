@@ -180,9 +180,32 @@ class SnapshotEdgeTests(unittest.TestCase):
         self.assertIn("<th>Trend</th>", html_with)
         self.assertIn("Odds</th>", html_with)
         self.assertIn("Fair</th>", html_with)
-        self.assertIn("Edge</th>", html_with)
+        self.assertIn("Signal</th>", html_with)
+        self.assertIn("Value only", html_with)
+        self.assertIn("VALUE", html_with)
+        self.assertIn("trend-facts", html_with)
         self.assertIn("edgeOnlyBtn", html_with)
         self.assertIn("data-league='aleague_w'>A-League Women", html_with)
+
+    def test_integer_line_push_probs(self):
+        # Synthetic 3x3 score grid: P(0-0)=0.3, P(1-1)=0.4, P(2-0)=0.3
+        import numpy as np
+        grid = np.zeros((3, 3))
+        grid[0, 0] = 0.30
+        grid[1, 1] = 0.40
+        grid[2, 0] = 0.30
+        norm = scores24_edge.normalize_prediction(["total_over", "2"])
+        p_w, p_p, p_l, reason = scores24_edge._grid_probs_wpl(grid, norm)
+        self.assertIsNone(reason)
+        self.assertAlmostEqual(p_w, 0.0, places=6)
+        self.assertAlmostEqual(p_p, 0.70, places=6)
+        self.assertAlmostEqual(p_l, 0.30, places=6)
+        norm_ah = scores24_edge.normalize_prediction(["handicap1", "-1"])
+        pw2, pp2, pl2, r2 = scores24_edge._grid_probs_wpl(grid, norm_ah)
+        self.assertIsNone(r2)
+        self.assertAlmostEqual(pw2, 0.30, places=6)
+        self.assertAlmostEqual(pp2, 0.0, places=6)
+        self.assertAlmostEqual(pl2, 0.70, places=6)
 
 
 if __name__ == "__main__":
