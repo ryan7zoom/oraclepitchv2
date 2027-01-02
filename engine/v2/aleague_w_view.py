@@ -3,7 +3,7 @@
 This module is presentation only.  It reads the existing dashboard payload
 written by the unchanged A-League-W pipeline
 (``aleague_w/docs/dashboard_data.json``) and renders its totals + 1X2 model
-outputs and live OddsPapi/Pinnacle odds using OraclePitch's card/table classes.
+outputs and live scores24 (S24) odds using OraclePitch's card/table classes.
 It performs no modeling, calibration, or edge calculations of its own; the
 values shown are copied from the A-League-W payload.
 """
@@ -251,7 +251,9 @@ def render_section(
             "</div>"
         )
         cards.append(
-            "<details class='card match-card alw-match'>"
+            "<details class='card match-card alw-match' "
+            "data-match-league='aleague_w' "
+            f"data-match-date='{escape(str(item.get('date') or ''))}' data-alw='1'>"
             "<summary>"
             f"<div class='sum-left'><h3>{home} vs {away}</h3>"
             f"<div class='sub'>{' &middot; '.join(meta)}</div></div>"

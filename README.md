@@ -134,7 +134,7 @@ calculation logic were not modified. It contains:
 - `src/model_totals.py` — goal totals (Over/Under) walk-forward model
 - `src/model_moneyline.py` — 1X2 moneyline walk-forward model
 - `scripts/download_data.py` — Betfair Exchange history download
-- `scripts/fetch_oddspapi.py` — live 1X2/main-total odds from OddsPapi (Pinnacle)
+- `scripts/fetch_scores24_odds.py` — live 1X2/main-total odds from scores24 (S24)
 - `scripts/build_dashboard.py` — its original standalone dashboard payload
 
 How it is integrated:
@@ -148,9 +148,9 @@ How it is integrated:
   `docs/aleague-w/index.html`, linked from the section header.
 - `daily_dashboard.yml` step **1d** runs the original pipeline from
   `working-directory: aleague_w` with the original tuned CLI flags, then copies
-  its docs to `docs/aleague-w/`. The live-odds fetch needs the repository secret
-  `ODDSPAPI_API_KEY` (unless set, `fetch_oddspapi.py` skips the fetch and keeps
-  the committed `aleague_w/data/live_odds.json`).
+  its docs to `docs/aleague-w/`. Live odds now come from scores24
+  (`scripts/fetch_scores24_odds.py`); OddsPapi and its API-key secret are no
+  longer used.
 
 Local commands from inside `aleague_w/` (same as the original repo):
 

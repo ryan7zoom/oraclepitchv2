@@ -168,8 +168,13 @@ class SnapshotEdgeTests(unittest.TestCase):
         edge_path = ROOT / "data" / "scores24" / "edge_latest.json"
         s24_edge = json.loads(edge_path.read_text(encoding="utf-8"))
         html_with = shots_run.render_html(payload, s24_edge=s24_edge)
-        self.assertNotIn("scores24", html_with.lower())
-        self.assertNotIn("s24", html_with.lower())
+        # scores24 edge rows must not be branded as scores24 in the main
+        # OraclePitch section. The separate A-League Women section (added
+        # later) legitimately labels its own odds source as S24.
+        main_part = html_with.split("id='aleague-w'", 1)[0]
+        self.assertNotIn("scores24", main_part.lower())
+        self.assertNotIn("s24", main_part.lower())
+        self.assertIn("id='aleague-w'", html_with)
         self.assertNotIn("GitHub Sync", html_with)
         self.assertNotIn("My Logged Bets", html_with)
         self.assertIn("<th>Trend</th>", html_with)
@@ -177,6 +182,7 @@ class SnapshotEdgeTests(unittest.TestCase):
         self.assertIn("Fair</th>", html_with)
         self.assertIn("Edge</th>", html_with)
         self.assertIn("edgeOnlyBtn", html_with)
+        self.assertIn("data-league='aleague_w'>A-League Women", html_with)
 
 
 if __name__ == "__main__":

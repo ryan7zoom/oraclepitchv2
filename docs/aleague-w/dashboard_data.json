@@ -1,8 +1,8 @@
 {
   "as_of_date": "2026-12-20",
-  "live_fetched_utc": "2027-01-01 11:20 UTC",
-  "live_bookmaker": "pinnacle",
-  "generated_utc": "2027-01-01 11:20 UTC",
+  "live_fetched_utc": "2027-01-02 00:19 UTC",
+  "live_bookmaker": "S24",
+  "generated_utc": "2027-01-02 00:21 UTC",
   "teams": [
     "Adelaide United",
     "Brisbane Roar",
@@ -160,91 +160,91 @@
       "round": "LIVE",
       "home_team": "Canberra United",
       "away_team": "Melbourne Victory",
-      "lam_proj": 2.25,
+      "lam_proj": 2.28,
       "elo_diff": 26.0,
       "lines": {
         "1.5": {
-          "p_over": 65.8,
-          "p_under": 34.2,
-          "fair_over": 1.52,
-          "fair_under": 2.93
+          "p_over": 66.4,
+          "p_under": 33.6,
+          "fair_over": 1.51,
+          "fair_under": 2.98
         },
         "2.5": {
-          "p_over": 39.2,
-          "p_under": 60.8,
-          "fair_over": 2.55,
-          "fair_under": 1.64
+          "p_over": 39.8,
+          "p_under": 60.2,
+          "fair_over": 2.51,
+          "fair_under": 1.66
         },
         "3.5": {
-          "p_over": 19.1,
-          "p_under": 80.9,
-          "fair_over": 5.23,
+          "p_over": 19.6,
+          "p_under": 80.4,
+          "fair_over": 5.09,
           "fair_under": 1.24
         },
         "4.5": {
-          "p_over": 7.8,
-          "p_under": 92.2,
-          "fair_over": 12.75,
+          "p_over": 8.1,
+          "p_under": 91.9,
+          "fair_over": 12.29,
           "fair_under": 1.09
         },
         "3.0": {
-          "p_over": 19.1,
-          "p_push": 20.0,
-          "p_under": 60.8,
-          "p_over_eff": 23.9,
-          "p_under_eff": 76.1,
-          "fair_over": 4.18,
-          "fair_under": 1.31
+          "p_over": 19.6,
+          "p_push": 20.2,
+          "p_under": 60.2,
+          "p_over_eff": 24.6,
+          "p_under_eff": 75.4,
+          "fair_over": 4.06,
+          "fair_under": 1.33
         }
       },
       "p_1x2": {
-        "H": 37.4,
-        "D": 27.3,
-        "A": 35.2
+        "H": 38.1,
+        "D": 26.1,
+        "A": 35.8
       },
       "fair_1x2": {
-        "H": 2.67,
-        "D": 3.66,
-        "A": 2.84
+        "H": 2.63,
+        "D": 3.83,
+        "A": 2.79
       },
       "key_lean": {
         "market": "O/U 2.5",
         "pick": "UNDER 2.5",
-        "prob": 60.8,
-        "fair": 1.64
+        "prob": 60.2,
+        "fair": 1.66
       },
       "live": {
-        "bookmaker": "pinnacle",
+        "bookmaker": "S24",
         "moneyline": {
           "odds": {
-            "H": 2.64,
-            "D": 3.27,
-            "A": 2.74
+            "H": 2.44,
+            "D": 3.15,
+            "A": 2.53
           },
           "ev": {
-            "H": -1.1,
-            "D": -10.7,
-            "A": -3.4
+            "H": -7.1,
+            "D": -17.7,
+            "A": -9.4
           }
         },
         "main_total": {
-          "line": 2.25,
-          "over": 1.81,
-          "under": 2.02,
-          "fair_over": 2.16,
-          "fair_under": 1.86,
-          "p_over": 46.3,
-          "p_under": 53.7,
-          "ev_over": -15.9,
-          "ev_under": 9.3
+          "line": 2.5,
+          "over": 1.96,
+          "under": 1.72,
+          "fair_over": 2.51,
+          "fair_under": 1.66,
+          "p_over": 39.8,
+          "p_under": 60.2,
+          "ev_over": -21.9,
+          "ev_under": 3.5
         },
         "best_bet": {
-          "market": "O/U 2.25",
-          "pick": "UNDER 2.25",
-          "odds": 2.02,
-          "fair": 1.86,
-          "prob": 53.7,
-          "ev": 9.3
+          "market": "O/U 2.5",
+          "pick": "UNDER 2.5",
+          "odds": 1.72,
+          "fair": 1.66,
+          "prob": 60.2,
+          "ev": 3.5
         }
       }
     },
@@ -254,83 +254,83 @@
       "round": "MW10",
       "home_team": "Sydney FC",
       "away_team": "Brisbane Roar",
-      "lam_proj": 3.11,
+      "lam_proj": 3.19,
       "elo_diff": 36.0,
       "lines": {
         "1.5": {
-          "p_over": 81.6,
-          "p_under": 18.4,
-          "fair_over": 1.22,
-          "fair_under": 5.45
+          "p_over": 82.7,
+          "p_under": 17.3,
+          "fair_over": 1.21,
+          "fair_under": 5.79
         },
         "2.5": {
-          "p_over": 60.1,
-          "p_under": 39.9,
-          "fair_over": 1.67,
-          "fair_under": 2.5
+          "p_over": 61.8,
+          "p_under": 38.2,
+          "fair_over": 1.62,
+          "fair_under": 2.62
         },
         "3.5": {
-          "p_over": 37.7,
-          "p_under": 62.3,
-          "fair_over": 2.65,
-          "fair_under": 1.61
+          "p_over": 39.5,
+          "p_under": 60.5,
+          "fair_over": 2.53,
+          "fair_under": 1.65
         },
         "4.5": {
-          "p_over": 20.3,
-          "p_under": 79.7,
-          "fair_over": 4.92,
-          "fair_under": 1.26
+          "p_over": 21.7,
+          "p_under": 78.3,
+          "fair_over": 4.6,
+          "fair_under": 1.28
         },
         "3.0": {
-          "p_over": 37.7,
-          "p_push": 22.4,
-          "p_under": 39.9,
-          "p_over_eff": 48.6,
-          "p_under_eff": 51.4,
-          "fair_over": 2.06,
-          "fair_under": 1.94
+          "p_over": 39.5,
+          "p_push": 22.3,
+          "p_under": 38.2,
+          "p_over_eff": 50.8,
+          "p_under_eff": 49.2,
+          "fair_over": 1.97,
+          "fair_under": 2.03
         }
       },
       "p_1x2": {
-        "H": 44.9,
-        "D": 22.8,
-        "A": 32.3
+        "H": 47.2,
+        "D": 22.1,
+        "A": 30.7
       },
       "fair_1x2": {
-        "H": 2.23,
-        "D": 4.39,
-        "A": 3.1
+        "H": 2.12,
+        "D": 4.52,
+        "A": 3.26
       },
       "key_lean": {
-        "market": "O/U 3.5",
-        "pick": "UNDER 3.5",
-        "prob": 62.3,
-        "fair": 1.61
+        "market": "O/U 2.5",
+        "pick": "OVER 2.5",
+        "prob": 61.8,
+        "fair": 1.62
       },
       "live": {
-        "bookmaker": "pinnacle",
+        "bookmaker": "S24",
         "moneyline": {
           "odds": {
-            "H": 2.16,
-            "D": 3.87,
-            "A": 3.05
+            "H": 1.98,
+            "D": 3.76,
+            "A": 3.1
           },
           "ev": {
-            "H": -3.0,
-            "D": -11.8,
-            "A": -1.5
+            "H": -6.5,
+            "D": -16.9,
+            "A": -4.9
           }
         },
         "main_total": {
           "line": 3.0,
-          "over": 2.03,
-          "under": 1.8,
-          "fair_over": 2.06,
-          "fair_under": 1.94,
-          "p_over": 48.6,
-          "p_under": 51.4,
-          "ev_over": -1.1,
-          "ev_under": -5.7
+          "over": 1.83,
+          "under": 1.87,
+          "fair_over": 1.97,
+          "fair_under": 2.03,
+          "p_over": 50.8,
+          "p_under": 49.2,
+          "ev_over": -5.5,
+          "ev_under": -6.2
         },
         "best_bet": null
       }
@@ -379,14 +379,14 @@
         }
       },
       "p_1x2": {
-        "H": 35.4,
-        "D": 24.9,
-        "A": 39.7
+        "H": 33.8,
+        "D": 25.3,
+        "A": 40.9
       },
       "fair_1x2": {
-        "H": 2.82,
-        "D": 4.02,
-        "A": 2.52
+        "H": 2.96,
+        "D": 3.95,
+        "A": 2.45
       },
       "key_lean": {
         "market": "O/U 3.0",
@@ -395,38 +395,31 @@
         "fair": 1.44
       },
       "live": {
-        "bookmaker": "pinnacle",
+        "bookmaker": "S24",
         "moneyline": {
           "odds": {
-            "H": 2.85,
-            "D": 3.57,
-            "A": 2.39
+            "H": 2.84,
+            "D": 3.28,
+            "A": 2.21
           },
           "ev": {
-            "H": 0.9,
-            "D": -11.3,
-            "A": -5.1
+            "H": -3.9,
+            "D": -16.9,
+            "A": -9.7
           }
         },
         "main_total": {
           "line": 2.5,
-          "over": 1.89,
-          "under": 1.93,
+          "over": 1.82,
+          "under": 1.85,
           "fair_over": 2.2,
           "fair_under": 1.83,
           "p_over": 45.4,
           "p_under": 54.6,
-          "ev_over": -14.1,
-          "ev_under": 5.1
+          "ev_over": -17.4,
+          "ev_under": 1.0
         },
-        "best_bet": {
-          "market": "O/U 2.5",
-          "pick": "UNDER 2.5",
-          "odds": 1.93,
-          "fair": 1.83,
-          "prob": 54.6,
-          "ev": 5.1
-        }
+        "best_bet": null
       }
     },
     {

@@ -14,17 +14,25 @@ from `docs/index.html` (GitHub Pages).
 
 ## Current state (as of 2027-01-02)
 
-- The existing model/dashboard is still the **shots + shots on target + GK
-  saves proxy** engine (`engine/v2/shots_run.py` → `docs/index.html`,
-  `data/v2/shots_latest.json`).
+- The dashboard combines the **scores24 multi-market edge engine**
+  (`engine/v2/scores24_edge.py` → `data/scores24/edge_latest.json`) with the
+  merged **A-League Women** totals + 1X2 model. `docs/index.html` is generated
+  by `engine/v2/shots_run.py`; existing model outputs remain intact.
 - **scores24 data layer is done:** `engine/v2/scores24.py` fetches every trend
   and decimal odd for the six target leagues in a rolling next-24-hour window
   (UTC+8 display). It writes `data/scores24/trends_latest.json`.
 - The feed is wired into `.github/workflows/daily_dashboard.yml` as the
   non-blocking step **2b**, so it runs on the existing 04:00 UTC schedule and on
   manual dispatch. A fresh snapshot is committed.
-- **Open task:** build the edge algorithm/model upgrade over all trends. This is
-  the next piece of work; do not treat the feed as the finished product.
+- **Open task:** validate and improve the edge strategy; see `SYSTEM_AUDIT.md`
+  for the current gaps (backtest coverage, odds provenance, A-League-W
+  revalidation, fouls, threshold validation).
+- **A-League Women** is merged from the former A-League-W repo under
+  `aleague_w/` (models unchanged). Its fixtures are shown in OraclePitch style
+  in `docs/index.html` and in the full original page at `docs/aleague-w/`.
+  Live A-League-W odds now come from scores24 via
+  `aleague_w/scripts/fetch_scores24_odds.py`; OddsPapi and its secret are gone.
+  See `SYSTEM_AUDIT.md` for limitations of the current edge system.
 
 ## Working rules
 

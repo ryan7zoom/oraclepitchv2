@@ -23,7 +23,10 @@ import numpy as np
 
 from engine.trends.names import display
 from engine.v2 import dc_mle, shots_ledger, shots_model
-from engine.v2.aleague_w_view import render_section as render_aleague_w_section
+from engine.v2.aleague_w_view import (
+    load_dashboard as load_aleague_w_dashboard,
+    render_section as render_aleague_w_section,
+)
 from engine.v2.features import LEAGUES, LEAGUE_NAMES, TeamBook
 from engine.v2.fixtures import Fixture, fetch as fetch_fixtures, from_json
 
@@ -611,12 +614,22 @@ JS = """
       var okL = (activeLeague === 'all' || el.getAttribute('data-match-league') === activeLeague);
       var okD = (activeDate === 'all' || el.getAttribute('data-match-date') === activeDate);
       var nEdge = parseInt(el.getAttribute('data-edge-count') || '0', 10);
-      var okE = (!edgeOnly || nEdge > 0);
+      var isAlw = el.hasAttribute('data-alw');
+      var okE = (!edgeOnly || isAlw || nEdge > 0);
       el.classList.toggle('hidden', !(okL && okD && okE));
       el.querySelectorAll('tr[data-edge]').forEach(function(tr) {
         if (edgeOnly && tr.getAttribute('data-edge') !== '1') tr.classList.add('hidden');
         else tr.classList.remove('hidden');
       });
+    });
+    // The A-League Women section heading should only show while at least one
+    // of its fixture cards is visible under the current league/date filter.
+    var anyAlw = false;
+    document.querySelectorAll('details.alw-match').forEach(function(el) {
+      if (!el.classList.contains('hidden')) anyAlw = true;
+    });
+    document.querySelectorAll('.alw-head').forEach(function(el) {
+      el.classList.toggle('hidden', !anyAlw);
     });
   }
 
@@ -686,6 +699,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
                 s24_edge: dict = None) -> str:
     now_str = datetime.now(GMT8).strftime("%a %d %b, %H:%M GMT+8")
     all_rows = (s24_edge or {}).get("rows") or []
+    aleague_w_data = load_aleague_w_dashboard()
 
     by_match: Dict[str, List[dict]] = {}
     match_meta: Dict[str, dict] = {}
@@ -715,6 +729,8 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
     l_btns = ["<button class='chip active' data-league='all'>All leagues</button>"]
     for lg in sorted(league_map):
         l_btns.append(f"<button class='chip' data-league='{escape(lg)}'>{escape(league_map[lg])}</button>")
+    if aleague_w_data and aleague_w_data.get("upcoming"):
+        l_btns.append("<button class='chip' data-league='aleague_w'>A-League Women</button>")
     l_btns.append("<button id='edgeOnlyBtn' class='chip' type='button'>Edge only</button>")
     chips_parts.append(f"<nav class='chips' aria-label='Filter by league'>{''.join(l_btns)}</nav>")
     chips_html = "".join(chips_parts)
@@ -767,7 +783,7 @@ def render_html(payload: dict, bt: dict = None, ledger_rows: List[dict] = None,
     body = "".join(cards) if cards else (
         "<section class='card'><div class='empty'>No upcoming matches loaded.</div></section>"
     )
-    aleague_w_html = render_aleague_w_section()
+    aleague_w_html = render_aleague_w_section(aleague_w_data)
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

@@ -1,7 +1,7 @@
 """Build a clean, light-theme, bookmaker-ready HTML dashboard (docs/index.html).
 
 Integrates live A-League Women main-line odds from data/live_odds.json (fetched
-via OddsPapi in just 2 API calls) directly alongside our calibrated models:
+from scores24's JSON feed) directly alongside our calibrated models:
 - Computes sharp market-calibrated Fair Odds & Edge (EV%) automatically for every
   match with live 1X2 moneyline and main O/U goals line (half, whole, or quarter).
 - Highlights TODAY'S MATCH right at the top with live odds vs Fair Odds & Edge.
@@ -200,11 +200,11 @@ def build_upcoming_predictions(
         p_d_base = float(np.clip(prior[1], 0.14, 0.28))
         p_h, p_d, p_a = (1.0 - p_d_base) * p_win, p_d_base, (1.0 - p_d_base) * (1.0 - p_win)
 
-        # If live OddsPapi lines exist, calibrate BOTH models against live market odds!
+        # If live scores24 lines exist, calibrate BOTH models against live market odds!
         live = fx.get("live")
         live_comp = None
         if live:
-            live_comp = {"bookmaker": live.get("bookmaker", "pinnacle"), "moneyline": None, "main_total": None, "best_bet": None}
+            live_comp = {"bookmaker": live.get("bookmaker", "S24"), "moneyline": None, "main_total": None, "best_bet": None}
             edge_candidates = []
 
             ml_live = live.get("moneyline_1x2")
@@ -488,7 +488,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <header>
     <div>
       <h1>A-League Women</h1>
-      <div class="subtitle">Fair odds &amp; live main-line edge vs OddsPapi (Pinnacle)</div>
+      <div class="subtitle">Fair odds &amp; live main-line edge vs scores24 (S24)</div>
     </div>
     <div class="badge" id="updated-badge">Updated: —</div>
   </header>
@@ -547,7 +547,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <div class="calc-actions">
       <button class="btn" id="c-btn" type="button">Find Best Bet</button>
       <button class="btn-ghost" id="c-clear" type="button">Clear Odds</button>
-      <span class="help" style="margin:0;">Pre-filled with live OddsPapi main lines. Change any number to match <b>sportsbet.io</b>.</span>
+      <span class="help" style="margin:0;">Pre-filled with live scores24 main lines. Change any number to match <b>sportsbet.io</b>.</span>
     </div>
     <div class="calc-results" id="calc-results"></div>
   </div>
@@ -1067,7 +1067,7 @@ def main() -> None:
         fh.write(html)
 
     n_live = sum(1 for u in upcoming if u.get("live"))
-    print(f"Built docs/index.html ({len(html):,} bytes) | {len(upcoming)} upcoming games ({n_live} with live OddsPapi odds) | {len(teams)} teams.")
+    print(f"Built docs/index.html ({len(html):,} bytes) | {len(upcoming)} upcoming games ({n_live} with live scores24 odds) | {len(teams)} teams.")
 
 
 if __name__ == "__main__":

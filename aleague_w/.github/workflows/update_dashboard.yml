@@ -43,10 +43,8 @@ jobs:
       - name: Run Moneyline (1X2) Elo v2 walk-forward model
         run: python3 -m src.model_moneyline --snapshot 30_MIN_PRIOR --devig power --commission 0.05 --ev-threshold 0.02 --elo-blend 0.20 --k-factor 12 --season-regress 0.35 --draw-mode mkt_cal
 
-      - name: Fetch live A-League Women main-line odds (OddsPapi, 2 calls)
-        env:
-          ODDSPAPI_API_KEY: ${{ secrets.ODDSPAPI_API_KEY }}
-        run: python3 -m scripts.fetch_oddspapi
+      - name: Fetch live A-League Women main-line odds (scores24)
+        run: python3 -m scripts.fetch_scores24_odds
 
       - name: Build fair-odds dashboard
         run: python3 scripts/build_dashboard.py

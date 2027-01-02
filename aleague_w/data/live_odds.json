@@ -1,69 +1,69 @@
 {
-  "source": "oddspapi",
-  "tournament_id": 1894,
-  "bookmaker": "pinnacle",
-  "fetched_utc": "2027-01-01 11:20 UTC",
-  "api_calls_used": 2,
+  "source": "scores24",
+  "league_slug": "australia-w-league",
+  "bookmaker": "S24",
+  "fetched_utc": "2027-01-02 00:19 UTC",
+  "api_calls_used": 4,
   "matches": [
     {
-      "fixture_id": "id1000189473928228",
-      "start_time_utc": "2027-01-02T05:50:00.000Z",
+      "fixture_id": "ts_l5ergph4zk6er8k",
+      "start_time_utc": "2027-01-02T05:50:00.000000Z",
       "date": "2027-01-02",
       "home_team": "Sydney FC",
       "away_team": "Brisbane Roar",
-      "bookmaker": "pinnacle",
+      "bookmaker": "S24",
       "moneyline_1x2": {
-        "H": 2.16,
-        "D": 3.87,
-        "A": 3.05
+        "H": 1.98,
+        "D": 3.76,
+        "A": 3.1
       },
       "main_total": {
         "line": 3.0,
-        "over": 2.03,
-        "under": 1.8,
+        "over": 1.83,
+        "under": 1.87,
         "is_main_flag": true
       },
-      "updated_at": "2026-12-30T06:43:59.501Z"
+      "updated_at": "2027-01-02 00:18:11"
     },
     {
-      "fixture_id": "id1000189473928230",
-      "start_time_utc": "2027-01-02T06:00:00.000Z",
+      "fixture_id": "ts_jw2r09hke5vwrz8",
+      "start_time_utc": "2027-01-02T06:00:00.000000Z",
       "date": "2027-01-02",
       "home_team": "Canberra United",
       "away_team": "Melbourne Victory",
-      "bookmaker": "pinnacle",
+      "bookmaker": "S24",
       "moneyline_1x2": {
-        "H": 2.64,
-        "D": 3.27,
-        "A": 2.74
-      },
-      "main_total": {
-        "line": 2.25,
-        "over": 1.806,
-        "under": 2.02,
-        "is_main_flag": true
-      },
-      "updated_at": "2026-11-21T00:09:57.655Z"
-    },
-    {
-      "fixture_id": "id1000189473928232",
-      "start_time_utc": "2027-01-02T07:00:00.000Z",
-      "date": "2027-01-02",
-      "home_team": "Western Sydney Wanderers",
-      "away_team": "Adelaide United",
-      "bookmaker": "pinnacle",
-      "moneyline_1x2": {
-        "H": 2.85,
-        "D": 3.57,
-        "A": 2.39
+        "H": 2.44,
+        "D": 3.15,
+        "A": 2.53
       },
       "main_total": {
         "line": 2.5,
-        "over": 1.892,
-        "under": 1.925,
+        "over": 1.96,
+        "under": 1.72,
         "is_main_flag": true
       },
-      "updated_at": "2026-12-31T15:01:57.198Z"
+      "updated_at": "2027-01-02 00:18:58"
+    },
+    {
+      "fixture_id": "ts_l7oqdehgvjk1r51",
+      "start_time_utc": "2027-01-02T07:00:00.000000Z",
+      "date": "2027-01-02",
+      "home_team": "Western Sydney Wanderers",
+      "away_team": "Adelaide United",
+      "bookmaker": "S24",
+      "moneyline_1x2": {
+        "H": 2.843,
+        "D": 3.28,
+        "A": 2.21
+      },
+      "main_total": {
+        "line": 2.5,
+        "over": 1.82,
+        "under": 1.85,
+        "is_main_flag": true
+      },
+      "updated_at": "2027-01-02 00:18:58"
     }
   ]
 }

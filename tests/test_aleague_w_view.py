@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import json
 import sys
 import tempfile
 import unittest
@@ -29,6 +30,8 @@ class ALeagueWViewTests(unittest.TestCase):
         self.assertIn("1X2 Moneyline", html)
         self.assertIn("Total Goals", html)
         self.assertEqual(html.count("details class='card match-card alw-match'"), len(upcoming))
+        self.assertIn("data-match-league='aleague_w'", html)
+        self.assertIn("data-alw='1'", html)
         self.assertIn("Newcastle Jets", html)
         self.assertIn("Canberra United", html)
         # Rendering is presentation-only and must not mutate the source payload.
@@ -48,6 +51,15 @@ class ALeagueWViewTests(unittest.TestCase):
         self.assertIn("LIVE ODDS", html)
         self.assertIn("Live main total", html)
         self.assertIn("Live best EV", html)
+
+    def test_live_odds_source_is_scores24(self) -> None:
+        live = json.loads((ROOT / "aleague_w" / "data" / "live_odds.json").read_text(encoding="utf-8"))
+        self.assertEqual(live.get("source"), "scores24")
+        self.assertEqual(live.get("bookmaker"), "S24")
+        self.assertGreaterEqual(len(live.get("matches", [])), 1)
+        for match in live["matches"]:
+            self.assertEqual(set(match["moneyline_1x2"]), {"H", "D", "A"})
+            self.assertTrue({"line", "over", "under"} <= set(match["main_total"]))
 
 
 if __name__ == "__main__":
