@@ -2,7 +2,7 @@
   "source": "scores24",
   "league_slug": "australia-w-league",
   "bookmaker": "S24",
-  "fetched_utc": "2027-01-02 00:19 UTC",
+  "fetched_utc": "2027-01-02 01:26 UTC",
   "api_calls_used": 4,
   "matches": [
     {
@@ -23,7 +23,7 @@
         "under": 1.87,
         "is_main_flag": true
       },
-      "updated_at": "2027-01-02 00:18:11"
+      "updated_at": "2027-01-02 01:26:32"
     },
     {
       "fixture_id": "ts_jw2r09hke5vwrz8",
@@ -43,7 +43,7 @@
         "under": 1.72,
         "is_main_flag": true
       },
-      "updated_at": "2027-01-02 00:18:58"
+      "updated_at": "2027-01-02 01:26:32"
     },
     {
       "fixture_id": "ts_l7oqdehgvjk1r51",
@@ -63,7 +63,7 @@
         "under": 1.85,
         "is_main_flag": true
       },
-      "updated_at": "2027-01-02 00:18:58"
+      "updated_at": "2027-01-02 01:26:32"
     }
   ]
 }
