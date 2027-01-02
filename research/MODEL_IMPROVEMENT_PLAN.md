@@ -10,6 +10,25 @@ backtest is evidence about standalone model profitability; it does not make
 football judgement useless. The goal now is to make the model's probabilities
 better and to test only where there is genuine, sharp-price-beating signal.
 
+## Status update — 2027-01-02
+
+The first experiments in this plan have now been run. All results are
+research-only; no live model, threshold, dashboard or workflow has changed.
+
+| Experiment | Status | Result |
+|---|---|---|
+| **E3** A-League Women moneyline robustness | **Done** | 558 OOS matches, 328 bets, **+123.679u / +37.71% ROI, t = 2.499**. Positive in 5 of 6 seasons; last 3 full seasons **+25.62%**. Bootstrap 95% ROI CI **-100% to +240%**. The edge depends on Elo: no-Elo is **-18.57%** and worse than market on proper scores. See [ALEAGUE_W_AUDIT_REPORT.md](ALEAGUE_W_AUDIT_REPORT.md). |
+| **E4** A-League Women double chance | **Exploratory** | 120 bets, **+65.951u / +54.96% ROI, t = 1.921**, average odds 1.496. Lay-heavy, small sample, bootstrap CI **-100% to +400%**. Needs forward validation and sensitivity work. See [ALEAGUE_W_AUDIT_REPORT.md](ALEAGUE_W_AUDIT_REPORT.md). |
+| **E1 (first pass)** Top-five market-anchored 1X2 | **Negative** | A-League-W market-anchor + 20% Elo default: 2,517 bets, **-21.81% ROI, t = -5.329**. No-Elo: 724 bets, **-2.82% ROI**, slightly worse than market on proper scores. All six variants negative. See [TOP5_MARKET_ANCHORED_REPORT.md](TOP5_MARKET_ANCHORED_REPORT.md). |
+
+The next top-five experiment should be a **proper market-residual stack**
+(market anchor plus small, regularized football features such as the existing
+goals model, xG/strength, rest, travel or availability), with the adjustment
+size fitted out of sample. Do not continue by searching Elo weights or EV
+thresholds. For A-League Women, forward-test the unchanged model on actual
+scores24 prices with a timestamped ledger, and treat double chance as paper /
+small-stake until that confirms it.
+
 ## 1. What the backtest tells us
 
 Top-five goals model (2023-24 to 2026-27 partial, 6,022 matches, daily

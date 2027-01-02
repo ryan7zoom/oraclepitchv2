@@ -1,0 +1,1298 @@
+{
+  "scope": {
+    "leagues": [
+      "epl",
+      "la_liga",
+      "bundesliga",
+      "serie_a",
+      "ligue_1"
+    ],
+    "anchor": "Bet365 pre-closing 1X2, de-vigged with power method",
+    "execution": "Bet365 pre-closing 1X2, back-only, zero commission",
+    "model": "A-League-W src.model_moneyline.run_walk_forward_moneyline (unchanged) applied to top-five data",
+    "evaluation_seasons": "2023-24, 2024-25, 2025-26, 2026-27 partial",
+    "note": "A-League-W defaults: min_train=100, refit_every=10, prior_std=0.20, half_life_days=730, k_factor=12, home_adv=50, season_regress=0.35; threshold 2% unless varied."
+  },
+  "data": {
+    "epl": {
+      "missing_odds": 1,
+      "usable_matches": 2080
+    },
+    "la_liga": {
+      "missing_odds": 1,
+      "usable_matches": 2072
+    },
+    "bundesliga": {
+      "missing_odds": 0,
+      "usable_matches": 1656
+    },
+    "serie_a": {
+      "missing_odds": 1,
+      "usable_matches": 2059
+    },
+    "ligue_1": {
+      "missing_odds": 0,
+      "usable_matches": 1804
+    }
+  },
+  "variants": {
+    "market_anchor_elo20": {
+      "n_eval": 6020,
+      "bets": {
+        "n": 2517,
+        "pnl": -548.9,
+        "roi_pct": -21.808,
+        "hit": 0.1589,
+        "avg_odds": 6.557,
+        "t": -5.329
+      },
+      "by_season": {
+        "2023-24": {
+          "n": 645,
+          "pnl": -227.49,
+          "roi_pct": -35.27,
+          "hit": 0.1209,
+          "avg_odds": 7.025,
+          "t": -4.517
+        },
+        "2024-25": {
+          "n": 848,
+          "pnl": -127.28,
+          "roi_pct": -15.009,
+          "hit": 0.1828,
+          "avg_odds": 6.222,
+          "t": -2.087
+        },
+        "2025-26": {
+          "n": 730,
+          "pnl": -146.54,
+          "roi_pct": -20.074,
+          "hit": 0.1712,
+          "avg_odds": 6.199,
+          "t": -2.727
+        },
+        "2026-27": {
+          "n": 294,
+          "pnl": -47.59,
+          "roi_pct": -16.187,
+          "hit": 0.1429,
+          "avg_odds": 7.387,
+          "t": -1.245
+        }
+      },
+      "by_action": {
+        "BACK_A": {
+          "n": 1201,
+          "pnl": -311.24,
+          "roi_pct": -25.915,
+          "hit": 0.1024,
+          "avg_odds": 8.566,
+          "t": -3.737
+        },
+        "BACK_D": {
+          "n": 616,
+          "pnl": -14.06,
+          "roi_pct": -2.282,
+          "hit": 0.289,
+          "avg_odds": 3.441,
+          "t": -0.367
+        },
+        "BACK_H": {
+          "n": 700,
+          "pnl": -223.6,
+          "roi_pct": -31.943,
+          "hit": 0.1414,
+          "avg_odds": 5.853,
+          "t": -4.792
+        }
+      },
+      "by_league": {
+        "bundesliga": {
+          "n": 442,
+          "pnl": -123.11,
+          "roi_pct": -27.853,
+          "hit": 0.1357,
+          "avg_odds": 6.743,
+          "t": -2.614
+        },
+        "epl": {
+          "n": 508,
+          "pnl": -145.16,
+          "roi_pct": -28.575,
+          "hit": 0.1319,
+          "avg_odds": 7.159,
+          "t": -3.221
+        },
+        "la_liga": {
+          "n": 364,
+          "pnl": -141.15,
+          "roi_pct": -38.777,
+          "hit": 0.0934,
+          "avg_odds": 7.956,
+          "t": -3.375
+        },
+        "ligue_1": {
+          "n": 392,
+          "pnl": -85.29,
+          "roi_pct": -21.758,
+          "hit": 0.1378,
+          "avg_odds": 6.672,
+          "t": -2.075
+        },
+        "serie_a": {
+          "n": 811,
+          "pnl": -54.19,
+          "roi_pct": -6.682,
+          "hit": 0.2281,
+          "avg_odds": 5.395,
+          "t": -1.005
+        }
+      },
+      "proper_scores": {
+        "n": 6020,
+        "model_brier": 0.57599,
+        "market_brier": 0.57342,
+        "model_logloss": 0.96949,
+        "market_logloss": 0.96482
+      },
+      "dc_proper_scores": {
+        "n": 18060,
+        "model_brier": 0.192,
+        "market_brier": 0.19114,
+        "model_logloss": 0.56754,
+        "market_logloss": 0.56507
+      },
+      "by_league_detail": {
+        "epl": {
+          "n_eval": 1320,
+          "bets": {
+            "n": 508,
+            "pnl": -145.16,
+            "roi_pct": -28.575,
+            "hit": 0.1319,
+            "avg_odds": 7.159,
+            "t": -3.221
+          },
+          "by_season": {
+            "2023-24": {
+              "n": 198,
+              "pnl": -54.79,
+              "roi_pct": -27.672,
+              "hit": 0.1465,
+              "avg_odds": 7.374,
+              "t": -1.997
+            },
+            "2024-25": {
+              "n": 136,
+              "pnl": -45.35,
+              "roi_pct": -33.346,
+              "hit": 0.1029,
+              "avg_odds": 7.347,
+              "t": -1.825
+            },
+            "2025-26": {
+              "n": 110,
+              "pnl": -32.07,
+              "roi_pct": -29.155,
+              "hit": 0.1364,
+              "avg_odds": 7.051,
+              "t": -1.602
+            },
+            "2026-27": {
+              "n": 64,
+              "pnl": -12.95,
+              "roi_pct": -20.234,
+              "hit": 0.1406,
+              "avg_odds": 6.282,
+              "t": -0.787
+            }
+          },
+          "by_action": {
+            "BACK_A": {
+              "n": 261,
+              "pnl": -78.05,
+              "roi_pct": -29.904,
+              "hit": 0.0996,
+              "avg_odds": 8.813,
+              "t": -2.165
+            },
+            "BACK_D": {
+              "n": 3,
+              "pnl": 0.3,
+              "roi_pct": 10.0,
+              "hit": 0.3333,
+              "avg_odds": 3.65,
+              "t": 0.091
+            },
+            "BACK_H": {
+              "n": 244,
+              "pnl": -67.41,
+              "roi_pct": -27.627,
+              "hit": 0.1639,
+              "avg_odds": 5.434,
+              "t": -2.5
+            }
+          },
+          "by_league": {
+            "epl": {
+              "n": 508,
+              "pnl": -145.16,
+              "roi_pct": -28.575,
+              "hit": 0.1319,
+              "avg_odds": 7.159,
+              "t": -3.221
+            }
+          },
+          "proper_scores": {
+            "n": 1320,
+            "model_brier": 0.58102,
+            "market_brier": 0.57996,
+            "model_logloss": 0.97687,
+            "market_logloss": 0.97343
+          }
+        },
+        "la_liga": {
+          "n_eval": 1312,
+          "bets": {
+            "n": 364,
+            "pnl": -141.15,
+            "roi_pct": -38.777,
+            "hit": 0.0934,
+            "avg_odds": 7.956,
+            "t": -3.375
+          },
+          "by_season": {
+            "2023-24": {
+              "n": 100,
+              "pnl": -69.7,
+              "roi_pct": -69.7,
+              "hit": 0.06,
+              "avg_odds": 7.083,
+              "t": -5.484
+            },
+            "2024-25": {
+              "n": 116,
+              "pnl": -14.7,
+              "roi_pct": -12.672,
+              "hit": 0.1207,
+              "avg_odds": 8.058,
+              "t": -0.496
+            },
+            "2025-26": {
+              "n": 79,
+              "pnl": -35.0,
+              "roi_pct": -44.304,
+              "hit": 0.0886,
+              "avg_odds": 8.339,
+              "t": -2.12
+            },
+            "2026-27": {
+              "n": 69,
+              "pnl": -21.75,
+              "roi_pct": -31.522,
+              "hit": 0.1014,
+              "avg_odds": 8.612,
+              "t": -1.047
+            }
+          },
+          "by_action": {
+            "BACK_A": {
+              "n": 207,
+              "pnl": -81.25,
+              "roi_pct": -39.251,
+              "hit": 0.0725,
+              "avg_odds": 9.657,
+              "t": -2.289
+            },
+            "BACK_H": {
+              "n": 157,
+              "pnl": -59.9,
+              "roi_pct": -38.153,
+              "hit": 0.121,
+              "avg_odds": 5.714,
+              "t": -2.696
+            }
+          },
+          "by_league": {
+            "la_liga": {
+              "n": 364,
+              "pnl": -141.15,
+              "roi_pct": -38.777,
+              "hit": 0.0934,
+              "avg_odds": 7.956,
+              "t": -3.375
+            }
+          },
+          "proper_scores": {
+            "n": 1312,
+            "model_brier": 0.56464,
+            "market_brier": 0.56108,
+            "model_logloss": 0.95328,
+            "market_logloss": 0.94726
+          }
+        },
+        "bundesliga": {
+          "n_eval": 1044,
+          "bets": {
+            "n": 442,
+            "pnl": -123.11,
+            "roi_pct": -27.853,
+            "hit": 0.1357,
+            "avg_odds": 6.743,
+            "t": -2.614
+          },
+          "by_season": {
+            "2023-24": {
+              "n": 132,
+              "pnl": -20.85,
+              "roi_pct": -15.795,
+              "hit": 0.1439,
+              "avg_odds": 7.143,
+              "t": -0.711
+            },
+            "2024-25": {
+              "n": 119,
+              "pnl": -35.84,
+              "roi_pct": -30.118,
+              "hit": 0.1176,
+              "avg_odds": 7.081,
+              "t": -1.379
+            },
+            "2025-26": {
+              "n": 142,
+              "pnl": -52.15,
+              "roi_pct": -36.725,
+              "hit": 0.1408,
+              "avg_odds": 5.855,
+              "t": -2.265
+            },
+            "2026-27": {
+              "n": 49,
+              "pnl": -14.27,
+              "roi_pct": -29.122,
+              "hit": 0.1429,
+              "avg_odds": 7.42,
+              "t": -1.115
+            }
+          },
+          "by_action": {
+            "BACK_A": {
+              "n": 169,
+              "pnl": -46.1,
+              "roi_pct": -27.278,
+              "hit": 0.0769,
+              "avg_odds": 9.88,
+              "t": -1.199
+            },
+            "BACK_D": {
+              "n": 154,
+              "pnl": -36.09,
+              "roi_pct": -23.435,
+              "hit": 0.2078,
+              "avg_odds": 3.714,
+              "t": -1.933
+            },
+            "BACK_H": {
+              "n": 119,
+              "pnl": -40.92,
+              "roi_pct": -34.387,
+              "hit": 0.1261,
+              "avg_odds": 6.209,
+              "t": -2.046
+            }
+          },
+          "by_league": {
+            "bundesliga": {
+              "n": 442,
+              "pnl": -123.11,
+              "roi_pct": -27.853,
+              "hit": 0.1357,
+              "avg_odds": 6.743,
+              "t": -2.614
+            }
+          },
+          "proper_scores": {
+            "n": 1044,
+            "model_brier": 0.57415,
+            "market_brier": 0.57108,
+            "model_logloss": 0.96779,
+            "market_logloss": 0.9626
+          }
+        },
+        "serie_a": {
+          "n_eval": 1300,
+          "bets": {
+            "n": 811,
+            "pnl": -54.19,
+            "roi_pct": -6.682,
+            "hit": 0.2281,
+            "avg_odds": 5.395,
+            "t": -1.005
+          },
+          "by_season": {
+            "2023-24": {
+              "n": 120,
+              "pnl": -26.9,
+              "roi_pct": -22.417,
+              "hit": 0.1417,
+              "avg_odds": 6.785,
+              "t": -1.171
+            },
+            "2024-25": {
+              "n": 345,
+              "pnl": -38.87,
+              "roi_pct": -11.267,
+              "hit": 0.2551,
+              "avg_odds": 4.682,
+              "t": -1.34
+            },
+            "2025-26": {
+              "n": 279,
+              "pnl": 2.0,
+              "roi_pct": 0.717,
+              "hit": 0.2401,
+              "avg_odds": 5.2,
+              "t": 0.059
+            },
+            "2026-27": {
+              "n": 67,
+              "pnl": 9.58,
+              "roi_pct": 14.299,
+              "hit": 0.194,
+              "avg_odds": 7.385,
+              "t": 0.489
+            }
+          },
+          "by_action": {
+            "BACK_A": {
+              "n": 285,
+              "pnl": -40.42,
+              "roi_pct": -14.182,
+              "hit": 0.1228,
+              "avg_odds": 8.204,
+              "t": -1.01
+            },
+            "BACK_D": {
+              "n": 452,
+              "pnl": 25.23,
+              "roi_pct": 5.582,
+              "hit": 0.3186,
+              "avg_odds": 3.345,
+              "t": 0.763
+            },
+            "BACK_H": {
+              "n": 74,
+              "pnl": -39.0,
+              "roi_pct": -52.703,
+              "hit": 0.0811,
+              "avg_odds": 7.096,
+              "t": -2.797
+            }
+          },
+          "by_league": {
+            "serie_a": {
+              "n": 811,
+              "pnl": -54.19,
+              "roi_pct": -6.682,
+              "hit": 0.2281,
+              "avg_odds": 5.395,
+              "t": -1.005
+            }
+          },
+          "proper_scores": {
+            "n": 1300,
+            "model_brier": 0.57486,
+            "market_brier": 0.57141,
+            "model_logloss": 0.96713,
+            "market_logloss": 0.96189
+          }
+        },
+        "ligue_1": {
+          "n_eval": 1044,
+          "bets": {
+            "n": 392,
+            "pnl": -85.29,
+            "roi_pct": -21.758,
+            "hit": 0.1378,
+            "avg_odds": 6.672,
+            "t": -2.075
+          },
+          "by_season": {
+            "2023-24": {
+              "n": 95,
+              "pnl": -55.25,
+              "roi_pct": -58.158,
+              "hit": 0.0737,
+              "avg_odds": 6.374,
+              "t": -3.689
+            },
+            "2024-25": {
+              "n": 132,
+              "pnl": 7.48,
+              "roi_pct": 5.667,
+              "hit": 0.1894,
+              "avg_odds": 6.696,
+              "t": 0.28
+            },
+            "2025-26": {
+              "n": 120,
+              "pnl": -29.32,
+              "roi_pct": -24.433,
+              "hit": 0.1333,
+              "avg_odds": 6.74,
+              "t": -1.284
+            },
+            "2026-27": {
+              "n": 45,
+              "pnl": -8.2,
+              "roi_pct": -18.222,
+              "hit": 0.1333,
+              "avg_odds": 7.046,
+              "t": -0.551
+            }
+          },
+          "by_action": {
+            "BACK_A": {
+              "n": 279,
+              "pnl": -65.42,
+              "roi_pct": -23.448,
+              "hit": 0.1219,
+              "avg_odds": 7.098,
+              "t": -1.805
+            },
+            "BACK_D": {
+              "n": 7,
+              "pnl": -3.5,
+              "roi_pct": -50.0,
+              "hit": 0.1429,
+              "avg_odds": 3.543,
+              "t": -1.0
+            },
+            "BACK_H": {
+              "n": 106,
+              "pnl": -16.37,
+              "roi_pct": -15.443,
+              "hit": 0.1792,
+              "avg_odds": 5.755,
+              "t": -0.854
+            }
+          },
+          "by_league": {
+            "ligue_1": {
+              "n": 392,
+              "pnl": -85.29,
+              "roi_pct": -21.758,
+              "hit": 0.1378,
+              "avg_odds": 6.672,
+              "t": -2.075
+            }
+          },
+          "proper_scores": {
+            "n": 1044,
+            "model_brier": 0.58716,
+            "market_brier": 0.58553,
+            "model_logloss": 0.98518,
+            "market_logloss": 0.98187
+          }
+        }
+      },
+      "predictions_sample": [
+        {
+          "event_id": 761,
+          "event_date": "2023-08-11 00:00:00",
+          "season": 2023,
+          "home_team": "Burnley",
+          "away_team": "Man City",
+          "p_h_mkt": 0.10603127247680653,
+          "p_d_mkt": 0.1588694894585519,
+          "p_a_mkt": 0.7350992610034754,
+          "p_h_mod": 0.16019142190315983,
+          "p_d_mod": 0.15854846304271072,
+          "p_a_mod": 0.6812601150541295,
+          "y_h": 0,
+          "y_d": 0,
+          "y_a": 1,
+          "delta_h": 0.08157427769488257,
+          "delta_d": 0.00825286569460219,
+          "action": "BACK_H",
+          "odds": 8.0,
+          "ev": 0.2815313752252787,
+          "won": 0.0,
+          "pnl": -1.0,
+          "ll_mkt": 0.3077497399032732,
+          "ll_mod": 0.3838110853290323,
+          "br_mkt": 0.10665454694477655,
+          "br_mod": 0.1523940210398687,
+          "league": "epl"
+        },
+        {
+          "event_id": 761,
+          "event_date": "2023-08-11 00:00:00",
+          "season": 2023,
+          "home_team": "Almeria",
+          "away_team": "Vallecano",
+          "p_h_mkt": 0.3893701523748962,
+          "p_d_mkt": 0.2845841651044933,
+          "p_a_mkt": 0.32604574259377034,
+          "p_h_mod": 0.4049896293885181,
+          "p_d_mod": 0.2813462842053299,
+          "p_a_mod": 0.313664086406152,
+          "y_h": 0,
+          "y_d": 0,
+          "y_a": 1,
+          "delta_h": 0.07636444669071071,
+          "delta_d": 0.026324935385121415,
+          "action": "PASS",
+          "odds": NaN,
+          "ev": 0.0,
+          "won": NaN,
+          "pnl": 0.0,
+          "ll_mkt": 1.1207175927537998,
+          "ll_mod": 1.1594326542214903,
+          "br_mkt": 0.6868116036646538,
+          "br_mod": 0.7142293178370976,
+          "league": "la_liga"
+        },
+        {
+          "event_id": 762,
+          "event_date": "2023-08-11 00:00:00",
+          "season": 2023,
+          "home_team": "Sevilla",
+          "away_team": "Valencia",
+          "p_h_mkt": 0.5079367697915356,
+          "p_d_mkt": 0.2694391068133043,
+          "p_a_mkt": 0.22262421471417082,
+          "p_h_mod": 0.5091131412133632,
+          "p_d_mod": 0.26408360640687856,
+          "p_a_mod": 0.22680325237975832,
+          "y_h": 0,
+          "y_d": 0,
+          "y_a": 1,
+          "delta_h": 0.07636444669071071,
+          "delta_d": 0.026324935385121415,
+          "action": "PASS",
+          "odds": NaN,
+          "ev": 0.0,
+          "won": NaN,
+          "pnl": 0.0,
+          "ll_mkt": 1.5022700647713645,
+          "ll_mod": 1.483672366932603,
+          "br_mkt": 0.9349103059353702,
+          "br_mod": 0.9267695522595207,
+          "league": "la_liga"
+        }
+      ]
+    },
+    "market_anchor_no_elo": {
+      "n_eval": 6020,
+      "bets": {
+        "n": 724,
+        "pnl": -20.4,
+        "roi_pct": -2.818,
+        "hit": 0.279,
+        "avg_odds": 3.579,
+        "t": -0.479
+      },
+      "by_season": {
+        "2023-24": {
+          "n": 54,
+          "pnl": -8.5,
+          "roi_pct": -15.741,
+          "hit": 0.2407,
+          "avg_odds": 3.61,
+          "t": -0.763
+        },
+        "2024-25": {
+          "n": 354,
+          "pnl": 6.54,
+          "roi_pct": 1.847,
+          "hit": 0.291,
+          "avg_odds": 3.572,
+          "t": 0.215
+        },
+        "2025-26": {
+          "n": 302,
+          "pnl": -19.14,
+          "roi_pct": -6.338,
+          "hit": 0.2715,
+          "avg_odds": 3.575,
+          "t": -0.708
+        },
+        "2026-27": {
+          "n": 14,
+          "pnl": 0.7,
+          "roi_pct": 5.0,
+          "hit": 0.2857,
+          "avg_odds": 3.707,
+          "t": 0.108
+        }
+      },
+      "by_action": {
+        "BACK_D": {
+          "n": 724,
+          "pnl": -20.4,
+          "roi_pct": -2.818,
+          "hit": 0.279,
+          "avg_odds": 3.579,
+          "t": -0.479
+        }
+      },
+      "by_league": {
+        "bundesliga": {
+          "n": 178,
+          "pnl": -39.59,
+          "roi_pct": -22.242,
+          "hit": 0.2079,
+          "avg_odds": 3.8,
+          "t": -1.942
+        },
+        "epl": {
+          "n": 4,
+          "pnl": -0.7,
+          "roi_pct": -17.5,
+          "hit": 0.25,
+          "avg_odds": 3.637,
+          "t": -0.212
+        },
+        "ligue_1": {
+          "n": 8,
+          "pnl": -4.5,
+          "roi_pct": -56.25,
+          "hit": 0.125,
+          "avg_odds": 3.575,
+          "t": -1.286
+        },
+        "serie_a": {
+          "n": 534,
+          "pnl": 24.39,
+          "roi_pct": 4.567,
+          "hit": 0.3052,
+          "avg_odds": 3.505,
+          "t": 0.659
+        }
+      },
+      "proper_scores": {
+        "n": 6020,
+        "model_brier": 0.57379,
+        "market_brier": 0.57342,
+        "model_logloss": 0.96505,
+        "market_logloss": 0.96482
+      },
+      "dc_proper_scores": {
+        "n": 18060,
+        "model_brier": 0.19126,
+        "market_brier": 0.19114,
+        "model_logloss": 0.56528,
+        "market_logloss": 0.56507
+      }
+    },
+    "market_anchor_elo10": {
+      "n_eval": 6020,
+      "bets": {
+        "n": 1139,
+        "pnl": -174.72,
+        "roi_pct": -15.34,
+        "hit": 0.2142,
+        "avg_odds": 5.609,
+        "t": -2.96
+      },
+      "by_season": {
+        "2023-24": {
+          "n": 232,
+          "pnl": -55.87,
+          "roi_pct": -24.082,
+          "hit": 0.1638,
+          "avg_odds": 6.674,
+          "t": -1.98
+        },
+        "2024-25": {
+          "n": 449,
+          "pnl": -26.78,
+          "roi_pct": -5.964,
+          "hit": 0.2494,
+          "avg_odds": 4.776,
+          "t": -0.726
+        },
+        "2025-26": {
+          "n": 364,
+          "pnl": -64.52,
+          "roi_pct": -17.725,
+          "hit": 0.2253,
+          "avg_odds": 5.044,
+          "t": -2.064
+        },
+        "2026-27": {
+          "n": 94,
+          "pnl": -27.55,
+          "roi_pct": -29.309,
+          "hit": 0.1277,
+          "avg_odds": 9.15,
+          "t": -1.465
+        }
+      },
+      "by_action": {
+        "BACK_A": {
+          "n": 221,
+          "pnl": -97.57,
+          "roi_pct": -44.149,
+          "hit": 0.0769,
+          "avg_odds": 10.889,
+          "t": -3.233
+        },
+        "BACK_D": {
+          "n": 712,
+          "pnl": -20.78,
+          "roi_pct": -2.919,
+          "hit": 0.2795,
+          "avg_odds": 3.559,
+          "t": -0.494
+        },
+        "BACK_H": {
+          "n": 206,
+          "pnl": -56.37,
+          "roi_pct": -27.364,
+          "hit": 0.1359,
+          "avg_odds": 7.031,
+          "t": -2.019
+        }
+      },
+      "by_league": {
+        "bundesliga": {
+          "n": 258,
+          "pnl": -65.24,
+          "roi_pct": -25.287,
+          "hit": 0.1783,
+          "avg_odds": 5.761,
+          "t": -2.404
+        },
+        "epl": {
+          "n": 137,
+          "pnl": -25.17,
+          "roi_pct": -18.372,
+          "hit": 0.1533,
+          "avg_odds": 7.744,
+          "t": -1.032
+        },
+        "la_liga": {
+          "n": 56,
+          "pnl": -36.25,
+          "roi_pct": -64.732,
+          "hit": 0.0536,
+          "avg_odds": 10.313,
+          "t": -3.225
+        },
+        "ligue_1": {
+          "n": 81,
+          "pnl": -29.82,
+          "roi_pct": -36.815,
+          "hit": 0.0988,
+          "avg_odds": 7.917,
+          "t": -1.587
+        },
+        "serie_a": {
+          "n": 607,
+          "pnl": -18.24,
+          "roi_pct": -3.005,
+          "hit": 0.2735,
+          "avg_odds": 4.321,
+          "t": -0.448
+        }
+      },
+      "proper_scores": {
+        "n": 6020,
+        "model_brier": 0.57466,
+        "market_brier": 0.57342,
+        "model_logloss": 0.96688,
+        "market_logloss": 0.96482
+      },
+      "dc_proper_scores": {
+        "n": 18060,
+        "model_brier": 0.19155,
+        "market_brier": 0.19114,
+        "model_logloss": 0.56621,
+        "market_logloss": 0.56507
+      }
+    },
+    "market_anchor_elo30": {
+      "n_eval": 6020,
+      "bets": {
+        "n": 3382,
+        "pnl": -668.79,
+        "roi_pct": -19.775,
+        "hit": 0.1647,
+        "avg_odds": 6.184,
+        "t": -5.711
+      },
+      "by_season": {
+        "2023-24": {
+          "n": 899,
+          "pnl": -302.12,
+          "roi_pct": -33.606,
+          "hit": 0.1313,
+          "avg_odds": 6.448,
+          "t": -5.287
+        },
+        "2024-25": {
+          "n": 1078,
+          "pnl": -172.15,
+          "roi_pct": -15.969,
+          "hit": 0.1763,
+          "avg_odds": 6.091,
+          "t": -2.542
+        },
+        "2025-26": {
+          "n": 987,
+          "pnl": -149.49,
+          "roi_pct": -15.146,
+          "hit": 0.1793,
+          "avg_odds": 5.917,
+          "t": -2.375
+        },
+        "2026-27": {
+          "n": 418,
+          "pnl": -45.03,
+          "roi_pct": -10.773,
+          "hit": 0.1722,
+          "avg_odds": 6.485,
+          "t": -1.036
+        }
+      },
+      "by_action": {
+        "BACK_A": {
+          "n": 1781,
+          "pnl": -358.92,
+          "roi_pct": -20.153,
+          "hit": 0.1275,
+          "avg_odds": 7.545,
+          "t": -3.721
+        },
+        "BACK_D": {
+          "n": 528,
+          "pnl": -17.22,
+          "roi_pct": -3.261,
+          "hit": 0.2917,
+          "avg_odds": 3.376,
+          "t": -0.494
+        },
+        "BACK_H": {
+          "n": 1073,
+          "pnl": -292.65,
+          "roi_pct": -27.274,
+          "hit": 0.164,
+          "avg_odds": 5.305,
+          "t": -5.188
+        }
+      },
+      "by_league": {
+        "bundesliga": {
+          "n": 566,
+          "pnl": -172.16,
+          "roi_pct": -30.417,
+          "hit": 0.1325,
+          "avg_odds": 6.409,
+          "t": -3.401
+        },
+        "epl": {
+          "n": 736,
+          "pnl": -134.64,
+          "roi_pct": -18.293,
+          "hit": 0.1644,
+          "avg_odds": 6.456,
+          "t": -2.492
+        },
+        "la_liga": {
+          "n": 572,
+          "pnl": -137.86,
+          "roi_pct": -24.101,
+          "hit": 0.1329,
+          "avg_odds": 6.927,
+          "t": -2.655
+        },
+        "ligue_1": {
+          "n": 551,
+          "pnl": -102.22,
+          "roi_pct": -18.552,
+          "hit": 0.1597,
+          "avg_odds": 6.034,
+          "t": -2.188
+        },
+        "serie_a": {
+          "n": 957,
+          "pnl": -121.91,
+          "roi_pct": -12.739,
+          "hit": 0.2059,
+          "avg_odds": 5.483,
+          "t": -2.103
+        }
+      },
+      "proper_scores": {
+        "n": 6020,
+        "model_brier": 0.57778,
+        "market_brier": 0.57342,
+        "model_logloss": 0.97277,
+        "market_logloss": 0.96482
+      },
+      "dc_proper_scores": {
+        "n": 18060,
+        "model_brier": 0.19259,
+        "market_brier": 0.19114,
+        "model_logloss": 0.56923,
+        "market_logloss": 0.56507
+      }
+    },
+    "market_anchor_ev05": {
+      "n_eval": 6020,
+      "bets": {
+        "n": 1428,
+        "pnl": -415.18,
+        "roi_pct": -29.074,
+        "hit": 0.1085,
+        "avg_odds": 8.221,
+        "t": -4.814
+      },
+      "by_season": {
+        "2023-24": {
+          "n": 435,
+          "pnl": -180.77,
+          "roi_pct": -41.556,
+          "hit": 0.092,
+          "avg_odds": 8.126,
+          "t": -4.173
+        },
+        "2024-25": {
+          "n": 435,
+          "pnl": -121.72,
+          "roi_pct": -27.982,
+          "hit": 0.1103,
+          "avg_odds": 8.109,
+          "t": -2.447
+        },
+        "2025-26": {
+          "n": 349,
+          "pnl": -87.12,
+          "roi_pct": -24.963,
+          "hit": 0.1117,
+          "avg_odds": 8.35,
+          "t": -2.007
+        },
+        "2026-27": {
+          "n": 209,
+          "pnl": -25.57,
+          "roi_pct": -12.234,
+          "hit": 0.134,
+          "avg_odds": 8.437,
+          "t": -0.736
+        }
+      },
+      "by_action": {
+        "BACK_A": {
+          "n": 881,
+          "pnl": -259.57,
+          "roi_pct": -29.463,
+          "hit": 0.084,
+          "avg_odds": 9.516,
+          "t": -3.46
+        },
+        "BACK_D": {
+          "n": 81,
+          "pnl": -4.45,
+          "roi_pct": -5.494,
+          "hit": 0.284,
+          "avg_odds": 3.415,
+          "t": -0.326
+        },
+        "BACK_H": {
+          "n": 466,
+          "pnl": -151.16,
+          "roi_pct": -32.438,
+          "hit": 0.1245,
+          "avg_odds": 6.609,
+          "t": -3.749
+        }
+      },
+      "by_league": {
+        "bundesliga": {
+          "n": 221,
+          "pnl": -59.32,
+          "roi_pct": -26.842,
+          "hit": 0.0905,
+          "avg_odds": 9.276,
+          "t": -1.444
+        },
+        "epl": {
+          "n": 352,
+          "pnl": -108.94,
+          "roi_pct": -30.949,
+          "hit": 0.1108,
+          "avg_odds": 8.182,
+          "t": -2.747
+        },
+        "la_liga": {
+          "n": 249,
+          "pnl": -109.4,
+          "roi_pct": -43.936,
+          "hit": 0.0683,
+          "avg_odds": 9.1,
+          "t": -2.956
+        },
+        "ligue_1": {
+          "n": 248,
+          "pnl": -70.32,
+          "roi_pct": -28.355,
+          "hit": 0.1048,
+          "avg_odds": 7.694,
+          "t": -2.042
+        },
+        "serie_a": {
+          "n": 358,
+          "pnl": -67.2,
+          "roi_pct": -18.771,
+          "hit": 0.148,
+          "avg_odds": 7.362,
+          "t": -1.662
+        }
+      },
+      "proper_scores": {
+        "n": 6020,
+        "model_brier": 0.57599,
+        "market_brier": 0.57342,
+        "model_logloss": 0.96949,
+        "market_logloss": 0.96482
+      },
+      "dc_proper_scores": {
+        "n": 18060,
+        "model_brier": 0.192,
+        "market_brier": 0.19114,
+        "model_logloss": 0.56754,
+        "market_logloss": 0.56507
+      }
+    },
+    "market_anchor_fixed_draw": {
+      "n_eval": 6020,
+      "bets": {
+        "n": 2051,
+        "pnl": -450.4,
+        "roi_pct": -21.96,
+        "hit": 0.1336,
+        "avg_odds": 7.094,
+        "t": -4.527
+      },
+      "by_season": {
+        "2023-24": {
+          "n": 611,
+          "pnl": -197.64,
+          "roi_pct": -32.347,
+          "hit": 0.1195,
+          "avg_odds": 6.892,
+          "t": -3.862
+        },
+        "2024-25": {
+          "n": 602,
+          "pnl": -108.66,
+          "roi_pct": -18.05,
+          "hit": 0.1362,
+          "avg_odds": 7.2,
+          "t": -1.906
+        },
+        "2025-26": {
+          "n": 537,
+          "pnl": -113.26,
+          "roi_pct": -21.091,
+          "hit": 0.1359,
+          "avg_odds": 7.133,
+          "t": -2.309
+        },
+        "2026-27": {
+          "n": 301,
+          "pnl": -30.84,
+          "roi_pct": -10.246,
+          "hit": 0.1528,
+          "avg_odds": 7.219,
+          "t": -0.764
+        }
+      },
+      "by_action": {
+        "BACK_A": {
+          "n": 1145,
+          "pnl": -238.11,
+          "roi_pct": -20.796,
+          "hit": 0.1144,
+          "avg_odds": 8.265,
+          "t": -2.91
+        },
+        "BACK_D": {
+          "n": 157,
+          "pnl": 30.26,
+          "roi_pct": 19.274,
+          "hit": 0.2166,
+          "avg_odds": 5.577,
+          "t": 0.989
+        },
+        "BACK_H": {
+          "n": 749,
+          "pnl": -242.55,
+          "roi_pct": -32.383,
+          "hit": 0.1455,
+          "avg_odds": 5.621,
+          "t": -5.119
+        }
+      },
+      "by_league": {
+        "bundesliga": {
+          "n": 348,
+          "pnl": -99.61,
+          "roi_pct": -28.624,
+          "hit": 0.1121,
+          "avg_odds": 7.357,
+          "t": -2.248
+        },
+        "epl": {
+          "n": 479,
+          "pnl": -108.88,
+          "roi_pct": -22.731,
+          "hit": 0.1441,
+          "avg_odds": 7.074,
+          "t": -2.417
+        },
+        "la_liga": {
+          "n": 379,
+          "pnl": -111.1,
+          "roi_pct": -29.314,
+          "hit": 0.1214,
+          "avg_odds": 7.39,
+          "t": -2.568
+        },
+        "ligue_1": {
+          "n": 387,
+          "pnl": -89.34,
+          "roi_pct": -23.085,
+          "hit": 0.1344,
+          "avg_odds": 6.6,
+          "t": -2.189
+        },
+        "serie_a": {
+          "n": 458,
+          "pnl": -41.47,
+          "roi_pct": -9.055,
+          "hit": 0.1485,
+          "avg_odds": 7.086,
+          "t": -0.85
+        }
+      },
+      "proper_scores": {
+        "n": 6020,
+        "model_brier": 0.57631,
+        "market_brier": 0.57342,
+        "model_logloss": 0.96976,
+        "market_logloss": 0.96482
+      },
+      "dc_proper_scores": {
+        "n": 18060,
+        "model_brier": 0.1921,
+        "market_brier": 0.19114,
+        "model_logloss": 0.56781,
+        "market_logloss": 0.56507
+      }
+    }
+  }
+}
