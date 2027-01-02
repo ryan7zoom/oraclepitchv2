@@ -1,0 +1,3202 @@
+{
+  "generated_at_utc": "2027-01-02T00:39:08Z",
+  "scope": {
+    "leagues": [
+      "epl",
+      "la_liga",
+      "bundesliga",
+      "serie_a",
+      "ligue_1"
+    ],
+    "seasons": [
+      "2023-24",
+      "2024-25",
+      "2025-26",
+      "2026-27"
+    ],
+    "from_season": 2023,
+    "model": "engine.v2.scores24_edge._FixtureModels.goals_preds / GoalModel (same as live edge engine)",
+    "market_families": [
+      "goals_ft",
+      "goals_ht1",
+      "goals_ht2"
+    ],
+    "excluded": [
+      "sot",
+      "corners",
+      "yellow_cards",
+      "offsides",
+      "fouls"
+    ],
+    "thresholds": {
+      "min_edge": 0.03,
+      "min_ev": 0.05,
+      "min_odds": 1.15,
+      "max_odds": 10.0
+    },
+    "odds_source": "data/odds/*.csv from football-data.co.uk (Pinnacle/Average/Bet365 1X2; O/U 2.5)",
+    "odds_note": "Bet365 pre-closing is the primary executable proxy; Pinnacle/average closing are benchmark prices."
+  },
+  "counts": {
+    "matches": 6022,
+    "with_any_odds": 6020,
+    "by_league": {
+      "epl": 1321,
+      "la_liga": 1313,
+      "bundesliga": 1044,
+      "serie_a": 1300,
+      "ligue_1": 1044
+    },
+    "by_season": {
+      "2023-24": 1752,
+      "2024-25": 1752,
+      "2025-26": 1752,
+      "2026-27": 766
+    },
+    "odds_by_league": {
+      "epl": 1320,
+      "la_liga": 1312,
+      "bundesliga": 1044,
+      "serie_a": 1300,
+      "ligue_1": 1044
+    }
+  },
+  "calibration": {
+    "codes": {
+      "one_x_two/w1": {
+        "n": 6022,
+        "model_mean": 0.4519,
+        "actual_rate": 0.4321,
+        "brier": 0.21208,
+        "logloss": 0.61175,
+        "prediction_type": [
+          "one_x_two",
+          "w1"
+        ],
+        "family": "goals_ft",
+        "selection_type": "one_x_two",
+        "scope": "match",
+        "period": "ft",
+        "line": null,
+        "outcome": "w1"
+      },
+      "one_x_two/x": {
+        "n": 6022,
+        "model_mean": 0.2361,
+        "actual_rate": 0.2534,
+        "brier": 0.18703,
+        "logloss": 0.56012,
+        "prediction_type": [
+          "one_x_two",
+          "x"
+        ],
+        "family": "goals_ft",
+        "selection_type": "one_x_two",
+        "scope": "match",
+        "period": "ft",
+        "line": null,
+        "outcome": "x"
+      },
+      "one_x_two/w2": {
+        "n": 6022,
+        "model_mean": 0.3119,
+        "actual_rate": 0.3145,
+        "brier": 0.18824,
+        "logloss": 0.55751,
+        "prediction_type": [
+          "one_x_two",
+          "w2"
+        ],
+        "family": "goals_ft",
+        "selection_type": "one_x_two",
+        "scope": "match",
+        "period": "ft",
+        "line": null,
+        "outcome": "w2"
+      },
+      "one_x_two_half1/w1": {
+        "n": 6021,
+        "model_mean": 0.3486,
+        "actual_rate": 0.3411,
+        "brier": 0.21122,
+        "logloss": 0.61111,
+        "prediction_type": [
+          "one_x_two_half1",
+          "w1"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "one_x_two",
+        "scope": "match",
+        "period": "ht1",
+        "line": null,
+        "outcome": "w1"
+      },
+      "one_x_two_half1/x": {
+        "n": 6021,
+        "model_mean": 0.3958,
+        "actual_rate": 0.3973,
+        "brier": 0.23715,
+        "logloss": 0.66712,
+        "prediction_type": [
+          "one_x_two_half1",
+          "x"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "one_x_two",
+        "scope": "match",
+        "period": "ht1",
+        "line": null,
+        "outcome": "x"
+      },
+      "one_x_two_half1/w2": {
+        "n": 6021,
+        "model_mean": 0.2556,
+        "actual_rate": 0.2616,
+        "brier": 0.18209,
+        "logloss": 0.54709,
+        "prediction_type": [
+          "one_x_two_half1",
+          "w2"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "one_x_two",
+        "scope": "match",
+        "period": "ht1",
+        "line": null,
+        "outcome": "w2"
+      },
+      "one_x_two_half2/w1": {
+        "n": 6021,
+        "model_mean": 0.3802,
+        "actual_rate": 0.3742,
+        "brier": 0.21611,
+        "logloss": 0.62153,
+        "prediction_type": [
+          "one_x_two_half2",
+          "w1"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "one_x_two",
+        "scope": "match",
+        "period": "ht2",
+        "line": null,
+        "outcome": "w1"
+      },
+      "one_x_two_half2/x": {
+        "n": 6021,
+        "model_mean": 0.3442,
+        "actual_rate": 0.3368,
+        "brier": 0.22186,
+        "logloss": 0.63545,
+        "prediction_type": [
+          "one_x_two_half2",
+          "x"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "one_x_two",
+        "scope": "match",
+        "period": "ht2",
+        "line": null,
+        "outcome": "x"
+      },
+      "one_x_two_half2/w2": {
+        "n": 6021,
+        "model_mean": 0.2756,
+        "actual_rate": 0.289,
+        "brier": 0.19431,
+        "logloss": 0.5755,
+        "prediction_type": [
+          "one_x_two_half2",
+          "w2"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "one_x_two",
+        "scope": "match",
+        "period": "ht2",
+        "line": null,
+        "outcome": "w2"
+      },
+      "double_chance/x1": {
+        "n": 6022,
+        "model_mean": 0.6881,
+        "actual_rate": 0.6855,
+        "brier": 0.18824,
+        "logloss": 0.55751,
+        "prediction_type": [
+          "double_chance",
+          "x1"
+        ],
+        "family": "goals_ft",
+        "selection_type": "double_chance",
+        "scope": "match",
+        "period": "ft",
+        "line": null,
+        "outcome": "x1"
+      },
+      "double_chance/x2": {
+        "n": 6022,
+        "model_mean": 0.5481,
+        "actual_rate": 0.5679,
+        "brier": 0.21208,
+        "logloss": 0.61175,
+        "prediction_type": [
+          "double_chance",
+          "x2"
+        ],
+        "family": "goals_ft",
+        "selection_type": "double_chance",
+        "scope": "match",
+        "period": "ft",
+        "line": null,
+        "outcome": "x2"
+      },
+      "double_chance/w12": {
+        "n": 6022,
+        "model_mean": 0.7639,
+        "actual_rate": 0.7466,
+        "brier": 0.18703,
+        "logloss": 0.56012,
+        "prediction_type": [
+          "double_chance",
+          "w12"
+        ],
+        "family": "goals_ft",
+        "selection_type": "double_chance",
+        "scope": "match",
+        "period": "ft",
+        "line": null,
+        "outcome": "w12"
+      },
+      "both_to_score/yes": {
+        "n": 6022,
+        "model_mean": 0.5105,
+        "actual_rate": 0.551,
+        "brier": 0.24781,
+        "logloss": 0.68907,
+        "prediction_type": [
+          "both_to_score",
+          "yes"
+        ],
+        "family": "goals_ft",
+        "selection_type": "both_to_score",
+        "scope": "match",
+        "period": "ft",
+        "line": null,
+        "outcome": "yes"
+      },
+      "both_to_score/no": {
+        "n": 6022,
+        "model_mean": 0.4895,
+        "actual_rate": 0.449,
+        "brier": 0.24781,
+        "logloss": 0.68907,
+        "prediction_type": [
+          "both_to_score",
+          "no"
+        ],
+        "family": "goals_ft",
+        "selection_type": "both_to_score",
+        "scope": "match",
+        "period": "ft",
+        "line": null,
+        "outcome": "no"
+      },
+      "total_over/0_5": {
+        "n": 6022,
+        "model_mean": 0.9297,
+        "actual_rate": 0.9381,
+        "brier": 0.05777,
+        "logloss": 0.22944,
+        "prediction_type": [
+          "total_over",
+          "0_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "total_over",
+        "scope": "match",
+        "period": "ft",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_under/0_5": {
+        "n": 6022,
+        "model_mean": 0.0703,
+        "actual_rate": 0.0619,
+        "brier": 0.05777,
+        "logloss": 0.22944,
+        "prediction_type": [
+          "total_under",
+          "0_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "total_under",
+        "scope": "match",
+        "period": "ft",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_over/1_5": {
+        "n": 6022,
+        "model_mean": 0.7671,
+        "actual_rate": 0.7803,
+        "brier": 0.16871,
+        "logloss": 0.51862,
+        "prediction_type": [
+          "total_over",
+          "1_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "total_over",
+        "scope": "match",
+        "period": "ft",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_under/1_5": {
+        "n": 6022,
+        "model_mean": 0.2329,
+        "actual_rate": 0.2197,
+        "brier": 0.16871,
+        "logloss": 0.51862,
+        "prediction_type": [
+          "total_under",
+          "1_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "total_under",
+        "scope": "match",
+        "period": "ft",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_over/2_5": {
+        "n": 6022,
+        "model_mean": 0.5273,
+        "actual_rate": 0.5433,
+        "brier": 0.24127,
+        "logloss": 0.67539,
+        "prediction_type": [
+          "total_over",
+          "2_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "total_over",
+        "scope": "match",
+        "period": "ft",
+        "line": 2.5,
+        "outcome": null
+      },
+      "total_under/2_5": {
+        "n": 6022,
+        "model_mean": 0.4727,
+        "actual_rate": 0.4567,
+        "brier": 0.24127,
+        "logloss": 0.67539,
+        "prediction_type": [
+          "total_under",
+          "2_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "total_under",
+        "scope": "match",
+        "period": "ft",
+        "line": 2.5,
+        "outcome": null
+      },
+      "total_over/3_5": {
+        "n": 6022,
+        "model_mean": 0.3112,
+        "actual_rate": 0.3225,
+        "brier": 0.21045,
+        "logloss": 0.61042,
+        "prediction_type": [
+          "total_over",
+          "3_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "total_over",
+        "scope": "match",
+        "period": "ft",
+        "line": 3.5,
+        "outcome": null
+      },
+      "total_under/3_5": {
+        "n": 6022,
+        "model_mean": 0.6888,
+        "actual_rate": 0.6775,
+        "brier": 0.21045,
+        "logloss": 0.61042,
+        "prediction_type": [
+          "total_under",
+          "3_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "total_under",
+        "scope": "match",
+        "period": "ft",
+        "line": 3.5,
+        "outcome": null
+      },
+      "total_over/4_5": {
+        "n": 6022,
+        "model_mean": 0.159,
+        "actual_rate": 0.1616,
+        "brier": 0.13198,
+        "logloss": 0.43028,
+        "prediction_type": [
+          "total_over",
+          "4_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "total_over",
+        "scope": "match",
+        "period": "ft",
+        "line": 4.5,
+        "outcome": null
+      },
+      "total_under/4_5": {
+        "n": 6022,
+        "model_mean": 0.841,
+        "actual_rate": 0.8384,
+        "brier": 0.13198,
+        "logloss": 0.43028,
+        "prediction_type": [
+          "total_under",
+          "4_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "total_under",
+        "scope": "match",
+        "period": "ft",
+        "line": 4.5,
+        "outcome": null
+      },
+      "total_over/5_5": {
+        "n": 6022,
+        "model_mean": 0.0715,
+        "actual_rate": 0.0716,
+        "brier": 0.06478,
+        "logloss": 0.24695,
+        "prediction_type": [
+          "total_over",
+          "5_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "total_over",
+        "scope": "match",
+        "period": "ft",
+        "line": 5.5,
+        "outcome": null
+      },
+      "total_under/5_5": {
+        "n": 6022,
+        "model_mean": 0.9285,
+        "actual_rate": 0.9284,
+        "brier": 0.06478,
+        "logloss": 0.24695,
+        "prediction_type": [
+          "total_under",
+          "5_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "total_under",
+        "scope": "match",
+        "period": "ft",
+        "line": 5.5,
+        "outcome": null
+      },
+      "total_over_half1/0_5": {
+        "n": 6021,
+        "model_mean": 0.7113,
+        "actual_rate": 0.7196,
+        "brier": 0.19893,
+        "logloss": 0.58632,
+        "prediction_type": [
+          "total_over_half1",
+          "0_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "total_over",
+        "scope": "match",
+        "period": "ht1",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_under_half1/0_5": {
+        "n": 6021,
+        "model_mean": 0.2887,
+        "actual_rate": 0.2804,
+        "brier": 0.19893,
+        "logloss": 0.58632,
+        "prediction_type": [
+          "total_under_half1",
+          "0_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "total_under",
+        "scope": "match",
+        "period": "ht1",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_over_half1/1_5": {
+        "n": 6021,
+        "model_mean": 0.3578,
+        "actual_rate": 0.3607,
+        "brier": 0.22569,
+        "logloss": 0.64316,
+        "prediction_type": [
+          "total_over_half1",
+          "1_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "total_over",
+        "scope": "match",
+        "period": "ht1",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_under_half1/1_5": {
+        "n": 6021,
+        "model_mean": 0.6422,
+        "actual_rate": 0.6393,
+        "brier": 0.22569,
+        "logloss": 0.64316,
+        "prediction_type": [
+          "total_under_half1",
+          "1_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "total_under",
+        "scope": "match",
+        "period": "ht1",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_over_half1/2_5": {
+        "n": 6021,
+        "model_mean": 0.1364,
+        "actual_rate": 0.1319,
+        "brier": 0.11284,
+        "logloss": 0.38235,
+        "prediction_type": [
+          "total_over_half1",
+          "2_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "total_over",
+        "scope": "match",
+        "period": "ht1",
+        "line": 2.5,
+        "outcome": null
+      },
+      "total_under_half1/2_5": {
+        "n": 6021,
+        "model_mean": 0.8636,
+        "actual_rate": 0.8681,
+        "brier": 0.11284,
+        "logloss": 0.38235,
+        "prediction_type": [
+          "total_under_half1",
+          "2_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "total_under",
+        "scope": "match",
+        "period": "ht1",
+        "line": 2.5,
+        "outcome": null
+      },
+      "total_over_half2/0_5": {
+        "n": 6021,
+        "model_mean": 0.7828,
+        "actual_rate": 0.8075,
+        "brier": 0.1549,
+        "logloss": 0.48778,
+        "prediction_type": [
+          "total_over_half2",
+          "0_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "total_over",
+        "scope": "match",
+        "period": "ht2",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_under_half2/0_5": {
+        "n": 6021,
+        "model_mean": 0.2172,
+        "actual_rate": 0.1925,
+        "brier": 0.1549,
+        "logloss": 0.48778,
+        "prediction_type": [
+          "total_under_half2",
+          "0_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "total_under",
+        "scope": "match",
+        "period": "ht2",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_over_half2/1_5": {
+        "n": 6021,
+        "model_mean": 0.4558,
+        "actual_rate": 0.4797,
+        "brier": 0.24651,
+        "logloss": 0.68621,
+        "prediction_type": [
+          "total_over_half2",
+          "1_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "total_over",
+        "scope": "match",
+        "period": "ht2",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_under_half2/1_5": {
+        "n": 6021,
+        "model_mean": 0.5442,
+        "actual_rate": 0.5203,
+        "brier": 0.24651,
+        "logloss": 0.68621,
+        "prediction_type": [
+          "total_under_half2",
+          "1_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "total_under",
+        "scope": "match",
+        "period": "ht2",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_over_half2/2_5": {
+        "n": 6021,
+        "model_mean": 0.2052,
+        "actual_rate": 0.2136,
+        "brier": 0.16597,
+        "logloss": 0.5133,
+        "prediction_type": [
+          "total_over_half2",
+          "2_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "total_over",
+        "scope": "match",
+        "period": "ht2",
+        "line": 2.5,
+        "outcome": null
+      },
+      "total_under_half2/2_5": {
+        "n": 6021,
+        "model_mean": 0.7948,
+        "actual_rate": 0.7864,
+        "brier": 0.16597,
+        "logloss": 0.5133,
+        "prediction_type": [
+          "total_under_half2",
+          "2_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "total_under",
+        "scope": "match",
+        "period": "ht2",
+        "line": 2.5,
+        "outcome": null
+      },
+      "total_t1_over/0_5": {
+        "n": 6022,
+        "model_mean": 0.7644,
+        "actual_rate": 0.7757,
+        "brier": 0.16201,
+        "logloss": 0.49705,
+        "prediction_type": [
+          "total_t1_over",
+          "0_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_over",
+        "scope": "team1",
+        "period": "ft",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_t1_under/0_5": {
+        "n": 6022,
+        "model_mean": 0.2356,
+        "actual_rate": 0.2243,
+        "brier": 0.16201,
+        "logloss": 0.49705,
+        "prediction_type": [
+          "total_t1_under",
+          "0_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_under",
+        "scope": "team1",
+        "period": "ft",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_t1_over/1_5": {
+        "n": 6022,
+        "model_mean": 0.4518,
+        "actual_rate": 0.456,
+        "brier": 0.227,
+        "logloss": 0.64573,
+        "prediction_type": [
+          "total_t1_over",
+          "1_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_over",
+        "scope": "team1",
+        "period": "ft",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_t1_under/1_5": {
+        "n": 6022,
+        "model_mean": 0.5482,
+        "actual_rate": 0.544,
+        "brier": 0.227,
+        "logloss": 0.64573,
+        "prediction_type": [
+          "total_t1_under",
+          "1_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_under",
+        "scope": "team1",
+        "period": "ft",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_t1_over/2_5": {
+        "n": 6022,
+        "model_mean": 0.2197,
+        "actual_rate": 0.2112,
+        "brier": 0.1523,
+        "logloss": 0.47411,
+        "prediction_type": [
+          "total_t1_over",
+          "2_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_over",
+        "scope": "team1",
+        "period": "ft",
+        "line": 2.5,
+        "outcome": null
+      },
+      "total_t1_under/2_5": {
+        "n": 6022,
+        "model_mean": 0.7803,
+        "actual_rate": 0.7888,
+        "brier": 0.1523,
+        "logloss": 0.47411,
+        "prediction_type": [
+          "total_t1_under",
+          "2_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_under",
+        "scope": "team1",
+        "period": "ft",
+        "line": 2.5,
+        "outcome": null
+      },
+      "total_t1_over/3_5": {
+        "n": 6022,
+        "model_mean": 0.0924,
+        "actual_rate": 0.0799,
+        "brier": 0.06906,
+        "logloss": 0.25022,
+        "prediction_type": [
+          "total_t1_over",
+          "3_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_over",
+        "scope": "team1",
+        "period": "ft",
+        "line": 3.5,
+        "outcome": null
+      },
+      "total_t1_under/3_5": {
+        "n": 6022,
+        "model_mean": 0.9076,
+        "actual_rate": 0.9201,
+        "brier": 0.06906,
+        "logloss": 0.25022,
+        "prediction_type": [
+          "total_t1_under",
+          "3_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_under",
+        "scope": "team1",
+        "period": "ft",
+        "line": 3.5,
+        "outcome": null
+      },
+      "total_t1_over_half1/0_5": {
+        "n": 6021,
+        "model_mean": 0.4931,
+        "actual_rate": 0.4974,
+        "brier": 0.23683,
+        "logloss": 0.66618,
+        "prediction_type": [
+          "total_t1_over_half1",
+          "0_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "team_total_over",
+        "scope": "team1",
+        "period": "ht1",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_t1_under_half1/0_5": {
+        "n": 6021,
+        "model_mean": 0.5069,
+        "actual_rate": 0.5026,
+        "brier": 0.23683,
+        "logloss": 0.66618,
+        "prediction_type": [
+          "total_t1_under_half1",
+          "0_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "team_total_under",
+        "scope": "team1",
+        "period": "ht1",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_t1_over_half1/1_5": {
+        "n": 6021,
+        "model_mean": 0.1629,
+        "actual_rate": 0.1558,
+        "brier": 0.12543,
+        "logloss": 0.41044,
+        "prediction_type": [
+          "total_t1_over_half1",
+          "1_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "team_total_over",
+        "scope": "team1",
+        "period": "ht1",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_t1_under_half1/1_5": {
+        "n": 6021,
+        "model_mean": 0.8371,
+        "actual_rate": 0.8442,
+        "brier": 0.12543,
+        "logloss": 0.41044,
+        "prediction_type": [
+          "total_t1_under_half1",
+          "1_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "team_total_under",
+        "scope": "team1",
+        "period": "ht1",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_t1_over_half2/0_5": {
+        "n": 6021,
+        "model_mean": 0.5633,
+        "actual_rate": 0.5747,
+        "brier": 0.23243,
+        "logloss": 0.65689,
+        "prediction_type": [
+          "total_t1_over_half2",
+          "0_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "team_total_over",
+        "scope": "team1",
+        "period": "ht2",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_t1_under_half2/0_5": {
+        "n": 6021,
+        "model_mean": 0.4367,
+        "actual_rate": 0.4253,
+        "brier": 0.23243,
+        "logloss": 0.65689,
+        "prediction_type": [
+          "total_t1_under_half2",
+          "0_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "team_total_under",
+        "scope": "team1",
+        "period": "ht2",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_t1_over_half2/1_5": {
+        "n": 6021,
+        "model_mean": 0.2189,
+        "actual_rate": 0.2179,
+        "brier": 0.16338,
+        "logloss": 0.50399,
+        "prediction_type": [
+          "total_t1_over_half2",
+          "1_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "team_total_over",
+        "scope": "team1",
+        "period": "ht2",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_t1_under_half2/1_5": {
+        "n": 6021,
+        "model_mean": 0.7811,
+        "actual_rate": 0.7821,
+        "brier": 0.16338,
+        "logloss": 0.50399,
+        "prediction_type": [
+          "total_t1_under_half2",
+          "1_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "team_total_under",
+        "scope": "team1",
+        "period": "ht2",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_t2_over/0_5": {
+        "n": 6022,
+        "model_mean": 0.6758,
+        "actual_rate": 0.7134,
+        "brier": 0.19781,
+        "logloss": 0.58091,
+        "prediction_type": [
+          "total_t2_over",
+          "0_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_over",
+        "scope": "team2",
+        "period": "ft",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_t2_under/0_5": {
+        "n": 6022,
+        "model_mean": 0.3242,
+        "actual_rate": 0.2866,
+        "brier": 0.19781,
+        "logloss": 0.58091,
+        "prediction_type": [
+          "total_t2_under",
+          "0_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_under",
+        "scope": "team2",
+        "period": "ft",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_t2_over/1_5": {
+        "n": 6022,
+        "model_mean": 0.3405,
+        "actual_rate": 0.3693,
+        "brier": 0.218,
+        "logloss": 0.62895,
+        "prediction_type": [
+          "total_t2_over",
+          "1_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_over",
+        "scope": "team2",
+        "period": "ft",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_t2_under/1_5": {
+        "n": 6022,
+        "model_mean": 0.6595,
+        "actual_rate": 0.6307,
+        "brier": 0.218,
+        "logloss": 0.62895,
+        "prediction_type": [
+          "total_t2_under",
+          "1_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_under",
+        "scope": "team2",
+        "period": "ft",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_t2_over/2_5": {
+        "n": 6022,
+        "model_mean": 0.1404,
+        "actual_rate": 0.1455,
+        "brier": 0.11593,
+        "logloss": 0.38625,
+        "prediction_type": [
+          "total_t2_over",
+          "2_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_over",
+        "scope": "team2",
+        "period": "ft",
+        "line": 2.5,
+        "outcome": null
+      },
+      "total_t2_under/2_5": {
+        "n": 6022,
+        "model_mean": 0.8596,
+        "actual_rate": 0.8545,
+        "brier": 0.11593,
+        "logloss": 0.38625,
+        "prediction_type": [
+          "total_t2_under",
+          "2_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_under",
+        "scope": "team2",
+        "period": "ft",
+        "line": 2.5,
+        "outcome": null
+      },
+      "total_t2_over/3_5": {
+        "n": 6022,
+        "model_mean": 0.0502,
+        "actual_rate": 0.048,
+        "brier": 0.04305,
+        "logloss": 0.16892,
+        "prediction_type": [
+          "total_t2_over",
+          "3_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_over",
+        "scope": "team2",
+        "period": "ft",
+        "line": 3.5,
+        "outcome": null
+      },
+      "total_t2_under/3_5": {
+        "n": 6022,
+        "model_mean": 0.9498,
+        "actual_rate": 0.952,
+        "brier": 0.04305,
+        "logloss": 0.16892,
+        "prediction_type": [
+          "total_t2_under",
+          "3_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "team_total_under",
+        "scope": "team2",
+        "period": "ft",
+        "line": 3.5,
+        "outcome": null
+      },
+      "total_t2_over_half1/0_5": {
+        "n": 6021,
+        "model_mean": 0.4109,
+        "actual_rate": 0.4265,
+        "brier": 0.23752,
+        "logloss": 0.66864,
+        "prediction_type": [
+          "total_t2_over_half1",
+          "0_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "team_total_over",
+        "scope": "team2",
+        "period": "ht1",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_t2_under_half1/0_5": {
+        "n": 6021,
+        "model_mean": 0.5891,
+        "actual_rate": 0.5735,
+        "brier": 0.23752,
+        "logloss": 0.66864,
+        "prediction_type": [
+          "total_t2_under_half1",
+          "0_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "team_total_under",
+        "scope": "team2",
+        "period": "ht1",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_t2_over_half1/1_5": {
+        "n": 6021,
+        "model_mean": 0.1117,
+        "actual_rate": 0.1144,
+        "brier": 0.09764,
+        "logloss": 0.33974,
+        "prediction_type": [
+          "total_t2_over_half1",
+          "1_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "team_total_over",
+        "scope": "team2",
+        "period": "ht1",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_t2_under_half1/1_5": {
+        "n": 6021,
+        "model_mean": 0.8883,
+        "actual_rate": 0.8856,
+        "brier": 0.09764,
+        "logloss": 0.33974,
+        "prediction_type": [
+          "total_t2_under_half1",
+          "1_5"
+        ],
+        "family": "goals_ht1",
+        "selection_type": "team_total_under",
+        "scope": "team2",
+        "period": "ht1",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_t2_over_half2/0_5": {
+        "n": 6021,
+        "model_mean": 0.4755,
+        "actual_rate": 0.5135,
+        "brier": 0.24173,
+        "logloss": 0.67701,
+        "prediction_type": [
+          "total_t2_over_half2",
+          "0_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "team_total_over",
+        "scope": "team2",
+        "period": "ht2",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_t2_under_half2/0_5": {
+        "n": 6021,
+        "model_mean": 0.5245,
+        "actual_rate": 0.4865,
+        "brier": 0.24173,
+        "logloss": 0.67701,
+        "prediction_type": [
+          "total_t2_under_half2",
+          "0_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "team_total_under",
+        "scope": "team2",
+        "period": "ht2",
+        "line": 0.5,
+        "outcome": null
+      },
+      "total_t2_over_half2/1_5": {
+        "n": 6021,
+        "model_mean": 0.1531,
+        "actual_rate": 0.1667,
+        "brier": 0.13424,
+        "logloss": 0.43643,
+        "prediction_type": [
+          "total_t2_over_half2",
+          "1_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "team_total_over",
+        "scope": "team2",
+        "period": "ht2",
+        "line": 1.5,
+        "outcome": null
+      },
+      "total_t2_under_half2/1_5": {
+        "n": 6021,
+        "model_mean": 0.8469,
+        "actual_rate": 0.8333,
+        "brier": 0.13424,
+        "logloss": 0.43643,
+        "prediction_type": [
+          "total_t2_under_half2",
+          "1_5"
+        ],
+        "family": "goals_ht2",
+        "selection_type": "team_total_under",
+        "scope": "team2",
+        "period": "ht2",
+        "line": 1.5,
+        "outcome": null
+      },
+      "handicap1/-2_5": {
+        "n": 6022,
+        "model_mean": 0.1221,
+        "actual_rate": 0.1005,
+        "brier": 0.08505,
+        "logloss": 0.2952,
+        "prediction_type": [
+          "handicap1",
+          "-2_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "handicap",
+        "scope": "team1",
+        "period": "ft",
+        "line": -2.5,
+        "outcome": null
+      },
+      "handicap1/-1_5": {
+        "n": 6022,
+        "model_mean": 0.255,
+        "actual_rate": 0.2242,
+        "brier": 0.15655,
+        "logloss": 0.48227,
+        "prediction_type": [
+          "handicap1",
+          "-1_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "handicap",
+        "scope": "team1",
+        "period": "ft",
+        "line": -1.5,
+        "outcome": null
+      },
+      "handicap1/-0_5": {
+        "n": 6022,
+        "model_mean": 0.4519,
+        "actual_rate": 0.4321,
+        "brier": 0.21208,
+        "logloss": 0.61175,
+        "prediction_type": [
+          "handicap1",
+          "-0_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "handicap",
+        "scope": "team1",
+        "period": "ft",
+        "line": -0.5,
+        "outcome": null
+      },
+      "handicap1/0_5": {
+        "n": 6022,
+        "model_mean": 0.6881,
+        "actual_rate": 0.6855,
+        "brier": 0.18824,
+        "logloss": 0.55751,
+        "prediction_type": [
+          "handicap1",
+          "0_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "handicap",
+        "scope": "team1",
+        "period": "ft",
+        "line": 0.5,
+        "outcome": null
+      },
+      "handicap1/1_5": {
+        "n": 6022,
+        "model_mean": 0.8479,
+        "actual_rate": 0.8527,
+        "brier": 0.11453,
+        "logloss": 0.3749,
+        "prediction_type": [
+          "handicap1",
+          "1_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "handicap",
+        "scope": "team1",
+        "period": "ft",
+        "line": 1.5,
+        "outcome": null
+      },
+      "handicap1/2_5": {
+        "n": 6022,
+        "model_mean": 0.9376,
+        "actual_rate": 0.9397,
+        "brier": 0.05301,
+        "logloss": 0.2007,
+        "prediction_type": [
+          "handicap1",
+          "2_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "handicap",
+        "scope": "team1",
+        "period": "ft",
+        "line": 2.5,
+        "outcome": null
+      },
+      "handicap2/-2_5": {
+        "n": 6022,
+        "model_mean": 0.0624,
+        "actual_rate": 0.0603,
+        "brier": 0.05301,
+        "logloss": 0.2007,
+        "prediction_type": [
+          "handicap2",
+          "-2_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "handicap",
+        "scope": "team2",
+        "period": "ft",
+        "line": -2.5,
+        "outcome": null
+      },
+      "handicap2/-1_5": {
+        "n": 6022,
+        "model_mean": 0.1521,
+        "actual_rate": 0.1473,
+        "brier": 0.11453,
+        "logloss": 0.3749,
+        "prediction_type": [
+          "handicap2",
+          "-1_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "handicap",
+        "scope": "team2",
+        "period": "ft",
+        "line": -1.5,
+        "outcome": null
+      },
+      "handicap2/-0_5": {
+        "n": 6022,
+        "model_mean": 0.3119,
+        "actual_rate": 0.3145,
+        "brier": 0.18824,
+        "logloss": 0.55751,
+        "prediction_type": [
+          "handicap2",
+          "-0_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "handicap",
+        "scope": "team2",
+        "period": "ft",
+        "line": -0.5,
+        "outcome": null
+      },
+      "handicap2/0_5": {
+        "n": 6022,
+        "model_mean": 0.5481,
+        "actual_rate": 0.5679,
+        "brier": 0.21208,
+        "logloss": 0.61175,
+        "prediction_type": [
+          "handicap2",
+          "0_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "handicap",
+        "scope": "team2",
+        "period": "ft",
+        "line": 0.5,
+        "outcome": null
+      },
+      "handicap2/1_5": {
+        "n": 6022,
+        "model_mean": 0.745,
+        "actual_rate": 0.7758,
+        "brier": 0.15655,
+        "logloss": 0.48227,
+        "prediction_type": [
+          "handicap2",
+          "1_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "handicap",
+        "scope": "team2",
+        "period": "ft",
+        "line": 1.5,
+        "outcome": null
+      },
+      "handicap2/2_5": {
+        "n": 6022,
+        "model_mean": 0.8779,
+        "actual_rate": 0.8995,
+        "brier": 0.08505,
+        "logloss": 0.2952,
+        "prediction_type": [
+          "handicap2",
+          "2_5"
+        ],
+        "family": "goals_ft",
+        "selection_type": "handicap",
+        "scope": "team2",
+        "period": "ft",
+        "line": 2.5,
+        "outcome": null
+      }
+    },
+    "correct_score_distribution": {
+      "n": 6022,
+      "mean_logloss": 2.94172,
+      "mean_brier": 0.93111,
+      "top1_accuracy": 0.12836
+    }
+  },
+  "model_vs_market": {
+    "b365_preclose": {
+      "1x2": {
+        "overall": {
+          "n": 6020,
+          "model_brier": 0.58738,
+          "market_brier": 0.57399,
+          "model_logloss": 0.9857,
+          "market_logloss": 0.96592
+        },
+        "by_season": {
+          "2023-24": {
+            "n": 1752,
+            "model_brier": 0.58414,
+            "market_brier": 0.56693,
+            "model_logloss": 0.97855,
+            "market_logloss": 0.95482
+          },
+          "2024-25": {
+            "n": 1752,
+            "model_brier": 0.58935,
+            "market_brier": 0.57337,
+            "model_logloss": 0.98899,
+            "market_logloss": 0.96472
+          },
+          "2025-26": {
+            "n": 1752,
+            "model_brier": 0.59324,
+            "market_brier": 0.58274,
+            "model_logloss": 0.99528,
+            "market_logloss": 0.97904
+          },
+          "2026-27": {
+            "n": 764,
+            "model_brier": 0.57688,
+            "market_brier": 0.57152,
+            "model_logloss": 0.9726,
+            "market_logloss": 0.96408
+          }
+        }
+      },
+      "ou25": {
+        "overall": {
+          "n": 6020,
+          "model_brier": 0.24124,
+          "market_brier": 0.2374,
+          "model_logloss": 0.67533,
+          "market_logloss": 0.66729,
+          "model_mean": 0.5273,
+          "market_mean": 0.5359,
+          "actual_rate": 0.5432
+        },
+        "by_season": {
+          "2023-24": {
+            "n": 1752,
+            "model_brier": 0.23818,
+            "market_brier": 0.23484,
+            "model_logloss": 0.66912,
+            "market_logloss": 0.66217,
+            "model_mean": 0.527,
+            "market_mean": 0.5338,
+            "actual_rate": 0.5485
+          },
+          "2024-25": {
+            "n": 1752,
+            "model_brier": 0.24141,
+            "market_brier": 0.23792,
+            "model_logloss": 0.6756,
+            "market_logloss": 0.66844,
+            "model_mean": 0.5369,
+            "market_mean": 0.5348,
+            "actual_rate": 0.5342
+          },
+          "2025-26": {
+            "n": 1752,
+            "model_brier": 0.24611,
+            "market_brier": 0.24194,
+            "model_logloss": 0.68524,
+            "market_logloss": 0.67661,
+            "model_mean": 0.5068,
+            "market_mean": 0.5238,
+            "actual_rate": 0.5303
+          },
+          "2026-27": {
+            "n": 764,
+            "model_brier": 0.23674,
+            "market_brier": 0.23164,
+            "model_logloss": 0.66625,
+            "market_logloss": 0.65501,
+            "model_mean": 0.5533,
+            "market_mean": 0.5711,
+            "actual_rate": 0.5812
+          }
+        }
+      }
+    },
+    "b365_close": {
+      "1x2": {
+        "overall": {
+          "n": 6020,
+          "model_brier": 0.58738,
+          "market_brier": 0.57289,
+          "model_logloss": 0.9857,
+          "market_logloss": 0.9642
+        },
+        "by_season": {
+          "2023-24": {
+            "n": 1752,
+            "model_brier": 0.58414,
+            "market_brier": 0.56624,
+            "model_logloss": 0.97855,
+            "market_logloss": 0.95383
+          },
+          "2024-25": {
+            "n": 1752,
+            "model_brier": 0.58935,
+            "market_brier": 0.57142,
+            "model_logloss": 0.98899,
+            "market_logloss": 0.962
+          },
+          "2025-26": {
+            "n": 1752,
+            "model_brier": 0.59324,
+            "market_brier": 0.58234,
+            "model_logloss": 0.99528,
+            "market_logloss": 0.97792
+          },
+          "2026-27": {
+            "n": 764,
+            "model_brier": 0.57688,
+            "market_brier": 0.56981,
+            "model_logloss": 0.9726,
+            "market_logloss": 0.96156
+          }
+        }
+      },
+      "ou25": {
+        "overall": {
+          "n": 6020,
+          "model_brier": 0.24124,
+          "market_brier": 0.23571,
+          "model_logloss": 0.67533,
+          "market_logloss": 0.6638,
+          "model_mean": 0.5273,
+          "market_mean": 0.5336,
+          "actual_rate": 0.5432
+        },
+        "by_season": {
+          "2023-24": {
+            "n": 1752,
+            "model_brier": 0.23818,
+            "market_brier": 0.23319,
+            "model_logloss": 0.66912,
+            "market_logloss": 0.65867,
+            "model_mean": 0.527,
+            "market_mean": 0.5295,
+            "actual_rate": 0.5485
+          },
+          "2024-25": {
+            "n": 1752,
+            "model_brier": 0.24141,
+            "market_brier": 0.23612,
+            "model_logloss": 0.6756,
+            "market_logloss": 0.66478,
+            "model_mean": 0.5369,
+            "market_mean": 0.532,
+            "actual_rate": 0.5342
+          },
+          "2025-26": {
+            "n": 1752,
+            "model_brier": 0.24611,
+            "market_brier": 0.24056,
+            "model_logloss": 0.68524,
+            "market_logloss": 0.67375,
+            "model_mean": 0.5068,
+            "market_mean": 0.5224,
+            "actual_rate": 0.5303
+          },
+          "2026-27": {
+            "n": 764,
+            "model_brier": 0.23674,
+            "market_brier": 0.22945,
+            "model_logloss": 0.66625,
+            "market_logloss": 0.65047,
+            "model_mean": 0.5533,
+            "market_mean": 0.5727,
+            "actual_rate": 0.5812
+          }
+        }
+      }
+    },
+    "avg_close": {
+      "1x2": {
+        "overall": {
+          "n": 6020,
+          "model_brier": 0.58738,
+          "market_brier": 0.57256,
+          "model_logloss": 0.9857,
+          "market_logloss": 0.96353
+        },
+        "by_season": {
+          "2023-24": {
+            "n": 1752,
+            "model_brier": 0.58414,
+            "market_brier": 0.56613,
+            "model_logloss": 0.97855,
+            "market_logloss": 0.95331
+          },
+          "2024-25": {
+            "n": 1752,
+            "model_brier": 0.58935,
+            "market_brier": 0.57071,
+            "model_logloss": 0.98899,
+            "market_logloss": 0.96076
+          },
+          "2025-26": {
+            "n": 1752,
+            "model_brier": 0.59324,
+            "market_brier": 0.58204,
+            "model_logloss": 0.99528,
+            "market_logloss": 0.97744
+          },
+          "2026-27": {
+            "n": 764,
+            "model_brier": 0.57688,
+            "market_brier": 0.5698,
+            "model_logloss": 0.9726,
+            "market_logloss": 0.96138
+          }
+        }
+      },
+      "ou25": {
+        "overall": {
+          "n": 6020,
+          "model_brier": 0.24124,
+          "market_brier": 0.23571,
+          "model_logloss": 0.67533,
+          "market_logloss": 0.6638,
+          "model_mean": 0.5273,
+          "market_mean": 0.5336,
+          "actual_rate": 0.5432
+        },
+        "by_season": {
+          "2023-24": {
+            "n": 1752,
+            "model_brier": 0.23818,
+            "market_brier": 0.23319,
+            "model_logloss": 0.66912,
+            "market_logloss": 0.65867,
+            "model_mean": 0.527,
+            "market_mean": 0.5295,
+            "actual_rate": 0.5485
+          },
+          "2024-25": {
+            "n": 1752,
+            "model_brier": 0.24141,
+            "market_brier": 0.23612,
+            "model_logloss": 0.6756,
+            "market_logloss": 0.66478,
+            "model_mean": 0.5369,
+            "market_mean": 0.532,
+            "actual_rate": 0.5342
+          },
+          "2025-26": {
+            "n": 1752,
+            "model_brier": 0.24611,
+            "market_brier": 0.24056,
+            "model_logloss": 0.68524,
+            "market_logloss": 0.67375,
+            "model_mean": 0.5068,
+            "market_mean": 0.5224,
+            "actual_rate": 0.5303
+          },
+          "2026-27": {
+            "n": 764,
+            "model_brier": 0.23674,
+            "market_brier": 0.22945,
+            "model_logloss": 0.66625,
+            "market_logloss": 0.65047,
+            "model_mean": 0.5533,
+            "market_mean": 0.5727,
+            "actual_rate": 0.5812
+          }
+        }
+      }
+    },
+    "pinnacle_close": {
+      "1x2": {
+        "overall": {
+          "n": 4402,
+          "model_brier": 0.58578,
+          "market_brier": 0.56927,
+          "model_logloss": 0.98275,
+          "market_logloss": 0.95807
+        },
+        "by_season": {
+          "2023-24": {
+            "n": 1752,
+            "model_brier": 0.58414,
+            "market_brier": 0.56568,
+            "model_logloss": 0.97855,
+            "market_logloss": 0.95246
+          },
+          "2024-25": {
+            "n": 1752,
+            "model_brier": 0.58935,
+            "market_brier": 0.57062,
+            "model_logloss": 0.98899,
+            "market_logloss": 0.9606
+          },
+          "2025-26": {
+            "n": 898,
+            "model_brier": 0.58203,
+            "market_brier": 0.57363,
+            "model_logloss": 0.97876,
+            "market_logloss": 0.96407
+          }
+        }
+      },
+      "ou25": {
+        "overall": {
+          "n": 0,
+          "model_brier": null,
+          "market_brier": null,
+          "model_logloss": null,
+          "market_logloss": null,
+          "model_mean": null,
+          "market_mean": null,
+          "actual_rate": null
+        },
+        "by_season": {}
+      }
+    }
+  },
+  "roi": {
+    "b365_preclose": {
+      "current_thresholds": {
+        "n": 4954,
+        "staked": 4954.0,
+        "profit": -466.92,
+        "roi": -0.09425,
+        "hit_rate": 0.38777,
+        "avg_odds": 2.7567,
+        "avg_edge": 0.0708,
+        "avg_ev": 0.19342,
+        "avg_clv": -0.00349,
+        "clv_n": 4954
+      },
+      "by_season": {
+        "2023-24": {
+          "n": 1457,
+          "staked": 1457.0,
+          "profit": -179.59,
+          "roi": -0.12326,
+          "hit_rate": 0.39396,
+          "avg_odds": 2.6679,
+          "avg_edge": 0.07446,
+          "avg_ev": 0.19709,
+          "avg_clv": -0.00738,
+          "clv_n": 1457
+        },
+        "2024-25": {
+          "n": 1451,
+          "staked": 1451.0,
+          "profit": -164.68,
+          "roi": -0.11349,
+          "hit_rate": 0.38801,
+          "avg_odds": 2.7095,
+          "avg_edge": 0.07116,
+          "avg_ev": 0.19066,
+          "avg_clv": -0.00328,
+          "clv_n": 1451
+        },
+        "2025-26": {
+          "n": 1414,
+          "staked": 1414.0,
+          "profit": -82.18,
+          "roi": -0.05812,
+          "hit_rate": 0.39109,
+          "avg_odds": 2.7505,
+          "avg_edge": 0.06886,
+          "avg_ev": 0.18746,
+          "avg_clv": -0.00237,
+          "clv_n": 1414
+        },
+        "2026-27": {
+          "n": 632,
+          "staked": 632.0,
+          "profit": -40.47,
+          "roi": -0.06403,
+          "hit_rate": 0.36551,
+          "avg_odds": 3.0837,
+          "avg_edge": 0.0659,
+          "avg_ev": 0.20464,
+          "avg_clv": 0.00251,
+          "clv_n": 632
+        }
+      },
+      "by_market": {
+        "1X2": {
+          "n": 2943,
+          "staked": 2943.0,
+          "profit": -273.1,
+          "roi": -0.0928,
+          "hit_rate": 0.37105,
+          "avg_odds": 3.0578,
+          "avg_edge": 0.07601,
+          "avg_ev": 0.2231,
+          "avg_clv": -0.00244,
+          "clv_n": 2943
+        },
+        "OU25": {
+          "n": 2011,
+          "staked": 2011.0,
+          "profit": -193.82,
+          "roi": -0.09638,
+          "hit_rate": 0.41223,
+          "avg_odds": 2.316,
+          "avg_edge": 0.06318,
+          "avg_ev": 0.14999,
+          "avg_clv": -0.00501,
+          "clv_n": 2011
+        }
+      },
+      "by_league": {
+        "epl": {
+          "n": 1139,
+          "staked": 1139.0,
+          "profit": -30.08,
+          "roi": -0.02641,
+          "hit_rate": 0.39245,
+          "avg_odds": 2.921,
+          "avg_edge": 0.07161,
+          "avg_ev": 0.20968,
+          "avg_clv": 0.00161,
+          "clv_n": 1139
+        },
+        "la_liga": {
+          "n": 1143,
+          "staked": 1143.0,
+          "profit": -116.74,
+          "roi": -0.10213,
+          "hit_rate": 0.38233,
+          "avg_odds": 2.757,
+          "avg_edge": 0.07186,
+          "avg_ev": 0.19583,
+          "avg_clv": -0.00641,
+          "clv_n": 1143
+        },
+        "bundesliga": {
+          "n": 828,
+          "staked": 828.0,
+          "profit": -138.54,
+          "roi": -0.16732,
+          "hit_rate": 0.38527,
+          "avg_odds": 2.682,
+          "avg_edge": 0.07435,
+          "avg_ev": 0.19619,
+          "avg_clv": -0.00799,
+          "clv_n": 828
+        },
+        "serie_a": {
+          "n": 978,
+          "staked": 978.0,
+          "profit": -83.89,
+          "roi": -0.08578,
+          "hit_rate": 0.3998,
+          "avg_odds": 2.676,
+          "avg_edge": 0.06741,
+          "avg_ev": 0.17915,
+          "avg_clv": -0.003,
+          "clv_n": 978
+        },
+        "ligue_1": {
+          "n": 866,
+          "staked": 866.0,
+          "profit": -97.67,
+          "roi": -0.11278,
+          "hit_rate": 0.3776,
+          "avg_odds": 2.7028,
+          "avg_edge": 0.06879,
+          "avg_ev": 0.1823,
+          "avg_clv": -0.00257,
+          "clv_n": 866
+        }
+      }
+    },
+    "b365_close": {
+      "current_thresholds": {
+        "n": 5701,
+        "staked": 5701.0,
+        "profit": -519.42,
+        "roi": -0.09111,
+        "hit_rate": 0.38204,
+        "avg_odds": 2.825,
+        "avg_edge": 0.07539,
+        "avg_ev": 0.21018,
+        "avg_clv": null,
+        "clv_n": 0
+      },
+      "by_season": {
+        "2023-24": {
+          "n": 1675,
+          "staked": 1675.0,
+          "profit": -171.95,
+          "roi": -0.10266,
+          "hit_rate": 0.39701,
+          "avg_odds": 2.748,
+          "avg_edge": 0.07854,
+          "avg_ev": 0.21251,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "2024-25": {
+          "n": 1686,
+          "staked": 1686.0,
+          "profit": -217.84,
+          "roi": -0.12921,
+          "hit_rate": 0.37367,
+          "avg_odds": 2.8056,
+          "avg_edge": 0.07548,
+          "avg_ev": 0.20874,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "2025-26": {
+          "n": 1617,
+          "staked": 1617.0,
+          "profit": -50.09,
+          "roi": -0.03098,
+          "hit_rate": 0.3927,
+          "avg_odds": 2.7883,
+          "avg_edge": 0.07392,
+          "avg_ev": 0.20333,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "2026-27": {
+          "n": 723,
+          "staked": 723.0,
+          "profit": -79.54,
+          "roi": -0.11001,
+          "hit_rate": 0.34302,
+          "avg_odds": 3.1305,
+          "avg_edge": 0.07116,
+          "avg_ev": 0.22347,
+          "avg_clv": null,
+          "clv_n": 0
+        }
+      },
+      "by_market": {
+        "1X2": {
+          "n": 3206,
+          "staked": 3206.0,
+          "profit": -339.13,
+          "roi": -0.10578,
+          "hit_rate": 0.35933,
+          "avg_odds": 3.1703,
+          "avg_edge": 0.07998,
+          "avg_ev": 0.24114,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "OU25": {
+          "n": 2495,
+          "staked": 2495.0,
+          "profit": -180.29,
+          "roi": -0.07226,
+          "hit_rate": 0.41122,
+          "avg_odds": 2.3813,
+          "avg_edge": 0.06948,
+          "avg_ev": 0.1704,
+          "avg_clv": null,
+          "clv_n": 0
+        }
+      },
+      "by_league": {
+        "epl": {
+          "n": 1265,
+          "staked": 1265.0,
+          "profit": -66.25,
+          "roi": -0.05237,
+          "hit_rate": 0.38893,
+          "avg_odds": 2.9074,
+          "avg_edge": 0.07497,
+          "avg_ev": 0.21829,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "la_liga": {
+          "n": 1323,
+          "staked": 1323.0,
+          "profit": -113.44,
+          "roi": -0.08574,
+          "hit_rate": 0.37642,
+          "avg_odds": 2.8678,
+          "avg_edge": 0.07605,
+          "avg_ev": 0.2163,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "bundesliga": {
+          "n": 958,
+          "staked": 958.0,
+          "profit": -146.43,
+          "roi": -0.15285,
+          "hit_rate": 0.37683,
+          "avg_odds": 2.7658,
+          "avg_edge": 0.0797,
+          "avg_ev": 0.21454,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "serie_a": {
+          "n": 1166,
+          "staked": 1166.0,
+          "profit": -91.28,
+          "roi": -0.07828,
+          "hit_rate": 0.39623,
+          "avg_odds": 2.7414,
+          "avg_edge": 0.07169,
+          "avg_ev": 0.19306,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "ligue_1": {
+          "n": 989,
+          "staked": 989.0,
+          "profit": -102.02,
+          "roi": -0.10315,
+          "hit_rate": 0.36906,
+          "avg_odds": 2.8182,
+          "avg_edge": 0.07521,
+          "avg_ev": 0.20759,
+          "avg_clv": null,
+          "clv_n": 0
+        }
+      }
+    },
+    "avg_close": {
+      "current_thresholds": {
+        "n": 5718,
+        "staked": 5718.0,
+        "profit": -508.42,
+        "roi": -0.08892,
+        "hit_rate": 0.38388,
+        "avg_odds": 2.8137,
+        "avg_edge": 0.07546,
+        "avg_ev": 0.20971,
+        "avg_clv": null,
+        "clv_n": 0
+      },
+      "by_season": {
+        "2023-24": {
+          "n": 1726,
+          "staked": 1726.0,
+          "profit": -142.59,
+          "roi": -0.08261,
+          "hit_rate": 0.39861,
+          "avg_odds": 2.7684,
+          "avg_edge": 0.07876,
+          "avg_ev": 0.21452,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "2024-25": {
+          "n": 1735,
+          "staked": 1735.0,
+          "profit": -209.29,
+          "roi": -0.12063,
+          "hit_rate": 0.37522,
+          "avg_odds": 2.8153,
+          "avg_edge": 0.07572,
+          "avg_ev": 0.20958,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "2025-26": {
+          "n": 1562,
+          "staked": 1562.0,
+          "profit": -83.67,
+          "roi": -0.05357,
+          "hit_rate": 0.39117,
+          "avg_odds": 2.7712,
+          "avg_edge": 0.07352,
+          "avg_ev": 0.20122,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "2026-27": {
+          "n": 695,
+          "staked": 695.0,
+          "profit": -72.87,
+          "roi": -0.10485,
+          "hit_rate": 0.35252,
+          "avg_odds": 3.0179,
+          "avg_edge": 0.07098,
+          "avg_ev": 0.21718,
+          "avg_clv": null,
+          "clv_n": 0
+        }
+      },
+      "by_market": {
+        "1X2": {
+          "n": 3223,
+          "staked": 3223.0,
+          "profit": -328.13,
+          "roi": -0.10181,
+          "hit_rate": 0.36271,
+          "avg_odds": 3.1484,
+          "avg_edge": 0.08009,
+          "avg_ev": 0.24014,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "OU25": {
+          "n": 2495,
+          "staked": 2495.0,
+          "profit": -180.29,
+          "roi": -0.07226,
+          "hit_rate": 0.41122,
+          "avg_odds": 2.3813,
+          "avg_edge": 0.06948,
+          "avg_ev": 0.1704,
+          "avg_clv": null,
+          "clv_n": 0
+        }
+      },
+      "by_league": {
+        "epl": {
+          "n": 1289,
+          "staked": 1289.0,
+          "profit": -52.15,
+          "roi": -0.04046,
+          "hit_rate": 0.3941,
+          "avg_odds": 2.893,
+          "avg_edge": 0.07504,
+          "avg_ev": 0.21698,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "la_liga": {
+          "n": 1305,
+          "staked": 1305.0,
+          "profit": -106.71,
+          "roi": -0.08177,
+          "hit_rate": 0.38008,
+          "avg_odds": 2.8408,
+          "avg_edge": 0.07686,
+          "avg_ev": 0.21736,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "bundesliga": {
+          "n": 974,
+          "staked": 974.0,
+          "profit": -152.34,
+          "roi": -0.15641,
+          "hit_rate": 0.37577,
+          "avg_odds": 2.7625,
+          "avg_edge": 0.07886,
+          "avg_ev": 0.21214,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "serie_a": {
+          "n": 1169,
+          "staked": 1169.0,
+          "profit": -80.16,
+          "roi": -0.06857,
+          "hit_rate": 0.39949,
+          "avg_odds": 2.7439,
+          "avg_edge": 0.07158,
+          "avg_ev": 0.19265,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "ligue_1": {
+          "n": 981,
+          "staked": 981.0,
+          "profit": -117.06,
+          "roi": -0.11933,
+          "hit_rate": 0.36493,
+          "avg_odds": 2.8075,
+          "avg_edge": 0.07541,
+          "avg_ev": 0.20791,
+          "avg_clv": null,
+          "clv_n": 0
+        }
+      }
+    },
+    "pinnacle_close": {
+      "current_thresholds": {
+        "n": 2755,
+        "staked": 2755.0,
+        "profit": -222.86,
+        "roi": -0.08089,
+        "hit_rate": 0.36152,
+        "avg_odds": 3.2556,
+        "avg_edge": 0.08343,
+        "avg_ev": 0.25692,
+        "avg_clv": null,
+        "clv_n": 0
+      },
+      "by_season": {
+        "2023-24": {
+          "n": 1119,
+          "staked": 1119.0,
+          "profit": -125.66,
+          "roi": -0.1123,
+          "hit_rate": 0.36372,
+          "avg_odds": 3.2081,
+          "avg_edge": 0.0862,
+          "avg_ev": 0.26078,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "2024-25": {
+          "n": 1121,
+          "staked": 1121.0,
+          "profit": -121.99,
+          "roi": -0.10882,
+          "hit_rate": 0.35236,
+          "avg_odds": 3.2787,
+          "avg_edge": 0.08282,
+          "avg_ev": 0.25659,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "2025-26": {
+          "n": 515,
+          "staked": 515.0,
+          "profit": 24.79,
+          "roi": 0.04814,
+          "hit_rate": 0.3767,
+          "avg_odds": 3.3087,
+          "avg_edge": 0.0787,
+          "avg_ev": 0.24922,
+          "avg_clv": null,
+          "clv_n": 0
+        }
+      },
+      "by_market": {
+        "1X2": {
+          "n": 2755,
+          "staked": 2755.0,
+          "profit": -222.86,
+          "roi": -0.08089,
+          "hit_rate": 0.36152,
+          "avg_odds": 3.2556,
+          "avg_edge": 0.08343,
+          "avg_ev": 0.25692,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "OU25": {
+          "n": 0,
+          "staked": 0.0,
+          "profit": 0.0,
+          "roi": null,
+          "hit_rate": null,
+          "avg_odds": null,
+          "avg_edge": null,
+          "avg_ev": null
+        }
+      },
+      "by_league": {
+        "epl": {
+          "n": 607,
+          "staked": 607.0,
+          "profit": -25.18,
+          "roi": -0.04148,
+          "hit_rate": 0.37891,
+          "avg_odds": 3.2778,
+          "avg_edge": 0.08735,
+          "avg_ev": 0.2719,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "la_liga": {
+          "n": 575,
+          "staked": 575.0,
+          "profit": -14.13,
+          "roi": -0.02457,
+          "hit_rate": 0.38435,
+          "avg_odds": 3.2173,
+          "avg_edge": 0.08085,
+          "avg_ev": 0.24922,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "bundesliga": {
+          "n": 488,
+          "staked": 488.0,
+          "profit": -87.87,
+          "roi": -0.18006,
+          "hit_rate": 0.32992,
+          "avg_odds": 3.1838,
+          "avg_edge": 0.08907,
+          "avg_ev": 0.26382,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "serie_a": {
+          "n": 601,
+          "staked": 601.0,
+          "profit": -52.33,
+          "roi": -0.08707,
+          "hit_rate": 0.3594,
+          "avg_odds": 3.242,
+          "avg_edge": 0.0789,
+          "avg_ev": 0.2428,
+          "avg_clv": null,
+          "clv_n": 0
+        },
+        "ligue_1": {
+          "n": 484,
+          "staked": 484.0,
+          "profit": -43.35,
+          "roi": -0.08957,
+          "hit_rate": 0.34711,
+          "avg_odds": 3.3626,
+          "avg_edge": 0.08148,
+          "avg_ev": 0.25784,
+          "avg_clv": null,
+          "clv_n": 0
+        }
+      }
+    }
+  },
+  "threshold_grid_b365_preclose": [
+    {
+      "min_edge": 0.0,
+      "min_ev": 0.0,
+      "all": {
+        "n": 9473,
+        "staked": 9473.0,
+        "profit": -868.18,
+        "roi": -0.09165,
+        "hit_rate": 0.38721,
+        "avg_odds": 2.8474,
+        "avg_edge": 0.04373,
+        "avg_ev": 0.12038,
+        "avg_clv": -0.00307,
+        "clv_n": 9473
+      },
+      "dev_2023_2025": {
+        "n": 5500,
+        "staked": 5500.0,
+        "profit": -607.49,
+        "roi": -0.11045,
+        "hit_rate": 0.388,
+        "avg_odds": 2.7901,
+        "avg_edge": 0.04517,
+        "avg_ev": 0.12123,
+        "avg_clv": -0.00483,
+        "clv_n": 5500
+      },
+      "holdout_2025_26": {
+        "n": 2734,
+        "staked": 2734.0,
+        "profit": -122.82,
+        "roi": -0.04492,
+        "hit_rate": 0.39905,
+        "avg_odds": 2.8378,
+        "avg_edge": 0.04246,
+        "avg_ev": 0.11673,
+        "avg_clv": -0.00029,
+        "clv_n": 2734
+      }
+    },
+    {
+      "min_edge": 0.0,
+      "min_ev": 0.02,
+      "all": {
+        "n": 8048,
+        "staked": 8048.0,
+        "profit": -741.67,
+        "roi": -0.09216,
+        "hit_rate": 0.38047,
+        "avg_odds": 2.8985,
+        "avg_edge": 0.05067,
+        "avg_ev": 0.13995,
+        "avg_clv": -0.00368,
+        "clv_n": 8048
+      },
+      "dev_2023_2025": {
+        "n": 4682,
+        "staked": 4682.0,
+        "profit": -504.28,
+        "roi": -0.10771,
+        "hit_rate": 0.38509,
+        "avg_odds": 2.8315,
+        "avg_edge": 0.05228,
+        "avg_ev": 0.1407,
+        "avg_clv": -0.00557,
+        "clv_n": 4682
+      },
+      "holdout_2025_26": {
+        "n": 2325,
+        "staked": 2325.0,
+        "profit": -125.51,
+        "roi": -0.05398,
+        "hit_rate": 0.38409,
+        "avg_odds": 2.9036,
+        "avg_edge": 0.04908,
+        "avg_ev": 0.13549,
+        "avg_clv": -0.00084,
+        "clv_n": 2325
+      }
+    },
+    {
+      "min_edge": 0.0,
+      "min_ev": 0.05,
+      "all": {
+        "n": 6211,
+        "staked": 6211.0,
+        "profit": -685.09,
+        "roi": -0.1103,
+        "hit_rate": 0.35936,
+        "avg_odds": 3.0112,
+        "avg_edge": 0.06092,
+        "avg_ev": 0.17107,
+        "avg_clv": -0.00361,
+        "clv_n": 6211
+      },
+      "dev_2023_2025": {
+        "n": 3608,
+        "staked": 3608.0,
+        "profit": -446.88,
+        "roi": -0.12386,
+        "hit_rate": 0.36502,
+        "avg_odds": 2.9336,
+        "avg_edge": 0.06298,
+        "avg_ev": 0.17219,
+        "avg_clv": -0.00534,
+        "clv_n": 3608
+      },
+      "holdout_2025_26": {
+        "n": 1800,
+        "staked": 1800.0,
+        "profit": -115.8,
+        "roi": -0.06433,
+        "hit_rate": 0.365,
+        "avg_odds": 3.02,
+        "avg_edge": 0.05875,
+        "avg_ev": 0.16485,
+        "avg_clv": -0.00146,
+        "clv_n": 1800
+      }
+    },
+    {
+      "min_edge": 0.0,
+      "min_ev": 0.1,
+      "all": {
+        "n": 4017,
+        "staked": 4017.0,
+        "profit": -463.89,
+        "roi": -0.11548,
+        "hit_rate": 0.33582,
+        "avg_odds": 3.2288,
+        "avg_edge": 0.07638,
+        "avg_ev": 0.22442,
+        "avg_clv": -0.00219,
+        "clv_n": 4017
+      },
+      "dev_2023_2025": {
+        "n": 2332,
+        "staked": 2332.0,
+        "profit": -321.14,
+        "roi": -0.13771,
+        "hit_rate": 0.33962,
+        "avg_odds": 3.1431,
+        "avg_edge": 0.07916,
+        "avg_ev": 0.2263,
+        "avg_clv": -0.00391,
+        "clv_n": 2332
+      },
+      "holdout_2025_26": {
+        "n": 1131,
+        "staked": 1131.0,
+        "profit": -71.87,
+        "roi": -0.06355,
+        "hit_rate": 0.34041,
+        "avg_odds": 3.2411,
+        "avg_edge": 0.07458,
+        "avg_ev": 0.21899,
+        "avg_clv": 0.00017,
+        "clv_n": 1131
+      }
+    },
+    {
+      "min_edge": 0.02,
+      "min_ev": 0.0,
+      "all": {
+        "n": 6281,
+        "staked": 6281.0,
+        "profit": -681.48,
+        "roi": -0.1085,
+        "hit_rate": 0.38768,
+        "avg_odds": 2.763,
+        "avg_edge": 0.06116,
+        "avg_ev": 0.16728,
+        "avg_clv": -0.00374,
+        "clv_n": 6281
+      },
+      "dev_2023_2025": {
+        "n": 3695,
+        "staked": 3695.0,
+        "profit": -453.21,
+        "roi": -0.12265,
+        "hit_rate": 0.39296,
+        "avg_odds": 2.6973,
+        "avg_edge": 0.06269,
+        "avg_ev": 0.16714,
+        "avg_clv": -0.00541,
+        "clv_n": 3695
+      },
+      "holdout_2025_26": {
+        "n": 1796,
+        "staked": 1796.0,
+        "profit": -132.26,
+        "roi": -0.07364,
+        "hit_rate": 0.39254,
+        "avg_odds": 2.7585,
+        "avg_edge": 0.0595,
+        "avg_ev": 0.1623,
+        "avg_clv": -0.00197,
+        "clv_n": 1796
+      }
+    },
+    {
+      "min_edge": 0.02,
+      "min_ev": 0.02,
+      "all": {
+        "n": 6281,
+        "staked": 6281.0,
+        "profit": -681.48,
+        "roi": -0.1085,
+        "hit_rate": 0.38768,
+        "avg_odds": 2.763,
+        "avg_edge": 0.06116,
+        "avg_ev": 0.16728,
+        "avg_clv": -0.00374,
+        "clv_n": 6281
+      },
+      "dev_2023_2025": {
+        "n": 3695,
+        "staked": 3695.0,
+        "profit": -453.21,
+        "roi": -0.12265,
+        "hit_rate": 0.39296,
+        "avg_odds": 2.6973,
+        "avg_edge": 0.06269,
+        "avg_ev": 0.16714,
+        "avg_clv": -0.00541,
+        "clv_n": 3695
+      },
+      "holdout_2025_26": {
+        "n": 1796,
+        "staked": 1796.0,
+        "profit": -132.26,
+        "roi": -0.07364,
+        "hit_rate": 0.39254,
+        "avg_odds": 2.7585,
+        "avg_edge": 0.0595,
+        "avg_ev": 0.1623,
+        "avg_clv": -0.00197,
+        "clv_n": 1796
+      }
+    },
+    {
+      "min_edge": 0.02,
+      "min_ev": 0.05,
+      "all": {
+        "n": 5780,
+        "staked": 5780.0,
+        "profit": -687.12,
+        "roi": -0.11888,
+        "hit_rate": 0.37007,
+        "avg_odds": 2.8514,
+        "avg_edge": 0.06433,
+        "avg_ev": 0.17813,
+        "avg_clv": -0.00376,
+        "clv_n": 5780
+      },
+      "dev_2023_2025": {
+        "n": 3384,
+        "staked": 3384.0,
+        "profit": -452.67,
+        "roi": -0.13377,
+        "hit_rate": 0.375,
+        "avg_odds": 2.7854,
+        "avg_edge": 0.06616,
+        "avg_ev": 0.1786,
+        "avg_clv": -0.00532,
+        "clv_n": 3384
+      },
+      "holdout_2025_26": {
+        "n": 1653,
+        "staked": 1653.0,
+        "profit": -136.84,
+        "roi": -0.08278,
+        "hit_rate": 0.37508,
+        "avg_odds": 2.8447,
+        "avg_edge": 0.06258,
+        "avg_ev": 0.17275,
+        "avg_clv": -0.00247,
+        "clv_n": 1653
+      }
+    },
+    {
+      "min_edge": 0.02,
+      "min_ev": 0.1,
+      "all": {
+        "n": 3962,
+        "staked": 3962.0,
+        "profit": -459.64,
+        "roi": -0.11601,
+        "hit_rate": 0.33872,
+        "avg_odds": 3.1662,
+        "avg_edge": 0.0772,
+        "avg_ev": 0.22575,
+        "avg_clv": -0.00214,
+        "clv_n": 3962
+      },
+      "dev_2023_2025": {
+        "n": 2306,
+        "staked": 2306.0,
+        "profit": -318.14,
+        "roi": -0.13796,
+        "hit_rate": 0.34215,
+        "avg_odds": 3.0914,
+        "avg_edge": 0.07986,
+        "avg_ev": 0.22738,
+        "avg_clv": -0.00384,
+        "clv_n": 2306
+      },
+      "holdout_2025_26": {
+        "n": 1111,
+        "staked": 1111.0,
+        "profit": -74.37,
+        "roi": -0.06694,
+        "hit_rate": 0.34383,
+        "avg_odds": 3.1595,
+        "avg_edge": 0.07563,
+        "avg_ev": 0.22065,
+        "avg_clv": -5e-05,
+        "clv_n": 1111
+      }
+    },
+    {
+      "min_edge": 0.03,
+      "min_ev": 0.0,
+      "all": {
+        "n": 5008,
+        "staked": 5008.0,
+        "profit": -466.14,
+        "roi": -0.09308,
+        "hit_rate": 0.39177,
+        "avg_odds": 2.7415,
+        "avg_edge": 0.07041,
+        "avg_ev": 0.19182,
+        "avg_clv": -0.00343,
+        "clv_n": 5008
+      },
+      "dev_2023_2025": {
+        "n": 2947,
+        "staked": 2947.0,
+        "profit": -342.51,
+        "roi": -0.11622,
+        "hit_rate": 0.39634,
+        "avg_odds": 2.6708,
+        "avg_edge": 0.0723,
+        "avg_ev": 0.19191,
+        "avg_clv": -0.0052,
+        "clv_n": 2947
+      },
+      "holdout_2025_26": {
+        "n": 1423,
+        "staked": 1423.0,
+        "profit": -82.8,
+        "roi": -0.05819,
+        "hit_rate": 0.39283,
+        "avg_odds": 2.7419,
+        "avg_edge": 0.06864,
+        "avg_ev": 0.18657,
+        "avg_clv": -0.00226,
+        "clv_n": 1423
+      }
+    },
+    {
+      "min_edge": 0.03,
+      "min_ev": 0.02,
+      "all": {
+        "n": 5008,
+        "staked": 5008.0,
+        "profit": -466.14,
+        "roi": -0.09308,
+        "hit_rate": 0.39177,
+        "avg_odds": 2.7415,
+        "avg_edge": 0.07041,
+        "avg_ev": 0.19182,
+        "avg_clv": -0.00343,
+        "clv_n": 5008
+      },
+      "dev_2023_2025": {
+        "n": 2947,
+        "staked": 2947.0,
+        "profit": -342.51,
+        "roi": -0.11622,
+        "hit_rate": 0.39634,
+        "avg_odds": 2.6708,
+        "avg_edge": 0.0723,
+        "avg_ev": 0.19191,
+        "avg_clv": -0.0052,
+        "clv_n": 2947
+      },
+      "holdout_2025_26": {
+        "n": 1423,
+        "staked": 1423.0,
+        "profit": -82.8,
+        "roi": -0.05819,
+        "hit_rate": 0.39283,
+        "avg_odds": 2.7419,
+        "avg_edge": 0.06864,
+        "avg_ev": 0.18657,
+        "avg_clv": -0.00226,
+        "clv_n": 1423
+      }
+    },
+    {
+      "min_edge": 0.03,
+      "min_ev": 0.05,
+      "all": {
+        "n": 4954,
+        "staked": 4954.0,
+        "profit": -466.92,
+        "roi": -0.09425,
+        "hit_rate": 0.38777,
+        "avg_odds": 2.7567,
+        "avg_edge": 0.0708,
+        "avg_ev": 0.19342,
+        "avg_clv": -0.00349,
+        "clv_n": 4954
+      },
+      "dev_2023_2025": {
+        "n": 2908,
+        "staked": 2908.0,
+        "profit": -344.27,
+        "roi": -0.11839,
+        "hit_rate": 0.39099,
+        "avg_odds": 2.6887,
+        "avg_edge": 0.07281,
+        "avg_ev": 0.19388,
+        "avg_clv": -0.00533,
+        "clv_n": 2908
+      },
+      "holdout_2025_26": {
+        "n": 1414,
+        "staked": 1414.0,
+        "profit": -82.18,
+        "roi": -0.05812,
+        "hit_rate": 0.39109,
+        "avg_odds": 2.7505,
+        "avg_edge": 0.06886,
+        "avg_ev": 0.18746,
+        "avg_clv": -0.00237,
+        "clv_n": 1414
+      }
+    },
+    {
+      "min_edge": 0.03,
+      "min_ev": 0.1,
+      "all": {
+        "n": 3723,
+        "staked": 3723.0,
+        "profit": -350.51,
+        "roi": -0.09415,
+        "hit_rate": 0.35294,
+        "avg_odds": 3.0308,
+        "avg_edge": 0.08051,
+        "avg_ev": 0.2316,
+        "avg_clv": -0.00295,
+        "clv_n": 3723
+      },
+      "dev_2023_2025": {
+        "n": 2171,
+        "staked": 2171.0,
+        "profit": -265.9,
+        "roi": -0.12248,
+        "hit_rate": 0.35514,
+        "avg_odds": 2.9574,
+        "avg_edge": 0.08323,
+        "avg_ev": 0.23325,
+        "avg_clv": -0.00498,
+        "clv_n": 2171
+      },
+      "holdout_2025_26": {
+        "n": 1048,
+        "staked": 1048.0,
+        "profit": -48.98,
+        "roi": -0.04674,
+        "hit_rate": 0.35687,
+        "avg_odds": 3.033,
+        "avg_edge": 0.07862,
+        "avg_ev": 0.2258,
+        "avg_clv": -0.00136,
+        "clv_n": 1048
+      }
+    },
+    {
+      "min_edge": 0.05,
+      "min_ev": 0.0,
+      "all": {
+        "n": 3149,
+        "staked": 3149.0,
+        "profit": -302.02,
+        "roi": -0.09591,
+        "hit_rate": 0.39028,
+        "avg_odds": 2.7024,
+        "avg_edge": 0.08868,
+        "avg_ev": 0.23967,
+        "avg_clv": -0.0047,
+        "clv_n": 3149
+      },
+      "dev_2023_2025": {
+        "n": 1897,
+        "staked": 1897.0,
+        "profit": -210.61,
+        "roi": -0.11102,
+        "hit_rate": 0.39694,
+        "avg_odds": 2.6449,
+        "avg_edge": 0.09043,
+        "avg_ev": 0.23876,
+        "avg_clv": -0.00553,
+        "clv_n": 1897
+      },
+      "holdout_2025_26": {
+        "n": 863,
+        "staked": 863.0,
+        "profit": -78.3,
+        "roi": -0.09073,
+        "hit_rate": 0.38586,
+        "avg_odds": 2.6891,
+        "avg_edge": 0.08759,
+        "avg_ev": 0.23528,
+        "avg_clv": -0.00394,
+        "clv_n": 863
+      }
+    },
+    {
+      "min_edge": 0.05,
+      "min_ev": 0.02,
+      "all": {
+        "n": 3149,
+        "staked": 3149.0,
+        "profit": -302.02,
+        "roi": -0.09591,
+        "hit_rate": 0.39028,
+        "avg_odds": 2.7024,
+        "avg_edge": 0.08868,
+        "avg_ev": 0.23967,
+        "avg_clv": -0.0047,
+        "clv_n": 3149
+      },
+      "dev_2023_2025": {
+        "n": 1897,
+        "staked": 1897.0,
+        "profit": -210.61,
+        "roi": -0.11102,
+        "hit_rate": 0.39694,
+        "avg_odds": 2.6449,
+        "avg_edge": 0.09043,
+        "avg_ev": 0.23876,
+        "avg_clv": -0.00553,
+        "clv_n": 1897
+      },
+      "holdout_2025_26": {
+        "n": 863,
+        "staked": 863.0,
+        "profit": -78.3,
+        "roi": -0.09073,
+        "hit_rate": 0.38586,
+        "avg_odds": 2.6891,
+        "avg_edge": 0.08759,
+        "avg_ev": 0.23528,
+        "avg_clv": -0.00394,
+        "clv_n": 863
+      }
+    },
+    {
+      "min_edge": 0.05,
+      "min_ev": 0.05,
+      "all": {
+        "n": 3149,
+        "staked": 3149.0,
+        "profit": -302.02,
+        "roi": -0.09591,
+        "hit_rate": 0.39028,
+        "avg_odds": 2.7024,
+        "avg_edge": 0.08868,
+        "avg_ev": 0.23967,
+        "avg_clv": -0.0047,
+        "clv_n": 3149
+      },
+      "dev_2023_2025": {
+        "n": 1897,
+        "staked": 1897.0,
+        "profit": -210.61,
+        "roi": -0.11102,
+        "hit_rate": 0.39694,
+        "avg_odds": 2.6449,
+        "avg_edge": 0.09043,
+        "avg_ev": 0.23876,
+        "avg_clv": -0.00553,
+        "clv_n": 1897
+      },
+      "holdout_2025_26": {
+        "n": 863,
+        "staked": 863.0,
+        "profit": -78.3,
+        "roi": -0.09073,
+        "hit_rate": 0.38586,
+        "avg_odds": 2.6891,
+        "avg_edge": 0.08759,
+        "avg_ev": 0.23528,
+        "avg_clv": -0.00394,
+        "clv_n": 863
+      }
+    },
+    {
+      "min_edge": 0.05,
+      "min_ev": 0.1,
+      "all": {
+        "n": 2960,
+        "staked": 2960.0,
+        "profit": -283.88,
+        "roi": -0.09591,
+        "hit_rate": 0.37635,
+        "avg_odds": 2.7779,
+        "avg_edge": 0.09064,
+        "avg_ev": 0.2494,
+        "avg_clv": -0.00475,
+        "clv_n": 2960
+      },
+      "dev_2023_2025": {
+        "n": 1772,
+        "staked": 1772.0,
+        "profit": -196.73,
+        "roi": -0.11102,
+        "hit_rate": 0.38205,
+        "avg_odds": 2.7264,
+        "avg_edge": 0.09271,
+        "avg_ev": 0.24954,
+        "avg_clv": -0.00577,
+        "clv_n": 1772
+      },
+      "holdout_2025_26": {
+        "n": 813,
+        "staked": 813.0,
+        "profit": -77.74,
+        "roi": -0.09562,
+        "hit_rate": 0.37023,
+        "avg_odds": 2.758,
+        "avg_edge": 0.08941,
+        "avg_ev": 0.24421,
+        "avg_clv": -0.00345,
+        "clv_n": 813
+      }
+    },
+    {
+      "min_edge": 0.08,
+      "min_ev": 0.0,
+      "all": {
+        "n": 1501,
+        "staked": 1501.0,
+        "profit": -147.12,
+        "roi": -0.09801,
+        "hit_rate": 0.38574,
+        "avg_odds": 2.7054,
+        "avg_edge": 0.1164,
+        "avg_ev": 0.31525,
+        "avg_clv": -0.00527,
+        "clv_n": 1501
+      },
+      "dev_2023_2025": {
+        "n": 941,
+        "staked": 941.0,
+        "profit": -105.61,
+        "roi": -0.11223,
+        "hit_rate": 0.39851,
+        "avg_odds": 2.6321,
+        "avg_edge": 0.11774,
+        "avg_ev": 0.30984,
+        "avg_clv": -0.00798,
+        "clv_n": 941
+      },
+      "holdout_2025_26": {
+        "n": 397,
+        "staked": 397.0,
+        "profit": -57.18,
+        "roi": -0.14403,
+        "hit_rate": 0.35768,
+        "avg_odds": 2.6988,
+        "avg_edge": 0.11541,
+        "avg_ev": 0.31164,
+        "avg_clv": 0.00128,
+        "clv_n": 397
+      }
+    },
+    {
+      "min_edge": 0.08,
+      "min_ev": 0.02,
+      "all": {
+        "n": 1501,
+        "staked": 1501.0,
+        "profit": -147.12,
+        "roi": -0.09801,
+        "hit_rate": 0.38574,
+        "avg_odds": 2.7054,
+        "avg_edge": 0.1164,
+        "avg_ev": 0.31525,
+        "avg_clv": -0.00527,
+        "clv_n": 1501
+      },
+      "dev_2023_2025": {
+        "n": 941,
+        "staked": 941.0,
+        "profit": -105.61,
+        "roi": -0.11223,
+        "hit_rate": 0.39851,
+        "avg_odds": 2.6321,
+        "avg_edge": 0.11774,
+        "avg_ev": 0.30984,
+        "avg_clv": -0.00798,
+        "clv_n": 941
+      },
+      "holdout_2025_26": {
+        "n": 397,
+        "staked": 397.0,
+        "profit": -57.18,
+        "roi": -0.14403,
+        "hit_rate": 0.35768,
+        "avg_odds": 2.6988,
+        "avg_edge": 0.11541,
+        "avg_ev": 0.31164,
+        "avg_clv": 0.00128,
+        "clv_n": 397
+      }
+    },
+    {
+      "min_edge": 0.08,
+      "min_ev": 0.05,
+      "all": {
+        "n": 1501,
+        "staked": 1501.0,
+        "profit": -147.12,
+        "roi": -0.09801,
+        "hit_rate": 0.38574,
+        "avg_odds": 2.7054,
+        "avg_edge": 0.1164,
+        "avg_ev": 0.31525,
+        "avg_clv": -0.00527,
+        "clv_n": 1501
+      },
+      "dev_2023_2025": {
+        "n": 941,
+        "staked": 941.0,
+        "profit": -105.61,
+        "roi": -0.11223,
+        "hit_rate": 0.39851,
+        "avg_odds": 2.6321,
+        "avg_edge": 0.11774,
+        "avg_ev": 0.30984,
+        "avg_clv": -0.00798,
+        "clv_n": 941
+      },
+      "holdout_2025_26": {
+        "n": 397,
+        "staked": 397.0,
+        "profit": -57.18,
+        "roi": -0.14403,
+        "hit_rate": 0.35768,
+        "avg_odds": 2.6988,
+        "avg_edge": 0.11541,
+        "avg_ev": 0.31164,
+        "avg_clv": 0.00128,
+        "clv_n": 397
+      }
+    },
+    {
+      "min_edge": 0.08,
+      "min_ev": 0.1,
+      "all": {
+        "n": 1500,
+        "staked": 1500.0,
+        "profit": -147.34,
+        "roi": -0.09823,
+        "hit_rate": 0.38533,
+        "avg_odds": 2.7064,
+        "avg_edge": 0.11643,
+        "avg_ev": 0.3154,
+        "avg_clv": -0.00528,
+        "clv_n": 1500
+      },
+      "dev_2023_2025": {
+        "n": 940,
+        "staked": 940.0,
+        "profit": -105.83,
+        "roi": -0.11259,
+        "hit_rate": 0.39787,
+        "avg_odds": 2.6336,
+        "avg_edge": 0.11778,
+        "avg_ev": 0.31007,
+        "avg_clv": -0.00801,
+        "clv_n": 940
+      },
+      "holdout_2025_26": {
+        "n": 397,
+        "staked": 397.0,
+        "profit": -57.18,
+        "roi": -0.14403,
+        "hit_rate": 0.35768,
+        "avg_odds": 2.6988,
+        "avg_edge": 0.11541,
+        "avg_ev": 0.31164,
+        "avg_clv": 0.00128,
+        "clv_n": 397
+      }
+    }
+  ],
+  "warnings": [],
+  "runtime_seconds": 51.61
+}
