@@ -97,6 +97,7 @@ python tests/test_v2.py
 python tests/test_model.py
 python tests/test_trends.py
 python tests/test_football_data_co_uk_source.py
+python tests/test_scores24_predictions.py
 ```
 
 ---
@@ -108,8 +109,9 @@ python tests/test_football_data_co_uk_source.py
 2. Fetches scores24 trends + odds into `data/scores24/trends_latest.json` (non-blocking)
 3. Scores every trend row for edge via `engine.v2.scores24_edge` into `data/scores24/edge_latest.json` (non-blocking)
 4. Runs the unchanged A-League-W totals + moneyline pipeline inside `aleague_w/` (non-blocking)
-5. Runs `python -m engine.v2.shots_run --days 3`, embedding both the Scores24 Trend Edge Picks and the A-League Women picks into `docs/index.html`
-6. Copies the full A-League-W dashboard to `docs/aleague-w/` and commits updated data/docs to `main` (auto-publishing to GitHub Pages)
+5. Fetches scores24 editorial prediction pages into `data/scores24/predictions_latest.json` (non-blocking)
+6. Runs `python -m engine.v2.shots_run --days 3`, embedding the Scores24 Trend Edge Picks, the collapsed prediction panels and the A-League Women picks into `docs/index.html`
+7. Copies the full A-League-W dashboard to `docs/aleague-w/` and commits updated data/docs to `main` (auto-publishing to GitHub Pages)
 
 ## Scores24 trends + edge engine
 
@@ -123,7 +125,31 @@ python -m engine.v2.scores24_edge --in data/scores24/trends_latest.json --out da
 python tests/test_scores24_edge.py
 ```
 
-Background handoff notes remain in [`S24_TRENDS_HANDOFF.md`](S24_TRENDS_HANDOFF.md), [`GEMINI.md`](GEMINI.md), and [`AGENTS.md`](AGENTS.md).
+## scores24 editorial prediction pages
+
+- **`engine/v2/scores24_predictions.py`** fetches the editorial prediction page
+  for every current fixture (same rolling window as the trends feed, plus
+  A-League Women fixtures with live odds) and writes
+  `data/scores24/predictions_latest.json`.
+- **`engine/v2/prediction_view.py`** renders one **Prediction** block per match,
+  collapsed by default and placed above the trend table. It contains the editor
+  pick, form, injuries/suspensions, predicted lineups, goals/corners/cards/
+  player-prop analysis, high-risk and safer bets, the main risk and the summary.
+- The fetch is the non-blocking daily workflow step **1e**. The panel content is
+  external editorial analysis, not an OraclePitch model probability or edge
+  calculation.
+
+```bash
+python -m engine.v2.scores24_predictions \
+  --trends data/scores24/trends_latest.json \
+  --a-league-odds aleague_w/data/live_odds.json \
+  --out data/scores24/predictions_latest.json
+python tests/test_scores24_predictions.py
+```
+
+Background handoff notes remain in [`S24_TRENDS_HANDOFF.md`](S24_TRENDS_HANDOFF.md),
+[`S24_PREDICTIONS_HANDOFF.md`](S24_PREDICTIONS_HANDOFF.md), [`GEMINI.md`](GEMINI.md),
+and [`AGENTS.md`](AGENTS.md).
 
 ## A-League Women (merged from A-League-W)
 
@@ -143,7 +169,9 @@ How it is integrated:
   renders the A-League Women fixtures in **the same card/table style** as
   OraclePitch, inside `docs/index.html`, below the scores24 edge picks. This is
   presentation only; all probabilities/fair odds/EV values come from the
-  A-League-W payload.
+  A-League-W payload. Where a scores24 prediction page exists, the collapsed
+  Prediction panel is attached by `fixture_id`; the legacy standalone page under
+  `docs/aleague-w/` is unchanged.
 - The full original A-League-W dashboard is also published at
   `docs/aleague-w/index.html`, linked from the section header.
 - `daily_dashboard.yml` step **1d** runs the original pipeline from

@@ -429,6 +429,24 @@ class Scores24Client:
             raise Scores24Error(f"unexpected trends response from {url}: {payload!r}")
         return data
 
+    def prediction_raw(
+        self,
+        slug: str,
+        *,
+        sport: str = "soccer",
+        lang: str = "en",
+    ) -> tuple[dict[str, Any], str]:
+        """Return the editorial prediction-page payload and its source URL."""
+        url = (
+            f"{self.base_url}/rapi/localized/matches/{sport}/{slug}/prediction"
+            f"?{parse.urlencode({'lang': lang, 'audience': lang})}"
+        )
+        payload = self._get_json(url)
+        data = payload.get("data") if isinstance(payload, dict) else None
+        if not isinstance(data, dict):
+            raise Scores24Error(f"unexpected prediction response from {url}: {payload!r}")
+        return data, url
+
     def trends(
         self,
         slug: str,

@@ -30,5 +30,7 @@ jobs:
         run: python tests/test_scores24.py
       - name: scores24 edge engine tests
         run: python tests/test_scores24_edge.py
+      - name: scores24 editorial prediction tests
+        run: python tests/test_scores24_predictions.py
       - name: A-League Women dashboard view tests
         run: python tests/test_aleague_w_view.py

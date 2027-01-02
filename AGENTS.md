@@ -9,6 +9,8 @@ from `docs/index.html` (GitHub Pages).
 - `S24_TRENDS_HANDOFF.md` — **required**. It contains the scores24 trend + odds
   data-layer status, source endpoint facts, schema, constraints and the open
   model/edge work.
+- `S24_PREDICTIONS_HANDOFF.md` — scores24 editorial prediction-page endpoint,
+  snapshot schema, collapsed dashboard panel and A-League Women attachment.
 - `GEMINI.md` — instructions for Gemini agents working on the model upgrade.
 - `README.md` — current model, commands, workflow and data layout.
 
@@ -22,8 +24,14 @@ from `docs/index.html` (GitHub Pages).
   and decimal odd for the six target leagues in a rolling next-24-hour window
   (UTC+8 display). It writes `data/scores24/trends_latest.json`.
 - The feed is wired into `.github/workflows/daily_dashboard.yml` as the
-  non-blocking step **2b**, so it runs on the existing 04:00 UTC schedule and on
+  non-blocking step **1b**, so it runs on the existing 04:00 UTC schedule and on
   manual dispatch. A fresh snapshot is committed.
+- **Editorial prediction pages are wired in separately:** step **1e** fetches
+  the per-match scores24 prediction page into
+  `data/scores24/predictions_latest.json`. Every six-league match card and every
+  merged A-League Women card gets a collapsed-by-default **Prediction** block
+  above its trend/model table. It is editorial content, not an OraclePitch
+  probability or edge calculation.
 - **Open task:** validate and improve the edge strategy; see `SYSTEM_AUDIT.md`
   for the current gaps (backtest coverage, odds provenance, A-League-W
   revalidation, fouls, threshold validation).
@@ -54,7 +62,8 @@ from `docs/index.html` (GitHub Pages).
    scores24 cards may show a different bookmaker-specific price. Do not call the
    JSON odds a specific bookmaker's price. See the handoff before using them for
    edge.
-7. **Tests:** `python tests/test_scores24.py` for the feed; existing
+7. **Tests:** `python tests/test_scores24.py` and
+   `tests/test_scores24_predictions.py` for the feeds; existing
    `python tests/test_v2.py`, `tests/test_model.py`, `tests/test_trends.py`,
    `tests/test_football_data_co_uk_source.py`. Add a backtest/evidence for any
    new edge model.

@@ -4,6 +4,12 @@
 daily/manual GitHub Action. The **edge layer / model upgrade is not done** —
 that is the next task for Gemini.
 
+> **Editorial prediction pages are a separate feed, added 2027-01-02.** The
+> trends/odds endpoint above is unchanged. The per-match prediction page is
+> fetched by `engine/v2/scores24_predictions.py` into
+> `data/scores24/predictions_latest.json` and rendered as a collapsed panel above
+> each match's trends. See `S24_PREDICTIONS_HANDOFF.md`.
+
 Repo: <https://github.com/ryan7zoom/oraclepitchv2>
 
 ## Read this first — what the user wants

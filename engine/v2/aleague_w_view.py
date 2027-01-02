@@ -15,6 +15,8 @@ from html import escape
 from pathlib import Path
 from typing import Any, Optional
 
+from engine.v2.prediction_view import render_prediction_panel
+
 DEFAULT_DASHBOARD = Path("aleague_w/docs/dashboard_data.json")
 
 
@@ -185,6 +187,7 @@ def render_section(
     data: Optional[dict[str, Any]] = None,
     *,
     path: Optional[str | Path] = None,
+    predictions: Optional[dict[str, Any]] = None,
 ) -> str:
     """Return the A-League Women section HTML (empty string before first run)."""
     if data is None:
@@ -214,11 +217,20 @@ def render_section(
     )
 
     cards: list[str] = []
+    pred_by_fixture: dict[str, Any] = {}
+    if isinstance(predictions, dict):
+        for key, pred in predictions.items():
+            if isinstance(pred, dict):
+                fixture_id = pred.get("fixture_id")
+                if fixture_id is not None:
+                    pred_by_fixture[str(fixture_id)] = pred
     for item in upcoming:
         if not isinstance(item, dict):
             continue
-        home = escape(str(item.get("home_team") or ""))
-        away = escape(str(item.get("away_team") or ""))
+        home_raw = str(item.get("home_team") or "")
+        away_raw = str(item.get("away_team") or "")
+        home = escape(home_raw)
+        away = escape(away_raw)
         date_txt = escape(str(item.get("date") or ""))
         time_txt = escape(str(item.get("time") or ""))
         round_txt = escape(str(item.get("round") or ""))
@@ -238,8 +250,16 @@ def render_section(
         live_badge = (
             "<span class='alw-live'>LIVE ODDS</span>" if item.get("live") else ""
         )
+        live = item.get("live") if isinstance(item.get("live"), dict) else {}
+        fixture_id = live.get("fixture_id") if isinstance(live, dict) else None
+        prediction_html = render_prediction_panel(
+            pred_by_fixture.get(str(fixture_id)) if fixture_id is not None else None,
+            home=home_raw,
+            away=away_raw,
+        )
         body = (
             "<div class='match-body'>"
+            f"{prediction_html}"
             "<div class='alw-grid'>"
             f"{_render_1x2(item)}"
             f"{_render_totals(item)}"

@@ -204,7 +204,15 @@ def build_upcoming_predictions(
         live = fx.get("live")
         live_comp = None
         if live:
-            live_comp = {"bookmaker": live.get("bookmaker", "S24"), "moneyline": None, "main_total": None, "best_bet": None}
+            # Keep the scores24 fixture id so the merged OraclePitch view can
+            # attach that match's editorial prediction page.
+            live_comp = {
+                "fixture_id": live.get("fixture_id"),
+                "bookmaker": live.get("bookmaker", "S24"),
+                "moneyline": None,
+                "main_total": None,
+                "best_bet": None,
+            }
             edge_candidates = []
 
             ml_live = live.get("moneyline_1x2")

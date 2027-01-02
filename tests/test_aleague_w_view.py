@@ -60,6 +60,7 @@ class ALeagueWViewTests(unittest.TestCase):
         for match in live["matches"]:
             self.assertEqual(set(match["moneyline_1x2"]), {"H", "D", "A"})
             self.assertTrue({"line", "over", "under"} <= set(match["main_total"]))
+            self.assertTrue(match.get("scores24_slug"))
 
 
 if __name__ == "__main__":
