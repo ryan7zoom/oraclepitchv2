@@ -265,3 +265,73 @@ PYTHONPATH="$TEMP/alw-deps" python research/top5_market_anchored.py \
 
 The script leaves all live code untouched and imports the existing A-League-W
 moneyline function without modification.
+
+---
+
+## 8. Addendum — why the Elo blend failed & walk-forward residual check (2027-01-02)
+
+Follow-up script: `research/top5_residual_check.py`  
+Output: `research/top5_residual_check.json`
+
+### Why DeepSeek's linear Elo blend blew up (-21.81%)
+
+Top-five Bet365 pre-closing odds have the **opposite** calibration from
+A-League Women's thin Betfair Exchange market:
+
+- **A-League Women (Betfair 30-min):** reverse favourite-longshot bias —
+  `p_mkt < 0.12` won **13.8%** vs implied **8.8%** (`+5.0%`), optimal in-sample
+  temperature `gamma = 0.712`.
+- **Top five (Bet365 pre-closing):** classic favourite-longshot bias —
+  `p_b365 < 0.12` won **6.6%** vs implied **8.8%** (`-2.1%`), while
+  `p_b365 >= 0.60` beat implied probabilities by `+1.2%` to `+1.3%`.
+
+A-League-W's `0.8 * p_cal + 0.2 * p_elo` linear blend shrinks extreme
+probabilities toward the mean. That accidentally helped reverse-FLB longshots
+in A-League-W, but in Top-5 it forced 2,517 bets at **avg odds 6.56** straight
+into the most overpriced segment of Bet365's book.
+
+### Proper walk-forward log-odds residual model (expanding by season)
+
+Fitting `logit_c = log(p_mkt_c) + delta_c + X @ w_c` (`l2 = 1000`, standardized
+pre-match features, trained strictly on earlier seasons) eliminates the
+blow-up and tests each feature individually against Bet365 pre-closing
+(`n = 6,020`, 2023-24+):
+
+| Model / feature | dLL vs Bet365 pre | t (LL) | dBrier | Bets (EV > 2%) |
+|---|---:|---:|---:|---:|
+| DeepSeek linear Elo 20% | `+0.00467` | — | `+0.00257` | 2,517 (`-21.81%`) |
+| `bias_only` | `-0.00025` | `-1.12` | `-0.00011` | 0 |
+| `elo_diff` (log-odds) | `-0.00014` | `-0.59` | `-0.00007` | 0 |
+| `gd_diff` | `-0.00019` | `-0.85` | `-0.00008` | 0 |
+| `pts_diff` | `-0.00017` | `-0.73` | `-0.00008` | 0 |
+| `rest_diff` | `-0.00027` | `-1.14` | `-0.00013` | 1 (`-100%`) |
+| `sot_diff` | `-0.00043` | `-1.77` | `-0.00020` | 0 |
+| `sh_diff` | `-0.00045` | `-1.85` | `-0.00020` | 0 |
+| **`shots_and_sot`** | **`-0.00051`** | **`-1.94`** | **`-0.00023`** | **0** |
+| `all_6` | `-0.00042` | `-1.44` | `-0.00025` | 4 (`-27.5%`) |
+
+### `shots_and_sot` across benchmarks, seasons and leagues
+
+| Benchmark | n | dLL | t (LL) | dBrier |
+|---|---:|---:|---:|---:|
+| Bet365 pre-closing | 6,020 | `-0.00051` | `-1.943` | `-0.00023` |
+| Market Avg pre-closing | 6,020 | `-0.00054` | `-2.085` | `-0.00024` |
+| Pinnacle pre-closing | 4,406 | `-0.00052` | `-2.178` | `-0.00020` |
+| Market Avg **closing** | 6,020 | `-0.00030` | `-1.425` | `-0.00011` |
+
+- **By season (vs Bet365 pre):** negative (better) in all 4 seasons: `2023`
+  `-0.00057`, `2024` `-0.00076`, `2025` `-0.00039`, `2026` `-0.00006`.
+- **By league (vs Bet365 pre):** better in 4 of 5 leagues (`epl -0.00092`,
+  `bundesliga -0.00106`, `serie_a -0.00089`, `la_liga -0.00035`); worse in
+  `ligue_1` (`+0.00085`).
+
+### Honest verdict
+
+This fixes the architecture (`+0.00467` worse → `-0.00051` better, a **0.00518
+log-loss swing**) and shows a modest, consistent hint that rolling shots and
+SOT differentials carry a tiny piece of pre-match signal that partially fades
+(~41%) by closing. **It is NOT yet a proven standalone betting edge:**
+`shots_and_sot` is borderline after multiple feature checks, triggers **0 bets
+at EV > 2%** against Bet365's overround, and still needs untouched forward
+validation on live prices.
+

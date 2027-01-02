@@ -1,0 +1,154 @@
+{
+  "n_matches": 558,
+  "proper_scores": {
+    "market": {
+      "ll": 1.01056,
+      "brier": 0.60106
+    },
+    "p_cal_no_elo": {
+      "ll": 1.01229,
+      "brier": 0.60255
+    },
+    "p_elo_alone": {
+      "ll": 1.01892,
+      "brier": 0.61333
+    },
+    "p_cal_plus_20pct_flat_prior": {
+      "ll": 1.00348,
+      "brier": 0.59912
+    },
+    "p_cal_plus_20pct_real_elo": {
+      "ll": 1.00336,
+      "brier": 0.59893
+    }
+  },
+  "in_sample_temp_scale_diagnostic": {
+    "gamma": 0.7116,
+    "delta_h": 0.067,
+    "delta_d": -0.2418,
+    "ll": 1.0029
+  },
+  "proxy_back_roi_3pct_overround_5pct_comm": {
+    "flat_prior_20pct": {
+      "n": 366,
+      "pnl_units": 127.458,
+      "roi_pct": 34.825,
+      "t_stat": 2.422
+    },
+    "real_elo_20pct": {
+      "n": 306,
+      "pnl_units": 114.493,
+      "roi_pct": 37.416,
+      "t_stat": 2.269
+    }
+  },
+  "permutation_test_shuffled_elo": {
+    "permutations": 500,
+    "real_ll": 1.00336,
+    "shuffled_ll_mean": 1.00426,
+    "p_value_real_ll_better": 0.258,
+    "real_proxy_roi_pct": 37.416,
+    "shuffled_proxy_roi_mean_pct": 34.13,
+    "shuffled_proxy_roi_ci95_pct": [
+      27.35,
+      41.18
+    ],
+    "p_value_shuffled_roi_ge_real": 0.158
+  },
+  "actual_bets_diagnostics": {
+    "n_bets": 328,
+    "pnl_units": 123.679,
+    "roi_pct": 37.707,
+    "max_drawdown_units": 21.74,
+    "top5_winners_pnl_units": 64.125,
+    "top5_share_of_profit_pct": 51.85,
+    "by_odds_bucket": [
+      {
+        "bucket": "[1.0, 2.5)",
+        "n": 11,
+        "win_rate": 0.7273,
+        "pnl_units": 7.184,
+        "roi_pct": 65.31
+      },
+      {
+        "bucket": "[2.5, 4.0)",
+        "n": 79,
+        "win_rate": 0.3165,
+        "pnl_units": -2.406,
+        "roi_pct": -3.05
+      },
+      {
+        "bucket": "[4.0, 6.0)",
+        "n": 116,
+        "win_rate": 0.2759,
+        "pnl_units": 27.657,
+        "roi_pct": 23.84
+      },
+      {
+        "bucket": "[6.0, 10.0)",
+        "n": 89,
+        "win_rate": 0.236,
+        "pnl_units": 55.12,
+        "roi_pct": 61.93
+      },
+      {
+        "bucket": "[10.0, 100.0)",
+        "n": 33,
+        "win_rate": 0.1515,
+        "pnl_units": 36.125,
+        "roi_pct": 109.47
+      }
+    ]
+  },
+  "market_calibration_bins": [
+    {
+      "bin": "[0.00, 0.12)",
+      "n": 65,
+      "mean_p_mkt": 0.0884,
+      "actual_rate": 0.1385,
+      "diff": 0.05
+    },
+    {
+      "bin": "[0.12, 0.20)",
+      "n": 250,
+      "mean_p_mkt": 0.1671,
+      "actual_rate": 0.172,
+      "diff": 0.0049
+    },
+    {
+      "bin": "[0.20, 0.30)",
+      "n": 649,
+      "mean_p_mkt": 0.2423,
+      "actual_rate": 0.2712,
+      "diff": 0.0289
+    },
+    {
+      "bin": "[0.30, 0.45)",
+      "n": 302,
+      "mean_p_mkt": 0.374,
+      "actual_rate": 0.3576,
+      "diff": -0.0164
+    },
+    {
+      "bin": "[0.45, 0.60)",
+      "n": 246,
+      "mean_p_mkt": 0.5219,
+      "actual_rate": 0.4512,
+      "diff": -0.0707
+    },
+    {
+      "bin": "[0.60, 0.75)",
+      "n": 131,
+      "mean_p_mkt": 0.6638,
+      "actual_rate": 0.6718,
+      "diff": 0.0079
+    },
+    {
+      "bin": "[0.75, 1.00)",
+      "n": 31,
+      "mean_p_mkt": 0.8048,
+      "actual_rate": 0.7419,
+      "diff": -0.0629
+    }
+  ]
+}

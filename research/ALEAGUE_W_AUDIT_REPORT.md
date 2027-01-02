@@ -290,3 +290,61 @@ PYTHONPATH="$TEMP/alw-deps" python research/aleague_w_audit.py \
 
 Inputs are the existing `aleague_w/reports/moneyline_predictions.csv` and the
 seven Betfair CSVs under `aleague_w/data/raw/`. No live source file was edited.
+
+---
+
+## 7. Addendum & corrections (2027-01-02 independent audit)
+
+Re-auditing the existing predictions (`research/aleague_w_ablation.py`,
+`research/aleague_w_ablation.json`) found **two important corrections** to the
+interpretation above:
+
+### Correction 1 — The historical edge is NOT driven by Elo
+
+Sections 2–3 above stated *"The edge depends heavily on the Elo overlay."*
+While removing the 20% blend (`no_elo`) does lose money, a **flat-prior
+ablation and 500-shuffle permutation test** show that Elo itself adds no
+statistically significant skill beyond shrinking probabilities toward a flatter
+prior:
+
+| Model (558 matches) | Log loss | Brier | Proxy ROI (3% overround, 5% comm) |
+|---|---:|---:|---:|
+| Market (`p_mkt`) | 1.01056 | 0.60106 | — |
+| `p_cal` (no Elo) | 1.01229 | 0.60255 | — |
+| `p_elo` alone | 1.01892 | 0.61333 | — |
+| `p_cal` + 20% **flat prior** `[0.42, 0.21, 0.37]` (zero team info) | **1.00348** | 0.59912 | **+34.83%** (n=366, t=+2.42) |
+| `p_cal` + 20% **real Elo** | 1.00336 | 0.59893 | +37.42% (n=306, t=+2.27) |
+
+- **500-shuffle permutation test** (randomly shuffling `p_elo` across matches):
+  - Log loss: real `1.00336` vs shuffled mean `1.00426` (**p = 0.258**).
+  - Proxy ROI: real `+37.42%` vs shuffled mean `+34.13%`, 95% shuffled CI
+    `[+27.35%, +41.18%]` (**p = 0.158**).
+- **Real mechanism:** reverse favourite-longshot bias / market overconfidence
+  in the thin Betfair Exchange sample (`p_mkt < 0.12` won `13.8%` vs implied
+  `8.8%`; `p_mkt` in `[0.45, 0.60)` won `45.1%` vs implied `52.2%`; in-sample
+  temperature scale `gamma = 0.712`). The 20% Elo blend worked primarily as a
+  compression operator toward the mean.
+- **Concentration & drawdown:** max drawdown is **21.74 units**; the **top 5
+  winning bets** (`@26.0`, `@12.0`, `@12.0`, `@11.5`, `@11.0`) account for
+  **+64.12u (51.8% of total profit)**. The `[2.5, 4.0)` odds bucket lost
+  **-2.41u (-3.0% ROI)** on 79 bets.
+
+### Correction 2 — Double-chance lay interpretation was reversed
+
+Section 4 described `LAY_X1` / `LAY_X2` at `1.16–1.29` as *"a high hit rate
+and large ROI until a losing run."* With 1 unit of **liability** staked in
+`aleague_w_audit.py` (`win_amt = 1 / (l - 1)`):
+
+- Laying `X1` (Home or Draw) at `1.164` is mathematically equivalent to **backing
+  the Away underdog at ~7.10 odds** — a low-hit-rate, longshot-payout bet
+  (actual `LAY_X1` hit rate was **20.75%**, NOT high).
+- Double chance is therefore **not an independent second edge**; it expresses
+  the same underdog-compression exposure as `BACK_A` / `BACK_H`.
+
+### Implication for live scores24 odds
+
+Because the Betfair Exchange edge appears to be driven by thin-market
+probability compression and a handful of longshot upsets rather than Elo skill,
+**it should not be assumed to transfer to scores24 bookmaker odds** without
+forward validation.
+
